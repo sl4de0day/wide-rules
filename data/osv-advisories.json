@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T05:30:26.829Z",
+  "generatedAt": "2026-11-29T15:00:13.049Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1057,
+    "total": 1059,
     "kevCount": 156,
     "highEpssCount": 87,
     "byEcosystem": {
-      "npm": 328,
+      "npm": 330,
       "pip": 192,
       "maven": 198,
       "go": 119,
@@ -573,6 +573,18 @@
     {
       "name": "@modelcontextprotocol/client",
       "ge": "2.0.0",
+      "lt": "2.2.0",
+      "id": "CVE-2026-104850",
+      "ghsaId": "GHSA-6qxp-vccf-f47h",
+      "cve": "CVE-2026-104850",
+      "cwe": "CWE-345",
+      "sev": "high",
+      "note": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+      "epss": 0.0031
+    },
+    {
+      "name": "@modelcontextprotocol/client",
+      "ge": "2.0.0",
       "lt": "2.3.0",
       "id": "CVE-2026-111769",
       "ghsaId": "GHSA-6prh-2h8m-c8cw",
@@ -581,6 +593,18 @@
       "sev": "medium",
       "note": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
       "epss": 0.0042
+    },
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "ge": "1.12.0",
+      "lt": "1.31.0",
+      "id": "CVE-2026-104850",
+      "ghsaId": "GHSA-6qxp-vccf-f47h",
+      "cve": "CVE-2026-104850",
+      "cwe": "CWE-345",
+      "sev": "high",
+      "note": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+      "epss": 0.0031
     },
     {
       "name": "@modelcontextprotocol/sdk",
@@ -5269,7 +5293,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "PraisonAI Has Second-Order SQL Injection in `get_all_user_threads`",
-      "epss": 0.0063
+      "epss": 0.0069
     },
     {
       "name": "praisonai",
@@ -5281,7 +5305,7 @@
       "cwe": "CWE-78",
       "sev": "critical",
       "note": "PraisonAI: OS Command Injection in MCPHandler.parse_mcp_command()",
-      "epss": 0.0105
+      "epss": 0.0115
     },
     {
       "name": "praisonai",
@@ -5292,7 +5316,7 @@
       "cwe": "CWE-306",
       "sev": "critical",
       "note": "PraisonAI Has Missing Authentication in WebSocket Gateway",
-      "epss": 0.0055
+      "epss": 0.006
     },
     {
       "name": "praisonai",
@@ -5303,7 +5327,7 @@
       "cwe": "CWE-863",
       "sev": "critical",
       "note": "PraisonAI Has Authentication Bypass via OAuthManager.validate_token()",
-      "epss": 0.0044
+      "epss": 0.0049
     },
     {
       "name": "praisonai",
@@ -5392,7 +5416,7 @@
       "cwe": "CWE-693",
       "sev": "critical",
       "note": "PraisonAI: Python Sandbox Escape via str Subclass startswith() Override in execute_code",
-      "epss": 0.0089
+      "epss": 0.0098
     },
     {
       "name": "praisonaiagents",
@@ -5559,7 +5583,7 @@
       "cwe": "CWE-77",
       "sev": "critical",
       "note": "pymetasploit3 vulnerable to command injection in console.run_module_with_output()",
-      "epss": 0.0356
+      "epss": 0.0389
     },
     {
       "name": "pyminizip",
