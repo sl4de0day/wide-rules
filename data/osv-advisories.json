@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T14:59:49.795Z",
+  "generatedAt": "2026-11-29T05:30:26.829Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1056,
+    "total": 1057,
     "kevCount": 156,
     "highEpssCount": 87,
     "byEcosystem": {
@@ -18,7 +18,7 @@
       "cargo": 62,
       "nuget": 21,
       "composer": 89,
-      "rubygems": 47
+      "rubygems": 48
     }
   },
   "npm": [
@@ -12262,6 +12262,17 @@
       "sev": "medium",
       "note": "rails-html-sanitizer: Possible XSS via shared scrubber state in concurrent calls",
       "epss": 0.0022
+    },
+    {
+      "name": "rmagick",
+      "lt": "5.3.0",
+      "id": "CVE-2023-5349",
+      "ghsaId": "GHSA-frgf-8jr5-j2jv",
+      "cve": "CVE-2023-5349",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "memory leak flaw was found in ruby-magick",
+      "epss": 0.0089
     },
     {
       "name": "secp256k1-native",
