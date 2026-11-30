@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T11:17:43.112Z",
+  "updatedAt": "2026-11-30T12:52:02.547Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -157,6 +157,32 @@
       "status": "skipped",
       "reason": "The provided patch diff introduces a new utility command (`check_open_ports`) and does not show any changes to the 'job submission API' that would indicate a specific vulnerable code pattern for arbitrary code execution. The vulnerability appears to be related to Ray's deployment context (exposure to untrusted networks) or a version-only fix, rather than a specific insecure API usage pattern in application code.",
       "at": "2026-11-28T11:17:43.112Z"
+    },
+    "CVE-2026-59726": {
+      "status": "skipped",
+      "reason": "The vulnerability is primarily due to the absence of authentication on an API endpoint (POST /mcp) that allows invocation of a sensitive function (terminal_execute), and the bypass of a tool blocklist in that specific flow. Detecting the absence of authentication middleware or a control flow bypass with a simple line-based regex pattern and 'not-match' is not feasible without significant false positives or negatives. The fix involves middleware, configuration, and conditional execution based on environment variables, which are beyond the scope of a simple source code pattern.",
+      "at": "2026-11-30T12:50:50.587Z"
+    },
+    "CVE-2022-37454": {
+      "status": "skipped",
+      "reason": "The vulnerability is an integer overflow/buffer overflow in the underlying C implementation of the Keccak sponge function library (XKCP), not in a specific high-level API usage pattern that application developers would write in Python or Ruby. The fix involves internal bounds checks within the C library. Detecting this requires checking package versions (pysha3, sha3) rather than source code patterns, making it suitable for OSV SCA.",
+      "at": "2026-11-30T12:51:03.067Z"
+    },
+    "CVE-2026-114516": {
+      "status": "rejected",
+      "reason": "Positive sample #1 did not match pattern; Positive sample #2 did not match pattern",
+      "at": "2026-11-30T12:51:16.120Z"
+    },
+    "CVE-2023-45853": {
+      "status": "skipped",
+      "reason": "version-only advisory handled by OSV SCA",
+      "at": "2026-11-30T12:51:22.977Z"
+    },
+    "CVE-2025-2945": {
+      "status": "learned",
+      "ruleId": "wide/vuln-cve-2025-2945",
+      "file": "rules/learned/vuln-cve-2025-2945.yml",
+      "at": "2026-11-30T12:52:02.547Z"
     }
   }
 }
