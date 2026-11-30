@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T15:00:13.049Z",
+  "generatedAt": "2026-11-30T12:50:25.789Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1059,
+    "total": 1060,
     "kevCount": 156,
     "highEpssCount": 87,
     "byEcosystem": {
@@ -18,7 +18,7 @@
       "cargo": 62,
       "nuget": 21,
       "composer": 89,
-      "rubygems": 48
+      "rubygems": 49
     }
   },
   "npm": [
@@ -12330,6 +12330,17 @@
       "sev": "medium",
       "note": "sqlite3-ruby: Possible SQL query truncation when a string is 4 GiB or larger",
       "epss": 0.0031
+    },
+    {
+      "name": "yard",
+      "lt": "0.9.20",
+      "id": "CVE-2019-1020001",
+      "ghsaId": "GHSA-xfhh-rx56-rxcr",
+      "cve": "CVE-2019-1020001",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "Path Traversal vulnerability that affects yard",
+      "epss": 0.0233
     }
   ]
 }
