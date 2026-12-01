@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T12:52:02.547Z",
+  "updatedAt": "2026-12-01T20:19:46.766Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -183,6 +183,33 @@
       "ruleId": "wide/vuln-cve-2025-2945",
       "file": "rules/learned/vuln-cve-2025-2945.yml",
       "at": "2026-11-30T12:52:02.547Z"
+    },
+    "CVE-2026-16723": {
+      "status": "skipped",
+      "reason": "version-only advisory handled by OSV SCA",
+      "at": "2026-12-01T20:18:40.386Z"
+    },
+    "CVE-2026-126187": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-01T20:18:47.395Z"
+    },
+    "CVE-2026-123807": {
+      "status": "learned",
+      "ruleId": "wide/vuln-cve-2026-123807",
+      "file": "rules/learned/vuln-cve-2026-123807.yml",
+      "at": "2026-12-01T20:19:18.460Z"
+    },
+    "CVE-2025-53890": {
+      "status": "learned",
+      "ruleId": "wide/vuln-cve-2025-53890",
+      "file": "rules/learned/vuln-cve-2025-53890.yml",
+      "at": "2026-12-01T20:19:40.169Z"
+    },
+    "CVE-2016-7404": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-01T20:19:46.766Z"
     }
   }
 }
