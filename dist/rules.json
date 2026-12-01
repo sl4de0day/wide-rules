@@ -1,7 +1,7 @@
 {
   "version": "0.7241126",
-  "generatedAt": "2026-11-30T12:52:03.345Z",
-  "totalRules": 755,
+  "generatedAt": "2026-12-01T20:19:47.556Z",
+  "totalRules": 757,
   "categories": {
     "AI_SECURITY": 13,
     "AUTH": 116,
@@ -9,17 +9,17 @@
     "GENERAL": 77,
     "CRYPTO": 26,
     "DESERIALIZATION": 51,
-    "FILESYSTEM": 47,
+    "FILESYSTEM": 48,
     "NETWORK": 96,
+    "XSS": 29,
     "LOGIC": 5,
     "PROTOTYPE": 31,
-    "SECRETS": 76,
-    "XSS": 28
+    "SECRETS": 76
   },
   "severities": {
     "HIGH": 468,
     "MEDIUM": 154,
-    "CRITICAL": 98,
+    "CRITICAL": 100,
     "LOW": 35
   },
   "rules": [
@@ -15912,6 +15912,93 @@
         "negative": [
           "async def post_validate_code(code: Code, _current_user: CurrentActiveUser) -> CodeValidationResponse:",
           "async def post_validate_code(code: Code, user=Depends(get_current_user)):"
+        ]
+      }
+    },
+    {
+      "id": "wide/vuln-cve-2025-53890",
+      "name": "vuln-cve-2025-53890",
+      "category": "XSS",
+      "severity": "CRITICAL",
+      "languages": [
+        "js"
+      ],
+      "cwe": "CWE-79",
+      "cve": "CVE-2025-53890",
+      "pattern": "function\\s+onCaptchaResult\\s*\\(\\s*([^\\s,)]+)\\s*\\)\\s*\\{[^}]*?eval\\(\\s*\\1\\s*\\)",
+      "confidence": "high",
+      "message": "Direct `eval()` of untrusted CAPTCHA result in `onCaptchaResult` function leads to XSS.",
+      "why": "The `onCaptchaResult` function directly executes the `result` parameter using `eval()`. Since `result` originates from user-controlled CAPTCHA responses, an attacker can inject arbitrary JavaScript, leading to client-side code execution (XSS).",
+      "remediation": "Avoid using `eval()` with untrusted input. If dynamic code execution is necessary, use safer alternatives like `JSON.parse()` for data or a secure sandboxed environment. Ensure all user-supplied input is properly sanitized and validated before use.",
+      "references": [
+        "https://github.com/pyload/pyload/security/advisories/GHSA-8w3f-4r8f-pf53",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-53890",
+        "https://github.com/pyload/pyload/pull/4586",
+        "https://github.com/pyload/pyload/commit/909e5c97885237530d1264cfceb5555870eb9546",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/pyload-ng/PYSEC-2026-496.yaml",
+        "https://pypi.org/project/pyload-ng"
+      ],
+      "metadata": {
+        "source": "wide-rules-auto-learn",
+        "status": "experimental",
+        "quarantineUntil": "2026-12-08T20:19:30.924Z",
+        "epss": 0.0212,
+        "learnedAt": "2026-12-01T20:19:30.924Z",
+        "advisoryUrl": "https://github.com/advisories/GHSA-8w3f-4r8f-pf53"
+      },
+      "tests": {
+        "positive": [
+          "function onCaptchaResult(result) { eval(result); }",
+          "function onCaptchaResult(captchaData) { console.log('Received'); eval(captchaData); }"
+        ],
+        "negative": [
+          "function onCaptchaResult(result) { console.log(result); }",
+          "function onCaptchaResult(result) { JSON.parse(result); }",
+          "function anotherFunction(data) { eval(data); }",
+          "eval(\"console.log('safe');\");"
+        ]
+      }
+    },
+    {
+      "id": "wide/vuln-cve-2026-123807",
+      "name": "vuln-cve-2026-123807",
+      "category": "FILESYSTEM",
+      "severity": "CRITICAL",
+      "languages": [
+        "ts"
+      ],
+      "cwe": "CWE-22",
+      "cve": "CVE-2026-123807",
+      "pattern": "path\\.join\\(\\s*this\\.resources\\[[^\\]]+\\]\\.path,\\s*(\\w+)\\s*\\)",
+      "not-match": "this\\.resourceFile\\(",
+      "confidence": "high",
+      "message": "Path traversal vulnerability in resource API allows reading/writing arbitrary files.",
+      "why": "`path.join` is used with an unvalidated resource identifier (e.g., `itemUuid`, `fname`), allowing `../` sequences to escape the intended directory and access arbitrary files.",
+      "remediation": "Implement robust path validation for resource identifiers. Ensure that identifiers do not contain directory separators or `..` sequences. Use `path.resolve` and verify that the resolved path remains within the intended base directory, similar to the `resourceFile` method introduced in the patch.",
+      "references": [
+        "https://github.com/SignalK/signalk-server/security/advisories/GHSA-4xm8-rg9h-jhq2",
+        "https://github.com/SignalK/signalk-server/commit/83689f040d7e90280dddc643f44f3e4ce348fbb1",
+        "https://github.com/SignalK/signalk-server/releases/tag/v2.34.0",
+        "https://github.com/advisories/GHSA-4xm8-rg9h-jhq2"
+      ],
+      "metadata": {
+        "source": "wide-rules-auto-learn",
+        "status": "experimental",
+        "quarantineUntil": "2026-12-08T20:19:11.072Z",
+        "epss": 0.0229,
+        "learnedAt": "2026-12-01T20:19:11.072Z",
+        "advisoryUrl": "https://github.com/advisories/GHSA-4xm8-rg9h-jhq2"
+      },
+      "tests": {
+        "positive": [
+          "await readFile(path.join(this.resources[type].path, itemUuid), 'utf8')",
+          "const stats = await stat(path.join(this.resources[type].path, itemUuid))",
+          "const p = path.join(this.resources[r.type].path, fname)"
+        ],
+        "negative": [
+          "const file = this.resourceFile(type, itemUuid)",
+          "let result = JSON.parse(await readFile(file, 'utf8'))",
+          "const p = this.resourceFile(r.type, fname)"
         ]
       }
     },
