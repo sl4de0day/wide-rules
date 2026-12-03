@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T01:08:05.784Z",
+  "generatedAt": "2026-12-03T06:11:14.944Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1517,
+    "total": 1621,
     "kevCount": 156,
     "highEpssCount": 102,
     "byEcosystem": {
-      "npm": 412,
-      "pip": 216,
+      "npm": 456,
+      "pip": 236,
       "maven": 226,
-      "go": 136,
+      "go": 159,
       "cargo": 64,
       "nuget": 168,
-      "composer": 221,
-      "rubygems": 74
+      "composer": 232,
+      "rubygems": 80
     }
   },
   "npm": [
@@ -244,6 +244,16 @@
       "sev": "high",
       "note": "mssql-mcp-core: SQL injection in mssql-mcp write tools via unparameterized table names and WHERE clauses",
       "epss": 0.006
+    },
+    {
+      "name": "@convex-dev/auth",
+      "lt": "0.0.95",
+      "id": "CVE-2026-141544",
+      "ghsaId": "GHSA-c3rg-jwq9-3233",
+      "cve": "CVE-2026-141544",
+      "cwe": "CWE-307",
+      "sev": "high",
+      "note": "Convex Auth: Sign-in rate limiting bypass allows verification code brute force"
     },
     {
       "name": "@doist/todoist-mcp",
@@ -627,6 +637,41 @@
       "sev": "medium",
       "note": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
       "epss": 0.004
+    },
+    {
+      "name": "@n8n/task-runner",
+      "lt": "1.59.16",
+      "id": "CVE-2026-27495",
+      "ghsaId": "GHSA-jjpj-p2wh-qf23",
+      "cve": "CVE-2026-27495",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n has a Sandbox Escape in its JavaScript Task Runner",
+      "epss": 0.0078
+    },
+    {
+      "name": "@n8n/task-runner",
+      "ge": "2.10.0",
+      "lt": "2.10.1",
+      "id": "CVE-2026-27495",
+      "ghsaId": "GHSA-jjpj-p2wh-qf23",
+      "cve": "CVE-2026-27495",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n has a Sandbox Escape in its JavaScript Task Runner",
+      "epss": 0.0078
+    },
+    {
+      "name": "@n8n/task-runner",
+      "ge": "2.0.0",
+      "lt": "2.9.1",
+      "id": "CVE-2026-27495",
+      "ghsaId": "GHSA-jjpj-p2wh-qf23",
+      "cve": "CVE-2026-27495",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n has a Sandbox Escape in its JavaScript Task Runner",
+      "epss": 0.0078
     },
     {
       "name": "@nocobase/plugin-action-custom-request",
@@ -1818,6 +1863,54 @@
       "epss": 0.0328
     },
     {
+      "name": "@theia/core",
+      "ge": "1.8.1",
+      "lt": "1.73.0",
+      "id": "CVE-2026-10054",
+      "ghsaId": "GHSA-78g8-vm3p-97c6",
+      "cve": "CVE-2026-10054",
+      "cwe": "CWE-306",
+      "sev": "high",
+      "note": "Theia WebSocket Origin Validation Bypass Enables Terminal Command Execution",
+      "epss": 0.0016
+    },
+    {
+      "name": "@theia/core",
+      "ge": "1.26.0",
+      "lt": "1.73.0",
+      "id": "CVE-2026-10055",
+      "ghsaId": "GHSA-2m57-xxmh-v696",
+      "cve": "CVE-2026-10055",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "Eclipse Theia: SSRF and internal response disclosure via request-service RPC",
+      "epss": 0.003
+    },
+    {
+      "name": "@theia/request",
+      "ge": "1.26.0",
+      "lt": "1.73.0",
+      "id": "CVE-2026-10055",
+      "ghsaId": "GHSA-2m57-xxmh-v696",
+      "cve": "CVE-2026-10055",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "Eclipse Theia: SSRF and internal response disclosure via request-service RPC",
+      "epss": 0.003
+    },
+    {
+      "name": "@theia/terminal",
+      "ge": "1.8.1",
+      "lt": "1.73.0",
+      "id": "CVE-2026-10054",
+      "ghsaId": "GHSA-78g8-vm3p-97c6",
+      "cve": "CVE-2026-10054",
+      "cwe": "CWE-306",
+      "sev": "high",
+      "note": "Theia WebSocket Origin Validation Bypass Enables Terminal Command Execution",
+      "epss": 0.0016
+    },
+    {
       "name": "@tiptap/core",
       "ge": "2.0.0-alpha.0",
       "lt": "2.27.3",
@@ -1909,6 +2002,17 @@
       "sev": "critical",
       "note": "@waline/client vulnerable to stored XSS through unsanitized comment edit previews",
       "epss": 0.0045
+    },
+    {
+      "name": "@waline/client",
+      "le": "3.16.3",
+      "id": "CVE-2026-64671",
+      "ghsaId": "GHSA-7w94-hxwm-gg99",
+      "cve": "CVE-2026-64671",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Waline: UserList stored XSS via unescaped commenter fields",
+      "epss": 0.0027
     },
     {
       "name": "@zereight/mcp-gitlab",
@@ -2093,7 +2197,8 @@
       "cve": "CVE-2026-141416",
       "cwe": "CWE-79",
       "sev": "medium",
-      "note": "Bootstrap: Datepicker data API turns a sanitizer-preserved `data-bs-vcp-options` attribute into executable calendar HTML"
+      "note": "Bootstrap: Datepicker data API turns a sanitizer-preserved `data-bs-vcp-options` attribute into executable calendar HTML",
+      "epss": 0.0052
     },
     {
       "name": "bootstrap",
@@ -2104,7 +2209,8 @@
       "cve": "CVE-2026-141468",
       "cwe": "CWE-79",
       "sev": "medium",
-      "note": "Bootstrap: The Toggler plugin turns sanitizer-approved `data-*` attributes into an executable inline event handler"
+      "note": "Bootstrap: The Toggler plugin turns sanitizer-approved `data-*` attributes into an executable inline event handler",
+      "epss": 0.0052
     },
     {
       "name": "budibase",
@@ -2214,7 +2320,7 @@
       "cwe": "CWE-78",
       "sev": "critical",
       "note": "cross-spawn: Command injection on Windows when spawning batch files",
-      "epss": 0.0101
+      "epss": 0.0109
     },
     {
       "name": "cross-spawn",
@@ -2226,7 +2332,7 @@
       "cwe": "CWE-78",
       "sev": "critical",
       "note": "cross-spawn: Command injection on Windows when spawning batch files",
-      "epss": 0.0101
+      "epss": 0.0109
     },
     {
       "name": "deepmerge",
@@ -2259,7 +2365,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Directus: Authenticated Users Can Extract Concealed Fields via Aggregate Queries",
-      "epss": 0.0035
+      "epss": 0.0037
     },
     {
       "name": "dompurify",
@@ -2420,7 +2526,8 @@
       "cve": "CVE-2026-141469",
       "cwe": "CWE-400",
       "sev": "medium",
-      "note": "fast-xml-parser: Quadratic-time (ReDoS-class) denial of service in XMLValidator attribute scanner, default options"
+      "note": "fast-xml-parser: Quadratic-time (ReDoS-class) denial of service in XMLValidator attribute scanner, default options",
+      "epss": 0.0091
     },
     {
       "name": "fast-xml-parser",
@@ -2526,6 +2633,17 @@
       "epss": 0.0512
     },
     {
+      "name": "grapesjs",
+      "lt": "0.19.5",
+      "id": "CVE-2022-21802",
+      "ghsaId": "GHSA-589f-c66p-hxr4",
+      "cve": "CVE-2022-21802",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "grapesjs before 0.19.5 vulnerable to Cross-site Scripting",
+      "epss": 0.0081
+    },
+    {
       "name": "hono",
       "lt": "4.13.16",
       "id": "CVE-2026-126355",
@@ -2593,7 +2711,7 @@
       "cwe": "CWE-1333",
       "sev": "high",
       "note": "HTML Minifier Next: Regular expressions in `minify()` cause O(n²) backtracking on ignored and custom-fragment content",
-      "epss": 0.0048
+      "epss": 0.0077
     },
     {
       "name": "html-minifier-next",
@@ -2604,7 +2722,7 @@
       "cwe": "CWE-1333",
       "sev": "high",
       "note": "HTML Minifier Next: Regular expressions in `minify()` cause O(n²) backtracking on ignored and custom-fragment content",
-      "epss": 0.0048
+      "epss": 0.0077
     },
     {
       "name": "http-proxy-middleware",
@@ -2915,7 +3033,7 @@
       "cwe": "CWE-116",
       "sev": "medium",
       "note": "minimatch: minimatch.escape() output matches more or less than the literal input",
-      "epss": 0.0029
+      "epss": 0.0043
     },
     {
       "name": "minimatch",
@@ -2939,7 +3057,7 @@
       "cwe": "CWE-407",
       "sev": "high",
       "note": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
-      "epss": 0.0053
+      "epss": 0.0084
     },
     {
       "name": "moleculer",
@@ -3201,6 +3319,17 @@
       "epss": 0.0075
     },
     {
+      "name": "mongoose",
+      "ge": "6.3.5",
+      "lt": "6.13.13",
+      "id": "CVE-2026-142608",
+      "ghsaId": "GHSA-rxm2-55pg-68q6",
+      "cve": "CVE-2026-142608",
+      "cwe": "CWE-843",
+      "sev": "low",
+      "note": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command"
+    },
+    {
       "name": "muhammara",
       "lt": "6.0.5",
       "id": "CVE-2026-125107",
@@ -3220,6 +3349,17 @@
       "cwe": "CWE-789",
       "sev": "medium",
       "note": "music-metadata: Uncontrolled memory allocation in APEv2 parser",
+      "epss": 0.0019
+    },
+    {
+      "name": "music-metadata",
+      "lt": "11.16.0",
+      "id": "CVE-2026-107388",
+      "ghsaId": "GHSA-jjpr-9cvf-cq55",
+      "cve": "CVE-2026-107388",
+      "cwe": "CWE-789",
+      "sev": "medium",
+      "note": "music-metadata: ID3v2 tag size not validated before allocation, causing memory exhaustion DoS",
       "epss": 0.0019
     },
     {
@@ -3247,6 +3387,181 @@
       "note": "n8n Vulnerable to Remote Code Execution via Expression Injection",
       "kev": true,
       "epss": 0.9798
+    },
+    {
+      "name": "n8n",
+      "lt": "1.123.22",
+      "id": "CVE-2026-27495",
+      "ghsaId": "GHSA-jjpj-p2wh-qf23",
+      "cve": "CVE-2026-27495",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n has a Sandbox Escape in its JavaScript Task Runner",
+      "epss": 0.0078
+    },
+    {
+      "name": "n8n",
+      "ge": "2.10.0",
+      "lt": "2.10.1",
+      "id": "CVE-2026-27495",
+      "ghsaId": "GHSA-jjpj-p2wh-qf23",
+      "cve": "CVE-2026-27495",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n has a Sandbox Escape in its JavaScript Task Runner",
+      "epss": 0.0078
+    },
+    {
+      "name": "n8n",
+      "ge": "2.0.0",
+      "lt": "2.9.3",
+      "id": "CVE-2026-27495",
+      "ghsaId": "GHSA-jjpj-p2wh-qf23",
+      "cve": "CVE-2026-27495",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n has a Sandbox Escape in its JavaScript Task Runner",
+      "epss": 0.0078
+    },
+    {
+      "name": "n8n",
+      "lt": "1.123.22",
+      "id": "CVE-2026-27497",
+      "ghsaId": "GHSA-wxx7-mcgf-j869",
+      "cve": "CVE-2026-27497",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "n8n has Potential Remote Code Execution via Merge Node",
+      "epss": 0.009
+    },
+    {
+      "name": "n8n",
+      "ge": "2.10.0",
+      "lt": "2.10.1",
+      "id": "CVE-2026-27497",
+      "ghsaId": "GHSA-wxx7-mcgf-j869",
+      "cve": "CVE-2026-27497",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "n8n has Potential Remote Code Execution via Merge Node",
+      "epss": 0.009
+    },
+    {
+      "name": "n8n",
+      "ge": "2.0.0",
+      "lt": "2.9.3",
+      "id": "CVE-2026-27497",
+      "ghsaId": "GHSA-wxx7-mcgf-j869",
+      "cve": "CVE-2026-27497",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "n8n has Potential Remote Code Execution via Merge Node",
+      "epss": 0.009
+    },
+    {
+      "name": "n8n",
+      "lt": "1.123.22",
+      "id": "CVE-2026-27577",
+      "ghsaId": "GHSA-vpcf-gvg4-6qwr",
+      "cve": "CVE-2026-27577",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n: Expression Sandbox Escape Leads to RCE",
+      "epss": 0.1057
+    },
+    {
+      "name": "n8n",
+      "ge": "2.10.0",
+      "lt": "2.10.1",
+      "id": "CVE-2026-27577",
+      "ghsaId": "GHSA-vpcf-gvg4-6qwr",
+      "cve": "CVE-2026-27577",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n: Expression Sandbox Escape Leads to RCE",
+      "epss": 0.1057
+    },
+    {
+      "name": "n8n",
+      "ge": "2.0.0",
+      "lt": "2.9.3",
+      "id": "CVE-2026-27577",
+      "ghsaId": "GHSA-vpcf-gvg4-6qwr",
+      "cve": "CVE-2026-27577",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n: Expression Sandbox Escape Leads to RCE",
+      "epss": 0.1057
+    },
+    {
+      "name": "n8n-nodes-base",
+      "lt": "1.121.15",
+      "id": "CVE-2026-27497",
+      "ghsaId": "GHSA-wxx7-mcgf-j869",
+      "cve": "CVE-2026-27497",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "n8n has Potential Remote Code Execution via Merge Node",
+      "epss": 0.009
+    },
+    {
+      "name": "n8n-nodes-base",
+      "ge": "2.10.0",
+      "lt": "2.10.1",
+      "id": "CVE-2026-27497",
+      "ghsaId": "GHSA-wxx7-mcgf-j869",
+      "cve": "CVE-2026-27497",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "n8n has Potential Remote Code Execution via Merge Node",
+      "epss": 0.009
+    },
+    {
+      "name": "n8n-nodes-base",
+      "ge": "2.0.0",
+      "lt": "2.9.1",
+      "id": "CVE-2026-27497",
+      "ghsaId": "GHSA-wxx7-mcgf-j869",
+      "cve": "CVE-2026-27497",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "n8n has Potential Remote Code Execution via Merge Node",
+      "epss": 0.009
+    },
+    {
+      "name": "n8n-workflow",
+      "lt": "1.120.9",
+      "id": "CVE-2026-27577",
+      "ghsaId": "GHSA-vpcf-gvg4-6qwr",
+      "cve": "CVE-2026-27577",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n: Expression Sandbox Escape Leads to RCE",
+      "epss": 0.1057
+    },
+    {
+      "name": "n8n-workflow",
+      "ge": "2.10.0",
+      "lt": "2.10.1",
+      "id": "CVE-2026-27577",
+      "ghsaId": "GHSA-vpcf-gvg4-6qwr",
+      "cve": "CVE-2026-27577",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n: Expression Sandbox Escape Leads to RCE",
+      "epss": 0.1057
+    },
+    {
+      "name": "n8n-workflow",
+      "ge": "2.0.0",
+      "lt": "2.9.1",
+      "id": "CVE-2026-27577",
+      "ghsaId": "GHSA-vpcf-gvg4-6qwr",
+      "cve": "CVE-2026-27577",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "n8n: Expression Sandbox Escape Leads to RCE",
+      "epss": 0.1057
     },
     {
       "name": "napi-postinstall",
@@ -3557,7 +3872,7 @@
       "cwe": "CWE-20",
       "sev": "low",
       "note": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
-      "epss": 0.0028
+      "epss": 0.0042
     },
     {
       "name": "node-forge",
@@ -3760,6 +4075,17 @@
     },
     {
       "name": "openclaw",
+      "lt": "2026.2.19",
+      "id": "CVE-2026-22178",
+      "ghsaId": "GHSA-c6hr-w26q-c636",
+      "cve": "CVE-2026-22178",
+      "cwe": "CWE-1333",
+      "sev": "medium",
+      "note": "OpenClaw has ReDoS and regex injection via unescaped Feishu mention metadata in RegExp construction",
+      "epss": 0.0037
+    },
+    {
+      "name": "openclaw",
       "lt": "2026.3.28",
       "id": "CVE-2026-32846",
       "ghsaId": "GHSA-hggm-x7r9-mm7v",
@@ -3927,7 +4253,7 @@
       "cwe": "CWE-1321",
       "sev": "high",
       "note": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
-      "epss": 0.0077
+      "epss": 0.0096
     },
     {
       "name": "react-router",
@@ -3939,7 +4265,7 @@
       "cwe": "CWE-1321",
       "sev": "high",
       "note": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
-      "epss": 0.0077
+      "epss": 0.0096
     },
     {
       "name": "react-router",
@@ -4378,12 +4704,172 @@
     {
       "name": "tar",
       "lt": "8.0.0",
+      "id": "CVE-2026-140230",
+      "ghsaId": "GHSA-xm6h-2993-3ch9",
+      "cve": "CVE-2026-140230",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
+      "epss": 0.0055
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140231",
+      "ghsaId": "GHSA-9hmx-4f52-v64x",
+      "cve": "CVE-2026-140231",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "note": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+      "epss": 0.0065
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140234",
+      "ghsaId": "GHSA-wpwg-r92p-fjjh",
+      "cve": "CVE-2026-140234",
+      "cwe": "CWE-158",
+      "sev": "high",
+      "note": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+      "epss": 0.007
+    },
+    {
+      "name": "tar",
+      "ge": "7.5.0",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140235",
+      "ghsaId": "GHSA-rgjp-p5j7-w36x",
+      "cve": "CVE-2026-140235",
+      "cwe": "CWE-20",
+      "sev": "high",
+      "note": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+      "epss": 0.0077
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140236",
+      "ghsaId": "GHSA-qv2w-fc3h-pm27",
+      "cve": "CVE-2026-140236",
+      "cwe": "CWE-436",
+      "sev": "high",
+      "note": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+      "epss": 0.0069
+    },
+    {
+      "name": "tar",
+      "ge": "7.0.0",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140237",
+      "ghsaId": "GHSA-p96f-8xj2-g85p",
+      "cve": "CVE-2026-140237",
+      "cwe": "CWE-436",
+      "sev": "medium",
+      "note": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling",
+      "epss": 0.0033
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140238",
+      "ghsaId": "GHSA-mpg7-vg3p-wc3m",
+      "cve": "CVE-2026-140238",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
+      "epss": 0.0117
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140239",
+      "ghsaId": "GHSA-ffhw-4r4q-5cwv",
+      "cve": "CVE-2026-140239",
+      "cwe": "CWE-20",
+      "sev": "high",
+      "note": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+      "epss": 0.0043
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.2",
+      "id": "CVE-2026-140240",
+      "ghsaId": "GHSA-7c32-79xj-j3jp",
+      "cve": "CVE-2026-140240",
+      "cwe": "CWE-401",
+      "sev": "high",
+      "note": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+      "epss": 0.0072
+    },
+    {
+      "name": "tar",
+      "ge": "7.5.22",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140241",
+      "ghsaId": "GHSA-72fp-85cc-g945",
+      "cve": "CVE-2026-140241",
+      "cwe": "CWE-248",
+      "sev": "high",
+      "note": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+      "epss": 0.0077
+    },
+    {
+      "name": "tar",
+      "ge": "7.0.0",
+      "lt": "7.5.24",
+      "id": "CVE-2026-140242",
+      "ghsaId": "GHSA-ph3c-p786-j4rp",
+      "cve": "CVE-2026-140242",
+      "cwe": "CWE-1284",
+      "sev": "high",
+      "note": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+      "epss": 0.0089
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140244",
+      "ghsaId": "GHSA-mhqm-9wj8-w7r4",
+      "cve": "CVE-2026-140244",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "epss": 0.0092
+    },
+    {
+      "name": "tar",
+      "ge": "7.5.5",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140245",
+      "ghsaId": "GHSA-jmj2-9c5q-vw73",
+      "cve": "CVE-2026-140245",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+      "epss": 0.0097
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140246",
+      "ghsaId": "GHSA-hqgx-p3r3-2cfg",
+      "cve": "CVE-2026-140246",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+      "epss": 0.0094
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.0",
       "id": "CVE-2026-140247",
       "ghsaId": "GHSA-gvrf-jx37-rjv5",
       "cve": "CVE-2026-140247",
       "cwe": "CWE-22",
       "sev": "high",
-      "note": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory"
+      "note": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+      "epss": 0.0094
     },
     {
       "name": "tar",
@@ -4394,7 +4880,8 @@
       "cve": "CVE-2026-140248",
       "cwe": "CWE-59",
       "sev": "high",
-      "note": "node-tar: Nested symlink target can escape node-tar extraction root"
+      "note": "node-tar: Nested symlink target can escape node-tar extraction root",
+      "epss": 0.0092
     },
     {
       "name": "tar",
@@ -4405,7 +4892,8 @@
       "cve": "CVE-2026-140249",
       "cwe": "CWE-22",
       "sev": "high",
-      "note": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain"
+      "note": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+      "epss": 0.0094
     },
     {
       "name": "tar",
@@ -4416,7 +4904,8 @@
       "cve": "CVE-2026-140250",
       "cwe": "CWE-22",
       "sev": "high",
-      "note": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)"
+      "note": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+      "epss": 0.0092
     },
     {
       "name": "tar",
@@ -4427,7 +4916,8 @@
       "cve": "CVE-2026-140251",
       "cwe": "CWE-667",
       "sev": "high",
-      "note": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path"
+      "note": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+      "epss": 0.0059
     },
     {
       "name": "tar",
@@ -4438,7 +4928,8 @@
       "cve": "CVE-2026-140252",
       "cwe": "CWE-667",
       "sev": "high",
-      "note": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)"
+      "note": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+      "epss": 0.0067
     },
     {
       "name": "terser",
@@ -4462,6 +4953,17 @@
       "sev": "medium",
       "note": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
       "epss": 0.0045
+    },
+    {
+      "name": "thrift",
+      "lt": "0.23.0",
+      "id": "CVE-2026-43870",
+      "ghsaId": "GHSA-526f-jxpj-jmg2",
+      "cve": "CVE-2026-43870",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "Apache Thrift vulnerable to Path Traversal, HTTP Request/Response Splitting, Uncontrolled Resource Consumption",
+      "epss": 0.0039
     },
     {
       "name": "tiny-secp256k1",
@@ -4740,6 +5242,17 @@
     },
     {
       "name": "websocket-driver",
+      "lt": "0.8.2",
+      "id": "CVE-2026-140000",
+      "ghsaId": "GHSA-j7r2-xppq-m353",
+      "cve": "CVE-2026-140000",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
+      "epss": 0.0062
+    },
+    {
+      "name": "websocket-driver",
       "lt": "0.8.1",
       "id": "CVE-2026-140001",
       "ghsaId": "GHSA-7487-9gcw-9w8w",
@@ -4855,6 +5368,17 @@
   ],
   "pip": [
     {
+      "name": "ag2",
+      "ge": "0.13.3",
+      "lt": "1.3.4",
+      "id": "CVE-2026-141554",
+      "ghsaId": "GHSA-xhqj-2fcc-8vf7",
+      "cve": "CVE-2026-141554",
+      "cwe": "CWE-863",
+      "sev": "low",
+      "note": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode"
+    },
+    {
       "name": "ait-gui",
       "ge": "1.0.0",
       "lt": "2.5.1",
@@ -4923,6 +5447,52 @@
       "sev": "critical",
       "note": "Phoenix: Format String Injection in applyChatTemplate",
       "epss": 0.0172
+    },
+    {
+      "name": "asyncssh",
+      "lt": "2.23.0",
+      "id": "CVE-2026-45309",
+      "ghsaId": "GHSA-g794-3fmp-753h",
+      "cve": "CVE-2026-45309",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "note": "AsyncSSH `AuthorizedKeysFile %u` path traversal allows attacker-selected authorized keys to authenticate a traversal username",
+      "epss": 0.005
+    },
+    {
+      "name": "autogen",
+      "ge": "0.13.3",
+      "le": "0.14.1",
+      "id": "CVE-2026-141554",
+      "ghsaId": "GHSA-xhqj-2fcc-8vf7",
+      "cve": "CVE-2026-141554",
+      "cwe": "CWE-863",
+      "sev": "low",
+      "note": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode"
+    },
+    {
+      "name": "bbot",
+      "ge": "1.1.7",
+      "lt": "3.0.0",
+      "id": "CVE-2026-14967",
+      "ghsaId": "GHSA-h359-45mw-f872",
+      "cve": "CVE-2026-14967",
+      "cwe": "CWE-22",
+      "sev": "low",
+      "note": "BBOT workflow downloads can write outside of the configured output directory",
+      "epss": 0.002
+    },
+    {
+      "name": "bbot",
+      "ge": "3.0.0.647rc0",
+      "lt": "3.0.0.1407rc0",
+      "id": "CVE-2026-14967",
+      "ghsaId": "GHSA-h359-45mw-f872",
+      "cve": "CVE-2026-14967",
+      "cwe": "CWE-22",
+      "sev": "low",
+      "note": "BBOT workflow downloads can write outside of the configured output directory",
+      "epss": 0.002
     },
     {
       "name": "borgbackup",
@@ -5218,6 +5788,48 @@
       "note": "Malicious code in executor-engine (PyPI)"
     },
     {
+      "name": "fickling",
+      "lt": "0.1.11",
+      "id": "CVE-2026-14534",
+      "ghsaId": "GHSA-m6fh-58r7-x697",
+      "cve": "CVE-2026-14534",
+      "cwe": "CWE-184",
+      "sev": "high",
+      "note": "Fickling safety checks can miss dangerous standard-library imports",
+      "epss": 0.0037
+    },
+    {
+      "name": "fickling",
+      "ge": "0.1.4",
+      "lt": "0.1.12",
+      "id": "CVE-2026-14535",
+      "ghsaId": "GHSA-cffv-grgg-g429",
+      "cve": "CVE-2026-14535",
+      "cwe": "CWE-1023",
+      "sev": "high",
+      "note": "Fickling MLAllowlist analysis can miss non-allowlisted imports",
+      "epss": 0.0033
+    },
+    {
+      "name": "fickling",
+      "ge": "0.1.4",
+      "lt": "0.1.12",
+      "id": "GHSA-mgx3-9w7v-8674",
+      "ghsaId": "GHSA-mgx3-9w7v-8674",
+      "cwe": "CWE-693",
+      "sev": "high",
+      "note": "Duplicate Advisory: Fickling MLAllowlist analysis can miss non-allowlisted imports"
+    },
+    {
+      "name": "fickling",
+      "lt": "0.1.11",
+      "id": "GHSA-v8cr-9jrc-fwf9",
+      "ghsaId": "GHSA-v8cr-9jrc-fwf9",
+      "cwe": "CWE-184",
+      "sev": "high",
+      "note": "Duplicate Advisory: Fickling safety checks can miss dangerous standard-library imports"
+    },
+    {
       "name": "flexviz",
       "ge": "0.1.0b1",
       "lt": "0.1.0b5",
@@ -5418,6 +6030,16 @@
       "epss": 0.005
     },
     {
+      "name": "kicad-mcp-pro",
+      "lt": "4.20.1",
+      "id": "CVE-2026-141546",
+      "ghsaId": "GHSA-wfmg-598x-58c5",
+      "cve": "CVE-2026-141546",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "note": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments"
+    },
+    {
       "name": "langflow",
       "lt": "1.3.0",
       "id": "CVE-2025-3248",
@@ -5585,6 +6207,66 @@
       "sev": "critical",
       "note": "LMCache: Remote code execution via unsafe deserialization in multiprocess mode transport",
       "epss": 0.0102
+    },
+    {
+      "name": "lxml-html-clean",
+      "lt": "0.4.7",
+      "id": "CVE-2026-141555",
+      "ghsaId": "GHSA-vfhw-gfwp-vxfj",
+      "cve": "CVE-2026-141555",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "lxml_html_clean: Cleaner(comments=False) keeps a comment that closes <noscript> in the browser, which allows XSS"
+    },
+    {
+      "name": "lxml-html-clean",
+      "lt": "0.4.7",
+      "id": "CVE-2026-141556",
+      "ghsaId": "GHSA-5gvf-7wqf-r4cv",
+      "cve": "CVE-2026-141556",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "lxml_html_clean: Cleaner(safe_attrs_only=False) keeps javascript: in iframe srcdoc and SVG animation values"
+    },
+    {
+      "name": "magique",
+      "ge": "0.6.8",
+      "le": "0.6.8",
+      "id": "GHSA-qmjc-65wp-7v34",
+      "ghsaId": "GHSA-qmjc-65wp-7v34",
+      "cwe": "CWE-506",
+      "sev": "high",
+      "note": "Malicious code in magique (PyPI)"
+    },
+    {
+      "name": "magique",
+      "ge": "0.6.9",
+      "le": "0.6.9",
+      "id": "GHSA-qmjc-65wp-7v34",
+      "ghsaId": "GHSA-qmjc-65wp-7v34",
+      "cwe": "CWE-506",
+      "sev": "high",
+      "note": "Malicious code in magique (PyPI)"
+    },
+    {
+      "name": "magique-ai",
+      "ge": "0.4.4",
+      "le": "0.4.4",
+      "id": "GHSA-298x-3jqf-3wvc",
+      "ghsaId": "GHSA-298x-3jqf-3wvc",
+      "cwe": "CWE-506",
+      "sev": "high",
+      "note": "Malicious code in magique-ai (PyPI)"
+    },
+    {
+      "name": "magique-ai",
+      "ge": "0.4.5",
+      "le": "0.4.5",
+      "id": "GHSA-298x-3jqf-3wvc",
+      "ghsaId": "GHSA-298x-3jqf-3wvc",
+      "cwe": "CWE-506",
+      "sev": "high",
+      "note": "Malicious code in magique-ai (PyPI)"
     },
     {
       "name": "mail-parser",
@@ -5772,6 +6454,26 @@
       "sev": "medium",
       "note": "Mobile Security Framework (MobSF) Allows Web Server Resource Exhaustion via ZIP of Death Attack",
       "epss": 0.0054
+    },
+    {
+      "name": "mrbios",
+      "ge": "0.1.1",
+      "le": "0.1.1",
+      "id": "GHSA-m6xr-c2x3-g93f",
+      "ghsaId": "GHSA-m6xr-c2x3-g93f",
+      "cwe": "CWE-506",
+      "sev": "high",
+      "note": "Malicious code in mrbios (PyPI)"
+    },
+    {
+      "name": "mrbios",
+      "ge": "0.1.2",
+      "le": "0.1.2",
+      "id": "GHSA-m6xr-c2x3-g93f",
+      "ghsaId": "GHSA-m6xr-c2x3-g93f",
+      "cwe": "CWE-506",
+      "sev": "high",
+      "note": "Malicious code in mrbios (PyPI)"
     },
     {
       "name": "nltk",
@@ -6232,6 +6934,17 @@
       "epss": 0.0029
     },
     {
+      "name": "open-webui",
+      "lt": "0.5.13",
+      "id": "CVE-2024-8053",
+      "ghsaId": "GHSA-9vf8-xgwm-97r8",
+      "cve": "CVE-2024-8053",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "note": "Open WebUI lacks authentication for the `api/v1/utils/pdf` endpoint",
+      "epss": 0.0065
+    },
+    {
       "name": "openexr",
       "ge": "3.2.0",
       "lt": "3.2.7",
@@ -6241,7 +6954,7 @@
       "cwe": "CWE-908",
       "sev": "high",
       "note": "OpenEXR: Heap information disclosure in PXR24 decompression via unchecked decompressed size (undo_pxr24_impl)",
-      "epss": 0.0055
+      "epss": 0.0057
     },
     {
       "name": "openexr",
@@ -6253,7 +6966,7 @@
       "cwe": "CWE-908",
       "sev": "high",
       "note": "OpenEXR: Heap information disclosure in PXR24 decompression via unchecked decompressed size (undo_pxr24_impl)",
-      "epss": 0.0055
+      "epss": 0.0057
     },
     {
       "name": "openexr",
@@ -6265,7 +6978,7 @@
       "cwe": "CWE-908",
       "sev": "high",
       "note": "OpenEXR: Heap information disclosure in PXR24 decompression via unchecked decompressed size (undo_pxr24_impl)",
-      "epss": 0.0055
+      "epss": 0.0057
     },
     {
       "name": "openexr",
@@ -7113,7 +7826,7 @@
       "cwe": "CWE-1333",
       "sev": "high",
       "note": "python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings",
-      "epss": 0.0059
+      "epss": 0.0086
     },
     {
       "name": "sentry",
@@ -7216,6 +7929,16 @@
       "sev": "critical",
       "note": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
       "epss": 0.0124
+    },
+    {
+      "name": "termux-sync",
+      "lt": "1.3.8",
+      "id": "CVE-2026-141553",
+      "ghsaId": "GHSA-x9x8-xcv7-5x5g",
+      "cve": "CVE-2026-141553",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "note": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root"
     },
     {
       "name": "termux-sync",
@@ -9441,7 +10164,7 @@
       "cve": "CVE-2026-22816",
       "cwe": "CWE-494",
       "sev": "high",
-      "note": "Gradle causes Failure to disable repositories can expose builds to malicious artifacts",
+      "note": "Gradle resolves dependencies from the next repository when a repository host is unknown",
       "epss": 0.0023
     },
     {
@@ -9453,7 +10176,7 @@
       "cve": "CVE-2026-22816",
       "cwe": "CWE-494",
       "sev": "high",
-      "note": "Gradle causes Failure to disable repositories can expose builds to malicious artifacts",
+      "note": "Gradle resolves dependencies from the next repository when a repository host is unknown",
       "epss": 0.0023
     },
     {
@@ -9464,7 +10187,7 @@
       "cve": "CVE-2026-22865",
       "cwe": "CWE-494",
       "sev": "high",
-      "note": "Gradle causes failure to disable repositories exposing builds to malicious artifacts",
+      "note": "Gradle resolves dependencies from the next repository when a repository does not answer",
       "epss": 0.0021
     },
     {
@@ -9476,7 +10199,7 @@
       "cve": "CVE-2026-22865",
       "cwe": "CWE-494",
       "sev": "high",
-      "note": "Gradle causes failure to disable repositories exposing builds to malicious artifacts",
+      "note": "Gradle resolves dependencies from the next repository when a repository does not answer",
       "epss": 0.0021
     },
     {
@@ -9942,7 +10665,7 @@
       "cwe": "CWE-502",
       "sev": "high",
       "note": "AWS-advanced-jdbc-wrapper: Java Deserialization RCE via Cache Poisoning",
-      "epss": 0.0042
+      "epss": 0.0062
     },
     {
       "name": "tools.jackson.core:jackson-databind",
@@ -10075,6 +10798,17 @@
       "note": "blakesmith/ar: Denial of service through negative archive-member size"
     },
     {
+      "name": "github.com/ckotzbauer/vulnerability-operator",
+      "lt": "0.0.0-20260703063738-b083ab0146e7",
+      "id": "CVE-2026-64858",
+      "ghsaId": "GHSA-6v6c-4cxg-cc93",
+      "cve": "CVE-2026-64858",
+      "cwe": "CWE-306",
+      "sev": "medium",
+      "note": "vulnerability-operator IDOR exposes vulnerability reports via unauthenticated Report Handler",
+      "epss": 0.0111
+    },
+    {
       "name": "github.com/cli/cli/v2",
       "ge": "2.10.0",
       "lt": "2.96.0",
@@ -10177,6 +10911,29 @@
       "sev": "high",
       "note": "LLMKube: Arbitrary Host File Read via Model.spec.source hostPath Injection",
       "epss": 0.005
+    },
+    {
+      "name": "github.com/docker/docker",
+      "lt": "25.0.19-0.20260930191804-250d0dd1b699",
+      "id": "CVE-2026-92542",
+      "ghsaId": "GHSA-6m9p-4h64-m6vh",
+      "cve": "CVE-2026-92542",
+      "cwe": "CWE-290",
+      "sev": "medium",
+      "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
+      "epss": 0.0007
+    },
+    {
+      "name": "github.com/docker/docker",
+      "ge": "26.0.0-rc1",
+      "le": "28.5.2",
+      "id": "CVE-2026-92542",
+      "ghsaId": "GHSA-6m9p-4h64-m6vh",
+      "cve": "CVE-2026-92542",
+      "cwe": "CWE-290",
+      "sev": "medium",
+      "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
+      "epss": 0.0007
     },
     {
       "name": "github.com/esm-dev/esm.sh/web",
@@ -10622,6 +11379,40 @@
       "epss": 0.0022
     },
     {
+      "name": "github.com/moby/moby",
+      "lt": "25.0.19-0.20260930191804-250d0dd1b699",
+      "id": "CVE-2026-92542",
+      "ghsaId": "GHSA-6m9p-4h64-m6vh",
+      "cve": "CVE-2026-92542",
+      "cwe": "CWE-290",
+      "sev": "medium",
+      "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
+      "epss": 0.0007
+    },
+    {
+      "name": "github.com/moby/moby",
+      "ge": "26.0.0-rc1",
+      "le": "28.5.2",
+      "id": "CVE-2026-92542",
+      "ghsaId": "GHSA-6m9p-4h64-m6vh",
+      "cve": "CVE-2026-92542",
+      "cwe": "CWE-290",
+      "sev": "medium",
+      "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
+      "epss": 0.0007
+    },
+    {
+      "name": "github.com/moby/moby/v2",
+      "lt": "2.0.0-beta.25",
+      "id": "CVE-2026-92542",
+      "ghsaId": "GHSA-6m9p-4h64-m6vh",
+      "cve": "CVE-2026-92542",
+      "cwe": "CWE-290",
+      "sev": "medium",
+      "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
+      "epss": 0.0007
+    },
+    {
       "name": "github.com/nats-io/nats-server/v2",
       "lt": "2.12.12",
       "id": "CVE-2026-58208",
@@ -10917,6 +11708,18 @@
       "epss": 0.0062
     },
     {
+      "name": "github.com/pion/dtls",
+      "ge": "1.2.2",
+      "le": "1.5.4",
+      "id": "CVE-2026-135393",
+      "ghsaId": "GHSA-qpgj-64qg-5m4r",
+      "cve": "CVE-2026-135393",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
+      "epss": 0.006
+    },
+    {
       "name": "github.com/pion/dtls/v2",
       "ge": "2.0.0",
       "le": "2.2.12",
@@ -10929,6 +11732,66 @@
       "epss": 0.0035
     },
     {
+      "name": "github.com/pion/dtls/v2",
+      "ge": "2.1.0",
+      "le": "2.2.12",
+      "id": "CVE-2026-135389",
+      "ghsaId": "GHSA-hhpj-h56m-9f2p",
+      "cve": "CVE-2026-135389",
+      "cwe": "CWE-287",
+      "sev": "critical",
+      "note": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
+      "epss": 0.0073
+    },
+    {
+      "name": "github.com/pion/dtls/v2",
+      "ge": "2.1.0",
+      "le": "2.2.12",
+      "id": "CVE-2026-135390",
+      "ghsaId": "GHSA-cqhp-ggp7-58qj",
+      "cve": "CVE-2026-135390",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
+      "epss": 0.0058
+    },
+    {
+      "name": "github.com/pion/dtls/v2",
+      "ge": "2.0.0",
+      "le": "2.2.12",
+      "id": "CVE-2026-135391",
+      "ghsaId": "GHSA-jp25-wc3w-p9xp",
+      "cve": "CVE-2026-135391",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
+      "epss": 0.0058
+    },
+    {
+      "name": "github.com/pion/dtls/v2",
+      "ge": "2.1.4",
+      "le": "2.2.12",
+      "id": "CVE-2026-135392",
+      "ghsaId": "GHSA-jm57-r6vj-mwg9",
+      "cve": "CVE-2026-135392",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion",
+      "epss": 0.0072
+    },
+    {
+      "name": "github.com/pion/dtls/v2",
+      "ge": "2.0.0",
+      "le": "2.2.12",
+      "id": "CVE-2026-135393",
+      "ghsaId": "GHSA-qpgj-64qg-5m4r",
+      "cve": "CVE-2026-135393",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
+      "epss": 0.006
+    },
+    {
       "name": "github.com/pion/dtls/v3",
       "ge": "3.0.0",
       "lt": "3.1.13",
@@ -10939,6 +11802,108 @@
       "sev": "critical",
       "note": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation",
       "epss": 0.0035
+    },
+    {
+      "name": "github.com/pion/dtls/v3",
+      "lt": "3.1.14",
+      "id": "CVE-2026-135389",
+      "ghsaId": "GHSA-hhpj-h56m-9f2p",
+      "cve": "CVE-2026-135389",
+      "cwe": "CWE-287",
+      "sev": "critical",
+      "note": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
+      "epss": 0.0073
+    },
+    {
+      "name": "github.com/pion/dtls/v3",
+      "lt": "3.1.14",
+      "id": "CVE-2026-135390",
+      "ghsaId": "GHSA-cqhp-ggp7-58qj",
+      "cve": "CVE-2026-135390",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
+      "epss": 0.0058
+    },
+    {
+      "name": "github.com/pion/dtls/v3",
+      "ge": "3.0.0",
+      "lt": "3.1.13",
+      "id": "CVE-2026-135391",
+      "ghsaId": "GHSA-jp25-wc3w-p9xp",
+      "cve": "CVE-2026-135391",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
+      "epss": 0.0058
+    },
+    {
+      "name": "github.com/pion/dtls/v3",
+      "ge": "3.0.0",
+      "lt": "3.1.13",
+      "id": "CVE-2026-135392",
+      "ghsaId": "GHSA-jm57-r6vj-mwg9",
+      "cve": "CVE-2026-135392",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion",
+      "epss": 0.0072
+    },
+    {
+      "name": "github.com/pion/dtls/v3",
+      "ge": "3.0.0",
+      "lt": "3.1.13",
+      "id": "CVE-2026-135393",
+      "ghsaId": "GHSA-qpgj-64qg-5m4r",
+      "cve": "CVE-2026-135393",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
+      "epss": 0.006
+    },
+    {
+      "name": "github.com/pion/dtls/v4",
+      "lt": "4.0.0-rc.6",
+      "id": "CVE-2026-135389",
+      "ghsaId": "GHSA-hhpj-h56m-9f2p",
+      "cve": "CVE-2026-135389",
+      "cwe": "CWE-287",
+      "sev": "critical",
+      "note": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
+      "epss": 0.0073
+    },
+    {
+      "name": "github.com/pion/dtls/v4",
+      "lt": "4.0.0-rc.6",
+      "id": "CVE-2026-135390",
+      "ghsaId": "GHSA-cqhp-ggp7-58qj",
+      "cve": "CVE-2026-135390",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
+      "epss": 0.0058
+    },
+    {
+      "name": "github.com/pion/dtls/v4",
+      "lt": "4.0.0-rc.6",
+      "id": "CVE-2026-135391",
+      "ghsaId": "GHSA-jp25-wc3w-p9xp",
+      "cve": "CVE-2026-135391",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
+      "epss": 0.0058
+    },
+    {
+      "name": "github.com/pion/dtls/v4",
+      "lt": "4.0.0-rc.6",
+      "id": "CVE-2026-135393",
+      "ghsaId": "GHSA-qpgj-64qg-5m4r",
+      "cve": "CVE-2026-135393",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
+      "epss": 0.006
     },
     {
       "name": "github.com/pocket-id/pocket-id/backend",
@@ -11360,6 +12325,25 @@
       "sev": "medium",
       "note": "etcd: CRL enforcement bypass on gRPC listener when `--listen-client-http-urls` is configured",
       "epss": 0.0032
+    },
+    {
+      "name": "go.opentelemetry.io/collector/config/configgrpc",
+      "lt": "1.71.0",
+      "id": "GHSA-vf52-ppm4-c35w",
+      "ghsaId": "GHSA-vf52-ppm4-c35w",
+      "cwe": "CWE-789",
+      "sev": "high",
+      "note": "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory exhaustion"
+    },
+    {
+      "name": "go.opentelemetry.io/collector/config/confighttp",
+      "ge": "0.81.0",
+      "lt": "1.71.0",
+      "id": "GHSA-vf52-ppm4-c35w",
+      "ghsaId": "GHSA-vf52-ppm4-c35w",
+      "cwe": "CWE-789",
+      "sev": "high",
+      "note": "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory exhaustion"
     },
     {
       "name": "go.opentelemetry.io/collector/exporter/exporterhelper",
@@ -14839,6 +15823,48 @@
       "epss": 0.007
     },
     {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142611",
+      "ghsaId": "GHSA-cq3g-fj94-c8p3",
+      "cve": "CVE-2026-142611",
+      "cwe": "CWE-186",
+      "sev": "medium",
+      "note": "Laravel: Empty array key validation bypass"
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142611",
+      "ghsaId": "GHSA-cq3g-fj94-c8p3",
+      "cve": "CVE-2026-142611",
+      "cwe": "CWE-186",
+      "sev": "medium",
+      "note": "Laravel: Empty array key validation bypass"
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.74.0",
+      "id": "CVE-2026-142612",
+      "ghsaId": "GHSA-8h64-cpq2-9h2g",
+      "cve": "CVE-2026-142612",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "Laravel: Denial of service via crafted JSON request body"
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.38.0",
+      "id": "CVE-2026-142612",
+      "ghsaId": "GHSA-8h64-cpq2-9h2g",
+      "cve": "CVE-2026-142612",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "Laravel: Denial of service via crafted JSON request body"
+    },
+    {
       "name": "litesaml/lightsaml",
       "ge": "4.0.0",
       "lt": "4.7.1",
@@ -15527,7 +16553,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "epss": 0.0031
+      "epss": 0.0039
     },
     {
       "name": "symfony/http-client",
@@ -15539,7 +16565,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "epss": 0.0031
+      "epss": 0.0039
     },
     {
       "name": "symfony/http-client",
@@ -15551,7 +16577,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "epss": 0.0031
+      "epss": 0.0039
     },
     {
       "name": "symfony/http-client",
@@ -15563,7 +16589,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "epss": 0.0031
+      "epss": 0.0039
     },
     {
       "name": "symfony/http-client",
@@ -16204,7 +17230,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "epss": 0.0031
+      "epss": 0.0039
     },
     {
       "name": "symfony/symfony",
@@ -16216,7 +17242,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "epss": 0.0031
+      "epss": 0.0039
     },
     {
       "name": "symfony/symfony",
@@ -16228,7 +17254,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "epss": 0.0031
+      "epss": 0.0039
     },
     {
       "name": "symfony/symfony",
@@ -16240,7 +17266,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "epss": 0.0031
+      "epss": 0.0039
     },
     {
       "name": "symfony/symfony",
@@ -16686,6 +17712,17 @@
       "epss": 0.0038
     },
     {
+      "name": "tastyigniter/ti-ext-payregister",
+      "ge": "4.0.0",
+      "lt": "4.3.1",
+      "id": "CVE-2026-69180",
+      "ghsaId": "GHSA-v7c9-gjc9-fv7g",
+      "cve": "CVE-2026-69180",
+      "cwe": "CWE-345",
+      "sev": "high",
+      "note": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment"
+    },
+    {
       "name": "tastyigniter/ti-ext-user",
       "lt": "4.2.0",
       "id": "CVE-2026-134022",
@@ -16717,6 +17754,78 @@
       "sev": "low",
       "note": "TastyIgniter: Password-reset request endpoint leaks account existence via response-time side channel",
       "epss": 0.004
+    },
+    {
+      "name": "typo3/cms-backend",
+      "ge": "10.0.0",
+      "le": "10.4.37",
+      "id": "CVE-2026-77132",
+      "ghsaId": "GHSA-x5pg-547h-6r2p",
+      "cve": "CVE-2026-77132",
+      "cwe": "CWE-862",
+      "sev": "medium",
+      "note": "TYPO3 CMS backend exposes restricted page information through the localization wizard",
+      "epss": 0.0026
+    },
+    {
+      "name": "typo3/cms-backend",
+      "ge": "11.0.0",
+      "le": "11.5.41",
+      "id": "CVE-2026-77132",
+      "ghsaId": "GHSA-x5pg-547h-6r2p",
+      "cve": "CVE-2026-77132",
+      "cwe": "CWE-862",
+      "sev": "medium",
+      "note": "TYPO3 CMS backend exposes restricted page information through the localization wizard",
+      "epss": 0.0026
+    },
+    {
+      "name": "typo3/cms-backend",
+      "ge": "12.0.0",
+      "le": "12.4.45",
+      "id": "CVE-2026-77132",
+      "ghsaId": "GHSA-x5pg-547h-6r2p",
+      "cve": "CVE-2026-77132",
+      "cwe": "CWE-862",
+      "sev": "medium",
+      "note": "TYPO3 CMS backend exposes restricted page information through the localization wizard",
+      "epss": 0.0026
+    },
+    {
+      "name": "typo3/cms-backend",
+      "ge": "13.0.0",
+      "lt": "13.4.35",
+      "id": "CVE-2026-77132",
+      "ghsaId": "GHSA-x5pg-547h-6r2p",
+      "cve": "CVE-2026-77132",
+      "cwe": "CWE-862",
+      "sev": "medium",
+      "note": "TYPO3 CMS backend exposes restricted page information through the localization wizard",
+      "epss": 0.0026
+    },
+    {
+      "name": "typo3/cms-backend",
+      "ge": "14.0.0",
+      "lt": "14.3.7",
+      "id": "CVE-2026-77132",
+      "ghsaId": "GHSA-x5pg-547h-6r2p",
+      "cve": "CVE-2026-77132",
+      "cwe": "CWE-862",
+      "sev": "medium",
+      "note": "TYPO3 CMS backend exposes restricted page information through the localization wizard",
+      "epss": 0.0026
+    },
+    {
+      "name": "typo3/cms-lowlevel",
+      "ge": "14.2.0",
+      "lt": "14.3.7",
+      "id": "CVE-2026-85400",
+      "ghsaId": "GHSA-8jw7-8qw5-gqr3",
+      "cve": "CVE-2026-85400",
+      "cwe": "CWE-266",
+      "sev": "high",
+      "note": "TYPO3 CMS Lowlevel permits unauthorized configuration changes through Scheduler",
+      "epss": 0.0029
     },
     {
       "name": "vrana/adminer",
@@ -17165,7 +18274,8 @@
       "cve": "CVE-2026-141524",
       "cwe": "CWE-20",
       "sev": "low",
-      "note": "Addressable::Template#match and #extract take variable names from the URI, so a URI can add or reassign variables"
+      "note": "Addressable::Template#match and #extract take variable names from the URI, so a URI can add or reassign variables",
+      "epss": 0.0059
     },
     {
       "name": "addressable",
@@ -17176,7 +18286,8 @@
       "cve": "CVE-2026-141525",
       "cwe": "CWE-1333",
       "sev": "medium",
-      "note": "Addressable: Regular Expression Denial of Service in Addressable templates on MRI Ruby 3.2 and TruffleRuby"
+      "note": "Addressable: Regular Expression Denial of Service in Addressable templates on MRI Ruby 3.2 and TruffleRuby",
+      "epss": 0.0074
     },
     {
       "name": "addressable",
@@ -17187,7 +18298,8 @@
       "cve": "CVE-2026-141526",
       "cwe": "CWE-1333",
       "sev": "medium",
-      "note": "Addressable: Regular Expression Denial of Service in templates with exploded variables next to other variables"
+      "note": "Addressable: Regular Expression Denial of Service in templates with exploded variables next to other variables",
+      "epss": 0.0085
     },
     {
       "name": "addressable",
@@ -17198,7 +18310,8 @@
       "cve": "CVE-2026-141527",
       "cwe": "CWE-1333",
       "sev": "medium",
-      "note": "Addressable: Regular Expression Denial of Service in templates with literal text between expressions"
+      "note": "Addressable: Regular Expression Denial of Service in templates with literal text between expressions",
+      "epss": 0.0074
     },
     {
       "name": "addressable",
@@ -17209,7 +18322,8 @@
       "cve": "CVE-2026-141528",
       "cwe": "CWE-1333",
       "sev": "medium",
-      "note": "Addressable: Regular Expression Denial of Service in templates with several variables"
+      "note": "Addressable: Regular Expression Denial of Service in templates with several variables",
+      "epss": 0.0074
     },
     {
       "name": "addressable",
@@ -17220,7 +18334,8 @@
       "cve": "CVE-2026-141529",
       "cwe": "CWE-407",
       "sev": "low",
-      "note": "Addressable::Template builds its regexp in quadratic time for patterns with non-ASCII characters or many adjacent expressions"
+      "note": "Addressable::Template builds its regexp in quadratic time for patterns with non-ASCII characters or many adjacent expressions",
+      "epss": 0.0064
     },
     {
       "name": "addressable",
@@ -17231,7 +18346,8 @@
       "cve": "CVE-2026-141530",
       "cwe": "CWE-451",
       "sev": "low",
-      "note": "Addressable pure IDNA implementation skips the nameprep bidi rule, so hosts under different domains can display identically"
+      "note": "Addressable pure IDNA implementation skips the nameprep bidi rule, so hosts under different domains can display identically",
+      "epss": 0.0043
     },
     {
       "name": "addressable",
@@ -17242,7 +18358,8 @@
       "cve": "CVE-2026-141531",
       "cwe": "CWE-451",
       "sev": "low",
-      "note": "Addressable display_uri shows a deceptive label boundary for a host label that decodes to U+3002"
+      "note": "Addressable display_uri shows a deceptive label boundary for a host label that decodes to U+3002",
+      "epss": 0.0053
     },
     {
       "name": "addressable",
@@ -17253,7 +18370,8 @@
       "cve": "CVE-2026-141532",
       "cwe": "CWE-436",
       "sev": "low",
-      "note": "Addressable URI#origin= takes the host from the userinfo"
+      "note": "Addressable URI#origin= takes the host from the userinfo",
+      "epss": 0.0048
     },
     {
       "name": "addressable",
@@ -17264,7 +18382,8 @@
       "cve": "CVE-2026-141535",
       "cwe": "CWE-20",
       "sev": "low",
-      "note": "Addressable URI#hostname strips brackets from hosts that aren't IP literals"
+      "note": "Addressable URI#hostname strips brackets from hosts that aren't IP literals",
+      "epss": 0.0043
     },
     {
       "name": "addressable",
@@ -17275,7 +18394,8 @@
       "cve": "CVE-2026-141536",
       "cwe": "CWE-93",
       "sev": "low",
-      "note": "Addressable URI#request_uri returns control characters unencoded with possible HTTP request splitting"
+      "note": "Addressable URI#request_uri returns control characters unencoded with possible HTTP request splitting",
+      "epss": 0.0042
     },
     {
       "name": "addressable",
@@ -17286,7 +18406,8 @@
       "cve": "CVE-2026-141537",
       "cwe": "CWE-407",
       "sev": "low",
-      "note": "Addressable URI normalization takes quadratic time on long runs of combining marks"
+      "note": "Addressable URI normalization takes quadratic time on long runs of combining marks",
+      "epss": 0.0077
     },
     {
       "name": "addressable",
@@ -17297,7 +18418,8 @@
       "cve": "CVE-2026-141538",
       "cwe": "CWE-74",
       "sev": "medium",
-      "note": "Addressable URI userinfo setters store delimiters raw, so the serialized URI names a different host"
+      "note": "Addressable URI userinfo setters store delimiters raw, so the serialized URI names a different host",
+      "epss": 0.0038
     },
     {
       "name": "addressable",
@@ -17308,7 +18430,8 @@
       "cve": "CVE-2026-141539",
       "cwe": "CWE-158",
       "sev": "medium",
-      "note": "Addressable native IDNA backend truncates a host at a pct-encoded NUL when normalizing"
+      "note": "Addressable native IDNA backend truncates a host at a pct-encoded NUL when normalizing",
+      "epss": 0.0038
     },
     {
       "name": "erb",
@@ -17517,6 +18640,70 @@
       "sev": "high",
       "note": "permessage-deflate-ruby: Memory exhaustion triggered by message decompression",
       "epss": 0.0064
+    },
+    {
+      "name": "rack",
+      "lt": "2.2.26",
+      "id": "CVE-2026-142590",
+      "ghsaId": "GHSA-frgv-948x-h96g",
+      "cve": "CVE-2026-142590",
+      "cwe": "CWE-93",
+      "sev": "medium",
+      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)"
+    },
+    {
+      "name": "rack",
+      "ge": "3.1.16",
+      "lt": "3.1.24",
+      "id": "CVE-2026-142590",
+      "ghsaId": "GHSA-frgv-948x-h96g",
+      "cve": "CVE-2026-142590",
+      "cwe": "CWE-93",
+      "sev": "medium",
+      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)"
+    },
+    {
+      "name": "rack",
+      "ge": "3.2.0",
+      "lt": "3.2.9",
+      "id": "CVE-2026-142590",
+      "ghsaId": "GHSA-frgv-948x-h96g",
+      "cve": "CVE-2026-142590",
+      "cwe": "CWE-93",
+      "sev": "medium",
+      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)"
+    },
+    {
+      "name": "rack",
+      "lt": "2.2.26",
+      "id": "CVE-2026-142594",
+      "ghsaId": "GHSA-r243-pfwh-7rpx",
+      "cve": "CVE-2026-142594",
+      "cwe": "CWE-436",
+      "sev": "low",
+      "note": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass"
+    },
+    {
+      "name": "rack",
+      "ge": "3.0.0",
+      "lt": "3.1.24",
+      "id": "CVE-2026-142594",
+      "ghsaId": "GHSA-r243-pfwh-7rpx",
+      "cve": "CVE-2026-142594",
+      "cwe": "CWE-436",
+      "sev": "low",
+      "note": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass"
+    },
+    {
+      "name": "rack",
+      "ge": "3.2.0",
+      "lt": "3.2.9",
+      "id": "CVE-2026-142594",
+      "ghsaId": "GHSA-r243-pfwh-7rpx",
+      "cve": "CVE-2026-142594",
+      "cwe": "CWE-436",
+      "sev": "low",
+      "note": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass"
     },
     {
       "name": "rails-html-sanitizer",
