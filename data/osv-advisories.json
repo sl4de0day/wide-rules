@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T07:30:06.428Z",
+  "generatedAt": "2026-12-04T20:16:39.730Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1716,
+    "total": 1719,
     "kevCount": 157,
     "highEpssCount": 103,
     "byEcosystem": {
-      "npm": 467,
+      "npm": 469,
       "pip": 244,
       "maven": 237,
       "go": 166,
-      "cargo": 65,
+      "cargo": 66,
       "nuget": 169,
       "composer": 280,
       "rubygems": 88
@@ -2313,6 +2313,29 @@
     },
     {
       "name": "cross-spawn",
+      "lt": "6.0.8",
+      "id": "CVE-2026-137197",
+      "ghsaId": "GHSA-w3gc-668g-rf8f",
+      "cve": "CVE-2026-137197",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "epss": 0.0082
+    },
+    {
+      "name": "cross-spawn",
+      "ge": "7.0.0",
+      "lt": "7.1.1",
+      "id": "CVE-2026-137197",
+      "ghsaId": "GHSA-w3gc-668g-rf8f",
+      "cve": "CVE-2026-137197",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "epss": 0.0082
+    },
+    {
+      "name": "cross-spawn",
       "ge": "6.0.6",
       "lt": "6.0.7",
       "id": "CVE-2026-137198",
@@ -2321,7 +2344,7 @@
       "cwe": "CWE-88",
       "sev": "high",
       "note": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
-      "epss": 0.0056
+      "epss": 0.009
     },
     {
       "name": "cross-spawn",
@@ -2333,7 +2356,7 @@
       "cwe": "CWE-88",
       "sev": "high",
       "note": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
-      "epss": 0.0056
+      "epss": 0.009
     },
     {
       "name": "cross-spawn",
@@ -2433,7 +2456,8 @@
       "cve": "CVE-2026-144292",
       "cwe": "CWE-79",
       "sev": "high",
-      "note": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed"
+      "note": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
+      "epss": 0.0117
     },
     {
       "name": "dompurify",
@@ -2592,7 +2616,7 @@
       "cwe": "CWE-91",
       "sev": "medium",
       "note": "fast-xml-parser XMLBuilder: XML Comment and CDATA Injection via Unescaped Delimiters",
-      "epss": 0.0024
+      "epss": 0.0025
     },
     {
       "name": "fast-xml-parser",
@@ -2604,7 +2628,7 @@
       "cwe": "CWE-91",
       "sev": "medium",
       "note": "fast-xml-parser XMLBuilder: XML Comment and CDATA Injection via Unescaped Delimiters",
-      "epss": 0.0024
+      "epss": 0.0025
     },
     {
       "name": "filecoin-pin",
@@ -2824,7 +2848,7 @@
       "cwe": "CWE-444",
       "sev": "medium",
       "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "epss": 0.0051
+      "epss": 0.0079
     },
     {
       "name": "http-proxy-middleware",
@@ -2836,7 +2860,7 @@
       "cwe": "CWE-444",
       "sev": "medium",
       "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "epss": 0.0051
+      "epss": 0.0079
     },
     {
       "name": "http-proxy-middleware",
@@ -2848,7 +2872,7 @@
       "cwe": "CWE-444",
       "sev": "medium",
       "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "epss": 0.0051
+      "epss": 0.0079
     },
     {
       "name": "i18next",
@@ -3099,7 +3123,7 @@
       "cwe": "CWE-400",
       "sev": "medium",
       "note": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
-      "epss": 0.0046
+      "epss": 0.0072
     },
     {
       "name": "minimatch",
@@ -3381,7 +3405,7 @@
       "cwe": "CWE-943",
       "sev": "medium",
       "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
-      "epss": 0.0056
+      "epss": 0.0083
     },
     {
       "name": "mongoose",
@@ -3393,7 +3417,7 @@
       "cwe": "CWE-943",
       "sev": "medium",
       "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
-      "epss": 0.0056
+      "epss": 0.0083
     },
     {
       "name": "mongoose",
@@ -3405,7 +3429,7 @@
       "cwe": "CWE-943",
       "sev": "medium",
       "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
-      "epss": 0.0056
+      "epss": 0.0083
     },
     {
       "name": "mongoose",
@@ -3417,7 +3441,7 @@
       "cwe": "CWE-943",
       "sev": "medium",
       "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
-      "epss": 0.0056
+      "epss": 0.0083
     },
     {
       "name": "mongoose",
@@ -3453,7 +3477,7 @@
       "cwe": "CWE-843",
       "sev": "low",
       "note": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command",
-      "epss": 0.0057
+      "epss": 0.007
     },
     {
       "name": "muhammara",
@@ -4427,7 +4451,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
-      "epss": 0.0073
+      "epss": 0.0075
     },
     {
       "name": "react-router",
@@ -4439,7 +4463,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
-      "epss": 0.0073
+      "epss": 0.0075
     },
     {
       "name": "react-router",
@@ -5513,7 +5537,8 @@
       "cve": "CVE-2026-142652",
       "cwe": "CWE-89",
       "sev": "high",
-      "note": "Agenta: SQL injection in tracing full-text content filter"
+      "note": "Agenta: SQL injection in tracing full-text content filter",
+      "epss": 0.0088
     },
     {
       "name": "ait-gui",
@@ -5665,7 +5690,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "brotli",
@@ -5689,7 +5714,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "brotlicffi",
@@ -5713,7 +5738,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "certifi",
@@ -5724,7 +5749,8 @@
       "cve": "CVE-2026-144304",
       "cwe": "CWE-295",
       "sev": "critical",
-      "note": "certifi bundles emSign root CAs with compromised intermediate CA keys"
+      "note": "certifi bundles emSign root CAs with compromised intermediate CA keys",
+      "epss": 0.0035
     },
     {
       "name": "chainlit",
@@ -11175,7 +11201,8 @@
       "cve": "CVE-2026-142651",
       "cwe": "CWE-73",
       "sev": "high",
-      "note": "WhoDB: Unauthenticated host file read through forged profile trust"
+      "note": "WhoDB: Unauthenticated host file read through forged profile trust",
+      "epss": 0.0083
     },
     {
       "name": "github.com/containerd/containerd/v2",
@@ -11345,7 +11372,7 @@
       "cwe": "CWE-639",
       "sev": "critical",
       "note": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
-      "epss": 0.0033
+      "epss": 0.0039
     },
     {
       "name": "github.com/git-lfs/git-lfs",
@@ -12002,7 +12029,7 @@
       "cwe": "CWE-863",
       "sev": "high",
       "note": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
-      "epss": 0.0068
+      "epss": 0.0056
     },
     {
       "name": "github.com/pavel-v-chernykh/keystore-go",
@@ -12150,7 +12177,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
-      "epss": 0.0058
+      "epss": 0.0069
     },
     {
       "name": "github.com/pion/dtls/v2",
@@ -12220,7 +12247,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
-      "epss": 0.0058
+      "epss": 0.0069
     },
     {
       "name": "github.com/pion/dtls/v3",
@@ -12278,7 +12305,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
-      "epss": 0.0058
+      "epss": 0.0069
     },
     {
       "name": "github.com/pion/dtls/v4",
@@ -13022,7 +13049,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "cookie",
@@ -13131,6 +13158,17 @@
       "sev": "low",
       "note": "pageant: unbounded frame buffering on peer-controlled 4-byte length prefix (memory-exhaustion DoS)",
       "epss": 0.0029
+    },
+    {
+      "name": "rsa",
+      "lt": "0.10.0",
+      "id": "CVE-2023-49092",
+      "ghsaId": "GHSA-c38w-74pg-36hr",
+      "cve": "CVE-2023-49092",
+      "cwe": "CWE-203",
+      "sev": "medium",
+      "note": "Marvin Attack: potential key recovery through timing sidechannels",
+      "epss": 0.0075
     },
     {
       "name": "russh",
@@ -13844,7 +13882,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm64",
@@ -13856,7 +13894,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x64",
@@ -13868,7 +13906,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x86",
@@ -13880,7 +13918,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.browser-wasm",
@@ -13892,7 +13930,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-arm",
@@ -13904,7 +13942,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-arm64",
@@ -13916,7 +13954,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-x64",
@@ -13928,7 +13966,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-x86",
@@ -13940,7 +13978,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.browser-wasm",
@@ -13952,7 +13990,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.ios-arm",
@@ -13964,7 +14002,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.ios-arm64",
@@ -13976,7 +14014,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-arm64",
@@ -13988,7 +14026,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-x64",
@@ -14000,7 +14038,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-x86",
@@ -14012,7 +14050,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-arm64",
@@ -14024,7 +14062,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-x64",
@@ -14036,7 +14074,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvos-arm64",
@@ -14048,7 +14086,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvossimulator-arm64",
@@ -14060,7 +14098,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvossimulator-x64",
@@ -14072,7 +14110,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm",
@@ -14084,7 +14122,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm.Msi.x64",
@@ -14096,7 +14134,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64",
@@ -14108,7 +14146,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64.Msi.x64",
@@ -14120,7 +14158,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x64",
@@ -14132,7 +14170,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x64.Msi.x64",
@@ -14144,7 +14182,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x86",
@@ -14156,7 +14194,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x86.Msi.x64",
@@ -14168,7 +14206,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.browser-wasm",
@@ -14180,7 +14218,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.browser-wasm.Msi.x64",
@@ -14192,7 +14230,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.browser-wasm",
@@ -14204,7 +14242,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-arm",
@@ -14216,7 +14254,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-arm",
@@ -14228,7 +14266,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-arm",
@@ -14240,7 +14278,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-arm64",
@@ -14252,7 +14290,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-arm64",
@@ -14264,7 +14302,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-arm64",
@@ -14276,7 +14314,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-musl-arm",
@@ -14288,7 +14326,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-musl-arm",
@@ -14300,7 +14338,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-musl-arm64",
@@ -14312,7 +14350,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-musl-arm64",
@@ -14324,7 +14362,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-musl-arm64",
@@ -14336,7 +14374,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-musl-x64",
@@ -14348,7 +14386,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-musl-x64",
@@ -14360,7 +14398,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-x64",
@@ -14372,7 +14410,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-x64",
@@ -14384,7 +14422,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-x64",
@@ -14396,7 +14434,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-arm",
@@ -14408,7 +14446,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-arm.Msi.arm64",
@@ -14420,7 +14458,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-arm.Msi.x64",
@@ -14432,7 +14470,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-arm.Msi.x86",
@@ -14444,7 +14482,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-arm64",
@@ -14456,7 +14494,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-arm64.Msi.arm64",
@@ -14468,7 +14506,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-arm64.Msi.x64",
@@ -14480,7 +14518,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-arm64.Msi.x86",
@@ -14492,7 +14530,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-x64",
@@ -14504,7 +14542,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-x64.Msi.arm64",
@@ -14516,7 +14554,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-x64.Msi.x64",
@@ -14528,7 +14566,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-x64.Msi.x86",
@@ -14540,7 +14578,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-x86",
@@ -14552,7 +14590,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-x86.Msi.arm64",
@@ -14564,7 +14602,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-x86.Msi.x64",
@@ -14576,7 +14614,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.android-x86.Msi.x86",
@@ -14588,7 +14626,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm",
@@ -14600,7 +14638,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm.Msi.arm64",
@@ -14612,7 +14650,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm.Msi.x64",
@@ -14624,7 +14662,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm.Msi.x86",
@@ -14636,7 +14674,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.ios-arm",
@@ -14648,7 +14686,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.ios-arm.Msi.arm64",
@@ -14660,7 +14698,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.ios-arm.Msi.x86",
@@ -14672,7 +14710,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.ios-arm64",
@@ -14684,7 +14722,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.ios-arm64.Msi.arm64",
@@ -14696,7 +14734,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.ios-arm64.Msi.x64",
@@ -14708,7 +14746,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.ios-arm64.Msi.x86",
@@ -14720,7 +14758,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-arm64",
@@ -14732,7 +14770,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-arm64.Msi.arm64",
@@ -14744,7 +14782,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-arm64.Msi.x64",
@@ -14756,7 +14794,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-arm64.Msi.x86",
@@ -14768,7 +14806,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-x64",
@@ -14780,7 +14818,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-x64.Msi.arm64",
@@ -14792,7 +14830,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-x64.Msi.x64",
@@ -14804,7 +14842,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-x64.Msi.x86",
@@ -14816,7 +14854,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-x86",
@@ -14828,7 +14866,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-x86.Msi.arm64",
@@ -14840,7 +14878,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-x86.Msi.x64",
@@ -14852,7 +14890,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.iossimulator-x86.Msi.x86",
@@ -14864,7 +14902,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.linux-arm",
@@ -14876,7 +14914,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.linux-arm",
@@ -14888,7 +14926,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.linux-arm64",
@@ -14900,7 +14938,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.linux-arm64",
@@ -14912,7 +14950,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.linux-musl-x64",
@@ -14924,7 +14962,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.linux-musl-x64",
@@ -14936,7 +14974,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.linux-x64",
@@ -14948,7 +14986,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.linux-x64",
@@ -14960,7 +14998,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.linux-arm64",
@@ -14972,7 +15010,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.linux-arm64",
@@ -14984,7 +15022,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.linux-x64",
@@ -14996,7 +15034,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.linux-x64",
@@ -15008,7 +15046,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.osx-x64",
@@ -15020,7 +15058,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.osx-x64",
@@ -15032,7 +15070,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.linux-arm64",
@@ -15044,7 +15082,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.linux-arm64",
@@ -15056,7 +15094,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.linux-x64",
@@ -15068,7 +15106,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.linux-x64",
@@ -15080,7 +15118,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.osx-x64",
@@ -15092,7 +15130,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.LLVM.osx-x64",
@@ -15104,7 +15142,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.maccatalyst-arm64",
@@ -15116,7 +15154,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.maccatalyst-arm64.Msi.arm64",
@@ -15128,7 +15166,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.maccatalyst-arm64.Msi.x64",
@@ -15140,7 +15178,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.maccatalyst-arm64.Msi.x86",
@@ -15152,7 +15190,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.maccatalyst-x64",
@@ -15164,7 +15202,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.maccatalyst-x64.Msi.arm64",
@@ -15176,7 +15214,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.maccatalyst-x64.Msi.x64",
@@ -15188,7 +15226,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.maccatalyst-x64.Msi.x86",
@@ -15200,7 +15238,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.osx-arm64",
@@ -15212,7 +15250,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.osx-x64",
@@ -15224,7 +15262,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.osx-x64",
@@ -15236,7 +15274,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvos-arm64",
@@ -15248,7 +15286,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvos-arm64.Msi.arm64",
@@ -15260,7 +15298,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvos-arm64.Msi.x64",
@@ -15272,7 +15310,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvos-arm64.Msi.x86",
@@ -15284,7 +15322,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvossimulator-arm64",
@@ -15296,7 +15334,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvossimulator-arm64.Msi.arm64",
@@ -15308,7 +15346,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvossimulator-arm64.Msi.x64",
@@ -15320,7 +15358,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvossimulator-arm64.Msi.x86",
@@ -15332,7 +15370,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvossimulator-x64",
@@ -15344,7 +15382,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvossimulator-x64.Msi.arm64",
@@ -15356,7 +15394,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvossimulator-x64.Msi.x64",
@@ -15368,7 +15406,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.tvossimulator-x64.Msi.x86",
@@ -15380,7 +15418,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.win-x64",
@@ -15392,7 +15430,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.Mono.win-x86",
@@ -15404,7 +15442,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.osx-arm64",
@@ -15416,7 +15454,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.osx-x64",
@@ -15428,7 +15466,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.osx-x64",
@@ -15440,7 +15478,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.osx-x64",
@@ -15452,7 +15490,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-arm",
@@ -15464,7 +15502,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-arm",
@@ -15476,7 +15514,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-arm",
@@ -15488,7 +15526,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-arm64",
@@ -15500,7 +15538,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-arm64",
@@ -15512,7 +15550,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-arm64",
@@ -15524,7 +15562,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x64",
@@ -15536,7 +15574,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x64",
@@ -15548,7 +15586,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x64",
@@ -15560,7 +15598,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x86",
@@ -15572,7 +15610,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x86",
@@ -15584,7 +15622,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x86",
@@ -15596,7 +15634,7 @@
       "cwe": "CWE-120",
       "sev": "medium",
       "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "name": "Refitter",
@@ -16686,7 +16724,7 @@
       "cwe": "CWE-863",
       "sev": "medium",
       "note": "Laravel: Storage Signed URL Mode Confusion",
-      "epss": 0.0047
+      "epss": 0.0059
     },
     {
       "name": "laravel/framework",
@@ -16698,7 +16736,7 @@
       "cwe": "CWE-863",
       "sev": "medium",
       "note": "Laravel: Storage Signed URL Mode Confusion",
-      "epss": 0.0047
+      "epss": 0.0059
     },
     {
       "name": "laravel/framework",
@@ -16709,7 +16747,7 @@
       "cwe": "CWE-697",
       "sev": "medium",
       "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
-      "epss": 0.0046
+      "epss": 0.0062
     },
     {
       "name": "laravel/framework",
@@ -16721,7 +16759,7 @@
       "cwe": "CWE-697",
       "sev": "medium",
       "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
-      "epss": 0.0046
+      "epss": 0.0062
     },
     {
       "name": "laravel/framework",
@@ -16732,7 +16770,7 @@
       "cwe": "CWE-89",
       "sev": "medium",
       "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
-      "epss": 0.0051
+      "epss": 0.0069
     },
     {
       "name": "laravel/framework",
@@ -16744,7 +16782,7 @@
       "cwe": "CWE-89",
       "sev": "medium",
       "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
-      "epss": 0.0051
+      "epss": 0.0069
     },
     {
       "name": "litesaml/lightsaml",
@@ -17223,7 +17261,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
-      "epss": 0.0024
+      "epss": 0.0026
     },
     {
       "name": "silverstripe/framework",
@@ -17235,7 +17273,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
-      "epss": 0.0024
+      "epss": 0.0026
     },
     {
       "name": "silverstripe/framework",
@@ -18654,9 +18692,10 @@
       "id": "CVE-2026-69177",
       "ghsaId": "GHSA-mqg7-fw3f-mhp7",
       "cve": "CVE-2026-69177",
-      "cwe": "CWE-1395",
+      "cwe": "CWE-79",
       "sev": "medium",
-      "note": "TastyIgniter allows stored XSS via file upload"
+      "note": "TastyIgniter allows stored XSS via file upload",
+      "epss": 0.0085
     },
     {
       "name": "tastyigniter/tastyigniter",
@@ -18709,7 +18748,7 @@
       "cwe": "CWE-345",
       "sev": "high",
       "note": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment",
-      "epss": 0.0035
+      "epss": 0.0036
     },
     {
       "name": "tastyigniter/ti-ext-user",
