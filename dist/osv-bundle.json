@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T06:11:14.944Z",
+  "generatedAt": "2026-12-04T07:30:06.428Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1621,
-    "kevCount": 156,
-    "highEpssCount": 102,
+    "total": 1716,
+    "kevCount": 157,
+    "highEpssCount": 103,
     "byEcosystem": {
-      "npm": 456,
-      "pip": 236,
-      "maven": 226,
-      "go": 159,
-      "cargo": 64,
-      "nuget": 168,
-      "composer": 232,
-      "rubygems": 80
+      "npm": 467,
+      "pip": 244,
+      "maven": 237,
+      "go": 166,
+      "cargo": 65,
+      "nuget": 169,
+      "composer": 280,
+      "rubygems": 88
     }
   },
   "npm": [
@@ -1872,7 +1872,7 @@
       "cwe": "CWE-306",
       "sev": "high",
       "note": "Theia WebSocket Origin Validation Bypass Enables Terminal Command Execution",
-      "epss": 0.0016
+      "epss": 0.0021
     },
     {
       "name": "@theia/core",
@@ -1908,7 +1908,7 @@
       "cwe": "CWE-306",
       "sev": "high",
       "note": "Theia WebSocket Origin Validation Bypass Enables Terminal Command Execution",
-      "epss": 0.0016
+      "epss": 0.0021
     },
     {
       "name": "@tiptap/core",
@@ -2198,7 +2198,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Bootstrap: Datepicker data API turns a sanitizer-preserved `data-bs-vcp-options` attribute into executable calendar HTML",
-      "epss": 0.0052
+      "epss": 0.006
     },
     {
       "name": "bootstrap",
@@ -2210,7 +2210,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Bootstrap: The Toggler plugin turns sanitizer-approved `data-*` attributes into an executable inline event handler",
-      "epss": 0.0052
+      "epss": 0.006
     },
     {
       "name": "budibase",
@@ -2243,7 +2243,7 @@
       "cwe": "CWE-121",
       "sev": "high",
       "note": "codebase-memory-mcp: Stack out-of-bounds write in query_graph via a RETURN or WITH clause with more than 32 items",
-      "epss": 0.0027
+      "epss": 0.0039
     },
     {
       "name": "codebase-memory-mcp",
@@ -2310,6 +2310,30 @@
       "sev": "high",
       "note": "CodeWhale: Automation auto_approve defaults to true, bypassing the task-path hardening fix for silent recurring agent execution",
       "epss": 0.0055
+    },
+    {
+      "name": "cross-spawn",
+      "ge": "6.0.6",
+      "lt": "6.0.7",
+      "id": "CVE-2026-137198",
+      "ghsaId": "GHSA-m6qr-m48x-3xhh",
+      "cve": "CVE-2026-137198",
+      "cwe": "CWE-88",
+      "sev": "high",
+      "note": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+      "epss": 0.0056
+    },
+    {
+      "name": "cross-spawn",
+      "ge": "7.0.4",
+      "lt": "7.1.0",
+      "id": "CVE-2026-137198",
+      "ghsaId": "GHSA-m6qr-m48x-3xhh",
+      "cve": "CVE-2026-137198",
+      "cwe": "CWE-88",
+      "sev": "high",
+      "note": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+      "epss": 0.0056
     },
     {
       "name": "cross-spawn",
@@ -2389,6 +2413,36 @@
       "sev": "high",
       "note": "DOMPurify allows tampering by prototype pollution",
       "epss": 0.0091
+    },
+    {
+      "name": "dompurify",
+      "lt": "3.4.18",
+      "id": "CVE-2026-140391",
+      "ghsaId": "GHSA-qm7q-q8h9-jg8q",
+      "cve": "CVE-2026-140391",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
+      "epss": 0.005
+    },
+    {
+      "name": "dompurify",
+      "lt": "3.5.0",
+      "id": "CVE-2026-144292",
+      "ghsaId": "GHSA-hrxw-jjj6-2g2j",
+      "cve": "CVE-2026-144292",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed"
+    },
+    {
+      "name": "dompurify",
+      "lt": "3.4.18",
+      "id": "GHSA-94h2-9755-qfgp",
+      "ghsaId": "GHSA-94h2-9755-qfgp",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Duplicate Advisory: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)"
     },
     {
       "name": "dompurify",
@@ -3320,6 +3374,77 @@
     },
     {
       "name": "mongoose",
+      "lt": "6.13.13",
+      "id": "CVE-2026-142595",
+      "ghsaId": "GHSA-25v4-hrwm-qj9f",
+      "cve": "CVE-2026-142595",
+      "cwe": "CWE-943",
+      "sev": "medium",
+      "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
+      "epss": 0.0056
+    },
+    {
+      "name": "mongoose",
+      "ge": "7.0.0",
+      "lt": "7.8.14",
+      "id": "CVE-2026-142595",
+      "ghsaId": "GHSA-25v4-hrwm-qj9f",
+      "cve": "CVE-2026-142595",
+      "cwe": "CWE-943",
+      "sev": "medium",
+      "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
+      "epss": 0.0056
+    },
+    {
+      "name": "mongoose",
+      "ge": "8.0.0",
+      "lt": "8.24.10",
+      "id": "CVE-2026-142595",
+      "ghsaId": "GHSA-25v4-hrwm-qj9f",
+      "cve": "CVE-2026-142595",
+      "cwe": "CWE-943",
+      "sev": "medium",
+      "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
+      "epss": 0.0056
+    },
+    {
+      "name": "mongoose",
+      "ge": "9.0.0",
+      "lt": "9.12.2",
+      "id": "CVE-2026-142595",
+      "ghsaId": "GHSA-25v4-hrwm-qj9f",
+      "cve": "CVE-2026-142595",
+      "cwe": "CWE-943",
+      "sev": "medium",
+      "note": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
+      "epss": 0.0056
+    },
+    {
+      "name": "mongoose",
+      "ge": "8.5.0",
+      "lt": "8.24.10",
+      "id": "CVE-2026-142596",
+      "ghsaId": "GHSA-xfcm-rmv3-crmq",
+      "cve": "CVE-2026-142596",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
+      "epss": 0.0069
+    },
+    {
+      "name": "mongoose",
+      "ge": "9.0.0",
+      "lt": "9.12.2",
+      "id": "CVE-2026-142596",
+      "ghsaId": "GHSA-xfcm-rmv3-crmq",
+      "cve": "CVE-2026-142596",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
+      "epss": 0.0069
+    },
+    {
+      "name": "mongoose",
       "ge": "6.3.5",
       "lt": "6.13.13",
       "id": "CVE-2026-142608",
@@ -3327,7 +3452,8 @@
       "cve": "CVE-2026-142608",
       "cwe": "CWE-843",
       "sev": "low",
-      "note": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command"
+      "note": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command",
+      "epss": 0.0057
     },
     {
       "name": "muhammara",
@@ -3883,7 +4009,7 @@
       "cwe": "CWE-347",
       "sev": "high",
       "note": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
-      "epss": 0.0027
+      "epss": 0.0032
     },
     {
       "name": "node-forge",
@@ -4710,7 +4836,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
-      "epss": 0.0055
+      "epss": 0.0081
     },
     {
       "name": "tar",
@@ -4744,7 +4870,7 @@
       "cwe": "CWE-20",
       "sev": "high",
       "note": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
-      "epss": 0.0077
+      "epss": 0.0083
     },
     {
       "name": "tar",
@@ -4789,7 +4915,7 @@
       "cwe": "CWE-20",
       "sev": "high",
       "note": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
-      "epss": 0.0043
+      "epss": 0.0044
     },
     {
       "name": "tar",
@@ -4800,7 +4926,7 @@
       "cwe": "CWE-401",
       "sev": "high",
       "note": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
-      "epss": 0.0072
+      "epss": 0.0087
     },
     {
       "name": "tar",
@@ -4812,7 +4938,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
-      "epss": 0.0077
+      "epss": 0.0084
     },
     {
       "name": "tar",
@@ -4847,7 +4973,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
-      "epss": 0.0097
+      "epss": 0.0099
     },
     {
       "name": "tar",
@@ -4905,7 +5031,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
-      "epss": 0.0092
+      "epss": 0.0094
     },
     {
       "name": "tar",
@@ -5376,7 +5502,18 @@
       "cve": "CVE-2026-141554",
       "cwe": "CWE-863",
       "sev": "low",
-      "note": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode"
+      "note": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode",
+      "epss": 0.0057
+    },
+    {
+      "name": "agenta",
+      "lt": "0.122.5",
+      "id": "CVE-2026-142652",
+      "ghsaId": "GHSA-96p7-33vc-xgf2",
+      "cve": "CVE-2026-142652",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Agenta: SQL injection in tracing full-text content filter"
     },
     {
       "name": "ait-gui",
@@ -5468,7 +5605,8 @@
       "cve": "CVE-2026-141554",
       "cwe": "CWE-863",
       "sev": "low",
-      "note": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode"
+      "note": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode",
+      "epss": 0.0057
     },
     {
       "name": "bbot",
@@ -5578,6 +5716,17 @@
       "epss": 0.0328
     },
     {
+      "name": "certifi",
+      "ge": "2019.03.09",
+      "lt": "2026.10.18",
+      "id": "CVE-2026-144304",
+      "ghsaId": "GHSA-6q48-6c7w-9gw2",
+      "cve": "CVE-2026-144304",
+      "cwe": "CWE-295",
+      "sev": "critical",
+      "note": "certifi bundles emSign root CAs with compromised intermediate CA keys"
+    },
+    {
       "name": "chainlit",
       "lt": "2.9.4",
       "id": "CVE-2026-22218",
@@ -5620,7 +5769,7 @@
       "cwe": "CWE-121",
       "sev": "high",
       "note": "codebase-memory-mcp: Stack out-of-bounds write in query_graph via a RETURN or WITH clause with more than 32 items",
-      "epss": 0.0027
+      "epss": 0.0039
     },
     {
       "name": "codebase-memory-mcp",
@@ -5796,7 +5945,7 @@
       "cwe": "CWE-184",
       "sev": "high",
       "note": "Fickling safety checks can miss dangerous standard-library imports",
-      "epss": 0.0037
+      "epss": 0.0043
     },
     {
       "name": "fickling",
@@ -5808,7 +5957,7 @@
       "cwe": "CWE-1023",
       "sev": "high",
       "note": "Fickling MLAllowlist analysis can miss non-allowlisted imports",
-      "epss": 0.0033
+      "epss": 0.0041
     },
     {
       "name": "fickling",
@@ -5952,6 +6101,18 @@
       "epss": 0.0037
     },
     {
+      "name": "hermes-agent",
+      "ge": "0.15.0",
+      "le": "0.19.0",
+      "id": "CVE-2026-14625",
+      "ghsaId": "GHSA-5p65-6hm5-c89p",
+      "cve": "CVE-2026-14625",
+      "cwe": "CWE-693",
+      "sev": "low",
+      "note": "Hermes Agent shell.exec bypasses the pre-execution security scanner",
+      "epss": 0.0022
+    },
+    {
       "name": "inscriptis",
       "ge": "2.0.0",
       "lt": "2.7.6",
@@ -6037,7 +6198,8 @@
       "cve": "CVE-2026-141546",
       "cwe": "CWE-22",
       "sev": "medium",
-      "note": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments"
+      "note": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments",
+      "epss": 0.004
     },
     {
       "name": "langflow",
@@ -6216,7 +6378,8 @@
       "cve": "CVE-2026-141555",
       "cwe": "CWE-79",
       "sev": "medium",
-      "note": "lxml_html_clean: Cleaner(comments=False) keeps a comment that closes <noscript> in the browser, which allows XSS"
+      "note": "lxml_html_clean: Cleaner(comments=False) keeps a comment that closes <noscript> in the browser, which allows XSS",
+      "epss": 0.0049
     },
     {
       "name": "lxml-html-clean",
@@ -6226,7 +6389,8 @@
       "cve": "CVE-2026-141556",
       "cwe": "CWE-79",
       "sev": "medium",
-      "note": "lxml_html_clean: Cleaner(safe_attrs_only=False) keeps javascript: in iframe srcdoc and SVG animation values"
+      "note": "lxml_html_clean: Cleaner(safe_attrs_only=False) keeps javascript: in iframe srcdoc and SVG animation values",
+      "epss": 0.0039
     },
     {
       "name": "magique",
@@ -6373,6 +6537,17 @@
       "sev": "high",
       "note": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
       "epss": 0.0033
+    },
+    {
+      "name": "mem0ai",
+      "le": "1.0.0",
+      "id": "CVE-2026-31240",
+      "ghsaId": "GHSA-jfv9-68m5-gjjr",
+      "cve": "CVE-2026-31240",
+      "cwe": "CWE-306",
+      "sev": "high",
+      "note": "mem0 server lacks authentication and authorization controls for its memory management API endpoints",
+      "epss": 0.0037
     },
     {
       "name": "memtomem-stm",
@@ -7015,6 +7190,46 @@
       "sev": "high",
       "note": "OpenEXR: integer overflow to OOB write in uncompress_b44_impl()",
       "epss": 0.0028
+    },
+    {
+      "name": "openssl_encrypt",
+      "lt": "1.4.8",
+      "id": "CVE-2026-74871",
+      "ghsaId": "GHSA-vxf9-vwp6-2w43",
+      "cve": "CVE-2026-74871",
+      "cwe": "CWE-916",
+      "sev": "medium",
+      "note": "openssl-encrypt sequential XOR cancels the last key-derivation stage",
+      "epss": 0.0008
+    },
+    {
+      "name": "openssl-encrypt",
+      "lt": "1.4.8",
+      "id": "CVE-2026-74870",
+      "ghsaId": "GHSA-p9g8-wvh4-2jmx",
+      "cve": "CVE-2026-74870",
+      "cwe": "CWE-532",
+      "sev": "low",
+      "note": "openssl-encrypt HSM diagnostics and debug logging expose hardware-derived data",
+      "epss": 0.0019
+    },
+    {
+      "name": "openssl-encrypt",
+      "lt": "1.4.8",
+      "id": "GHSA-pj8r-rv9w-cfg8",
+      "ghsaId": "GHSA-pj8r-rv9w-cfg8",
+      "cwe": "CWE-916",
+      "sev": "medium",
+      "note": "Duplicate Advisory: openssl-encrypt sequential XOR cancels the last key-derivation stage"
+    },
+    {
+      "name": "openssl-encrypt",
+      "lt": "1.4.8",
+      "id": "GHSA-q9f6-q6m5-f5h2",
+      "ghsaId": "GHSA-q9f6-q6m5-f5h2",
+      "cwe": "CWE-532",
+      "sev": "high",
+      "note": "Duplicate Advisory: openssl-encrypt HSM diagnostics and debug logging expose hardware-derived data"
     },
     {
       "name": "openstack-magnum",
@@ -7938,7 +8153,8 @@
       "cve": "CVE-2026-141553",
       "cwe": "CWE-22",
       "sev": "medium",
-      "note": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root"
+      "note": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root",
+      "epss": 0.0032
     },
     {
       "name": "termux-sync",
@@ -8067,6 +8283,17 @@
       "sev": "high",
       "note": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation",
       "epss": 0.0049
+    },
+    {
+      "name": "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer",
+      "lt": "20260101.1",
+      "id": "CVE-2025-66021",
+      "ghsaId": "GHSA-g9gq-3pfx-2gw2",
+      "cve": "CVE-2025-66021",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "OWASP Java HTML Sanitizer is vulnerable to XSS via noscript tag and improper style tag sanitization",
+      "epss": 0.0029
     },
     {
       "name": "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin",
@@ -9550,6 +9777,54 @@
       "epss": 0.0285
     },
     {
+      "name": "org.apache.tomcat:tomcat-catalina",
+      "ge": "10.1.0-M1",
+      "lt": "10.1.57",
+      "id": "CVE-2026-59083",
+      "ghsaId": "GHSA-hcjr-322h-429r",
+      "cve": "CVE-2026-59083",
+      "cwe": "CWE-177",
+      "sev": "critical",
+      "note": "Apache Tomcat RewriteValve URL decoding may allow security constraint bypass",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-catalina",
+      "ge": "11.0.0-M1",
+      "lt": "11.0.24",
+      "id": "CVE-2026-59083",
+      "ghsaId": "GHSA-hcjr-322h-429r",
+      "cve": "CVE-2026-59083",
+      "cwe": "CWE-177",
+      "sev": "critical",
+      "note": "Apache Tomcat RewriteValve URL decoding may allow security constraint bypass",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-catalina",
+      "ge": "8.5.0",
+      "le": "8.5.100",
+      "id": "CVE-2026-59083",
+      "ghsaId": "GHSA-hcjr-322h-429r",
+      "cve": "CVE-2026-59083",
+      "cwe": "CWE-177",
+      "sev": "critical",
+      "note": "Apache Tomcat RewriteValve URL decoding may allow security constraint bypass",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-catalina",
+      "ge": "9.0.0.M1",
+      "lt": "9.0.120",
+      "id": "CVE-2026-59083",
+      "ghsaId": "GHSA-hcjr-322h-429r",
+      "cve": "CVE-2026-59083",
+      "cwe": "CWE-177",
+      "sev": "critical",
+      "note": "Apache Tomcat RewriteValve URL decoding may allow security constraint bypass",
+      "epss": 0.0052
+    },
+    {
       "name": "org.apache.tomcat:tomcat-tribes",
       "ge": "10.1.53",
       "lt": "10.1.54",
@@ -10049,7 +10324,7 @@
       "cwe": "CWE-89",
       "sev": "high",
       "note": "Bahmni-Core: High Risk Patient Search is Vulnerable to SQL Injection",
-      "epss": 0.0035
+      "epss": 0.0041
     },
     {
       "name": "org.bahmni.module:bahmnicore-omod",
@@ -10061,7 +10336,7 @@
       "cwe": "CWE-89",
       "sev": "high",
       "note": "Bahmni-Core: High Risk Patient Search is Vulnerable to SQL Injection",
-      "epss": 0.0035
+      "epss": 0.0041
     },
     {
       "name": "org.bahmni.module:bahmnicore-omod",
@@ -10072,7 +10347,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import",
-      "epss": 0.0049
+      "epss": 0.0056
     },
     {
       "name": "org.bahmni.module:bahmnicore-omod",
@@ -10084,7 +10359,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import",
-      "epss": 0.0049
+      "epss": 0.0056
     },
     {
       "name": "org.eclipse.hawkbit:hawkbit-ddi-resource",
@@ -10511,7 +10786,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "OpenMRS Module Upload Vulnerable to Path Traversal (Zip Slip)",
-      "epss": 0.0085
+      "epss": 0.0089
     },
     {
       "name": "org.openmrs.web:openmrs-web",
@@ -10522,7 +10797,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "OpenMRS Module Upload Vulnerable to Path Traversal (Zip Slip)",
-      "epss": 0.0085
+      "epss": 0.0089
     },
     {
       "name": "org.openmrs.web:openmrs-web",
@@ -10534,7 +10809,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "OpenMRS Module Upload Vulnerable to Path Traversal (Zip Slip)",
-      "epss": 0.0085
+      "epss": 0.0089
     },
     {
       "name": "org.openmrs.web:openmrs-web",
@@ -10546,7 +10821,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "OpenMRS Module Upload Vulnerable to Path Traversal (Zip Slip)",
-      "epss": 0.0085
+      "epss": 0.0089
     },
     {
       "name": "org.pgpainless:pgpainless-core",
@@ -10570,6 +10845,77 @@
       "sev": "high",
       "note": "PGPainless: Unbounded Compressed Packet Descent in inline-detach and MessageInspector leads to Denial of Service (DoS)",
       "epss": 0.0072
+    },
+    {
+      "name": "org.springframework:spring-web",
+      "le": "5.2.25.RELEASE",
+      "id": "CVE-2026-59281",
+      "ghsaId": "GHSA-549f-4rpc-3rw9",
+      "cve": "CVE-2026-59281",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Spring Framework Cross-site Scripting via EscapedErrors",
+      "epss": 0.0019
+    },
+    {
+      "name": "org.springframework:spring-web",
+      "ge": "5.3.0",
+      "le": "5.3.39",
+      "id": "CVE-2026-59281",
+      "ghsaId": "GHSA-549f-4rpc-3rw9",
+      "cve": "CVE-2026-59281",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Spring Framework Cross-site Scripting via EscapedErrors",
+      "epss": 0.0019
+    },
+    {
+      "name": "org.springframework:spring-web",
+      "ge": "6.0.0",
+      "le": "6.0.23",
+      "id": "CVE-2026-59281",
+      "ghsaId": "GHSA-549f-4rpc-3rw9",
+      "cve": "CVE-2026-59281",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Spring Framework Cross-site Scripting via EscapedErrors",
+      "epss": 0.0019
+    },
+    {
+      "name": "org.springframework:spring-web",
+      "ge": "6.1.0",
+      "le": "6.1.21",
+      "id": "CVE-2026-59281",
+      "ghsaId": "GHSA-549f-4rpc-3rw9",
+      "cve": "CVE-2026-59281",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Spring Framework Cross-site Scripting via EscapedErrors",
+      "epss": 0.0019
+    },
+    {
+      "name": "org.springframework:spring-web",
+      "ge": "6.2.0",
+      "le": "6.2.19",
+      "id": "CVE-2026-59281",
+      "ghsaId": "GHSA-549f-4rpc-3rw9",
+      "cve": "CVE-2026-59281",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Spring Framework Cross-site Scripting via EscapedErrors",
+      "epss": 0.0019
+    },
+    {
+      "name": "org.springframework:spring-web",
+      "ge": "7.0.0-M1",
+      "lt": "7.0.9",
+      "id": "CVE-2026-59281",
+      "ghsaId": "GHSA-549f-4rpc-3rw9",
+      "cve": "CVE-2026-59281",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Spring Framework Cross-site Scripting via EscapedErrors",
+      "epss": 0.0019
     },
     {
       "name": "org.xwiki.platform:xwiki-platform-rest-server",
@@ -10821,6 +11167,17 @@
       "epss": 0.0026
     },
     {
+      "name": "github.com/clidey/whodb/core",
+      "ge": "0.0.0-20250216100606-65ab5cd3ca8f",
+      "lt": "0.0.0-20260929145727-cf6828f1a57f",
+      "id": "CVE-2026-142651",
+      "ghsaId": "GHSA-2mwr-p8j5-rm33",
+      "cve": "CVE-2026-142651",
+      "cwe": "CWE-73",
+      "sev": "high",
+      "note": "WhoDB: Unauthenticated host file read through forged profile trust"
+    },
+    {
       "name": "github.com/containerd/containerd/v2",
       "ge": "2.2.0",
       "lt": "2.2.10",
@@ -10959,6 +11316,17 @@
     },
     {
       "name": "github.com/filebrowser/filebrowser/v2",
+      "lt": "2.62.0",
+      "id": "CVE-2026-32761",
+      "ghsaId": "GHSA-68j5-4m99-w9w9",
+      "cve": "CVE-2026-32761",
+      "cwe": "CWE-284",
+      "sev": "medium",
+      "note": "File Browser has an Authorization Policy Bypass in Public Share Download Flow",
+      "epss": 0.0047
+    },
+    {
+      "name": "github.com/filebrowser/filebrowser/v2",
       "lt": "2.63.17",
       "id": "CVE-2026-62683",
       "ghsaId": "GHSA-pp88-jhwj-5qh5",
@@ -10967,6 +11335,17 @@
       "sev": "low",
       "note": "File Browser: Trailing-slash directory deletion leaves public shares active for recreated paths",
       "epss": 0.0032
+    },
+    {
+      "name": "github.com/getfider/fider",
+      "lt": "0.36.0",
+      "id": "CVE-2026-65840",
+      "ghsaId": "GHSA-vxjw-gv4f-vq58",
+      "cve": "CVE-2026-65840",
+      "cwe": "CWE-639",
+      "sev": "critical",
+      "note": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
+      "epss": 0.0033
     },
     {
       "name": "github.com/git-lfs/git-lfs",
@@ -11334,6 +11713,24 @@
       "epss": 0.0049
     },
     {
+      "name": "github.com/Luzifer/ots",
+      "lt": "1.21.8",
+      "id": "GHSA-6ppq-9x26-5r92",
+      "ghsaId": "GHSA-6ppq-9x26-5r92",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "note": "OTS Expire override allows creation of non-expiring secrets despite configured maximum TTL"
+    },
+    {
+      "name": "github.com/Luzifer/ots",
+      "lt": "1.21.8",
+      "id": "GHSA-92r4-rpw3-7cwm",
+      "ghsaId": "GHSA-92r4-rpw3-7cwm",
+      "cwe": "CWE-367",
+      "sev": "medium",
+      "note": "OTS Redis storage backend allows non-atomic one-time secret retrieval under concurrent requests"
+    },
+    {
       "name": "github.com/lxc/incus",
       "le": "0.7.0",
       "id": "CVE-2026-55621",
@@ -11605,7 +12002,7 @@
       "cwe": "CWE-863",
       "sev": "high",
       "note": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
-      "epss": 0.0055
+      "epss": 0.0068
     },
     {
       "name": "github.com/pavel-v-chernykh/keystore-go",
@@ -11729,7 +12126,7 @@
       "cwe": "CWE-347",
       "sev": "critical",
       "note": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation",
-      "epss": 0.0035
+      "epss": 0.0041
     },
     {
       "name": "github.com/pion/dtls/v2",
@@ -11741,7 +12138,7 @@
       "cwe": "CWE-287",
       "sev": "critical",
       "note": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
-      "epss": 0.0073
+      "epss": 0.0088
     },
     {
       "name": "github.com/pion/dtls/v2",
@@ -11765,7 +12162,7 @@
       "cwe": "CWE-400",
       "sev": "medium",
       "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
-      "epss": 0.0058
+      "epss": 0.0051
     },
     {
       "name": "github.com/pion/dtls/v2",
@@ -11777,7 +12174,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion",
-      "epss": 0.0072
+      "epss": 0.0094
     },
     {
       "name": "github.com/pion/dtls/v2",
@@ -11801,7 +12198,7 @@
       "cwe": "CWE-347",
       "sev": "critical",
       "note": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation",
-      "epss": 0.0035
+      "epss": 0.0041
     },
     {
       "name": "github.com/pion/dtls/v3",
@@ -11812,7 +12209,7 @@
       "cwe": "CWE-287",
       "sev": "critical",
       "note": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
-      "epss": 0.0073
+      "epss": 0.0088
     },
     {
       "name": "github.com/pion/dtls/v3",
@@ -11835,7 +12232,7 @@
       "cwe": "CWE-400",
       "sev": "medium",
       "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
-      "epss": 0.0058
+      "epss": 0.0051
     },
     {
       "name": "github.com/pion/dtls/v3",
@@ -11847,7 +12244,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion",
-      "epss": 0.0072
+      "epss": 0.0094
     },
     {
       "name": "github.com/pion/dtls/v3",
@@ -11870,7 +12267,7 @@
       "cwe": "CWE-287",
       "sev": "critical",
       "note": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
-      "epss": 0.0073
+      "epss": 0.0088
     },
     {
       "name": "github.com/pion/dtls/v4",
@@ -11892,7 +12289,7 @@
       "cwe": "CWE-400",
       "sev": "medium",
       "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
-      "epss": 0.0058
+      "epss": 0.0051
     },
     {
       "name": "github.com/pion/dtls/v4",
@@ -12472,6 +12869,29 @@
       "epss": 0.0029
     },
     {
+      "name": "open-cluster-management.io/ocm",
+      "lt": "1.1.3",
+      "id": "CVE-2026-4740",
+      "ghsaId": "GHSA-q4gv-pjmh-c735",
+      "cve": "CVE-2026-4740",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "note": "Open Cluster Management (OCM): Cross-cluster privilege escalation via improper Kubernetes client certificate renewal validation",
+      "epss": 0.0016
+    },
+    {
+      "name": "open-cluster-management.io/ocm",
+      "ge": "1.2.0",
+      "lt": "1.2.1",
+      "id": "CVE-2026-4740",
+      "ghsaId": "GHSA-q4gv-pjmh-c735",
+      "cve": "CVE-2026-4740",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "note": "Open Cluster Management (OCM): Cross-cluster privilege escalation via improper Kubernetes client certificate renewal validation",
+      "epss": 0.0016
+    },
+    {
       "name": "www.velocidex.com/golang/velociraptor",
       "lt": "0.77.2",
       "id": "CVE-2026-85737",
@@ -12530,6 +12950,16 @@
       "sev": "high",
       "note": "Atomic Server: Unauthenticated full-response SSRF in Atomic-Server /bookmark endpoint",
       "epss": 0.0047
+    },
+    {
+      "name": "bcrypt",
+      "ge": "0.19.0",
+      "lt": "0.19.2",
+      "id": "GHSA-xj2x-f8qw-37mr",
+      "ghsaId": "GHSA-xj2x-f8qw-37mr",
+      "cwe": "CWE-248",
+      "sev": "medium",
+      "note": "bcrypt: Non-ASCII hash input can cause verification panic"
     },
     {
       "name": "block_buffer",
@@ -13193,6 +13623,18 @@
     {
       "name": "AjaxNetProfessional",
       "lt": "21.11.29.1",
+      "id": "CVE-2021-23758",
+      "ghsaId": "GHSA-6r7c-6w96-8pvw",
+      "cve": "CVE-2021-23758",
+      "cwe": "CWE-502",
+      "sev": "critical",
+      "note": "Remote Code Execution in AjaxNetProfessional",
+      "kev": true,
+      "epss": 0.8258
+    },
+    {
+      "name": "AjaxPro.2",
+      "le": "6.10.6.2",
       "id": "CVE-2021-23758",
       "ghsaId": "GHSA-6r7c-6w96-8pvw",
       "cve": "CVE-2021-23758",
@@ -15824,13 +16266,37 @@
     },
     {
       "name": "laravel/framework",
+      "lt": "12.74.0",
+      "id": "CVE-2026-142610",
+      "ghsaId": "GHSA-c25c-x5r7-2v5m",
+      "cve": "CVE-2026-142610",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
+      "epss": 0.0068
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.44.1",
+      "id": "CVE-2026-142610",
+      "ghsaId": "GHSA-c25c-x5r7-2v5m",
+      "cve": "CVE-2026-142610",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
+      "epss": 0.0068
+    },
+    {
+      "name": "laravel/framework",
       "lt": "12.73.0",
       "id": "CVE-2026-142611",
       "ghsaId": "GHSA-cq3g-fj94-c8p3",
       "cve": "CVE-2026-142611",
       "cwe": "CWE-186",
       "sev": "medium",
-      "note": "Laravel: Empty array key validation bypass"
+      "note": "Laravel: Empty array key validation bypass",
+      "epss": 0.0043
     },
     {
       "name": "laravel/framework",
@@ -15841,7 +16307,8 @@
       "cve": "CVE-2026-142611",
       "cwe": "CWE-186",
       "sev": "medium",
-      "note": "Laravel: Empty array key validation bypass"
+      "note": "Laravel: Empty array key validation bypass",
+      "epss": 0.0043
     },
     {
       "name": "laravel/framework",
@@ -15851,7 +16318,8 @@
       "cve": "CVE-2026-142612",
       "cwe": "CWE-770",
       "sev": "high",
-      "note": "Laravel: Denial of service via crafted JSON request body"
+      "note": "Laravel: Denial of service via crafted JSON request body",
+      "epss": 0.0064
     },
     {
       "name": "laravel/framework",
@@ -15862,7 +16330,421 @@
       "cve": "CVE-2026-142612",
       "cwe": "CWE-770",
       "sev": "high",
-      "note": "Laravel: Denial of service via crafted JSON request body"
+      "note": "Laravel: Denial of service via crafted JSON request body",
+      "epss": 0.0064
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.53.0",
+      "id": "CVE-2026-142622",
+      "ghsaId": "GHSA-ww2c-pqp9-rvrq",
+      "cve": "CVE-2026-142622",
+      "cwe": "CWE-346",
+      "sev": "low",
+      "note": "Laravel: Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
+      "epss": 0.0022
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142623",
+      "ghsaId": "GHSA-cgwv-q695-mj8g",
+      "cve": "CVE-2026-142623",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
+      "epss": 0.0053
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142623",
+      "ghsaId": "GHSA-cgwv-q695-mj8g",
+      "cve": "CVE-2026-142623",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
+      "epss": 0.0053
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.72.0",
+      "id": "CVE-2026-142624",
+      "ghsaId": "GHSA-f3ph-5p6j-34xr",
+      "cve": "CVE-2026-142624",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "note": "Laravel: Nested sometimes validation rules skipped when value is __missing__",
+      "epss": 0.004
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142624",
+      "ghsaId": "GHSA-f3ph-5p6j-34xr",
+      "cve": "CVE-2026-142624",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "note": "Laravel: Nested sometimes validation rules skipped when value is __missing__",
+      "epss": 0.004
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.72.0",
+      "id": "CVE-2026-142625",
+      "ghsaId": "GHSA-cvfq-f547-rv2g",
+      "cve": "CVE-2026-142625",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Laravel: Denial of service in email validation via oversized Unicode domains",
+      "epss": 0.0054
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142625",
+      "ghsaId": "GHSA-cvfq-f547-rv2g",
+      "cve": "CVE-2026-142625",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Laravel: Denial of service in email validation via oversized Unicode domains",
+      "epss": 0.0054
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142626",
+      "ghsaId": "GHSA-5xc4-gpwg-p8wq",
+      "cve": "CVE-2026-142626",
+      "cwe": "CWE-116",
+      "sev": "low",
+      "note": "Laravel: Markdown secured encoding bypassed when Blade views are cached",
+      "epss": 0.0035
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142626",
+      "ghsaId": "GHSA-5xc4-gpwg-p8wq",
+      "cve": "CVE-2026-142626",
+      "cwe": "CWE-116",
+      "sev": "low",
+      "note": "Laravel: Markdown secured encoding bypassed when Blade views are cached",
+      "epss": 0.0035
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142634",
+      "ghsaId": "GHSA-6pxv-c29g-cc5h",
+      "cve": "CVE-2026-142634",
+      "cwe": "CWE-915",
+      "sev": "medium",
+      "note": "Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
+      "epss": 0.0046
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142634",
+      "ghsaId": "GHSA-6pxv-c29g-cc5h",
+      "cve": "CVE-2026-142634",
+      "cwe": "CWE-915",
+      "sev": "medium",
+      "note": "Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
+      "epss": 0.0046
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142635",
+      "ghsaId": "GHSA-559m-v249-7qw2",
+      "cve": "CVE-2026-142635",
+      "cwe": "CWE-346",
+      "sev": "medium",
+      "note": "Laravel: IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
+      "epss": 0.0021
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142635",
+      "ghsaId": "GHSA-559m-v249-7qw2",
+      "cve": "CVE-2026-142635",
+      "cwe": "CWE-346",
+      "sev": "medium",
+      "note": "Laravel: IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
+      "epss": 0.0021
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142636",
+      "ghsaId": "GHSA-vfxr-r8f8-gfmp",
+      "cve": "CVE-2026-142636",
+      "cwe": "CWE-863",
+      "sev": "medium",
+      "note": "Laravel: Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
+      "epss": 0.0042
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142637",
+      "ghsaId": "GHSA-ch34-gjmh-c4hp",
+      "cve": "CVE-2026-142637",
+      "cwe": "CWE-943",
+      "sev": "medium",
+      "note": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
+      "epss": 0.0033
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142637",
+      "ghsaId": "GHSA-ch34-gjmh-c4hp",
+      "cve": "CVE-2026-142637",
+      "cwe": "CWE-943",
+      "sev": "medium",
+      "note": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
+      "epss": 0.0033
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142638",
+      "ghsaId": "GHSA-9966-43cq-4mpr",
+      "cve": "CVE-2026-142638",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Laravel: Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
+      "epss": 0.0029
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142638",
+      "ghsaId": "GHSA-9966-43cq-4mpr",
+      "cve": "CVE-2026-142638",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Laravel: Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
+      "epss": 0.0029
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142641",
+      "ghsaId": "GHSA-hxc4-wvjf-r59p",
+      "cve": "CVE-2026-142641",
+      "cwe": "CWE-235",
+      "sev": "medium",
+      "note": "Laravel: File validation bypass via empty input field colliding with an upload in Request::all()",
+      "epss": 0.0043
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142641",
+      "ghsaId": "GHSA-hxc4-wvjf-r59p",
+      "cve": "CVE-2026-142641",
+      "cwe": "CWE-235",
+      "sev": "medium",
+      "note": "Laravel: File validation bypass via empty input field colliding with an upload in Request::all()",
+      "epss": 0.0043
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142642",
+      "ghsaId": "GHSA-hv67-wfqj-w9xv",
+      "cve": "CVE-2026-142642",
+      "cwe": "CWE-83",
+      "sev": "medium",
+      "note": "Laravel: XSS via unescaped Stringable values in Blade component attribute bag",
+      "epss": 0.003
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142642",
+      "ghsaId": "GHSA-hv67-wfqj-w9xv",
+      "cve": "CVE-2026-142642",
+      "cwe": "CWE-83",
+      "sev": "medium",
+      "note": "Laravel: XSS via unescaped Stringable values in Blade component attribute bag",
+      "epss": 0.003
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142643",
+      "ghsaId": "GHSA-wwq3-m3j5-wv66",
+      "cve": "CVE-2026-142643",
+      "cwe": "CWE-843",
+      "sev": "medium",
+      "note": "Laravel: Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
+      "epss": 0.0044
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142643",
+      "ghsaId": "GHSA-wwq3-m3j5-wv66",
+      "cve": "CVE-2026-142643",
+      "cwe": "CWE-843",
+      "sev": "medium",
+      "note": "Laravel: Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
+      "epss": 0.0044
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.73.0",
+      "id": "CVE-2026-142644",
+      "ghsaId": "GHSA-h84h-g58v-xg2h",
+      "cve": "CVE-2026-142644",
+      "cwe": "CWE-1333",
+      "sev": "medium",
+      "note": "Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
+      "epss": 0.0059
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.43.0",
+      "id": "CVE-2026-142644",
+      "ghsaId": "GHSA-h84h-g58v-xg2h",
+      "cve": "CVE-2026-142644",
+      "cwe": "CWE-1333",
+      "sev": "medium",
+      "note": "Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
+      "epss": 0.0059
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.72.0",
+      "id": "CVE-2026-142645",
+      "ghsaId": "GHSA-v5ch-g375-82r6",
+      "cve": "CVE-2026-142645",
+      "cwe": "CWE-613",
+      "sev": "medium",
+      "note": "Laravel: Temporary signed URL expiration bypass",
+      "epss": 0.0038
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.41.0",
+      "id": "CVE-2026-142645",
+      "ghsaId": "GHSA-v5ch-g375-82r6",
+      "cve": "CVE-2026-142645",
+      "cwe": "CWE-613",
+      "sev": "medium",
+      "note": "Laravel: Temporary signed URL expiration bypass",
+      "epss": 0.0038
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.72.0",
+      "id": "CVE-2026-142647",
+      "ghsaId": "GHSA-6rv8-qj5v-p8ch",
+      "cve": "CVE-2026-142647",
+      "cwe": "CWE-613",
+      "sev": "medium",
+      "note": "Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
+      "epss": 0.0038
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.41.0",
+      "id": "CVE-2026-142647",
+      "ghsaId": "GHSA-6rv8-qj5v-p8ch",
+      "cve": "CVE-2026-142647",
+      "cwe": "CWE-613",
+      "sev": "medium",
+      "note": "Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
+      "epss": 0.0038
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.67.0",
+      "id": "CVE-2026-142648",
+      "ghsaId": "GHSA-gvpq-g4gw-8p4x",
+      "cve": "CVE-2026-142648",
+      "cwe": "CWE-863",
+      "sev": "medium",
+      "note": "Laravel: Storage Signed URL Mode Confusion",
+      "epss": 0.0047
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.26.0",
+      "id": "CVE-2026-142648",
+      "ghsaId": "GHSA-gvpq-g4gw-8p4x",
+      "cve": "CVE-2026-142648",
+      "cwe": "CWE-863",
+      "sev": "medium",
+      "note": "Laravel: Storage Signed URL Mode Confusion",
+      "epss": 0.0047
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.67.0",
+      "id": "CVE-2026-142649",
+      "ghsaId": "GHSA-h2hg-mfj4-rg7q",
+      "cve": "CVE-2026-142649",
+      "cwe": "CWE-697",
+      "sev": "medium",
+      "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
+      "epss": 0.0046
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.26.0",
+      "id": "CVE-2026-142649",
+      "ghsaId": "GHSA-h2hg-mfj4-rg7q",
+      "cve": "CVE-2026-142649",
+      "cwe": "CWE-697",
+      "sev": "medium",
+      "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
+      "epss": 0.0046
+    },
+    {
+      "name": "laravel/framework",
+      "lt": "12.67.0",
+      "id": "CVE-2026-142650",
+      "ghsaId": "GHSA-hmj2-jgmw-v4m4",
+      "cve": "CVE-2026-142650",
+      "cwe": "CWE-89",
+      "sev": "medium",
+      "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
+      "epss": 0.0051
+    },
+    {
+      "name": "laravel/framework",
+      "ge": "13.0.0",
+      "lt": "13.24.0",
+      "id": "CVE-2026-142650",
+      "ghsaId": "GHSA-hmj2-jgmw-v4m4",
+      "cve": "CVE-2026-142650",
+      "cwe": "CWE-89",
+      "sev": "medium",
+      "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
+      "epss": 0.0051
     },
     {
       "name": "litesaml/lightsaml",
@@ -16290,6 +17172,16 @@
       "epss": 0.996
     },
     {
+      "name": "silverstripe/assets",
+      "lt": "3.2.3",
+      "id": "CVE-2026-91111",
+      "ghsaId": "GHSA-xp2r-69xx-wgx3",
+      "cve": "CVE-2026-91111",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "silverstripe/userforms allows cross-site scripting through uploaded XML-based files"
+    },
+    {
       "name": "silverstripe/framework",
       "lt": "6.2.13",
       "id": "CVE-2026-88987",
@@ -16320,6 +17212,29 @@
       "cwe": "CWE-862",
       "sev": "medium",
       "note": "Silverstripe Framework: Auth bypass GridFieldDetailForm",
+      "epss": 0.0024
+    },
+    {
+      "name": "silverstripe/framework",
+      "lt": "6.2.13",
+      "id": "CVE-2026-91110",
+      "ghsaId": "GHSA-m5w3-5gq7-2crg",
+      "cve": "CVE-2026-91110",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
+      "epss": 0.0024
+    },
+    {
+      "name": "silverstripe/framework",
+      "ge": "6.3.0-beta1",
+      "lt": "6.3.0",
+      "id": "CVE-2026-91110",
+      "ghsaId": "GHSA-m5w3-5gq7-2crg",
+      "cve": "CVE-2026-91110",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
       "epss": 0.0024
     },
     {
@@ -16357,6 +17272,58 @@
       "epss": 0.0064
     },
     {
+      "name": "silverstripe/userforms",
+      "lt": "6.4.10",
+      "id": "CVE-2026-88991",
+      "ghsaId": "GHSA-8f3c-h6mw-83ch",
+      "cve": "CVE-2026-88991",
+      "cwe": "CWE-1336",
+      "sev": "high",
+      "note": "silverstripe/userforms allows server-side template injection in email subjects"
+    },
+    {
+      "name": "silverstripe/userforms",
+      "ge": "7.0.0-alpha1",
+      "lt": "7.1.4",
+      "id": "CVE-2026-88991",
+      "ghsaId": "GHSA-8f3c-h6mw-83ch",
+      "cve": "CVE-2026-88991",
+      "cwe": "CWE-1336",
+      "sev": "high",
+      "note": "silverstripe/userforms allows server-side template injection in email subjects"
+    },
+    {
+      "name": "silverstripe/userforms",
+      "ge": "8.x-dev",
+      "le": "8.x-dev",
+      "id": "CVE-2026-88991",
+      "ghsaId": "GHSA-8f3c-h6mw-83ch",
+      "cve": "CVE-2026-88991",
+      "cwe": "CWE-1336",
+      "sev": "high",
+      "note": "silverstripe/userforms allows server-side template injection in email subjects"
+    },
+    {
+      "name": "silverstripe/userforms",
+      "lt": "7.1.4",
+      "id": "CVE-2026-88992",
+      "ghsaId": "GHSA-c7hh-3mcg-3rjx",
+      "cve": "CVE-2026-88992",
+      "cwe": "CWE-862",
+      "sev": "medium",
+      "note": "silverstripe/userforms exposes restricted uploaded files through CSV export"
+    },
+    {
+      "name": "silverstripe/userforms",
+      "lt": "7.1.4",
+      "id": "CVE-2026-91111",
+      "ghsaId": "GHSA-xp2r-69xx-wgx3",
+      "cve": "CVE-2026-91111",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "silverstripe/userforms allows cross-site scripting through uploaded XML-based files"
+    },
+    {
       "name": "simplesamlphp/saml2",
       "ge": "6.2.2",
       "lt": "6.2.4",
@@ -16388,6 +17355,27 @@
       "sev": "medium",
       "note": "Snipe-IT has an authorization bypass on print inventory page",
       "epss": 0.0028
+    },
+    {
+      "name": "symbiote/silverstripe-advancedworkflow",
+      "lt": "6.4.6",
+      "id": "CVE-2026-88990",
+      "ghsaId": "GHSA-32cf-mp5x-gv7j",
+      "cve": "CVE-2026-88990",
+      "cwe": "CWE-1336",
+      "sev": "high",
+      "note": "symbiote/silverstripe-advancedworkflow allows server-side code execution through Notify Users email templates"
+    },
+    {
+      "name": "symbiote/silverstripe-advancedworkflow",
+      "ge": "7.0.0-alpha1",
+      "lt": "7.2.4",
+      "id": "CVE-2026-88990",
+      "ghsaId": "GHSA-32cf-mp5x-gv7j",
+      "cve": "CVE-2026-88990",
+      "cwe": "CWE-1336",
+      "sev": "high",
+      "note": "symbiote/silverstripe-advancedworkflow allows server-side code execution through Notify Users email templates"
     },
     {
       "name": "symfony/config",
@@ -17720,7 +18708,8 @@
       "cve": "CVE-2026-69180",
       "cwe": "CWE-345",
       "sev": "high",
-      "note": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment"
+      "note": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment",
+      "epss": 0.0035
     },
     {
       "name": "tastyigniter/ti-ext-user",
@@ -17825,7 +18814,7 @@
       "cwe": "CWE-266",
       "sev": "high",
       "note": "TYPO3 CMS Lowlevel permits unauthorized configuration changes through Scheduler",
-      "epss": 0.0029
+      "epss": 0.0043
     },
     {
       "name": "vrana/adminer",
@@ -18649,7 +19638,8 @@
       "cve": "CVE-2026-142590",
       "cwe": "CWE-93",
       "sev": "medium",
-      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)"
+      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
+      "epss": 0.0048
     },
     {
       "name": "rack",
@@ -18660,7 +19650,8 @@
       "cve": "CVE-2026-142590",
       "cwe": "CWE-93",
       "sev": "medium",
-      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)"
+      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
+      "epss": 0.0048
     },
     {
       "name": "rack",
@@ -18671,7 +19662,103 @@
       "cve": "CVE-2026-142590",
       "cwe": "CWE-93",
       "sev": "medium",
-      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)"
+      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
+      "epss": 0.0048
+    },
+    {
+      "name": "rack",
+      "lt": "2.2.26",
+      "id": "CVE-2026-142591",
+      "ghsaId": "GHSA-f7cc-57h7-qrcg",
+      "cve": "CVE-2026-142591",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Rack: `Rack::QueryParser` separator pattern allocates ~48 bytes per space after `&`, allowing denial of service via memory amplification",
+      "epss": 0.0061
+    },
+    {
+      "name": "rack",
+      "ge": "3.0",
+      "lt": "3.1.24",
+      "id": "CVE-2026-142591",
+      "ghsaId": "GHSA-f7cc-57h7-qrcg",
+      "cve": "CVE-2026-142591",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Rack: `Rack::QueryParser` separator pattern allocates ~48 bytes per space after `&`, allowing denial of service via memory amplification",
+      "epss": 0.0061
+    },
+    {
+      "name": "rack",
+      "ge": "3.2",
+      "lt": "3.2.9",
+      "id": "CVE-2026-142591",
+      "ghsaId": "GHSA-f7cc-57h7-qrcg",
+      "cve": "CVE-2026-142591",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "note": "Rack: `Rack::QueryParser` separator pattern allocates ~48 bytes per space after `&`, allowing denial of service via memory amplification",
+      "epss": 0.0061
+    },
+    {
+      "name": "rack",
+      "ge": "3.0.0",
+      "lt": "3.1.24",
+      "id": "CVE-2026-142592",
+      "ghsaId": "GHSA-58mf-c3jj-277p",
+      "cve": "CVE-2026-142592",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "Rack: Multipart parser searches the load path for every unknown part `charset`, allowing denial of service via CPU exhaustion",
+      "epss": 0.0064
+    },
+    {
+      "name": "rack",
+      "ge": "3.2.0",
+      "lt": "3.2.9",
+      "id": "CVE-2026-142592",
+      "ghsaId": "GHSA-58mf-c3jj-277p",
+      "cve": "CVE-2026-142592",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "Rack: Multipart parser searches the load path for every unknown part `charset`, allowing denial of service via CPU exhaustion",
+      "epss": 0.0064
+    },
+    {
+      "name": "rack",
+      "ge": "2.2.0",
+      "lt": "2.2.26",
+      "id": "CVE-2026-142593",
+      "ghsaId": "GHSA-mhj6-xc86-54m8",
+      "cve": "CVE-2026-142593",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "note": "Rack: `Rack::Directory` lists directories outside the root when `..` follows a symbolic link",
+      "epss": 0.0082
+    },
+    {
+      "name": "rack",
+      "ge": "3.0.0",
+      "lt": "3.1.24",
+      "id": "CVE-2026-142593",
+      "ghsaId": "GHSA-mhj6-xc86-54m8",
+      "cve": "CVE-2026-142593",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "note": "Rack: `Rack::Directory` lists directories outside the root when `..` follows a symbolic link",
+      "epss": 0.0082
+    },
+    {
+      "name": "rack",
+      "ge": "3.2.0",
+      "lt": "3.2.9",
+      "id": "CVE-2026-142593",
+      "ghsaId": "GHSA-mhj6-xc86-54m8",
+      "cve": "CVE-2026-142593",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "note": "Rack: `Rack::Directory` lists directories outside the root when `..` follows a symbolic link",
+      "epss": 0.0082
     },
     {
       "name": "rack",
@@ -18681,7 +19768,8 @@
       "cve": "CVE-2026-142594",
       "cwe": "CWE-436",
       "sev": "low",
-      "note": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass"
+      "note": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass",
+      "epss": 0.0057
     },
     {
       "name": "rack",
@@ -18692,7 +19780,8 @@
       "cve": "CVE-2026-142594",
       "cwe": "CWE-436",
       "sev": "low",
-      "note": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass"
+      "note": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass",
+      "epss": 0.0057
     },
     {
       "name": "rack",
@@ -18703,7 +19792,8 @@
       "cve": "CVE-2026-142594",
       "cwe": "CWE-436",
       "sev": "low",
-      "note": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass"
+      "note": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass",
+      "epss": 0.0057
     },
     {
       "name": "rails-html-sanitizer",
