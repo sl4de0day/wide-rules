@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:16:39.730Z",
+  "generatedAt": "2026-12-05T15:11:47.909Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1719,
+    "total": 1808,
     "kevCount": 157,
     "highEpssCount": 103,
     "byEcosystem": {
-      "npm": 469,
-      "pip": 244,
-      "maven": 237,
-      "go": 166,
-      "cargo": 66,
+      "npm": 500,
+      "pip": 278,
+      "maven": 238,
+      "go": 184,
+      "cargo": 69,
       "nuget": 169,
       "composer": 280,
-      "rubygems": 88
+      "rubygems": 90
     }
   },
   "npm": [
@@ -113,30 +113,6 @@
       "epss": 0.0038
     },
     {
-      "name": "@astrojs/solid-js",
-      "ge": "0.2.0",
-      "lt": "7.1.2",
-      "id": "CVE-2026-126363",
-      "ghsaId": "GHSA-jmv2-qgxf-f995",
-      "cve": "CVE-2026-126363",
-      "cwe": "CWE-79",
-      "sev": "low",
-      "note": "Astro: Reflected XSS via unescaped slot names in @astrojs/solid-js",
-      "epss": 0.004
-    },
-    {
-      "name": "@astrojs/svelte",
-      "ge": "5.7.3",
-      "lt": "9.1.2",
-      "id": "CVE-2026-126362",
-      "ghsaId": "GHSA-f4j9-crrj-867q",
-      "cve": "CVE-2026-126362",
-      "cwe": "CWE-79",
-      "sev": "low",
-      "note": "Astro: Reflected XSS via unescaped slot names in @astrojs/svelte",
-      "epss": 0.004
-    },
-    {
       "name": "@augment-vir/node",
       "lt": "31.73.5",
       "id": "CVE-2026-63496",
@@ -180,26 +156,6 @@
       "sev": "high",
       "note": "Budibase: Unauthenticated global-admin & database creation via tenant-confusion bypass of the one-time init guard (`POST /api/global/users/init`)",
       "epss": 0.009
-    },
-    {
-      "name": "@cedar-policy/cedar-wasm",
-      "ge": "3.2.0",
-      "lt": "3.4.3",
-      "id": "GHSA-c33x-vcv4-vg3g",
-      "ghsaId": "GHSA-c33x-vcv4-vg3g",
-      "cwe": "CWE-20",
-      "sev": "low",
-      "note": "Cedar: JSON template is in scope missing slot-id validation allows link panic and decision divergence"
-    },
-    {
-      "name": "@cedar-policy/cedar-wasm",
-      "ge": "4.0.1",
-      "lt": "4.11.1",
-      "id": "GHSA-c33x-vcv4-vg3g",
-      "ghsaId": "GHSA-c33x-vcv4-vg3g",
-      "cwe": "CWE-20",
-      "sev": "low",
-      "note": "Cedar: JSON template is in scope missing slot-id validation allows link panic and decision divergence"
     },
     {
       "name": "@connorbritain/mssql-mcp-core",
@@ -413,6 +369,414 @@
       "sev": "high",
       "note": "PowerShell MCP: WinRM credentials exposed in spawned PowerShell command line",
       "epss": 0.0028
+    },
+    {
+      "name": "@intlify/core",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/core",
+      "ge": "11.1.10",
+      "lt": "11.4.22",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/core",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.13",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/core",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/core",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/core",
+      "ge": "11.1.10",
+      "lt": "11.4.19",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/core",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.10",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/core",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/core-base",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/core-base",
+      "ge": "11.1.10",
+      "lt": "11.4.22",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/core-base",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.13",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/core-base",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/core-base",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/core-base",
+      "ge": "11.1.10",
+      "lt": "11.4.19",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/core-base",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.10",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/core-base",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/shared",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/shared",
+      "ge": "11.1.10",
+      "lt": "11.4.22",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/shared",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.13",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/shared",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/shared",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/shared",
+      "ge": "11.1.10",
+      "lt": "11.4.19",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/shared",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.10",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/shared",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "11.1.10",
+      "lt": "11.4.22",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.13",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "11.1.10",
+      "lt": "11.4.19",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.10",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "9.2.0-alpha.7",
+      "lt": "11.4.14",
+      "id": "CVE-2026-144409",
+      "ghsaId": "GHSA-mp7h-j8pr-w35w",
+      "cve": "CVE-2026-144409",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "epss": 0.0062
+    },
+    {
+      "name": "@intlify/vue-i18n-core",
+      "ge": "12.0.0-alpha.1",
+      "lt": "12.0.0-alpha.5",
+      "id": "CVE-2026-144409",
+      "ghsaId": "GHSA-mp7h-j8pr-w35w",
+      "cve": "CVE-2026-144409",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "epss": 0.0062
     },
     {
       "name": "@libp2p/crypto",
@@ -757,30 +1121,6 @@
     },
     {
       "name": "@nuxt/nitro-server",
-      "ge": "3.21.6",
-      "lt": "4.0.0",
-      "id": "CVE-2026-128076",
-      "ghsaId": "GHSA-hf59-9xwc-2g4p",
-      "cve": "CVE-2026-128076",
-      "cwe": "CWE-116",
-      "sev": "low",
-      "note": "Nuxt: Colliding island props can share one `/__nuxt_island` path (incomplete fix for CVE-2026-46342)",
-      "epss": 0.0014
-    },
-    {
-      "name": "@nuxt/nitro-server",
-      "ge": "4.4.6",
-      "lt": "4.6.4",
-      "id": "CVE-2026-128076",
-      "ghsaId": "GHSA-hf59-9xwc-2g4p",
-      "cve": "CVE-2026-128076",
-      "cwe": "CWE-116",
-      "sev": "low",
-      "note": "Nuxt: Colliding island props can share one `/__nuxt_island` path (incomplete fix for CVE-2026-46342)",
-      "epss": 0.0014
-    },
-    {
-      "name": "@nuxt/nitro-server",
       "ge": "4.6.0",
       "lt": "4.6.4",
       "id": "CVE-2026-128077",
@@ -790,30 +1130,6 @@
       "sev": "medium",
       "note": "Nuxt: Incomplete fix for GHSA-9v7c-q64q-vv33: a leading `//` in the request path bypasses `server/middleware` path checks and server route rules on page routes",
       "epss": 0.0029
-    },
-    {
-      "name": "@nuxt/rspack-builder",
-      "ge": "3.12.2",
-      "lt": "4.0.0",
-      "id": "CVE-2026-128072",
-      "ghsaId": "GHSA-x2wv-5868-p7v2",
-      "cve": "CVE-2026-128072",
-      "cwe": "CWE-346",
-      "sev": "low",
-      "note": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages",
-      "epss": 0.0018
-    },
-    {
-      "name": "@nuxt/rspack-builder",
-      "ge": "4.0.0",
-      "lt": "4.6.4",
-      "id": "CVE-2026-128072",
-      "ghsaId": "GHSA-x2wv-5868-p7v2",
-      "cve": "CVE-2026-128072",
-      "cwe": "CWE-346",
-      "sev": "low",
-      "note": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages",
-      "epss": 0.0018
     },
     {
       "name": "@nuxt/schema",
@@ -838,30 +1154,6 @@
       "sev": "medium",
       "note": "Nuxt: Incomplete fix for GHSA-6gq8-jgmh-3ffp: an encoded slash (`%2F`) in the request path bypasses route rules on catch-all page routes",
       "epss": 0.0036
-    },
-    {
-      "name": "@nuxt/webpack-builder",
-      "ge": "3.0.0",
-      "lt": "4.0.0",
-      "id": "CVE-2026-128072",
-      "ghsaId": "GHSA-x2wv-5868-p7v2",
-      "cve": "CVE-2026-128072",
-      "cwe": "CWE-346",
-      "sev": "low",
-      "note": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages",
-      "epss": 0.0018
-    },
-    {
-      "name": "@nuxt/webpack-builder",
-      "ge": "4.0.0",
-      "lt": "4.6.4",
-      "id": "CVE-2026-128072",
-      "ghsaId": "GHSA-x2wv-5868-p7v2",
-      "cve": "CVE-2026-128072",
-      "cwe": "CWE-346",
-      "sev": "low",
-      "note": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages",
-      "epss": 0.0018
     },
     {
       "name": "@ohif/extension-dicom-pdf",
@@ -2109,17 +2401,6 @@
     },
     {
       "name": "astro",
-      "lt": "7.4.5",
-      "id": "CVE-2026-126361",
-      "ghsaId": "GHSA-mh32-jxcr-mh9f",
-      "cve": "CVE-2026-126361",
-      "cwe": "CWE-79",
-      "sev": "low",
-      "note": "Astro: XSS via attribute injection in dynamic tag names",
-      "epss": 0.0042
-    },
-    {
-      "name": "astro",
       "ge": "5.14.3",
       "lt": "7.4.7",
       "id": "CVE-2026-126364",
@@ -2382,17 +2663,6 @@
       "epss": 0.0109
     },
     {
-      "name": "deepmerge",
-      "ge": "4.2.0",
-      "le": "4.3.1",
-      "id": "CVE-2026-93753",
-      "ghsaId": "GHSA-gcqx-w48m-w2h4",
-      "cve": "CVE-2026-93753",
-      "cwe": "CWE-1321",
-      "sev": "low",
-      "note": "Withdrawn Advisory: deepmerge mergeObject() allows prototype poisoning of returned objects"
-    },
-    {
       "name": "directus",
       "lt": "12.3.1",
       "id": "CVE-2026-129239",
@@ -2460,34 +2730,6 @@
       "epss": 0.0117
     },
     {
-      "name": "dompurify",
-      "lt": "3.4.18",
-      "id": "GHSA-94h2-9755-qfgp",
-      "ghsaId": "GHSA-94h2-9755-qfgp",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "Duplicate Advisory: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)"
-    },
-    {
-      "name": "dompurify",
-      "ge": "3.4.4",
-      "lt": "3.4.17",
-      "id": "GHSA-cg2g-xh64-v4q7",
-      "ghsaId": "GHSA-cg2g-xh64-v4q7",
-      "cwe": "CWE-79",
-      "sev": "low",
-      "note": "DOMPurify SAFE_FOR_TEMPLATES bypass: split template expressions survive in attached shadow root content on DOM output modes"
-    },
-    {
-      "name": "dompurify",
-      "lt": "3.4.17",
-      "id": "GHSA-mrv2-3pqr-j5jr",
-      "ghsaId": "GHSA-mrv2-3pqr-j5jr",
-      "cwe": "CWE-79",
-      "sev": "low",
-      "note": "DOMPurify IN_PLACE: hook that removes a parent or sibling leaves the detached subtree's event handlers armed (incomplete fix for GHSA-p98j-92pf-mc4p)"
-    },
-    {
       "name": "effect",
       "ge": "4.0.0-beta.0",
       "lt": "4.0.0-beta.103",
@@ -2520,6 +2762,17 @@
       "sev": "high",
       "note": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
       "epss": 0.0092
+    },
+    {
+      "name": "engine.io",
+      "lt": "6.6.13",
+      "id": "CVE-2026-144306",
+      "ghsaId": "GHSA-c8pq-854x-25q2",
+      "cve": "CVE-2026-144306",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "Socket.IO: Engine.IO DoS via memory exhaustion",
+      "epss": 0.0081
     },
     {
       "name": "ep_etherpad-lite",
@@ -2584,17 +2837,6 @@
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
       "epss": 0.0512
-    },
-    {
-      "name": "fast-xml-parser",
-      "lt": "5.12.0",
-      "id": "CVE-2026-126066",
-      "ghsaId": "GHSA-474x-hrwr-fgx4",
-      "cve": "CVE-2026-126066",
-      "cwe": "CWE-407",
-      "sev": "low",
-      "note": "fast-xml-parser: Quadratic CPU consumption scanning unterminated stop-node tags",
-      "epss": 0.0044
     },
     {
       "name": "fast-xml-parser",
@@ -2698,6 +2940,17 @@
       "epss": 0.0083
     },
     {
+      "name": "glob",
+      "lt": "14.0.6",
+      "id": "CVE-2026-144291",
+      "ghsaId": "GHSA-c6wh-w8c3-cv3g",
+      "cve": "CVE-2026-144291",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "note": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+      "epss": 0.009
+    },
+    {
       "name": "got-fetch",
       "ge": "5.1.11",
       "lt": "6.0.0",
@@ -2766,18 +3019,6 @@
       "sev": "medium",
       "note": "Hono: RegExpRouter skips wildcard middleware for some route sets and for paths with an encoded line terminator",
       "epss": 0.0037
-    },
-    {
-      "name": "hono",
-      "ge": "3.12.0",
-      "lt": "4.13.16",
-      "id": "CVE-2026-126359",
-      "ghsaId": "GHSA-3gg2-335m-rxc6",
-      "cve": "CVE-2026-126359",
-      "cwe": "CWE-79",
-      "sev": "low",
-      "note": "Hono: `css` helper does not escape a closing tag split between the template and an interpolated value, allowing HTML injection",
-      "epss": 0.0027
     },
     {
       "name": "html-minifier",
@@ -3468,18 +3709,6 @@
       "epss": 0.0069
     },
     {
-      "name": "mongoose",
-      "ge": "6.3.5",
-      "lt": "6.13.13",
-      "id": "CVE-2026-142608",
-      "ghsaId": "GHSA-rxm2-55pg-68q6",
-      "cve": "CVE-2026-142608",
-      "cwe": "CWE-843",
-      "sev": "low",
-      "note": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command",
-      "epss": 0.007
-    },
-    {
       "name": "muhammara",
       "lt": "6.0.5",
       "id": "CVE-2026-125107",
@@ -3872,17 +4101,6 @@
     {
       "name": "nocodb",
       "lt": "0.301.3",
-      "id": "CVE-2026-28360",
-      "ghsaId": "GHSA-mpp2-x7wv-38hv",
-      "cve": "CVE-2026-28360",
-      "cwe": "CWE-256",
-      "sev": "low",
-      "note": "NocoDB has Plaintext Storage of Shared View Passwords",
-      "epss": 0.0023
-    },
-    {
-      "name": "nocodb",
-      "lt": "0.301.3",
       "id": "CVE-2026-28361",
       "ghsaId": "GHSA-p9x3-w98f-7j3q",
       "cve": "CVE-2026-28361",
@@ -3912,28 +4130,6 @@
       "sev": "medium",
       "note": "NocoDB Vulnerable to SQL Injection via DATEADD Formula",
       "epss": 0.0037
-    },
-    {
-      "name": "node-forge",
-      "lt": "1.4.1",
-      "id": "CVE-2026-118774",
-      "ghsaId": "GHSA-9wg5-mj3p-v49q",
-      "cve": "CVE-2026-118774",
-      "cwe": "CWE-347",
-      "sev": "low",
-      "note": "Forge: Certificate signature verified with the issuer's RSA signature scheme",
-      "epss": 0.0013
-    },
-    {
-      "name": "node-forge",
-      "lt": "1.4.1",
-      "id": "CVE-2026-118776",
-      "ghsaId": "GHSA-2vgq-wchc-25w7",
-      "cve": "CVE-2026-118776",
-      "cwe": "CWE-20",
-      "sev": "low",
-      "note": "Forge: Incomplete PKCS#7 padding validation in AES/DES CBC and ECB decryption",
-      "epss": 0.0017
     },
     {
       "name": "node-forge",
@@ -4004,28 +4200,6 @@
     },
     {
       "name": "node-forge",
-      "lt": "1.4.3",
-      "id": "CVE-2026-125335",
-      "ghsaId": "GHSA-6889-vf6x-f3g5",
-      "cve": "CVE-2026-125335",
-      "cwe": "CWE-347",
-      "sev": "low",
-      "note": "Forge: Ed25519 signature verification accepts small-order public keys",
-      "epss": 0.0023
-    },
-    {
-      "name": "node-forge",
-      "lt": "1.4.4",
-      "id": "CVE-2026-140099",
-      "ghsaId": "GHSA-w73w-hhm4-q25p",
-      "cve": "CVE-2026-140099",
-      "cwe": "CWE-20",
-      "sev": "low",
-      "note": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
-      "epss": 0.0042
-    },
-    {
-      "name": "node-forge",
       "lt": "1.4.1",
       "id": "CVE-2026-85393",
       "ghsaId": "GHSA-2g46-22mc-6gwp",
@@ -4067,30 +4241,6 @@
       "sev": "critical",
       "note": "node-opcua: Namespace-Level RBAC Fail-Open - Anonymous Write/Call Bypass via Unbound `DefaultRolePermissions",
       "epss": 0.0053
-    },
-    {
-      "name": "node-opcua-client",
-      "ge": "2.137.0",
-      "lt": "2.139.0",
-      "id": "CVE-2026-69200",
-      "ghsaId": "GHSA-cv5q-7543-48q4",
-      "cve": "CVE-2026-69200",
-      "cwe": "CWE-1321",
-      "sev": "low",
-      "note": "node-opcua-client is vulnerable to prototype pollution via fieldsToJson()",
-      "epss": 0.0033
-    },
-    {
-      "name": "node-opcua-client",
-      "ge": "2.144.0",
-      "lt": "2.145.0",
-      "id": "CVE-2026-69200",
-      "ghsaId": "GHSA-cv5q-7543-48q4",
-      "cve": "CVE-2026-69200",
-      "cwe": "CWE-1321",
-      "sev": "low",
-      "note": "node-opcua-client is vulnerable to prototype pollution via fieldsToJson()",
-      "epss": 0.0033
     },
     {
       "name": "node-opcua-server",
@@ -4163,30 +4313,6 @@
       "sev": "medium",
       "note": "Nuxt exposes the message and data of unhandled errors thrown during server rendering",
       "epss": 0.0033
-    },
-    {
-      "name": "nuxt",
-      "ge": "3.21.6",
-      "lt": "4.0.0",
-      "id": "CVE-2026-128076",
-      "ghsaId": "GHSA-hf59-9xwc-2g4p",
-      "cve": "CVE-2026-128076",
-      "cwe": "CWE-116",
-      "sev": "low",
-      "note": "Nuxt: Colliding island props can share one `/__nuxt_island` path (incomplete fix for CVE-2026-46342)",
-      "epss": 0.0014
-    },
-    {
-      "name": "nuxt",
-      "ge": "4.4.6",
-      "lt": "4.6.4",
-      "id": "CVE-2026-128076",
-      "ghsaId": "GHSA-hf59-9xwc-2g4p",
-      "cve": "CVE-2026-128076",
-      "cwe": "CWE-116",
-      "sev": "low",
-      "note": "Nuxt: Colliding island props can share one `/__nuxt_island` path (incomplete fix for CVE-2026-46342)",
-      "epss": 0.0014
     },
     {
       "name": "nuxt-ollama",
@@ -4278,6 +4404,126 @@
       "sev": "high",
       "note": "Parse Server crash via deeply nested query condition operators",
       "epss": 0.0054
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "11.1.10",
+      "lt": "11.4.22",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.13",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "11.1.10",
+      "lt": "11.4.19",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.10",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "9.2.0-alpha.7",
+      "lt": "11.4.14",
+      "id": "CVE-2026-144409",
+      "ghsaId": "GHSA-mp7h-j8pr-w35w",
+      "cve": "CVE-2026-144409",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "epss": 0.0062
+    },
+    {
+      "name": "petite-vue-i18n",
+      "ge": "12.0.0-alpha.1",
+      "lt": "12.0.0-alpha.5",
+      "id": "CVE-2026-144409",
+      "ghsaId": "GHSA-mp7h-j8pr-w35w",
+      "cve": "CVE-2026-144409",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "epss": 0.0062
     },
     {
       "name": "picomatch",
@@ -4762,15 +5008,6 @@
       "epss": 0.3643
     },
     {
-      "name": "safari-mcp",
-      "lt": "2.22.15",
-      "id": "GHSA-4rj4-rcrq-gr92",
-      "ghsaId": "GHSA-4rj4-rcrq-gr92",
-      "cwe": "CWE-94",
-      "sev": "medium",
-      "note": "Safari MCP: JavaScript injection through single-quoted tool arguments (backslash not escaped)"
-    },
-    {
       "name": "serialize-javascript",
       "ge": "6.0.0",
       "lt": "6.0.2",
@@ -4807,15 +5044,6 @@
       "epss": 0.0229
     },
     {
-      "name": "signalk-server",
-      "lt": "2.31.0-beta.1",
-      "id": "GHSA-7m8x-x364-m26j",
-      "ghsaId": "GHSA-7m8x-x364-m26j",
-      "cwe": "CWE-306",
-      "sev": "medium",
-      "note": "Signal K Server: Buffered logs exposed to unauthenticated WebSocket clients"
-    },
-    {
       "name": "storyblok-backup",
       "lt": "0.7.1",
       "id": "CVE-2026-115565",
@@ -4850,6 +5078,17 @@
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
       "epss": 0.0512
+    },
+    {
+      "name": "tar",
+      "lt": "8.0.0",
+      "id": "CVE-2026-140229",
+      "ghsaId": "GHSA-9239-v992-p74f",
+      "cve": "CVE-2026-140229",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+      "epss": 0.008
     },
     {
       "name": "tar",
@@ -5351,21 +5590,155 @@
     },
     {
       "name": "vm2",
-      "lt": "3.11.2",
-      "id": "GHSA-2cm2-m3w5-gp2f",
-      "ghsaId": "GHSA-2cm2-m3w5-gp2f",
-      "cwe": "CWE-693",
-      "sev": "medium",
-      "note": "vm2 has access to `VM2_INTERNAL_STATE_DO_NOT_USE_OR_PROGRAM_WILL_FAIL`"
-    },
-    {
-      "name": "vm2",
       "lt": "3.11.6",
       "id": "GHSA-m5w8-4gq2-6f8x",
       "ghsaId": "GHSA-m5w8-4gq2-6f8x",
       "cwe": "CWE-200",
       "sev": "critical",
       "note": "vm2: NodeVM `builtin: ['*']` exposes `os` and `dns` — process-wide observability reads AND writes that hijack the host (sibling class of GHSA-9g8x-92q2-p28f)"
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "11.1.10",
+      "lt": "11.4.22",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.13",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "epss": 0.0065
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "10.0.8",
+      "le": "10.0.8",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "11.1.10",
+      "lt": "11.4.19",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "12.0.0-alpha.4",
+      "lt": "12.0.0-alpha.10",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "9.14.5",
+      "le": "9.14.5",
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "epss": 0.0049
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "9.0.0",
+      "lt": "11.4.14",
+      "id": "CVE-2026-144409",
+      "ghsaId": "GHSA-mp7h-j8pr-w35w",
+      "cve": "CVE-2026-144409",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "epss": 0.0062
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "12.0.0-alpha.1",
+      "lt": "12.0.0-alpha.5",
+      "id": "CVE-2026-144409",
+      "ghsaId": "GHSA-mp7h-j8pr-w35w",
+      "cve": "CVE-2026-144409",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "epss": 0.0062
+    },
+    {
+      "name": "vue-i18n",
+      "ge": "7.0.0",
+      "lt": "9.0.0",
+      "id": "CVE-2026-144409",
+      "ghsaId": "GHSA-mp7h-j8pr-w35w",
+      "cve": "CVE-2026-144409",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "epss": 0.0062
+    },
+    {
+      "name": "vue-i18n-bridge",
+      "le": "10.0.0-alpha.1",
+      "id": "CVE-2026-144409",
+      "ghsaId": "GHSA-mp7h-j8pr-w35w",
+      "cve": "CVE-2026-144409",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "epss": 0.0062
     },
     {
       "name": "webpack-dev-middleware",
@@ -5455,6 +5828,28 @@
       "sev": "high",
       "note": "websocket-driver: Denial of service triggered by client sending a single pong frame",
       "epss": 0.0061
+    },
+    {
+      "name": "websocket-driver",
+      "lt": "0.8.3",
+      "id": "CVE-2026-144302",
+      "ghsaId": "GHSA-pgmr-8h6h-x8vv",
+      "cve": "CVE-2026-144302",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "epss": 0.0092
+    },
+    {
+      "name": "websocket-driver",
+      "lt": "0.8.3",
+      "id": "CVE-2026-144303",
+      "ghsaId": "GHSA-mxfr-rg9v-vp3c",
+      "cve": "CVE-2026-144303",
+      "cwe": "CWE-248",
+      "sev": "high",
+      "note": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+      "epss": 0.0092
     },
     {
       "name": "ws",
@@ -6003,6 +6398,352 @@
       "cwe": "CWE-184",
       "sev": "high",
       "note": "Duplicate Advisory: Fickling safety checks can miss dangerous standard-library imports"
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144333",
+      "ghsaId": "GHSA-f65c-c2qh-wf3m",
+      "cve": "CVE-2026-144333",
+      "cwe": "CWE-834",
+      "sev": "low",
+      "note": "filelock: Planted claims delay bounded StrictSoftFileLock acquires",
+      "epss": 0.0028
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144334",
+      "ghsaId": "GHSA-fmp2-7mgr-gp5h",
+      "cve": "CVE-2026-144334",
+      "cwe": "CWE-427",
+      "sev": "medium",
+      "note": "filelock: Planted Windows path prevents private soft-lock recovery",
+      "epss": 0.0021
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144335",
+      "ghsaId": "GHSA-cx2x-xp53-fq3w",
+      "cve": "CVE-2026-144335",
+      "cwe": "CWE-665",
+      "sev": "medium",
+      "note": "filelock: Failed async lock construction disables fork resets for other locks",
+      "epss": 0.0027
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144336",
+      "ghsaId": "GHSA-qg3h-xpfc-449f",
+      "cve": "CVE-2026-144336",
+      "cwe": "CWE-407",
+      "sev": "low",
+      "note": "filelock: Crafted lock database delays free ReadWriteLock acquisition",
+      "epss": 0.0022
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144338",
+      "ghsaId": "GHSA-5qxg-3g64-7g62",
+      "cve": "CVE-2026-144338",
+      "cwe": "CWE-770",
+      "sev": "low",
+      "note": "filelock: Shared-directory entries delay read-write locks beyond timeout",
+      "epss": 0.0028
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144339",
+      "ghsaId": "GHSA-57mc-wxv7-332q",
+      "cve": "CVE-2026-144339",
+      "cwe": "CWE-1322",
+      "sev": "low",
+      "note": "filelock: Read-handle oplock stalls unrelated async tasks on Windows",
+      "epss": 0.0026
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144340",
+      "ghsaId": "GHSA-c7vg-7rqj-fjhq",
+      "cve": "CVE-2026-144340",
+      "cwe": "CWE-410",
+      "sev": "medium",
+      "note": "filelock: Untrusted lock waits can stall release of private async locks",
+      "epss": 0.0021
+    },
+    {
+      "name": "filelock",
+      "ge": "4.2.12",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144341",
+      "ghsaId": "GHSA-x9cq-qqfm-8972",
+      "cve": "CVE-2026-144341",
+      "cwe": "CWE-834",
+      "sev": "low",
+      "note": "filelock: Readable database oplock delays async cancellation on Windows",
+      "epss": 0.0021
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144342",
+      "ghsaId": "GHSA-jcqr-c9r9-vgjh",
+      "cve": "CVE-2026-144342",
+      "cwe": "CWE-400",
+      "sev": "low",
+      "note": "filelock: Read-only local account can stall strict lock acquisition on Windows",
+      "epss": 0.0026
+    },
+    {
+      "name": "filelock",
+      "ge": "4.2.1",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144349",
+      "ghsaId": "GHSA-jcf5-mpj4-xfg8",
+      "cve": "CVE-2026-144349",
+      "cwe": "CWE-610",
+      "sev": "medium",
+      "note": "filelock: ReadWriteLock can remove unrelated empty directories",
+      "epss": 0.0028
+    },
+    {
+      "name": "filelock",
+      "ge": "4.2.1",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144350",
+      "ghsaId": "GHSA-gvhc-qmqx-22pq",
+      "cve": "CVE-2026-144350",
+      "cwe": "CWE-345",
+      "sev": "low",
+      "note": "filelock: SoftFileLock recovery can admit two holders through a live break name",
+      "epss": 0.0015
+    },
+    {
+      "name": "filelock",
+      "ge": "4.2.1",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144351",
+      "ghsaId": "GHSA-69rv-9gxw-r2jh",
+      "cve": "CVE-2026-144351",
+      "cwe": "CWE-367",
+      "sev": "low",
+      "note": "filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+      "epss": 0.002
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144352",
+      "ghsaId": "GHSA-v72p-9mx4-gh3c",
+      "cve": "CVE-2026-144352",
+      "cwe": "CWE-413",
+      "sev": "low",
+      "note": "filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+      "epss": 0.0016
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144353",
+      "ghsaId": "GHSA-hjx8-83j4-9x3q",
+      "cve": "CVE-2026-144353",
+      "cwe": "CWE-73",
+      "sev": "low",
+      "note": "filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+      "epss": 0.0024
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144381",
+      "ghsaId": "GHSA-gqj6-5294-r46r",
+      "cve": "CVE-2026-144381",
+      "cwe": "CWE-732",
+      "sev": "low",
+      "note": "filelock: Strict soft lock can chmod unrelated directory",
+      "epss": 0.0024
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144382",
+      "ghsaId": "GHSA-7mx6-8qvh-pvc4",
+      "cve": "CVE-2026-144382",
+      "cwe": "CWE-283",
+      "sev": "low",
+      "note": "filelock: Linux overflow UID can admit attacker-owned lock trees",
+      "epss": 0.0019
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144383",
+      "ghsaId": "GHSA-8gxc-gmm5-cjc4",
+      "cve": "CVE-2026-144383",
+      "cwe": "CWE-460",
+      "sev": "low",
+      "note": "filelock: Failed async release can unlock under a later holder",
+      "epss": 0.0021
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144384",
+      "ghsaId": "GHSA-h4mc-mqxc-5vrm",
+      "cve": "CVE-2026-144384",
+      "cwe": "CWE-667",
+      "sev": "low",
+      "note": "filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+      "epss": 0.0021
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144385",
+      "ghsaId": "GHSA-vggp-mrgc-7g8j",
+      "cve": "CVE-2026-144385",
+      "cwe": "CWE-367",
+      "sev": "low",
+      "note": "filelock: ReadWriteLock write holds overlap after WAL header race",
+      "epss": 0.002
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144386",
+      "ghsaId": "GHSA-x3f4-g3q6-f985",
+      "cve": "CVE-2026-144386",
+      "cwe": "CWE-367",
+      "sev": "low",
+      "note": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+      "epss": 0.0016
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144387",
+      "ghsaId": "GHSA-j77v-qg7h-37qr",
+      "cve": "CVE-2026-144387",
+      "cwe": "CWE-835",
+      "sev": "low",
+      "note": "filelock: SoftReadWriteLock timeout overrun on growing generation log",
+      "epss": 0.0028
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144388",
+      "ghsaId": "GHSA-8f2v-28m2-26xx",
+      "cve": "CVE-2026-144388",
+      "cwe": "CWE-59",
+      "sev": "low",
+      "note": "filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+      "epss": 0.0022
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144389",
+      "ghsaId": "GHSA-6hxh-7x44-pwfg",
+      "cve": "CVE-2026-144389",
+      "cwe": "CWE-412",
+      "sev": "low",
+      "note": "filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+      "epss": 0.0021
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144391",
+      "ghsaId": "GHSA-q5j8-xrw5-8mhf",
+      "cve": "CVE-2026-144391",
+      "cwe": "CWE-732",
+      "sev": "low",
+      "note": "filelock: Writable strict sentinel can admit a soft lock beside its holder",
+      "epss": 0.0023
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144392",
+      "ghsaId": "GHSA-f37p-fqrx-f498",
+      "cve": "CVE-2026-144392",
+      "cwe": "CWE-412",
+      "sev": "low",
+      "note": "filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+      "epss": 0.0016
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144393",
+      "ghsaId": "GHSA-jw9g-h6rh-jp8v",
+      "cve": "CVE-2026-144393",
+      "cwe": "CWE-283",
+      "sev": "low",
+      "note": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+      "epss": 0.0018
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144394",
+      "ghsaId": "GHSA-fff3-xpx8-wvvv",
+      "cve": "CVE-2026-144394",
+      "cwe": "CWE-283",
+      "sev": "low",
+      "note": "filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+      "epss": 0.0022
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144395",
+      "ghsaId": "GHSA-22wc-j8c9-7gxg",
+      "cve": "CVE-2026-144395",
+      "cwe": "CWE-367",
+      "sev": "medium",
+      "note": "filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+      "epss": 0.002
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144403",
+      "ghsaId": "GHSA-6w8w-m5rc-xhvp",
+      "cve": "CVE-2026-144403",
+      "cwe": "CWE-283",
+      "sev": "low",
+      "note": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+      "epss": 0.0018
+    },
+    {
+      "name": "filelock",
+      "lt": "4.3.0",
+      "id": "CVE-2026-144404",
+      "ghsaId": "GHSA-qhq2-c99f-cqjv",
+      "cve": "CVE-2026-144404",
+      "cwe": "CWE-755",
+      "sev": "low",
+      "note": "filelock: Read-only handles can strand strict lock claims on Windows",
+      "epss": 0.0031
+    },
+    {
+      "name": "filelock",
+      "ge": "3.13.2",
+      "lt": "4.2.12",
+      "id": "CVE-2026-144405",
+      "ghsaId": "GHSA-386w-3w6q-9c53",
+      "cve": "CVE-2026-144405",
+      "cwe": "CWE-667",
+      "sev": "low",
+      "note": "FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+      "epss": 0.0017
     },
     {
       "name": "flexviz",
@@ -7302,6 +8043,18 @@
       "epss": 0.014
     },
     {
+      "name": "pdm",
+      "ge": "2.27.0",
+      "lt": "2.29.8",
+      "id": "CVE-2026-141547",
+      "ghsaId": "GHSA-fv38-chg5-6pg2",
+      "cve": "CVE-2026-141547",
+      "cwe": "CWE-15",
+      "sev": "high",
+      "note": "PDM: A project pdm.toml can still set cache_dir, which brings back project-controlled plugin code at pdm startup",
+      "epss": 0.0047
+    },
+    {
       "name": "pgadmin4",
       "lt": "9.10",
       "id": "CVE-2025-12762",
@@ -7412,6 +8165,18 @@
       "sev": "critical",
       "note": "Plone Unauthenticated Write Vulnerability",
       "epss": 0.0227
+    },
+    {
+      "name": "potato-annotation",
+      "ge": "2.4.0",
+      "lt": "2.14.1",
+      "id": "CVE-2026-141557",
+      "ghsaId": "GHSA-hh7f-fmp2-c679",
+      "cve": "CVE-2026-141557",
+      "cwe": "CWE-918",
+      "sev": "medium",
+      "note": "Potato: SSRF protection in /api/web_agent/proxy can be bypassed with a redirect or a backslash in the URL",
+      "epss": 0.0057
     },
     {
       "name": "praisonai",
@@ -7724,6 +8489,18 @@
       "sev": "critical",
       "note": "pyminizip affected by zlib's integer overflow/heap based buffer overflow vulnerability due to vulnerable dependency",
       "epss": 0.0402
+    },
+    {
+      "name": "pymonocypher",
+      "ge": "4.0.2.4",
+      "lt": "4.0.3.6",
+      "id": "CVE-2026-141548",
+      "ghsaId": "GHSA-q7gf-2v9f-xq2p",
+      "cve": "CVE-2026-141548",
+      "cwe": "CWE-190",
+      "sev": "low",
+      "note": "pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
+      "epss": 0.0021
     },
     {
       "name": "pympp",
@@ -10732,6 +11509,16 @@
       "epss": 0.005
     },
     {
+      "name": "org.jeecgframework.jimureport:jimureport-spring-boot4-starter",
+      "lt": "2.5.4",
+      "id": "CVE-2026-144417",
+      "ghsaId": "GHSA-cxjx-4v5m-2vfx",
+      "cve": "CVE-2026-144417",
+      "cwe": "CWE-89",
+      "sev": "medium",
+      "note": "JimuReport password-less shares expose unauthenticated SQL injection in /jmreport/qurestSql"
+    },
+    {
       "name": "org.jenkins-ci.main:jenkins-core",
       "lt": "2.46.2",
       "id": "CVE-2017-1000353",
@@ -12717,6 +13504,17 @@
       "epss": 0.0037
     },
     {
+      "name": "github.com/xyproto/algernon",
+      "lt": "1.17.10",
+      "id": "CVE-2026-68548",
+      "ghsaId": "GHSA-vm84-8c4p-64hx",
+      "cve": "CVE-2026-68548",
+      "cwe": "CWE-178",
+      "sev": "critical",
+      "note": "Algernon: Authorization bypass on case-insensitive filesystems",
+      "epss": 0.0075
+    },
+    {
       "name": "github.com/zzet/gortex",
       "lt": "0.55.0",
       "id": "CVE-2026-62964",
@@ -12872,6 +13670,193 @@
       "note": "Gogs vulnerable to a bypass of CVE-2024-55947",
       "kev": true,
       "epss": 0.8025
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20251015190908-65bd03319f07",
+      "lt": "0.0.0-20260916131226-4b210ceabf41",
+      "id": "CVE-2026-144418",
+      "ghsaId": "GHSA-qm8v-g4f9-qhjx",
+      "cve": "CVE-2026-144418",
+      "cwe": "CWE-636",
+      "sev": "medium",
+      "note": "Istio: BackendTLSPolicy fails open to plaintext on sidecars when its CA reference is unresolved"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20251015190908-65bd03319f07",
+      "lt": "0.0.0-20261020195841-fd5cd63c869d",
+      "id": "CVE-2026-144419",
+      "ghsaId": "GHSA-w44g-8m76-8gc5",
+      "cve": "CVE-2026-144419",
+      "cwe": "CWE-178",
+      "sev": "high",
+      "note": "Istio: AuthorizationPolicy method rules are bypassed over HTTP/2 by changing the method case"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20251015190908-65bd03319f07",
+      "lt": "0.0.0-20261019151659-6b4910717df4",
+      "id": "CVE-2026-144420",
+      "ghsaId": "GHSA-7p2q-4xvg-vxc6",
+      "cve": "CVE-2026-144420",
+      "cwe": "CWE-248",
+      "sev": "high",
+      "note": "Istio: istiod crash (DoS) when a ServiceEntry claims an IP-addressed waypoint's address"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261107225427-1556b352b64d",
+      "id": "CVE-2026-144421",
+      "ghsaId": "GHSA-8jw7-82jp-wr2c",
+      "cve": "CVE-2026-144421",
+      "cwe": "CWE-476",
+      "sev": "medium",
+      "note": "Istio: istiod crash via AuthorizationPolicy with empty to or from entry in ambient mode"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261107225437-4f9c89717ca8",
+      "id": "CVE-2026-145236",
+      "ghsaId": "GHSA-7m6f-j3gp-2r53",
+      "cve": "CVE-2026-145236",
+      "cwe": "CWE-178",
+      "sev": "medium",
+      "note": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261107225448-c8e9b6aa7312",
+      "id": "CVE-2026-145237",
+      "ghsaId": "GHSA-gf6w-6mxv-5fj4",
+      "cve": "CVE-2026-145237",
+      "cwe": "CWE-639",
+      "sev": "medium",
+      "note": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261106204328-1c37c1e13cf2",
+      "id": "CVE-2026-145238",
+      "ghsaId": "GHSA-635j-qv98-9275",
+      "cve": "CVE-2026-145238",
+      "cwe": "CWE-476",
+      "sev": "high",
+      "note": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261104183325-d9fa8b0cb2f6",
+      "id": "CVE-2026-145239",
+      "ghsaId": "GHSA-9gqj-583v-mpqp",
+      "cve": "CVE-2026-145239",
+      "cwe": "CWE-863",
+      "sev": "medium",
+      "note": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261107053927-dd6f272a9f0d",
+      "id": "CVE-2026-145240",
+      "ghsaId": "GHSA-cxwg-46mx-q8hf",
+      "cve": "CVE-2026-145240",
+      "cwe": "CWE-288",
+      "sev": "high",
+      "note": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261106211527-30de921835cb",
+      "id": "CVE-2026-145364",
+      "ghsaId": "GHSA-rr2c-p22p-6r9r",
+      "cve": "CVE-2026-145364",
+      "cwe": "CWE-693",
+      "sev": "high",
+      "note": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261202212950-4c5fb90c6cb8",
+      "id": "CVE-2026-145366",
+      "ghsaId": "GHSA-jjv7-h974-mjch",
+      "cve": "CVE-2026-145366",
+      "cwe": "CWE-436",
+      "sev": "high",
+      "note": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261202191158-a07a301441fc",
+      "id": "CVE-2026-145367",
+      "ghsaId": "GHSA-2crx-44xc-8wq7",
+      "cve": "CVE-2026-145367",
+      "cwe": "CWE-636",
+      "sev": "medium",
+      "note": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261203004201-f36614deb086",
+      "id": "CVE-2026-145368",
+      "ghsaId": "GHSA-r567-vfff-9c27",
+      "cve": "CVE-2026-145368",
+      "cwe": "CWE-476",
+      "sev": "high",
+      "note": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261202224500-02f27003a69d",
+      "id": "CVE-2026-145369",
+      "ghsaId": "GHSA-94hp-7c48-x2x3",
+      "cve": "CVE-2026-145369",
+      "cwe": "CWE-807",
+      "sev": "medium",
+      "note": "Istio Gateway can bypass strict gateway merging via internal annotations"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261202224451-323fcd3afbb9",
+      "id": "CVE-2026-145370",
+      "ghsaId": "GHSA-7vw6-2xxx-fch6",
+      "cve": "CVE-2026-145370",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261203004151-e22a6713da06",
+      "id": "CVE-2026-145371",
+      "ghsaId": "GHSA-g435-phf9-7g5m",
+      "cve": "CVE-2026-145371",
+      "cwe": "CWE-476",
+      "sev": "high",
+      "note": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint"
+    },
+    {
+      "name": "istio.io/istio",
+      "ge": "0.0.0-20260112152740-3af7534ca9a9",
+      "lt": "0.0.0-20261203004201-f36614deb086",
+      "id": "CVE-2026-145372",
+      "ghsaId": "GHSA-vwc3-94w5-r373",
+      "cve": "CVE-2026-145372",
+      "cwe": "CWE-476",
+      "sev": "high",
+      "note": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled"
     },
     {
       "name": "kubevirt.io/kubevirt",
@@ -13114,6 +14099,18 @@
     },
     {
       "name": "fulgur",
+      "ge": "0.15.0",
+      "lt": "0.27.0",
+      "id": "CVE-2026-68538",
+      "ghsaId": "GHSA-395p-pj7r-jm42",
+      "cve": "CVE-2026-68538",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "Fulgur is vulnerable to denial of service via unbounded CSS counters() expansion",
+      "epss": 0.0064
+    },
+    {
+      "name": "fulgur",
       "ge": "0.4.4",
       "lt": "0.28.0",
       "id": "CVE-2026-68539",
@@ -13123,6 +14120,16 @@
       "sev": "high",
       "note": "fulgur allows Unbounded string-set value accumulation causes memory/CPU exhaustion (denial of service)",
       "epss": 0.0072
+    },
+    {
+      "name": "gotatun",
+      "lt": "0.10.0",
+      "id": "CVE-2026-144412",
+      "ghsaId": "GHSA-fc57-wfhg-7c2w",
+      "cve": "CVE-2026-144412",
+      "cwe": "CWE-755",
+      "sev": "high",
+      "note": "GotaTun: Oversized UDP datagram can stop default Windows Device reception"
     },
     {
       "name": "mise",
@@ -13169,6 +14176,15 @@
       "sev": "medium",
       "note": "Marvin Attack: potential key recovery through timing sidechannels",
       "epss": 0.0075
+    },
+    {
+      "name": "rsa",
+      "lt": "0.10.0",
+      "id": "GHSA-4grx-2x9w-596c",
+      "ghsaId": "GHSA-4grx-2x9w-596c",
+      "cwe": "CWE-385",
+      "sev": "medium",
+      "note": "Duplicate Advisory: Marvin Attack: potential key recovery through timing sidechannels"
     },
     {
       "name": "russh",
@@ -19934,6 +20950,28 @@
       "sev": "critical",
       "note": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
       "epss": 0.0081
+    },
+    {
+      "name": "websocket-driver",
+      "lt": "0.9.2",
+      "id": "CVE-2026-144293",
+      "ghsaId": "GHSA-q3c8-h5pg-2836",
+      "cve": "CVE-2026-144293",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "websocket-driver: Excessive memory use caused by draft-75/76 buffering",
+      "epss": 0.0074
+    },
+    {
+      "name": "websocket-driver",
+      "lt": "0.9.2",
+      "id": "CVE-2026-144294",
+      "ghsaId": "GHSA-xr87-hm5c-qpwp",
+      "cve": "CVE-2026-144294",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "epss": 0.0092
     },
     {
       "name": "websocket-extensions",
