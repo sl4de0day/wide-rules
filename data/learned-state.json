@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T20:19:46.766Z",
+  "updatedAt": "2026-12-05T11:26:44.776Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -210,6 +210,31 @@
       "status": "skipped",
       "reason": "internal vendor implementation detail handled by OSV SCA",
       "at": "2026-12-01T20:19:46.766Z"
+    },
+    "CVE-2026-27577": {
+      "status": "skipped",
+      "reason": "The patch diff does not contain the actual expression sandbox implementation fix, only test files and unrelated code, making a precise code-level rule impossible to construct without false positives.",
+      "at": "2026-12-05T11:26:15.768Z"
+    },
+    "CVE-2025-54802": {
+      "status": "rejected",
+      "reason": "Positive sample #1 did not match pattern",
+      "at": "2026-12-05T11:26:22.849Z"
+    },
+    "CVE-2026-53998": {
+      "status": "skipped",
+      "reason": "internal vendor library specific template formatter implementation detail handled by OSV SCA",
+      "at": "2026-12-05T11:26:29.235Z"
+    },
+    "CVE-2025-61622": {
+      "status": "skipped",
+      "reason": "library-specific internal class implementation detail handled by OSV SCA",
+      "at": "2026-12-05T11:26:36.904Z"
+    },
+    "CVE-2023-50447": {
+      "status": "skipped",
+      "reason": "Vulnerability involves unsafe built-in usage inside a library function (PIL.ImageMath.eval), not a direct application-level code pattern that can be reliably detected via static analysis without high false positive rates.",
+      "at": "2026-12-05T11:26:44.776Z"
     }
   }
 }

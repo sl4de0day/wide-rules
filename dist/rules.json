@@ -1,6 +1,6 @@
 {
   "version": "0.7241126",
-  "generatedAt": "2026-12-01T20:19:47.556Z",
+  "generatedAt": "2026-12-05T11:26:45.291Z",
   "totalRules": 757,
   "categories": {
     "AI_SECURITY": 13,
@@ -16113,12 +16113,13 @@
       ],
       "metadata": {
         "source": "wide-rules-auto-learn",
-        "status": "experimental",
+        "status": "verified",
         "quarantineUntil": "2026-12-05T11:16:35.185Z",
         "kev": true,
         "epss": 0.0089,
         "learnedAt": "2026-11-28T11:16:35.185Z",
-        "advisoryUrl": "https://github.com/advisories/GHSA-qrpv-q767-xqq2"
+        "advisoryUrl": "https://github.com/advisories/GHSA-qrpv-q767-xqq2",
+        "promotedAt": "2026-12-05T11:26:09.774Z"
       },
       "tests": {
         "positive": [
