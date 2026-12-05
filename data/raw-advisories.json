@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T15:11:47.909Z",
-  "count": 918,
+  "generatedAt": "2026-12-05T23:49:19.128Z",
+  "count": 920,
   "advisories": [
     {
       "id": "CVE-2025-3248",
@@ -8978,6 +8978,43 @@
       ],
       "kev": false,
       "epss": 0.0097
+    },
+    {
+      "id": "CVE-2026-41900",
+      "ghsaId": "GHSA-8h25-q488-4hxw",
+      "cve": "CVE-2026-41900",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "summary": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment",
+      "description": "##  Overview\n\nA critical Remote Code Execution (RCE) vulnerability was identified in the OpenLearnX code execution environment, allowing sandbox escape and arbitrary command execution. The issue has been fixed.",
+      "publishedAt": "2026-04-23T21:46:07Z",
+      "updatedAt": "2026-12-05T20:46:16Z",
+      "url": "https://github.com/advisories/GHSA-8h25-q488-4hxw",
+      "references": [
+        "https://github.com/th30d4y/OpenLearnX/security/advisories/GHSA-8h25-q488-4hxw",
+        "https://github.com/th30d4y/OpenLearnX/commit/14765d7d1856d564747c55c5412e2f38feab079e",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-41900",
+        "https://github.com/th30d4y/OpenLearnX/releases/tag/v2.0.3-security-fix",
+        "https://github.com/advisories/GHSA-8h25-q488-4hxw"
+      ],
+      "patchUrls": [
+        "https://github.com/th30d4y/OpenLearnX/commit/14765d7d1856d564747c55c5412e2f38feab079e"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "openlearnx",
+          "lt": "2.0.3",
+          "id": "CVE-2026-41900",
+          "ghsaId": "GHSA-8h25-q488-4hxw",
+          "cve": "CVE-2026-41900",
+          "cwe": "CWE-78",
+          "sev": "high",
+          "note": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0096
     },
     {
       "id": "CVE-2026-139996",
@@ -45875,6 +45912,67 @@
       ],
       "kev": false,
       "epss": 0.0033
+    },
+    {
+      "id": "CVE-2026-65598",
+      "ghsaId": "GHSA-g3r5-9h93-4j2c",
+      "cve": "CVE-2026-65598",
+      "cwe": "CWE-367",
+      "sev": "high",
+      "summary": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
+      "description": "## Impact\nA TOCTOU race condition in the Git node's `clone` operation lets an authenticated user bypass its path restrictions by swapping a directory for a symlink after the path is validated but before the clone runs. This plants a crafted repository in the community node directory, which n8n loads as a custom node on the next restart, and since nodes execute JavaScript, this yields arbitrary code execution on the server.\n\nBoth self-hosted and cloud instances are affected, where authenticated users can create and run workflows using the Git node.\n\n## Patches\nUsers should upgrade to the patched version once available to remediate the vulnerability.\n\n## Workarounds\nIf upgrading is not immediately possible, administrators should consider the following temporary mitigations:\n- Restrict n8n instance access to fully trusted users only.\n- Disable the Git node by adding `n8n-nodes-base.git` to the `NODES_EXCLUDE` environment variable.\n- Restrict network egress from the n8n instance to prevent connections to attacker-controlled git repositories.\n\nThese workarounds do not fully remediate the risk and should only be used as short-term mitigation measures.",
+      "publishedAt": "2026-07-22T17:56:35Z",
+      "updatedAt": "2026-12-05T17:07:01Z",
+      "url": "https://github.com/advisories/GHSA-g3r5-9h93-4j2c",
+      "references": [
+        "https://github.com/n8n-io/n8n/security/advisories/GHSA-g3r5-9h93-4j2c",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-65598",
+        "https://github.com/n8n-io/n8n/releases/tag/n8n@1.123.64",
+        "https://github.com/n8n-io/n8n/releases/tag/n8n@2.29.8",
+        "https://github.com/n8n-io/n8n/releases/tag/n8n@2.30.1",
+        "https://www.vulncheck.com/advisories/n8n-before-remote-code-execution-via-git-clone",
+        "https://github.com/advisories/GHSA-g3r5-9h93-4j2c"
+      ],
+      "patchUrls": [],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "n8n",
+          "lt": "1.123.64",
+          "id": "CVE-2026-65598",
+          "ghsaId": "GHSA-g3r5-9h93-4j2c",
+          "cve": "CVE-2026-65598",
+          "cwe": "CWE-367",
+          "sev": "high",
+          "note": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "n8n",
+          "ge": "2.30.0",
+          "lt": "2.30.1",
+          "id": "CVE-2026-65598",
+          "ghsaId": "GHSA-g3r5-9h93-4j2c",
+          "cve": "CVE-2026-65598",
+          "cwe": "CWE-367",
+          "sev": "high",
+          "note": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "n8n",
+          "ge": "2.0.0-rc.0",
+          "lt": "2.29.8",
+          "id": "CVE-2026-65598",
+          "ghsaId": "GHSA-g3r5-9h93-4j2c",
+          "cve": "CVE-2026-65598",
+          "cwe": "CWE-367",
+          "sev": "high",
+          "note": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution"
+        }
+      ],
+      "kev": false,
+      "epss": 0.003
     },
     {
       "id": "CVE-2026-46448",

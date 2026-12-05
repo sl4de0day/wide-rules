@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T15:11:47.909Z",
+  "generatedAt": "2026-12-05T23:49:19.128Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -2203,26 +2203,6 @@
       "epss": 0.0021
     },
     {
-      "name": "@tiptap/core",
-      "ge": "2.0.0-alpha.0",
-      "lt": "2.27.3",
-      "id": "GHSA-cp6q-959q-f8rh",
-      "ghsaId": "GHSA-cp6q-959q-f8rh",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "Tiptap: mergeAttributes() turns an own __proto__ key into inherited executable DOM attributes"
-    },
-    {
-      "name": "@tiptap/core",
-      "ge": "3.0.0-next.0",
-      "lt": "3.30.4",
-      "id": "GHSA-cp6q-959q-f8rh",
-      "ghsaId": "GHSA-cp6q-959q-f8rh",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "Tiptap: mergeAttributes() turns an own __proto__ key into inherited executable DOM attributes"
-    },
-    {
       "name": "@tmlmobilidade/utils",
       "lt": "20260509.340.15",
       "id": "CVE-2026-45325",
@@ -3873,6 +3853,41 @@
       "epss": 0.1057
     },
     {
+      "name": "n8n",
+      "lt": "1.123.64",
+      "id": "CVE-2026-65598",
+      "ghsaId": "GHSA-g3r5-9h93-4j2c",
+      "cve": "CVE-2026-65598",
+      "cwe": "CWE-367",
+      "sev": "high",
+      "note": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
+      "epss": 0.003
+    },
+    {
+      "name": "n8n",
+      "ge": "2.0.0-rc.0",
+      "lt": "2.29.8",
+      "id": "CVE-2026-65598",
+      "ghsaId": "GHSA-g3r5-9h93-4j2c",
+      "cve": "CVE-2026-65598",
+      "cwe": "CWE-367",
+      "sev": "high",
+      "note": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
+      "epss": 0.003
+    },
+    {
+      "name": "n8n",
+      "ge": "2.30.0",
+      "lt": "2.30.1",
+      "id": "CVE-2026-65598",
+      "ghsaId": "GHSA-g3r5-9h93-4j2c",
+      "cve": "CVE-2026-65598",
+      "cwe": "CWE-367",
+      "sev": "high",
+      "note": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
+      "epss": 0.003
+    },
+    {
       "name": "n8n-nodes-base",
       "lt": "1.121.15",
       "id": "CVE-2026-27497",
@@ -4370,6 +4385,17 @@
       "sev": "high",
       "note": "OpenClaw is vulnerable to Path Traversal through path validation bypass",
       "epss": 0.0073
+    },
+    {
+      "name": "openlearnx",
+      "lt": "2.0.3",
+      "id": "CVE-2026-41900",
+      "ghsaId": "GHSA-8h25-q488-4hxw",
+      "cve": "CVE-2026-41900",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment",
+      "epss": 0.0096
     },
     {
       "name": "outstatic",
@@ -5355,18 +5381,6 @@
       "epss": 0.0039
     },
     {
-      "name": "tiny-secp256k1",
-      "ge": "2.1.0",
-      "lt": "2.2.5",
-      "id": "CVE-2026-107853",
-      "ghsaId": "GHSA-hj9c-qx2w-g7mh",
-      "cve": "CVE-2026-107853",
-      "cwe": "CWE-252",
-      "sev": "medium",
-      "note": "tiny-secp256k1: Stale buffer after ignored wasm failure accepts invalid infinity tweak",
-      "epss": 0.0046
-    },
-    {
       "name": "toml",
       "lt": "5.0.1",
       "id": "CVE-2026-114142",
@@ -5543,17 +5557,6 @@
       "sev": "critical",
       "note": "VM2 Has a Sandbox Escape Issue via SuppressedError",
       "epss": 0.0073
-    },
-    {
-      "name": "vm2",
-      "lt": "3.11.0",
-      "id": "CVE-2026-44003",
-      "ghsaId": "GHSA-wp5r-2gw5-m7q7",
-      "cve": "CVE-2026-44003",
-      "cwe": "CWE-693",
-      "sev": "medium",
-      "note": "vm2's Transformer Fast-Path Bypass Exposes Internal State Variable",
-      "epss": 0.0025
     },
     {
       "name": "vm2",
