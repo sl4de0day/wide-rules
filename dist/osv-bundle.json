@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T15:12:09.684Z",
+  "generatedAt": "2026-12-06T23:53:46.330Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -1417,7 +1417,7 @@
       "cwe": "CWE-77",
       "sev": "critical",
       "note": "@siteboon/claude-code-ui is Vulnerable to Command Injection via Multiple Parameters",
-      "epss": 0.005
+      "epss": 0.0051
     },
     {
       "name": "@strapi/strapi",
@@ -4395,7 +4395,7 @@
       "cwe": "CWE-78",
       "sev": "high",
       "note": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment",
-      "epss": 0.0096
+      "epss": 0.01
     },
     {
       "name": "outstatic",
@@ -4582,7 +4582,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "protobufjs has an arbitrary code execution issue",
-      "epss": 0.0127
+      "epss": 0.0143
     },
     {
       "name": "protobufjs",
@@ -4594,7 +4594,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "protobufjs has an arbitrary code execution issue",
-      "epss": 0.0127
+      "epss": 0.0143
     },
     {
       "name": "protobufjs",
@@ -4606,7 +4606,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "protobufjs has an arbitrary code execution issue",
-      "epss": 0.0127
+      "epss": 0.0143
     },
     {
       "name": "qwc2",
@@ -5031,7 +5031,7 @@
       "cwe": "CWE-78",
       "sev": "critical",
       "note": "ruflo MCP bridge allows unauthenticated remote code execution in default Docker Compose deployments",
-      "epss": 0.3643
+      "epss": 0.3308
     },
     {
       "name": "serialize-javascript",
@@ -5841,7 +5841,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
-      "epss": 0.0092
+      "epss": 0.0099
     },
     {
       "name": "websocket-driver",
@@ -5852,7 +5852,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
-      "epss": 0.0092
+      "epss": 0.0099
     },
     {
       "name": "ws",
@@ -5959,7 +5959,7 @@
       "cwe": "CWE-287",
       "sev": "critical",
       "note": "ajenti.plugin.core has password bypass when 2FA is activated",
-      "epss": 0.0034
+      "epss": 0.0037
     },
     {
       "name": "amqtt",
@@ -6101,7 +6101,7 @@
       "sev": "critical",
       "note": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package",
       "kev": true,
-      "epss": 0.9999
+      "epss": 1
     },
     {
       "name": "brotlicffi",
@@ -6125,7 +6125,7 @@
       "sev": "critical",
       "note": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package",
       "kev": true,
-      "epss": 0.9999
+      "epss": 1
     },
     {
       "name": "brotlipy",
@@ -6477,7 +6477,7 @@
       "cwe": "CWE-410",
       "sev": "medium",
       "note": "filelock: Untrusted lock waits can stall release of private async locks",
-      "epss": 0.0021
+      "epss": 0.0028
     },
     {
       "name": "filelock",
@@ -6547,7 +6547,7 @@
       "cwe": "CWE-413",
       "sev": "low",
       "note": "filelock: ReadWriteLock write holds overlap on read-only SQLite header",
-      "epss": 0.0016
+      "epss": 0.002
     },
     {
       "name": "filelock",
@@ -8525,7 +8525,7 @@
       "cwe": "CWE-190",
       "sev": "low",
       "note": "pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
-      "epss": 0.0021
+      "epss": 0.004
     },
     {
       "name": "pympp",
@@ -9199,7 +9199,7 @@
       "cwe": "CWE-78",
       "sev": "high",
       "note": "Emissary has an OS Command Injection via Unvalidated IN_FILE_ENDING / OUT_FILE_ENDING in Executrix",
-      "epss": 0.0088
+      "epss": 0.0089
     },
     {
       "name": "gov.nsa.emissary:emissary",
@@ -11541,7 +11541,8 @@
       "cve": "CVE-2026-144417",
       "cwe": "CWE-89",
       "sev": "medium",
-      "note": "JimuReport password-less shares expose unauthenticated SQL injection in /jmreport/qurestSql"
+      "note": "JimuReport password-less shares expose unauthenticated SQL injection in /jmreport/qurestSql",
+      "epss": 0.0073
     },
     {
       "name": "org.jenkins-ci.main:jenkins-core",
@@ -13705,7 +13706,8 @@
       "cve": "CVE-2026-144418",
       "cwe": "CWE-636",
       "sev": "medium",
-      "note": "Istio: BackendTLSPolicy fails open to plaintext on sidecars when its CA reference is unresolved"
+      "note": "Istio: BackendTLSPolicy fails open to plaintext on sidecars when its CA reference is unresolved",
+      "epss": 0.0069
     },
     {
       "name": "istio.io/istio",
@@ -13716,7 +13718,8 @@
       "cve": "CVE-2026-144419",
       "cwe": "CWE-178",
       "sev": "high",
-      "note": "Istio: AuthorizationPolicy method rules are bypassed over HTTP/2 by changing the method case"
+      "note": "Istio: AuthorizationPolicy method rules are bypassed over HTTP/2 by changing the method case",
+      "epss": 0.0112
     },
     {
       "name": "istio.io/istio",
@@ -13727,7 +13730,8 @@
       "cve": "CVE-2026-144420",
       "cwe": "CWE-248",
       "sev": "high",
-      "note": "Istio: istiod crash (DoS) when a ServiceEntry claims an IP-addressed waypoint's address"
+      "note": "Istio: istiod crash (DoS) when a ServiceEntry claims an IP-addressed waypoint's address",
+      "epss": 0.0153
     },
     {
       "name": "istio.io/istio",
@@ -13738,7 +13742,8 @@
       "cve": "CVE-2026-144421",
       "cwe": "CWE-476",
       "sev": "medium",
-      "note": "Istio: istiod crash via AuthorizationPolicy with empty to or from entry in ambient mode"
+      "note": "Istio: istiod crash via AuthorizationPolicy with empty to or from entry in ambient mode",
+      "epss": 0.0102
     },
     {
       "name": "istio.io/istio",
@@ -13749,7 +13754,8 @@
       "cve": "CVE-2026-145236",
       "cwe": "CWE-178",
       "sev": "medium",
-      "note": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case"
+      "note": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
+      "epss": 0.0077
     },
     {
       "name": "istio.io/istio",
@@ -13760,7 +13766,8 @@
       "cve": "CVE-2026-145237",
       "cwe": "CWE-639",
       "sev": "medium",
-      "note": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod"
+      "note": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
+      "epss": 0.0085
     },
     {
       "name": "istio.io/istio",
@@ -13771,7 +13778,8 @@
       "cve": "CVE-2026-145238",
       "cwe": "CWE-476",
       "sev": "high",
-      "note": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name"
+      "note": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+      "epss": 0.0103
     },
     {
       "name": "istio.io/istio",
@@ -13782,7 +13790,8 @@
       "cve": "CVE-2026-145239",
       "cwe": "CWE-863",
       "sev": "medium",
-      "note": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound"
+      "note": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
+      "epss": 0.008
     },
     {
       "name": "istio.io/istio",
@@ -13793,7 +13802,8 @@
       "cve": "CVE-2026-145240",
       "cwe": "CWE-288",
       "sev": "high",
-      "note": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry"
+      "note": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+      "epss": 0.0103
     },
     {
       "name": "istio.io/istio",
@@ -13804,7 +13814,8 @@
       "cve": "CVE-2026-145364",
       "cwe": "CWE-693",
       "sev": "high",
-      "note": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug"
+      "note": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+      "epss": 0.0085
     },
     {
       "name": "istio.io/istio",
@@ -13815,7 +13826,8 @@
       "cve": "CVE-2026-145366",
       "cwe": "CWE-436",
       "sev": "high",
-      "note": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer"
+      "note": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "epss": 0.0048
     },
     {
       "name": "istio.io/istio",
@@ -13826,7 +13838,8 @@
       "cve": "CVE-2026-145367",
       "cwe": "CWE-636",
       "sev": "medium",
-      "note": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions"
+      "note": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions",
+      "epss": 0.0077
     },
     {
       "name": "istio.io/istio",
@@ -13837,7 +13850,8 @@
       "cve": "CVE-2026-145368",
       "cwe": "CWE-476",
       "sev": "high",
-      "note": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type"
+      "note": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+      "epss": 0.0105
     },
     {
       "name": "istio.io/istio",
@@ -13848,7 +13862,8 @@
       "cve": "CVE-2026-145369",
       "cwe": "CWE-807",
       "sev": "medium",
-      "note": "Istio Gateway can bypass strict gateway merging via internal annotations"
+      "note": "Istio Gateway can bypass strict gateway merging via internal annotations",
+      "epss": 0.0065
     },
     {
       "name": "istio.io/istio",
@@ -13859,7 +13874,8 @@
       "cve": "CVE-2026-145370",
       "cwe": "CWE-770",
       "sev": "high",
-      "note": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`"
+      "note": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+      "epss": 0.0105
     },
     {
       "name": "istio.io/istio",
@@ -13870,7 +13886,8 @@
       "cve": "CVE-2026-145371",
       "cwe": "CWE-476",
       "sev": "high",
-      "note": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint"
+      "note": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint",
+      "epss": 0.0096
     },
     {
       "name": "istio.io/istio",
@@ -13881,7 +13898,8 @@
       "cve": "CVE-2026-145372",
       "cwe": "CWE-476",
       "sev": "high",
-      "note": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled"
+      "note": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "epss": 0.0066
     },
     {
       "name": "kubevirt.io/kubevirt",
@@ -14132,7 +14150,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "Fulgur is vulnerable to denial of service via unbounded CSS counters() expansion",
-      "epss": 0.0064
+      "epss": 0.0071
     },
     {
       "name": "fulgur",
@@ -14154,7 +14172,8 @@
       "cve": "CVE-2026-144412",
       "cwe": "CWE-755",
       "sev": "high",
-      "note": "GotaTun: Oversized UDP datagram can stop default Windows Device reception"
+      "note": "GotaTun: Oversized UDP datagram can stop default Windows Device reception",
+      "epss": 0.0113
     },
     {
       "name": "mise",
@@ -14497,7 +14516,7 @@
       "cwe": "CWE-573",
       "sev": "critical",
       "note": "Zebra Vulnerable to Consensus Divergence in Transparent Sighash Hash-Type Handling",
-      "epss": 0.0028
+      "epss": 0.0029
     },
     {
       "name": "zebra-state",
@@ -14530,7 +14549,7 @@
       "cwe": "CWE-573",
       "sev": "critical",
       "note": "Zebra Vulnerable to Consensus Divergence in Transparent Sighash Hash-Type Handling",
-      "epss": 0.0028
+      "epss": 0.0029
     },
     {
       "name": "zebrad",
@@ -17352,7 +17371,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
-      "epss": 0.0068
+      "epss": 0.0108
     },
     {
       "name": "laravel/framework",
@@ -17364,7 +17383,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
-      "epss": 0.0068
+      "epss": 0.0108
     },
     {
       "name": "laravel/framework",
@@ -20985,7 +21004,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "websocket-driver: Excessive memory use caused by draft-75/76 buffering",
-      "epss": 0.0074
+      "epss": 0.0092
     },
     {
       "name": "websocket-driver",
