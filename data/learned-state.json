@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T20:19:46.766Z",
+  "updatedAt": "2026-12-06T11:18:32.639Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -210,6 +210,33 @@
       "status": "skipped",
       "reason": "internal vendor implementation detail handled by OSV SCA",
       "at": "2026-12-01T20:19:46.766Z"
+    },
+    "CVE-2026-27577": {
+      "status": "skipped",
+      "reason": "The advisory describes an expression sandbox escape vulnerability inside internal n8n workflow evaluation mechanisms that cannot be reliably detected via a generic static source code pattern without extensive context on custom expression parsers.",
+      "at": "2026-12-06T11:18:13.237Z"
+    },
+    "CVE-2025-54802": {
+      "status": "learned",
+      "ruleId": "wide/vuln-cve-2025-54802",
+      "file": "rules/learned/vuln-cve-2025-54802.yml",
+      "at": "2026-12-06T11:18:18.689Z"
+    },
+    "CVE-2026-53998": {
+      "status": "skipped",
+      "reason": "Internal proprietary formatting utility and application-specific GraphQL endpoint vulnerability (arize-phoenix specific template formatting logic)",
+      "at": "2026-12-06T11:18:22.175Z"
+    },
+    "CVE-2025-61622": {
+      "status": "skipped",
+      "reason": "vulnerability specific to internal library implementation details of pyfury/pyfory deserialization fallback mechanism handled by SCA",
+      "at": "2026-12-06T11:18:25.596Z"
+    },
+    "CVE-2023-50447": {
+      "status": "learned",
+      "ruleId": "wide/vuln-cve-2023-50447",
+      "file": "rules/learned/vuln-cve-2023-50447.yml",
+      "at": "2026-12-06T11:18:32.639Z"
     }
   }
 }
