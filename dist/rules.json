@@ -1,15 +1,15 @@
 {
   "version": "0.7241126",
-  "generatedAt": "2026-12-01T20:19:47.556Z",
-  "totalRules": 757,
+  "generatedAt": "2026-12-06T11:18:33.270Z",
+  "totalRules": 759,
   "categories": {
     "AI_SECURITY": 13,
     "AUTH": 116,
-    "INJECTION": 189,
+    "INJECTION": 190,
     "GENERAL": 77,
     "CRYPTO": 26,
     "DESERIALIZATION": 51,
-    "FILESYSTEM": 48,
+    "FILESYSTEM": 49,
     "NETWORK": 96,
     "XSS": 29,
     "LOGIC": 5,
@@ -17,9 +17,9 @@
     "SECRETS": 76
   },
   "severities": {
-    "HIGH": 468,
+    "HIGH": 469,
     "MEDIUM": 154,
-    "CRITICAL": 100,
+    "CRITICAL": 101,
     "LOW": 35
   },
   "rules": [
@@ -15701,6 +15701,49 @@
       "confidence": "high"
     },
     {
+      "id": "wide/vuln-cve-2023-50447",
+      "name": "vuln-cve-2023-50447",
+      "category": "INJECTION",
+      "severity": "CRITICAL",
+      "languages": [
+        "py"
+      ],
+      "cwe": "CWE-94",
+      "cve": "CVE-2023-50447",
+      "pattern": "ImageMath\\.eval\\s*\\([^\\)]*,\\s*(?:_dict\\s*=\\s*)?\\{[^\\}]*['\"]__",
+      "not-match": "#",
+      "confidence": "high",
+      "message": "Arbitrary code execution via PIL.ImageMath.eval environment parameters",
+      "why": "PIL.ImageMath.eval passes user-controlled environment keys directly into an evaluation context without checking for dunder names or builtins.",
+      "remediation": "Upgrade Pillow to 10.2.0 or later, or avoid passing untrusted dictionary keys to ImageMath.eval.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-50447",
+        "https://github.com/python-pillow/Pillow/commit/45c726fd4daa63236a8f3653530f297dc87b160a",
+        "https://pillow.readthedocs.io/en/stable/releasenotes/10.2.0.html#security",
+        "http://www.openwall.com/lists/oss-security/2024/01/20/1",
+        "https://github.com/python-pillow/Pillow/releases",
+        "https://lists.debian.org/debian-lts-announce/2024/01/msg00019.html"
+      ],
+      "metadata": {
+        "source": "wide-rules-auto-learn",
+        "status": "experimental",
+        "quarantineUntil": "2026-12-13T11:18:31.143Z",
+        "epss": 0.0169,
+        "learnedAt": "2026-12-06T11:18:31.143Z",
+        "advisoryUrl": "https://github.com/advisories/GHSA-3f63-hfp8-52jq"
+      },
+      "tests": {
+        "positive": [
+          "ImageMath.eval('x', {'__builtins__': None}, x=img)",
+          "ImageMath.eval('a + b', { '__class__': 1 }, a=1, b=2)"
+        ],
+        "negative": [
+          "ImageMath.eval('x', {'x': 1}, x=img)",
+          "ImageMath.eval('a + b', a=1, b=2)"
+        ]
+      }
+    },
+    {
       "id": "wide/vuln-cve-2024-56145",
       "name": "vuln-cve-2024-56145",
       "category": "INJECTION",
@@ -15960,6 +16003,47 @@
       }
     },
     {
+      "id": "wide/vuln-cve-2025-54802",
+      "name": "vuln-cve-2025-54802",
+      "category": "FILESYSTEM",
+      "severity": "HIGH",
+      "languages": [
+        "py"
+      ],
+      "cwe": "CWE-22",
+      "cve": "CVE-2025-54802",
+      "pattern": "os\\.path\\.join\\([^,]+,\\s*[^)]+\\+\\s*['\"]\\.dlc['\"]\\)",
+      "not-match": "os\\.path\\.normpath",
+      "confidence": "medium",
+      "message": "Potential path traversal via unsafe joining of user-controlled input for file writing",
+      "why": "The code constructs a file path using os.path.join with user-supplied input without properly validating that the resulting path remains within the intended base directory.",
+      "remediation": "Validate the resolved path using os.path.abspath and ensure it starts with the expected base directory path before opening the file.",
+      "references": [
+        "https://github.com/pyload/pyload/security/advisories/GHSA-48rp-jc79-2264",
+        "https://github.com/pyload/pyload/pull/4596",
+        "https://github.com/pyload/pyload/commit/70a44fe02c03bce92337b5d370d2a45caa4de3d4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-54802",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/pyload-ng/PYSEC-2026-493.yaml",
+        "https://pypi.org/project/pyload-ng"
+      ],
+      "metadata": {
+        "source": "wide-rules-auto-learn",
+        "status": "experimental",
+        "quarantineUntil": "2026-12-13T11:18:17.336Z",
+        "epss": 0.0184,
+        "learnedAt": "2026-12-06T11:18:17.336Z",
+        "advisoryUrl": "https://github.com/advisories/GHSA-48rp-jc79-2264"
+      },
+      "tests": {
+        "positive": [
+          "dlc_path = os.path.join(dl_path, package + \".dlc\")"
+        ],
+        "negative": [
+          "dlc_path = os.path.normpath(os.path.join(dl_path, filename))"
+        ]
+      }
+    },
+    {
       "id": "wide/vuln-cve-2026-123807",
       "name": "vuln-cve-2026-123807",
       "category": "FILESYSTEM",
@@ -16113,12 +16197,13 @@
       ],
       "metadata": {
         "source": "wide-rules-auto-learn",
-        "status": "experimental",
+        "status": "verified",
         "quarantineUntil": "2026-12-05T11:16:35.185Z",
         "kev": true,
         "epss": 0.0089,
         "learnedAt": "2026-11-28T11:16:35.185Z",
-        "advisoryUrl": "https://github.com/advisories/GHSA-qrpv-q767-xqq2"
+        "advisoryUrl": "https://github.com/advisories/GHSA-qrpv-q767-xqq2",
+        "promotedAt": "2026-12-06T11:18:12.120Z"
       },
       "tests": {
         "positive": [

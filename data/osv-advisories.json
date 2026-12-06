@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T05:42:37.081Z",
+  "generatedAt": "2026-12-06T11:18:11.965Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1808,
+    "total": 1810,
     "kevCount": 157,
     "highEpssCount": 103,
     "byEcosystem": {
       "npm": 500,
-      "pip": 278,
+      "pip": 280,
       "maven": 238,
       "go": 184,
       "cargo": 69,
@@ -7115,6 +7115,28 @@
       "note": "LiteLLM: Authenticated command execution via MCP stdio test endpoints",
       "kev": true,
       "epss": 0.945
+    },
+    {
+      "name": "litellm",
+      "lt": "1.83.10",
+      "id": "CVE-2026-59819",
+      "ghsaId": "GHSA-4g5m-c9r5-49xf",
+      "cve": "CVE-2026-59819",
+      "cwe": "CWE-73",
+      "sev": "low",
+      "note": "LiteLLM: Local file read via request-supplied OIDC file references",
+      "epss": 0.0034
+    },
+    {
+      "name": "litellm",
+      "lt": "1.83.7",
+      "id": "CVE-2026-59820",
+      "ghsaId": "GHSA-5jmr-gcrj-2c9q",
+      "cve": "CVE-2026-59820",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "note": "LiteLLM: Arbitrary file write via path traversal in Skills archive extraction",
+      "epss": 0.0041
     },
     {
       "name": "litellm",
