@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T06:04:26.293Z",
-  "count": 922,
+  "generatedAt": "2026-12-07T12:33:12.080Z",
+  "count": 923,
   "advisories": [
     {
       "id": "CVE-2025-3248",
@@ -27029,6 +27029,47 @@
       ],
       "kev": false,
       "epss": 0.0043
+    },
+    {
+      "id": "CVE-2026-104861",
+      "ghsaId": "GHSA-gjj5-9665-rwrc",
+      "cve": "CVE-2026-104861",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "probe-image-size: Quadratic-time Denial of Service in the SVG Parser",
+      "description": "## Overview\n\n`probe-image-size` scans the SVG header with a searching regular expression, `/<[-_.:a-zA-Z0-9][^>]*>/`. On input that contains many `<` characters but no `>`, the engine restarts the `[^>]*` scan at every `<` position and runs to end of input each time, giving quadratic time complexity.\n\nBoth the synchronous and the streaming parser are affected.\n\n## Impact\n\nEvery entry point that reaches the SVG parser is affected: `probe.sync()`, `probe(stream)` and `probe(url)`. The URL form is the most exposed one — the input is fetched from a remote host, so an attacker only needs to supply a link.\n\nProcessing a crafted buffer blocks the Node.js event loop at 100% CPU for the whole duration. In production environments such as upload validators, image proxies or link unfurl services, a small number of concurrent requests is enough to deny service.\n\n## Root Cause Analysis\n\nTwo independent problems.\n\n1. **Absence of input size cap in the sync path.** `lib/parse_sync/svg.js` copied the entire buffer into a string and matched against it. There was no size limit at all, so cost scaled with the size of the attacker-supplied buffer.\n\n2. **Repeated rescanning in the stream path.** `lib/parse_stream/svg.js` did cap accumulated data at 64 KB, but called `parseSvg(str)` on the whole accumulated string on *every* chunk, giving `O(chunks × N²)`. The cap does not help here: the more chunks the input is split into, the more times the quadratic scan is repeated.\n\n   Chunk size is influenced by the sender. `highWaterMark` (16 KB) is a buffering threshold, not a lower bound — a socket read returns whatever has arrived. A server that writes one byte at a time produces one-byte chunks; this was confirmed against the real `needle` pipeline with default options.\n\nThe original report identified (1) only, and stated that the 64 KB cap mitigates the streaming path. It does not.\n\n## Proof of Concept (PoC)\n\nSynchronous:\n\n```js\nconst probe = require('probe-image-size')\n\n// ~200 KB of '<a' — contains '<' but never '>'\nprobe.sync(Buffer.from('<a'.repeat(100000), 'latin1'))\n```\n\nStreaming — the same payload split into chunks, slower per byte than the synchronous form:\n\n```js\nconst { Readable } = require('stream')\nconst probe = require('probe-image-size')\n\nconst payload = Buffer.from('<a'.repeat(32768), 'latin1')\nconst chunks = []\nfor (let i = 0; i < payload.length; i += 4096) chunks.push(payload.subarray(i, i + 4096))\n\nawait probe(Readable.from(chunks))\n```\n\nMeasurements on the maintai",
+      "publishedAt": "2026-10-02T23:18:02Z",
+      "updatedAt": "2026-12-07T07:15:06Z",
+      "url": "https://github.com/advisories/GHSA-gjj5-9665-rwrc",
+      "references": [
+        "https://github.com/nodeca/probe-image-size/security/advisories/GHSA-gjj5-9665-rwrc",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-104861",
+        "https://github.com/nodeca/probe-image-size/commit/60cc96ac0b671e79e328213d0a8e831312b09e84",
+        "https://github.com/nodeca/probe-image-size/commit/9b74656d6f973cc59ea2ab1375c0d88390a402ad",
+        "https://github.com/nodeca/probe-image-size/commit/c032aefabdecf5cb50548ab9ba175db56353078f",
+        "https://github.com/nodeca/probe-image-size/releases/tag/7.4.0",
+        "https://github.com/advisories/GHSA-gjj5-9665-rwrc"
+      ],
+      "patchUrls": [
+        "https://github.com/nodeca/probe-image-size/commit/60cc96ac0b671e79e328213d0a8e831312b09e84",
+        "https://github.com/nodeca/probe-image-size/commit/9b74656d6f973cc59ea2ab1375c0d88390a402ad",
+        "https://github.com/nodeca/probe-image-size/commit/c032aefabdecf5cb50548ab9ba175db56353078f"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "probe-image-size",
+          "lt": "7.4.0",
+          "id": "CVE-2026-104861",
+          "ghsaId": "GHSA-gjj5-9665-rwrc",
+          "cve": "CVE-2026-104861",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "probe-image-size: Quadratic-time Denial of Service in the SVG Parser"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0042
     },
     {
       "id": "CVE-2026-142636",
