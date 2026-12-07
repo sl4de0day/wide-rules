@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T23:53:46.330Z",
+  "generatedAt": "2026-12-07T06:04:26.293Z",
   "count": 922,
   "advisories": [
     {
@@ -19418,6 +19418,45 @@
       "epss": 0.0057
     },
     {
+      "id": "CVE-2026-119191",
+      "ghsaId": "GHSA-rhr8-3pm8-cq29",
+      "cve": "CVE-2026-119191",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer",
+      "description": "### Summary\n`asn1.fromDer()` decodes the contents of BIT STRINGs as ASN.1 by default. That decode ignored the `maxDepth` recursion limit (an incomplete fix of CVE-2025-66031) and also decoded nested BIT STRINGs, keeping a full copy of the decoded contents at each level, so small crafted DER or PEM inputs (certificates, keys, PKCS structures) use excessive CPU time and memory and can abort the Node.js process. Fixed in node-forge 1.4.1.\n\n### Details\n`asn1.fromDer()` attempts by default to decode the contents of primitive BIT STRINGs as ASN.1 (`decodeBitStrings`, default `true`). Two flaws in that decode in `lib/asn1.js` allow resource exhaustion:\n\n1. `_fromDer()` started the BIT STRING decode with a new options object, `{strict: true, decodeBitStrings: true}`, that did not include `maxDepth`. Inside that decode the depth check compared against `undefined` and never triggered, so the recursion limit added for CVE-2025-66031 (GHSA-554w-wpv2-vw27) was not enforced for anything below a decoded BIT STRING. Both the global `asn1.maxDepth` (default 256) and the per-call `maxDepth` option were ignored there. Errors in this speculative decode, including stack overflows, are caught and the contents kept as raw bytes, so deep nesting is parsed instead of rejected. This is an incomplete fix of CVE-2025-66031.\n2. BIT STRINGs nested inside decoded BIT STRING contents were decoded as well, and `asn1.create()` gives each decoded BIT STRING a deep copy of its decoded contents (`obj.original`, used by `toDer()` to detect changes). Memory use therefore grows quadratically with the nesting depth, even within the default depth limit.\n\nNo specification is violated; the parser lacks a resource limit.\n\nThe fix passes `maxDepth` to the BIT STRING decode, and decodes BIT STRING contents with `decodeBitStrings: false`, so only one level of BIT STRING contents is decoded. Contents that would exceed the limit, and BIT STRINGs inside decoded BIT STRING contents, are kept as undecoded BIT STRING values; `toDer()` writes their original bytes. Common structures such as SubjectPublicKeyInfo only use one level. Code that relied on nested decoding can decode the inner value explicitly with `asn1.fromDer()`.\n\n#### Patches\nFixed in node-forge 1.4.1. The `maxDepth` limit now applies to ASN.1 decoded from BIT STRING contents, and only one level of BIT STRING contents is decoded.\n\n#### Workarounds\nCode that calls `forge.asn1.fromDer()` directly and does not need encapsulated BIT STRING contents de",
+      "publishedAt": "2026-11-10T15:57:41Z",
+      "updatedAt": "2026-12-07T01:03:16Z",
+      "url": "https://github.com/advisories/GHSA-rhr8-3pm8-cq29",
+      "references": [
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-rhr8-3pm8-cq29",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-119191",
+        "https://github.com/digitalbazaar/forge/commit/24035c181f41885ea3ec7279e6c0fcf270b6ec4b",
+        "https://github.com/digitalbazaar/forge/commit/523c8e74c28457daeff044230dce4a36313c5ab7",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.1",
+        "https://github.com/advisories/GHSA-rhr8-3pm8-cq29"
+      ],
+      "patchUrls": [
+        "https://github.com/digitalbazaar/forge/commit/24035c181f41885ea3ec7279e6c0fcf270b6ec4b",
+        "https://github.com/digitalbazaar/forge/commit/523c8e74c28457daeff044230dce4a36313c5ab7"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "lt": "1.4.1",
+          "id": "CVE-2026-119191",
+          "ghsaId": "GHSA-rhr8-3pm8-cq29",
+          "cve": "CVE-2026-119191",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0056
+    },
+    {
       "id": "CVE-2026-63194",
       "ghsaId": "GHSA-pmw7-2mfv-4592",
       "cve": "CVE-2026-63194",
@@ -19834,45 +19873,6 @@
           "cwe": "CWE-22",
           "sev": "medium",
           "note": "mail-parser: Path Traversal vulnerability in attachment extraction"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0056
-    },
-    {
-      "id": "CVE-2026-119191",
-      "ghsaId": "GHSA-rhr8-3pm8-cq29",
-      "cve": "CVE-2026-119191",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer",
-      "description": "### Summary\n`asn1.fromDer()` decodes the contents of BIT STRINGs as ASN.1 by default. That decode ignored the `maxDepth` recursion limit (an incomplete fix of CVE-2025-66031) and also decoded nested BIT STRINGs, keeping a full copy of the decoded contents at each level, so small crafted DER or PEM inputs (certificates, keys, PKCS structures) use excessive CPU time and memory and can abort the Node.js process. Fixed in node-forge 1.4.1.\n\n### Details\n`asn1.fromDer()` attempts by default to decode the contents of primitive BIT STRINGs as ASN.1 (`decodeBitStrings`, default `true`). Two flaws in that decode in `lib/asn1.js` allow resource exhaustion:\n\n1. `_fromDer()` started the BIT STRING decode with a new options object, `{strict: true, decodeBitStrings: true}`, that did not include `maxDepth`. Inside that decode the depth check compared against `undefined` and never triggered, so the recursion limit added for CVE-2025-66031 (GHSA-554w-wpv2-vw27) was not enforced for anything below a decoded BIT STRING. Both the global `asn1.maxDepth` (default 256) and the per-call `maxDepth` option were ignored there. Errors in this speculative decode, including stack overflows, are caught and the contents kept as raw bytes, so deep nesting is parsed instead of rejected. This is an incomplete fix of CVE-2025-66031.\n2. BIT STRINGs nested inside decoded BIT STRING contents were decoded as well, and `asn1.create()` gives each decoded BIT STRING a deep copy of its decoded contents (`obj.original`, used by `toDer()` to detect changes). Memory use therefore grows quadratically with the nesting depth, even within the default depth limit.\n\nNo specification is violated; the parser lacks a resource limit.\n\nThe fix passes `maxDepth` to the BIT STRING decode, and decodes BIT STRING contents with `decodeBitStrings: false`, so only one level of BIT STRING contents is decoded. Contents that would exceed the limit, and BIT STRINGs inside decoded BIT STRING contents, are kept as undecoded BIT STRING values; `toDer()` writes their original bytes. Common structures such as SubjectPublicKeyInfo only use one level. Code that relied on nested decoding can decode the inner value explicitly with `asn1.fromDer()`.\n\n#### Patches\nFixed in node-forge 1.4.1. The `maxDepth` limit now applies to ASN.1 decoded from BIT STRING contents, and only one level of BIT STRING contents is decoded.\n\n#### Workarounds\nCode that calls `forge.asn1.fromDer()` directly and does not need encapsulated BIT STRING contents de",
-      "publishedAt": "2026-11-10T15:57:41Z",
-      "updatedAt": "2026-11-10T15:57:42Z",
-      "url": "https://github.com/advisories/GHSA-rhr8-3pm8-cq29",
-      "references": [
-        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-rhr8-3pm8-cq29",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-119191",
-        "https://github.com/digitalbazaar/forge/commit/24035c181f41885ea3ec7279e6c0fcf270b6ec4b",
-        "https://github.com/digitalbazaar/forge/commit/523c8e74c28457daeff044230dce4a36313c5ab7",
-        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.1",
-        "https://github.com/advisories/GHSA-rhr8-3pm8-cq29"
-      ],
-      "patchUrls": [
-        "https://github.com/digitalbazaar/forge/commit/24035c181f41885ea3ec7279e6c0fcf270b6ec4b",
-        "https://github.com/digitalbazaar/forge/commit/523c8e74c28457daeff044230dce4a36313c5ab7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "lt": "1.4.1",
-          "id": "CVE-2026-119191",
-          "ghsaId": "GHSA-rhr8-3pm8-cq29",
-          "cve": "CVE-2026-119191",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer"
         }
       ],
       "kev": false,
