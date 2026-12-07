@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T11:18:32.639Z",
+  "updatedAt": "2026-12-07T12:33:39.289Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -237,6 +237,32 @@
       "ruleId": "wide/vuln-cve-2023-50447",
       "file": "rules/learned/vuln-cve-2023-50447.yml",
       "at": "2026-12-06T11:18:32.639Z"
+    },
+    "CVE-2024-49375": {
+      "status": "skipped",
+      "reason": "The vulnerability is related to insecure deserialization using pickle/joblib within specific ML model components in Rasa, which requires deep context of custom component implementations and model loading logic that cannot be precisely matched with a generic source-code regex without excessive false positives.",
+      "at": "2026-12-07T12:33:18.846Z"
+    },
+    "CVE-2026-41242": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-07T12:33:26.485Z"
+    },
+    "CVE-2024-24811": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-07T12:33:29.894Z"
+    },
+    "CVE-2024-5980": {
+      "status": "skipped",
+      "reason": "The vulnerability involves internal framework API endpoints and tarfile extraction logic that was removed/refactored in package maintenance scripts, not generalizable application-level patterns.",
+      "at": "2026-12-07T12:33:34.368Z"
+    },
+    "CVE-2026-134019": {
+      "status": "learned",
+      "ruleId": "wide/vuln-cve-2026-134019",
+      "file": "rules/learned/vuln-cve-2026-134019.yml",
+      "at": "2026-12-07T12:33:39.289Z"
     }
   }
 }

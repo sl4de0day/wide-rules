@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T06:04:26.293Z",
+  "generatedAt": "2026-12-07T12:33:12.080Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -4574,6 +4574,17 @@
       "epss": 0.0028
     },
     {
+      "name": "probe-image-size",
+      "lt": "7.4.0",
+      "id": "CVE-2026-104861",
+      "ghsaId": "GHSA-gjj5-9665-rwrc",
+      "cve": "CVE-2026-104861",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "probe-image-size: Quadratic-time Denial of Service in the SVG Parser",
+      "epss": 0.0042
+    },
+    {
       "name": "protobufjs",
       "lt": "6.11.6",
       "id": "CVE-2026-41242",
@@ -5349,18 +5360,6 @@
     {
       "name": "terser",
       "lt": "4.8.2",
-      "id": "CVE-2026-140012",
-      "ghsaId": "GHSA-6jpm-p5cq-9q44",
-      "cve": "CVE-2026-140012",
-      "cwe": "CWE-540",
-      "sev": "medium",
-      "note": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
-      "epss": 0.0045
-    },
-    {
-      "name": "terser",
-      "ge": "5.0.0",
-      "lt": "5.51.3",
       "id": "CVE-2026-140012",
       "ghsaId": "GHSA-6jpm-p5cq-9q44",
       "cve": "CVE-2026-140012",
