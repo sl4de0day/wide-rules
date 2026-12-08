@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:33:39.289Z",
+  "updatedAt": "2026-12-08T13:53:52.094Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -263,6 +263,31 @@
       "ruleId": "wide/vuln-cve-2026-134019",
       "file": "rules/learned/vuln-cve-2026-134019.yml",
       "at": "2026-12-07T12:33:39.289Z"
+    },
+    "CVE-2024-3829": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-08T13:53:25.249Z"
+    },
+    "CVE-2026-24781": {
+      "status": "skipped",
+      "reason": "Internal vm2 proxy wrapper and inspect handler implementation detail; specific sandbox breakout pattern best handled by OSV SCA package version check rather than fragile static code analysis.",
+      "at": "2026-12-08T13:53:34.736Z"
+    },
+    "CVE-2026-44007": {
+      "status": "skipped",
+      "reason": "version-only advisory handled by OSV SCA",
+      "at": "2026-12-08T13:53:43.518Z"
+    },
+    "CVE-2026-34935": {
+      "status": "skipped",
+      "reason": "Application-specific command parsing logic in a specific AI orchestration framework without a generalizable cross-framework vulnerable sink API.",
+      "at": "2026-12-08T13:53:47.329Z"
+    },
+    "CVE-2024-8019": {
+      "status": "skipped",
+      "reason": "The vulnerability is specific to LightningApp internal framework endpoints and components rather than a generalizable user-written pattern.",
+      "at": "2026-12-08T13:53:52.094Z"
     }
   }
 }
