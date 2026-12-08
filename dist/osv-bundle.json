@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T13:53:16.621Z",
+  "generatedAt": "2026-12-08T17:37:58.130Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1836,
+    "total": 1838,
     "kevCount": 157,
     "highEpssCount": 103,
     "byEcosystem": {
       "npm": 500,
       "pip": 285,
       "maven": 240,
-      "go": 192,
+      "go": 193,
       "cargo": 76,
       "nuget": 169,
-      "composer": 282,
+      "composer": 283,
       "rubygems": 92
     }
   },
@@ -297,7 +297,8 @@
       "cve": "CVE-2026-67533",
       "cwe": "CWE-918",
       "sev": "medium",
-      "note": "FrontMCP: Server-Side Request Forgery (SSRF) in the OpenAPI adapter spec-change poller"
+      "note": "FrontMCP: Server-Side Request Forgery (SSRF) in the OpenAPI adapter spec-change poller",
+      "epss": 0.0052
     },
     {
       "name": "@grpc/grpc-js-xds",
@@ -964,6 +965,17 @@
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
       "epss": 0.0036
+    },
+    {
+      "name": "@mobilenext/mobile-mcp",
+      "lt": "0.0.51",
+      "id": "CVE-2026-108391",
+      "ghsaId": "GHSA-7fcv-4hr6-54fw",
+      "cve": "CVE-2026-108391",
+      "cwe": "CWE-306",
+      "sev": "high",
+      "note": "Mobile Next: HTTP server mode is reachable from the network without authentication",
+      "epss": 0.0063
     },
     {
       "name": "@modelcontextprotocol/client",
@@ -2297,6 +2309,25 @@
       "epss": 0.0027
     },
     {
+      "name": "@wbce-d9/api",
+      "lt": "12.5.10",
+      "id": "CVE-2026-145478",
+      "ghsaId": "GHSA-qchf-7rv9-8wmm",
+      "cve": "CVE-2026-145478",
+      "cwe": "CWE-352",
+      "sev": "medium",
+      "note": "d9: OpenID login's arbitrary query parameters override `redirect_uri`, `state`, `nonce` and `code_challenge`"
+    },
+    {
+      "name": "@wbce-d9/api",
+      "lt": "12.5.11",
+      "id": "GHSA-qvr7-q37g-v896",
+      "ghsaId": "GHSA-qvr7-q37g-v896",
+      "cwe": "CWE-346",
+      "sev": "high",
+      "note": "d9: Directus Has a Missing Cross-Origin Opener Policy"
+    },
+    {
       "name": "@zereight/mcp-gitlab",
       "ge": "2.2.5",
       "lt": "2.3.7",
@@ -2836,7 +2867,8 @@
       "cve": "CVE-2026-85281",
       "cwe": "CWE-943",
       "sev": "high",
-      "note": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter"
+      "note": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
+      "epss": 0.0082
     },
     {
       "name": "fast-xml-parser",
@@ -4338,18 +4370,6 @@
       "epss": 0.0033
     },
     {
-      "name": "nuxt",
-      "ge": "4.0.0",
-      "lt": "4.6.4",
-      "id": "CVE-2026-128075",
-      "ghsaId": "GHSA-96x6-fvhx-49hg",
-      "cve": "CVE-2026-128075",
-      "cwe": "CWE-209",
-      "sev": "medium",
-      "note": "Nuxt exposes the message and data of unhandled errors thrown during server rendering",
-      "epss": 0.0033
-    },
-    {
       "name": "nuxt-ollama",
       "ge": "1.2.26",
       "lt": "1.3.1",
@@ -4371,29 +4391,6 @@
       "sev": "high",
       "note": "obsidian-sync-mcp: Missing Host/Origin validation lets a public website drive a victim's Obsidian vault via DNS rebinding (no-auth mode)",
       "epss": 0.0061
-    },
-    {
-      "name": "odf-kit",
-      "ge": "0.6.0",
-      "lt": "0.14.2",
-      "id": "CVE-2026-113787",
-      "ghsaId": "GHSA-3cgg-c5pp-57h6",
-      "cve": "CVE-2026-113787",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "odf-kit: HTML injection leading to XSS in odtToHtml() and odsToHtml() via unescaped style attribute values",
-      "epss": 0.0025
-    },
-    {
-      "name": "openclaw",
-      "lt": "2026.2.19",
-      "id": "CVE-2026-22178",
-      "ghsaId": "GHSA-c6hr-w26q-c636",
-      "cve": "CVE-2026-22178",
-      "cwe": "CWE-1333",
-      "sev": "medium",
-      "note": "OpenClaw has ReDoS and regex injection via unescaped Feishu mention metadata in RegExp construction",
-      "epss": 0.0037
     },
     {
       "name": "openclaw",
@@ -4661,7 +4658,8 @@
       "cve": "CVE-2026-139995",
       "cwe": "CWE-400",
       "sev": "high",
-      "note": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering"
+      "note": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+      "epss": 0.0162
     },
     {
       "name": "react-router",
@@ -4672,7 +4670,8 @@
       "cve": "CVE-2026-139995",
       "cwe": "CWE-400",
       "sev": "high",
-      "note": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering"
+      "note": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+      "epss": 0.0162
     },
     {
       "name": "react-router",
@@ -5100,7 +5099,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
-      "epss": 0.0052
+      "epss": 0.0083
     },
     {
       "name": "tar",
@@ -5407,7 +5406,8 @@
       "cve": "CVE-2026-59972",
       "cwe": "CWE-22",
       "sev": "high",
-      "note": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass"
+      "note": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+      "epss": 0.0119
     },
     {
       "name": "vite",
@@ -5824,7 +5824,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
-      "epss": 0.0099
+      "epss": 0.0095
     },
     {
       "name": "websocket-driver",
@@ -5835,7 +5835,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
-      "epss": 0.0099
+      "epss": 0.0095
     },
     {
       "name": "whatsapp-api-js",
@@ -5845,7 +5845,8 @@
       "cve": "CVE-2026-84991",
       "cwe": "CWE-400",
       "sev": "high",
-      "note": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS"
+      "note": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
+      "epss": 0.0127
     },
     {
       "name": "ws",
@@ -6341,7 +6342,8 @@
       "cve": "CVE-2026-115875",
       "cwe": "CWE-22",
       "sev": "high",
-      "note": "EverOS: Path traversal in the knowledge document upload via unvalidated filename"
+      "note": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
+      "epss": 0.0079
     },
     {
       "name": "everos",
@@ -6352,7 +6354,8 @@
       "cve": "CVE-2026-115875",
       "cwe": "CWE-22",
       "sev": "high",
-      "note": "EverOS: Path traversal in the knowledge document upload via unvalidated filename"
+      "note": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
+      "epss": 0.0079
     },
     {
       "name": "executor-engine",
@@ -7173,7 +7176,8 @@
       "cve": "CVE-2026-77304",
       "cwe": "CWE-200",
       "sev": "medium",
-      "note": "LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers"
+      "note": "LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers",
+      "epss": 0.0025
     },
     {
       "name": "lmcache",
@@ -7425,13 +7429,13 @@
     },
     {
       "name": "mlflow",
-      "ge": "3.3.0",
+      "ge": "3.10.0",
       "lt": "3.15.0",
       "id": "CVE-2026-64849",
       "ghsaId": "GHSA-7gwp-5pfp-969j",
       "cve": "CVE-2026-64849",
       "cwe": "CWE-918",
-      "sev": "critical",
+      "sev": "high",
       "note": "MLflow: Unauthenticated full-read SSRF in webhook delivery: _validate_webhook_url bypassed via unvalidated HTTP redirects (and DNS rebinding)",
       "kev": true,
       "epss": 0.5374
@@ -7485,7 +7489,8 @@
       "cve": "CVE-2026-62970",
       "cwe": "CWE-306",
       "sev": "high",
-      "note": "Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)"
+      "note": "Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)",
+      "epss": 0.008
     },
     {
       "name": "nltk",
@@ -11669,7 +11674,8 @@
       "cve": "CVE-2026-62373",
       "cwe": "CWE-502",
       "sev": "medium",
-      "note": "OpenDJ: OpenAM JMX MBean-argument deserialization without a serial filter"
+      "note": "OpenDJ: OpenAM JMX MBean-argument deserialization without a serial filter",
+      "epss": 0.0139
     },
     {
       "name": "org.openidentityplatform.opendj:opendj-server-legacy",
@@ -11679,7 +11685,8 @@
       "cve": "CVE-2026-62375",
       "cwe": "CWE-190",
       "sev": "high",
-      "note": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS"
+      "note": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS",
+      "epss": 0.0089
     },
     {
       "name": "org.openmrs.web:openmrs-web",
@@ -12452,6 +12459,17 @@
     },
     {
       "name": "github.com/gruntwork-io/terragrunt",
+      "lt": "1.1.2",
+      "id": "CVE-2026-115761",
+      "ghsaId": "GHSA-hcvx-6gpv-2x44",
+      "cve": "CVE-2026-115761",
+      "cwe": "CWE-306",
+      "sev": "low",
+      "note": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)",
+      "epss": 0.0023
+    },
+    {
+      "name": "github.com/gruntwork-io/terragrunt",
       "lt": "1.1.1",
       "id": "CVE-2026-64672",
       "ghsaId": "GHSA-wv6g-x823-wx9m",
@@ -12883,7 +12901,8 @@
       "cve": "CVE-2026-81193",
       "cwe": "CWE-248",
       "sev": "high",
-      "note": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`"
+      "note": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
+      "epss": 0.0107
     },
     {
       "name": "github.com/nyaruka/phonenumbers",
@@ -12893,7 +12912,8 @@
       "cve": "CVE-2026-81492",
       "cwe": "CWE-400",
       "sev": "medium",
-      "note": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros"
+      "note": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros",
+      "epss": 0.007
     },
     {
       "name": "github.com/nyaruka/phonenumbers/v2",
@@ -12904,7 +12924,8 @@
       "cve": "CVE-2026-81193",
       "cwe": "CWE-248",
       "sev": "high",
-      "note": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`"
+      "note": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
+      "epss": 0.0107
     },
     {
       "name": "github.com/nyaruka/phonenumbers/v2",
@@ -12915,7 +12936,8 @@
       "cve": "CVE-2026-81492",
       "cwe": "CWE-400",
       "sev": "medium",
-      "note": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros"
+      "note": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros",
+      "epss": 0.007
     },
     {
       "name": "github.com/OliveTin/OliveTin",
@@ -12947,7 +12969,8 @@
       "cve": "CVE-2026-104088",
       "cwe": "CWE-863",
       "sev": "critical",
-      "note": "OpenBao - Internal Operation Dispatching Leads to Token Creation"
+      "note": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+      "epss": 0.0108
     },
     {
       "name": "github.com/openbao/openbao/v2",
@@ -12957,7 +12980,8 @@
       "cve": "CVE-2026-104088",
       "cwe": "CWE-863",
       "sev": "critical",
-      "note": "OpenBao - Internal Operation Dispatching Leads to Token Creation"
+      "note": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+      "epss": 0.0108
     },
     {
       "name": "github.com/openfga/openfga",
@@ -13639,7 +13663,8 @@
       "cve": "CVE-2026-64853",
       "cwe": "CWE-22",
       "sev": "high",
-      "note": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal"
+      "note": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal",
+      "epss": 0.0085
     },
     {
       "name": "github.com/versity/versitygw",
@@ -13649,7 +13674,8 @@
       "cve": "CVE-2026-64854",
       "cwe": "CWE-90",
       "sev": "critical",
-      "note": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys"
+      "note": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
+      "epss": 0.0108
     },
     {
       "name": "github.com/wazuh/wazuh",
@@ -13902,7 +13928,7 @@
       "cwe": "CWE-178",
       "sev": "medium",
       "note": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
-      "epss": 0.0077
+      "epss": 0.0087
     },
     {
       "name": "istio.io/istio",
@@ -14010,7 +14036,7 @@
       "cwe": "CWE-807",
       "sev": "medium",
       "note": "Istio Gateway can bypass strict gateway merging via internal annotations",
-      "epss": 0.0065
+      "epss": 0.008
     },
     {
       "name": "istio.io/istio",
@@ -14703,7 +14729,7 @@
       "cwe": "CWE-1025",
       "sev": "high",
       "note": "Zebra: Cached Mempool Verification Bypasses Consensus Rules for Ahead-of-Tip Blocks",
-      "epss": 0.0027
+      "epss": 0.0028
     },
     {
       "name": "zebra-network",
@@ -14767,7 +14793,7 @@
       "cwe": "CWE-1025",
       "sev": "high",
       "note": "Zebra: Cached Mempool Verification Bypasses Consensus Rules for Ahead-of-Tip Blocks",
-      "epss": 0.0027
+      "epss": 0.0028
     },
     {
       "name": "zebrad",
@@ -17576,7 +17602,8 @@
       "cve": "CVE-2026-63008",
       "cwe": "CWE-89",
       "sev": "medium",
-      "note": "Kimai: DQL Injection via unsanitized search term meta-field name in SearchHelper"
+      "note": "Kimai: DQL Injection via unsanitized search term meta-field name in SearchHelper",
+      "epss": 0.0069
     },
     {
       "name": "laravel/framework",
@@ -20083,6 +20110,17 @@
       "epss": 0.004
     },
     {
+      "name": "twig/twig",
+      "lt": "3.27.0",
+      "id": "CVE-2026-46636",
+      "ghsaId": "GHSA-529h-vh3j-85hq",
+      "cve": "CVE-2026-46636",
+      "cwe": "CWE-693",
+      "sev": "high",
+      "note": "Twig: Sandbox filter, tag and function allow-list bypass when sandbox state changes between renders for a cached `Template`",
+      "epss": 0.0036
+    },
+    {
       "name": "typo3/cms-backend",
       "ge": "10.0.0",
       "le": "10.4.37",
@@ -20779,7 +20817,8 @@
       "cve": "CVE-2026-97379",
       "cwe": "CWE-113",
       "sev": "medium",
-      "note": "Dragonfly: Content-Disposition CRLF Header Injection"
+      "note": "Dragonfly: Content-Disposition CRLF Header Injection",
+      "epss": 0.0059
     },
     {
       "name": "erb",
@@ -20986,7 +21025,8 @@
       "cve": "CVE-2026-130001",
       "cwe": "CWE-470",
       "sev": "critical",
-      "note": "Mustache for Ruby: RCE using built-in method access"
+      "note": "Mustache for Ruby: RCE using built-in method access",
+      "epss": 0.0113
     },
     {
       "name": "permessage_deflate",
