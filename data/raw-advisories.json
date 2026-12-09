@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:11:54.114Z",
+  "generatedAt": "2026-12-09T15:51:33.763Z",
   "count": 996,
   "advisories": [
     {
@@ -1372,7 +1372,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.5374
+      "epss": 0.4737
     },
     {
       "id": "CVE-2026-133469",
@@ -3643,7 +3643,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "id": "CVE-2023-0297",
@@ -10813,6 +10813,48 @@
       "epss": 0.009
     },
     {
+      "id": "CVE-2026-77576",
+      "ghsaId": "GHSA-6x95-wq6m-qwpf",
+      "cve": "CVE-2026-77576",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "summary": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers",
+      "description": "### Impact\npygeoapi.provider.ogr.OGRProvider constructs `OGRLayer.SetAttributeFilter()` expressions by directly interpolating unescaped user input from OGC API - Features query parameters and item identifiers.  For SQLite/GeoPackage and relational database data sources, this allows SQL injection into the underlying database engine.\n\n### Patches\nThe issue has been patched in master branch and made available as part of the 0.23.5 release.\n\nThe commit/fix can be found in b96765c9d49945bf3c265fe37dcae5dd343e2be7\n\n### Workarounds\nUsers can safeguard existing applications by disabling collection based resources in their pygeoapi config which use the OGR feature provider defined with SQLite/GeoPackage and relational database data sources, until 0.23.5 can be installed and deployed.",
+      "publishedAt": "2026-12-08T18:34:59Z",
+      "updatedAt": "2026-12-08T18:35:03Z",
+      "url": "https://github.com/advisories/GHSA-6x95-wq6m-qwpf",
+      "references": [
+        "https://github.com/geopython/pygeoapi/security/advisories/GHSA-6x95-wq6m-qwpf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-77576",
+        "https://github.com/geopython/pygeoapi/pull/2391",
+        "https://github.com/geopython/pygeoapi/commit/4d465396efd5b9acb04396868d74f01d92335f3a",
+        "https://github.com/geopython/pygeoapi/commit/b96765c9d49945bf3c265fe37dcae5dd343e2be7",
+        "https://github.com/geopython/pygeoapi/releases/tag/0.23.5",
+        "https://github.com/advisories/GHSA-6x95-wq6m-qwpf"
+      ],
+      "patchUrls": [
+        "https://github.com/geopython/pygeoapi/pull/2391",
+        "https://github.com/geopython/pygeoapi/commit/4d465396efd5b9acb04396868d74f01d92335f3a",
+        "https://github.com/geopython/pygeoapi/commit/b96765c9d49945bf3c265fe37dcae5dd343e2be7"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "pygeoapi",
+          "ge": "0.23.0",
+          "lt": "0.23.5",
+          "id": "CVE-2026-77576",
+          "ghsaId": "GHSA-6x95-wq6m-qwpf",
+          "cve": "CVE-2026-77576",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0089
+    },
+    {
       "id": "CVE-2026-62375",
       "ghsaId": "GHSA-q4wx-wj4j-4657",
       "cve": "CVE-2026-62375",
@@ -12848,6 +12890,62 @@
       "epss": 0.008
     },
     {
+      "id": "CVE-2026-97388",
+      "ghsaId": "GHSA-68x5-h4fj-7x4j",
+      "cve": "CVE-2026-97388",
+      "cwe": "CWE-345",
+      "sev": "high",
+      "summary": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook",
+      "description": "### Impact\n\nAn unauthenticated attacker could leak a store's PayPal OAuth 2.0 access token and use the server as an SSRF proxy.\n\nThe refund webhook endpoint (`POST /paypal-webhook/api/`, route `sylius_paypal_webhook_refund_order`) did not verify that requests actually originated from PayPal. It read the refund resource URL straight from the request body (`resource.links[rel=\"up\"].href`) and, while fetching that resource, attached the merchant's PayPal access token as an `Authorization: Bearer` header to a request sent to that URL. Because the URL came from the unauthenticated request body, an attacker could point it at a server they control and capture the token from the incoming `Authorization` header.\n\nWith the leaked token an attacker can call the PayPal REST API on the merchant's behalf (e.g. inspect transactions, issue or manipulate refunds) for as long as the token is valid, and can also induce the server to send authenticated requests to arbitrary URLs (SSRF).\n\nThe same unverified request also drives a state change. After fetching the resource, the endpoint read the PayPal order id from the returned body and used it to look up a matching local payment, then applied the refund transition to that payment. Because the response came from the attacker-controlled URL, that order id was attacker-supplied as well, so by returning a PayPal order id that matches an existing payment an attacker could cause the corresponding local payment to be marked as refunded. Applying that transition does more than flip a local flag: it makes the plugin issue a real refund through PayPal's API using the merchant's own credentials, returning the captured funds to the payer and causing a direct financial loss to the merchant. \n\nAnyone running the plugin with the PayPal refund webhook in use is affected.\n\n### Patches\n\nThe issue is fixed in versions: v1.7.9, v2.0.11 and above.\n\n### Workarounds\n\nIf you cannot update the plugin immediately, create a patched copy of the affected class in your application's `src/` directory and override the Sylius service definition to use it.\n\n#### Step 1. Create the decorator class `src/PayPal/HostValidatingGenericApi.php`\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\PayPal;\n\nuse Sylius\\PayPalPlugin\\Api\\GenericApiInterface;\nuse Sylius\\PayPalPlugin\\Exception\\PayPalWrongDataException;\n\nfinal readonly class HostValidatingGenericApi implements GenericApiInterface\n{\n    public function __construct(\n        private GenericApiInterface $inner",
+      "publishedAt": "2026-12-08T21:19:35Z",
+      "updatedAt": "2026-12-08T21:19:39Z",
+      "url": "https://github.com/advisories/GHSA-68x5-h4fj-7x4j",
+      "references": [
+        "https://github.com/Sylius/PayPalPlugin/security/advisories/GHSA-68x5-h4fj-7x4j",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-97388",
+        "https://github.com/Sylius/PayPalPlugin/pull/666",
+        "https://github.com/Sylius/PayPalPlugin/pull/670",
+        "https://github.com/Sylius/PayPalPlugin/commit/25e4989e7ad2360a0aa534f80ac93e6555d933b5",
+        "https://github.com/Sylius/PayPalPlugin/commit/d27f6b6b11b64b358bf8123817fcb666d781dfd2",
+        "https://github.com/Sylius/PayPalPlugin/releases/tag/v1.7.9",
+        "https://github.com/Sylius/PayPalPlugin/releases/tag/v2.0.11",
+        "https://github.com/advisories/GHSA-68x5-h4fj-7x4j"
+      ],
+      "patchUrls": [
+        "https://github.com/Sylius/PayPalPlugin/pull/666",
+        "https://github.com/Sylius/PayPalPlugin/pull/670",
+        "https://github.com/Sylius/PayPalPlugin/commit/25e4989e7ad2360a0aa534f80ac93e6555d933b5",
+        "https://github.com/Sylius/PayPalPlugin/commit/d27f6b6b11b64b358bf8123817fcb666d781dfd2"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "sylius/paypal-plugin",
+          "lt": "1.7.9",
+          "id": "CVE-2026-97388",
+          "ghsaId": "GHSA-68x5-h4fj-7x4j",
+          "cve": "CVE-2026-97388",
+          "cwe": "CWE-345",
+          "sev": "high",
+          "note": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "sylius/paypal-plugin",
+          "ge": "2.0.0",
+          "lt": "2.0.11",
+          "id": "CVE-2026-97388",
+          "ghsaId": "GHSA-68x5-h4fj-7x4j",
+          "cve": "CVE-2026-97388",
+          "cwe": "CWE-345",
+          "sev": "high",
+          "note": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0079
+    },
+    {
       "id": "CVE-2026-115875",
       "ghsaId": "GHSA-grm3-hcqf-hm28",
       "cve": "CVE-2026-115875",
@@ -13117,6 +13215,63 @@
           "cwe": "CWE-184",
           "sev": "high",
           "note": "NukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0078
+    },
+    {
+      "id": "CVE-2026-76844",
+      "ghsaId": "GHSA-g84c-rxfj-3j2c",
+      "cve": "CVE-2026-76844",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "summary": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath",
+      "description": "> [!IMPORTANT]\n> CVE-2026-76844 was assigned and published for this issue by VulnCheck on 2026-08-24 without prior coordination with the webpack maintainers or the OpenJS Foundation, which holds the CVE Numbering Authority scope for webpack projects. Neither the maintainers nor the OpenJS CNA were notified before publication, and no fix was available at that time. This advisory is the coordinated record produced by the webpack maintainers and the OpenJS Foundation CNA.\n\n### Impact\n\n`webpack-dev-middleware` resolves a request to a local file in `getFilenameFromUrl`. When the configured `publicPath` has no trailing slash (for example `/assets`), a request that shares that prefix without being under it (for example `/assets../secret`) still passes the containment check, and the `..` guard does not catch it because it runs on the path before the `publicPath` prefix is stripped. The stripped remainder then escapes the configured output directory once joined, so an unauthenticated request can read files outside the output root. Applications serving `webpack-dev-middleware` (directly or via `webpack-dev-server`) with a `publicPath` that does not end in a slash are affected. A development server reachable on the network can be attacked with a single request and no victim interaction.\n\n### Patches\n\nPatched in `webpack-dev-middleware` 8.3.0. There is no backport to the 5.x, 6.x, or 7.x lines; users on those lines should upgrade to 8.3.0 or later.\n\n### Workarounds\n\nConfigure `publicPath` with a trailing slash (for example `/assets/` instead of `/assets`), or upgrade to a patched version.\n\n### References\n\n- [CVE-2024-29180](https://www.cve.org/CVERecord?id=CVE-2024-29180) ([GHSA-wr3j-pwj9-hqq6](https://github.com/webpack/webpack-dev-middleware/security/advisories/GHSA-wr3j-pwj9-hqq6)), the earlier path traversal in the same component that this issue bypasses.",
+      "publishedAt": "2026-09-29T16:59:18Z",
+      "updatedAt": "2026-11-30T15:59:05Z",
+      "url": "https://github.com/advisories/GHSA-g84c-rxfj-3j2c",
+      "references": [
+        "https://github.com/webpack/webpack-dev-middleware/security/advisories/GHSA-g84c-rxfj-3j2c",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-76844",
+        "https://github.com/webpack/webpack-dev-middleware/pull/2404",
+        "https://github.com/webpack/webpack-dev-middleware/commit/13344e78b26d88fe9b7c8381a3860e248a52359b",
+        "https://github.com/webpack/webpack-dev-middleware/commit/cefccbac330c29052fc6dffe85fd292ea2ac782b",
+        "https://github.com/advisories/GHSA-wr3j-pwj9-hqq6",
+        "https://github.com/webpack/webpack-dev-middleware/blob/v8.1.1/src/middleware.js",
+        "https://github.com/webpack/webpack-dev-middleware/releases/tag/v7.4.6",
+        "https://github.com/webpack/webpack-dev-middleware/releases/tag/v8.3.0",
+        "https://www.vulncheck.com/advisories/webpack-dev-middleware-path-traversal-via-offset-slice-on-a-non-slash-terminated-publicpath",
+        "https://github.com/advisories/GHSA-g84c-rxfj-3j2c"
+      ],
+      "patchUrls": [
+        "https://github.com/webpack/webpack-dev-middleware/pull/2404",
+        "https://github.com/webpack/webpack-dev-middleware/commit/13344e78b26d88fe9b7c8381a3860e248a52359b",
+        "https://github.com/webpack/webpack-dev-middleware/commit/cefccbac330c29052fc6dffe85fd292ea2ac782b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "webpack-dev-middleware",
+          "ge": "8.0.0",
+          "lt": "8.3.0",
+          "id": "CVE-2026-76844",
+          "ghsaId": "GHSA-g84c-rxfj-3j2c",
+          "cve": "CVE-2026-76844",
+          "cwe": "CWE-22",
+          "sev": "high",
+          "note": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "webpack-dev-middleware",
+          "lt": "7.4.6",
+          "id": "CVE-2026-76844",
+          "ghsaId": "GHSA-g84c-rxfj-3j2c",
+          "cve": "CVE-2026-76844",
+          "cwe": "CWE-22",
+          "sev": "high",
+          "note": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath"
         }
       ],
       "kev": false,
@@ -13623,119 +13778,6 @@
       ],
       "kev": false,
       "epss": 0.0077
-    },
-    {
-      "id": "CVE-2026-76844",
-      "ghsaId": "GHSA-g84c-rxfj-3j2c",
-      "cve": "CVE-2026-76844",
-      "cwe": "CWE-22",
-      "sev": "high",
-      "summary": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath",
-      "description": "> [!IMPORTANT]\n> CVE-2026-76844 was assigned and published for this issue by VulnCheck on 2026-08-24 without prior coordination with the webpack maintainers or the OpenJS Foundation, which holds the CVE Numbering Authority scope for webpack projects. Neither the maintainers nor the OpenJS CNA were notified before publication, and no fix was available at that time. This advisory is the coordinated record produced by the webpack maintainers and the OpenJS Foundation CNA.\n\n### Impact\n\n`webpack-dev-middleware` resolves a request to a local file in `getFilenameFromUrl`. When the configured `publicPath` has no trailing slash (for example `/assets`), a request that shares that prefix without being under it (for example `/assets../secret`) still passes the containment check, and the `..` guard does not catch it because it runs on the path before the `publicPath` prefix is stripped. The stripped remainder then escapes the configured output directory once joined, so an unauthenticated request can read files outside the output root. Applications serving `webpack-dev-middleware` (directly or via `webpack-dev-server`) with a `publicPath` that does not end in a slash are affected. A development server reachable on the network can be attacked with a single request and no victim interaction.\n\n### Patches\n\nPatched in `webpack-dev-middleware` 8.3.0. There is no backport to the 5.x, 6.x, or 7.x lines; users on those lines should upgrade to 8.3.0 or later.\n\n### Workarounds\n\nConfigure `publicPath` with a trailing slash (for example `/assets/` instead of `/assets`), or upgrade to a patched version.\n\n### References\n\n- [CVE-2024-29180](https://www.cve.org/CVERecord?id=CVE-2024-29180) ([GHSA-wr3j-pwj9-hqq6](https://github.com/webpack/webpack-dev-middleware/security/advisories/GHSA-wr3j-pwj9-hqq6)), the earlier path traversal in the same component that this issue bypasses.",
-      "publishedAt": "2026-09-29T16:59:18Z",
-      "updatedAt": "2026-11-30T15:59:05Z",
-      "url": "https://github.com/advisories/GHSA-g84c-rxfj-3j2c",
-      "references": [
-        "https://github.com/webpack/webpack-dev-middleware/security/advisories/GHSA-g84c-rxfj-3j2c",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-76844",
-        "https://github.com/webpack/webpack-dev-middleware/pull/2404",
-        "https://github.com/webpack/webpack-dev-middleware/commit/13344e78b26d88fe9b7c8381a3860e248a52359b",
-        "https://github.com/webpack/webpack-dev-middleware/commit/cefccbac330c29052fc6dffe85fd292ea2ac782b",
-        "https://github.com/advisories/GHSA-wr3j-pwj9-hqq6",
-        "https://github.com/webpack/webpack-dev-middleware/blob/v8.1.1/src/middleware.js",
-        "https://github.com/webpack/webpack-dev-middleware/releases/tag/v7.4.6",
-        "https://github.com/webpack/webpack-dev-middleware/releases/tag/v8.3.0",
-        "https://www.vulncheck.com/advisories/webpack-dev-middleware-path-traversal-via-offset-slice-on-a-non-slash-terminated-publicpath",
-        "https://github.com/advisories/GHSA-g84c-rxfj-3j2c"
-      ],
-      "patchUrls": [
-        "https://github.com/webpack/webpack-dev-middleware/pull/2404",
-        "https://github.com/webpack/webpack-dev-middleware/commit/13344e78b26d88fe9b7c8381a3860e248a52359b",
-        "https://github.com/webpack/webpack-dev-middleware/commit/cefccbac330c29052fc6dffe85fd292ea2ac782b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "webpack-dev-middleware",
-          "ge": "8.0.0",
-          "lt": "8.3.0",
-          "id": "CVE-2026-76844",
-          "ghsaId": "GHSA-g84c-rxfj-3j2c",
-          "cve": "CVE-2026-76844",
-          "cwe": "CWE-22",
-          "sev": "high",
-          "note": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "webpack-dev-middleware",
-          "lt": "7.4.6",
-          "id": "CVE-2026-76844",
-          "ghsaId": "GHSA-g84c-rxfj-3j2c",
-          "cve": "CVE-2026-76844",
-          "cwe": "CWE-22",
-          "sev": "high",
-          "note": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0076
-    },
-    {
-      "id": "CVE-2026-97388",
-      "ghsaId": "GHSA-68x5-h4fj-7x4j",
-      "cve": "CVE-2026-97388",
-      "cwe": "CWE-345",
-      "sev": "high",
-      "summary": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook",
-      "description": "### Impact\n\nAn unauthenticated attacker could leak a store's PayPal OAuth 2.0 access token and use the server as an SSRF proxy.\n\nThe refund webhook endpoint (`POST /paypal-webhook/api/`, route `sylius_paypal_webhook_refund_order`) did not verify that requests actually originated from PayPal. It read the refund resource URL straight from the request body (`resource.links[rel=\"up\"].href`) and, while fetching that resource, attached the merchant's PayPal access token as an `Authorization: Bearer` header to a request sent to that URL. Because the URL came from the unauthenticated request body, an attacker could point it at a server they control and capture the token from the incoming `Authorization` header.\n\nWith the leaked token an attacker can call the PayPal REST API on the merchant's behalf (e.g. inspect transactions, issue or manipulate refunds) for as long as the token is valid, and can also induce the server to send authenticated requests to arbitrary URLs (SSRF).\n\nThe same unverified request also drives a state change. After fetching the resource, the endpoint read the PayPal order id from the returned body and used it to look up a matching local payment, then applied the refund transition to that payment. Because the response came from the attacker-controlled URL, that order id was attacker-supplied as well, so by returning a PayPal order id that matches an existing payment an attacker could cause the corresponding local payment to be marked as refunded. Applying that transition does more than flip a local flag: it makes the plugin issue a real refund through PayPal's API using the merchant's own credentials, returning the captured funds to the payer and causing a direct financial loss to the merchant. \n\nAnyone running the plugin with the PayPal refund webhook in use is affected.\n\n### Patches\n\nThe issue is fixed in versions: v1.7.9, v2.0.11 and above.\n\n### Workarounds\n\nIf you cannot update the plugin immediately, create a patched copy of the affected class in your application's `src/` directory and override the Sylius service definition to use it.\n\n#### Step 1. Create the decorator class `src/PayPal/HostValidatingGenericApi.php`\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\PayPal;\n\nuse Sylius\\PayPalPlugin\\Api\\GenericApiInterface;\nuse Sylius\\PayPalPlugin\\Exception\\PayPalWrongDataException;\n\nfinal readonly class HostValidatingGenericApi implements GenericApiInterface\n{\n    public function __construct(\n        private GenericApiInterface $inner",
-      "publishedAt": "2026-12-08T21:19:35Z",
-      "updatedAt": "2026-12-08T21:19:39Z",
-      "url": "https://github.com/advisories/GHSA-68x5-h4fj-7x4j",
-      "references": [
-        "https://github.com/Sylius/PayPalPlugin/security/advisories/GHSA-68x5-h4fj-7x4j",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-97388",
-        "https://github.com/Sylius/PayPalPlugin/pull/666",
-        "https://github.com/Sylius/PayPalPlugin/pull/670",
-        "https://github.com/Sylius/PayPalPlugin/commit/25e4989e7ad2360a0aa534f80ac93e6555d933b5",
-        "https://github.com/Sylius/PayPalPlugin/commit/d27f6b6b11b64b358bf8123817fcb666d781dfd2",
-        "https://github.com/Sylius/PayPalPlugin/releases/tag/v1.7.9",
-        "https://github.com/Sylius/PayPalPlugin/releases/tag/v2.0.11",
-        "https://github.com/advisories/GHSA-68x5-h4fj-7x4j"
-      ],
-      "patchUrls": [
-        "https://github.com/Sylius/PayPalPlugin/pull/666",
-        "https://github.com/Sylius/PayPalPlugin/pull/670",
-        "https://github.com/Sylius/PayPalPlugin/commit/25e4989e7ad2360a0aa534f80ac93e6555d933b5",
-        "https://github.com/Sylius/PayPalPlugin/commit/d27f6b6b11b64b358bf8123817fcb666d781dfd2"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "sylius/paypal-plugin",
-          "lt": "1.7.9",
-          "id": "CVE-2026-97388",
-          "ghsaId": "GHSA-68x5-h4fj-7x4j",
-          "cve": "CVE-2026-97388",
-          "cwe": "CWE-345",
-          "sev": "high",
-          "note": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "sylius/paypal-plugin",
-          "ge": "2.0.0",
-          "lt": "2.0.11",
-          "id": "CVE-2026-97388",
-          "ghsaId": "GHSA-68x5-h4fj-7x4j",
-          "cve": "CVE-2026-97388",
-          "cwe": "CWE-345",
-          "sev": "high",
-          "note": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0075
     },
     {
       "id": "CVE-2026-68548",
@@ -16792,325 +16834,6 @@
       "epss": 0.0066
     },
     {
-      "id": "CVE-2026-144406",
-      "ghsaId": "GHSA-786j-gfwp-vhm5",
-      "cve": "CVE-2026-144406",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "description": "### Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n sanitizes the translated HTML with `sanitizeTranslatedHtml()`. The sanitizer reads tags in the same way as the HTML tokenizer, but it does not follow how elements open and close. An element that a translation leaves open, or an end tag that closes an element outside the translation, stays in the result.\n\nWhen the page is rendered on the server (SSR), the rest of the page follows the translation in the same HTML, and the browser parses it as a part of what is still open. An unclosed `<template>` hides the rest of the page, and an unclosed `<select>` takes it in. With `<object><svg>`, `<table><svg>` or `<math><mi><svg>`, the rest of the page is parsed as SVG, and a later inline `<script>` becomes an SVG script, whose character references are decoded before it runs. Text that the page puts in such a script as data, such as `&quot;` in a serialized state, can then end a JavaScript string, and run in the origin of the application.\n\n### Details\n\n`sanitizeTranslatedHtml()` in `packages/shared/src/sanitize.ts` turns a tag, a comment, or an element whose content is text (such as `<textarea>`) into text when it is not closed at the end of the translation (GHSA-9qc3-h48f-7h96). Other elements are kept even when they are not closed, and end tags are kept even when they close no element of the translation.\n\nIn the HTML parser, an end tag closes an element only when the element is in scope. `<object>`, `<table>`, `<template>`, MathML `<mi>` and similar elements are boundaries of the scope, so the end tags of the element that holds the translation, and of the application after it, are ignored while they are open. `<svg>` inside them keeps the rest of the page in SVG until a start tag such as `<div>`, `<p>` or `<span>` leaves SVG.\n\nSome shapes need no boundary:\n\n- In a `<span>`, `<a>`, `<small>` or similar element, `<div><svg>` or `<li><svg>` keeps `<svg>` open, because the end tag of the container is ignored while a special element such as `<div>` is open.\n- In an `<a>`, `</a><svg>` closes the container, and opens `<svg>` after it.\n- In an SVG `<foreignObject>` of the page, `</span></foreignObject>` closes the `<foreignObject>` of the page without opening any element.\n\nAn inline `<script>` in SVG is an SVG script. Its content is parsed as markup, so `&quot;` becomes `\"` before the script runs.\n\nBefore 11.4.21 and 12.0.0-alpha.12, such markup can also come from an interpolat",
-      "publishedAt": "2026-12-04T22:15:28Z",
-      "updatedAt": "2026-12-04T22:15:30Z",
-      "url": "https://github.com/advisories/GHSA-786j-gfwp-vhm5",
-      "references": [
-        "https://github.com/intlify/vue-i18n/security/advisories/GHSA-786j-gfwp-vhm5",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144406",
-        "https://github.com/intlify/vue-i18n/pull/2793",
-        "https://github.com/intlify/vue-i18n/commit/813da5eee6b755c544755d86c341c84fbbecac9f",
-        "https://github.com/intlify/vue-i18n/commit/a3b3d0a8e81d2b2b7a39b197d8e359fe27e1e0af",
-        "https://github.com/intlify/vue-i18n/releases/tag/v11.4.22",
-        "https://github.com/intlify/vue-i18n/releases/tag/v12.0.0-alpha.13",
-        "https://github.com/advisories/GHSA-786j-gfwp-vhm5"
-      ],
-      "patchUrls": [
-        "https://github.com/intlify/vue-i18n/pull/2793",
-        "https://github.com/intlify/vue-i18n/commit/813da5eee6b755c544755d86c341c84fbbecac9f",
-        "https://github.com/intlify/vue-i18n/commit/a3b3d0a8e81d2b2b7a39b197d8e359fe27e1e0af"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "11.1.10",
-          "lt": "11.4.22",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.13",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "11.1.10",
-          "lt": "11.4.22",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.13",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core-base",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core-base",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core-base",
-          "ge": "11.1.10",
-          "lt": "11.4.22",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core-base",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.13",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core",
-          "ge": "11.1.10",
-          "lt": "11.4.22",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.13",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "11.1.10",
-          "lt": "11.4.22",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.13",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/shared",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/shared",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/shared",
-          "ge": "11.1.10",
-          "lt": "11.4.22",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/shared",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.13",
-          "id": "CVE-2026-144406",
-          "ghsaId": "GHSA-786j-gfwp-vhm5",
-          "cve": "CVE-2026-144406",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0065
-    },
-    {
       "id": "CVE-2026-140231",
       "ghsaId": "GHSA-9hmx-4f52-v64x",
       "cve": "CVE-2026-140231",
@@ -18138,132 +17861,6 @@
           "cwe": "CWE-287",
           "sev": "critical",
           "note": "MantisBT: SOAP API Authentication Bypass with Privilege Escalation to Administrator"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0062
-    },
-    {
-      "id": "CVE-2026-144409",
-      "ghsaId": "GHSA-mp7h-j8pr-w35w",
-      "cve": "CVE-2026-144409",
-      "cwe": "CWE-915",
-      "sev": "high",
-      "summary": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "description": "### Summary\n\nIn vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the methods write into it:\n\n- With `'__proto__'`, all three methods write into `Object.prototype`.\n- With `'constructor'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into the global `Object`. A format with a key such as `keys` replaces `Object.keys`.\n- With the names of most other `Object.prototype` methods, such as `'toString'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into those built-in functions.\n\n`setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` do not write into built-in objects, but with `'__proto__'` they replace the prototype of the container: the `messages`, `datetimeFormats` or `numberFormats` object passed to `createI18n()` or `useI18n()`, which vue-i18n uses as is, without copying. The given object then supplies messages or formats for locales that have none of their own, in every instance that uses the same object.\n\nAn application that passes an untrusted value as the locale (for example, one taken from a URL parameter, a cookie or the `Accept-Language` header) lets an attacker pollute the global prototype chain, modify built-in objects, or inject messages. `useI18n({ useScope: 'global' })` passes the keys of its `messages`, `datetimeFormats` and `numberFormats` options to these methods as locales, so untrusted keys there (for example, from `JSON.parse`) have the same effect.\n\nThis affects the methods of the global and local composers (`i18n.global`, `useI18n()`) and of the Legacy API `VueI18n` instance (v9 to v11), in server-side rendering and in the browser. Stable releases of `petite-vue-i18n` have no datetime or number format APIs, so only `mergeLocaleMessage()` and `setLocaleMessage()` with `'__proto__'` apply there.\n\nvue-i18n v7 and v8 (for Vue 2) and `vue-i18n-bridge` are also affected:\n\n- From vue-i18n 7.0.2, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into built-in objects, and so does `mergeLocaleMessage()` up to 8.15.2.\n- From vue-i18n 7.0.0 to 7.6.0, `setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` with `'__proto__'` replace the prototype of the container, as described above. In 7.0.0 and 7.0.1, `mergeLocaleMessage()` with `'__proto__'` does the same.\n- `vue-i18n-bridge",
-      "publishedAt": "2026-12-04T21:24:58Z",
-      "updatedAt": "2026-12-04T21:25:00Z",
-      "url": "https://github.com/advisories/GHSA-mp7h-j8pr-w35w",
-      "references": [
-        "https://github.com/intlify/vue-i18n/security/advisories/GHSA-mp7h-j8pr-w35w",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144409",
-        "https://github.com/intlify/vue-i18n/pull/2681",
-        "https://github.com/intlify/vue-i18n/commit/0218ce4a9b4d2b67633a8c53cb627a2a625a6c94",
-        "https://github.com/intlify/vue-i18n/commit/644f9c586e56758731c0ce7b1a52998ad782d6a9",
-        "https://github.com/intlify/vue-i18n/releases/tag/v11.4.14",
-        "https://github.com/intlify/vue-i18n/releases/tag/v12.0.0-alpha.5",
-        "https://github.com/advisories/GHSA-mp7h-j8pr-w35w"
-      ],
-      "patchUrls": [
-        "https://github.com/intlify/vue-i18n/pull/2681",
-        "https://github.com/intlify/vue-i18n/commit/0218ce4a9b4d2b67633a8c53cb627a2a625a6c94",
-        "https://github.com/intlify/vue-i18n/commit/644f9c586e56758731c0ce7b1a52998ad782d6a9"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "7.0.0",
-          "lt": "9.0.0",
-          "id": "CVE-2026-144409",
-          "ghsaId": "GHSA-mp7h-j8pr-w35w",
-          "cve": "CVE-2026-144409",
-          "cwe": "CWE-915",
-          "sev": "high",
-          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "9.0.0",
-          "lt": "11.4.14",
-          "id": "CVE-2026-144409",
-          "ghsaId": "GHSA-mp7h-j8pr-w35w",
-          "cve": "CVE-2026-144409",
-          "cwe": "CWE-915",
-          "sev": "high",
-          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "12.0.0-alpha.1",
-          "lt": "12.0.0-alpha.5",
-          "id": "CVE-2026-144409",
-          "ghsaId": "GHSA-mp7h-j8pr-w35w",
-          "cve": "CVE-2026-144409",
-          "cwe": "CWE-915",
-          "sev": "high",
-          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "9.2.0-alpha.7",
-          "lt": "11.4.14",
-          "id": "CVE-2026-144409",
-          "ghsaId": "GHSA-mp7h-j8pr-w35w",
-          "cve": "CVE-2026-144409",
-          "cwe": "CWE-915",
-          "sev": "high",
-          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "12.0.0-alpha.1",
-          "lt": "12.0.0-alpha.5",
-          "id": "CVE-2026-144409",
-          "ghsaId": "GHSA-mp7h-j8pr-w35w",
-          "cve": "CVE-2026-144409",
-          "cwe": "CWE-915",
-          "sev": "high",
-          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "9.2.0-alpha.7",
-          "lt": "11.4.14",
-          "id": "CVE-2026-144409",
-          "ghsaId": "GHSA-mp7h-j8pr-w35w",
-          "cve": "CVE-2026-144409",
-          "cwe": "CWE-915",
-          "sev": "high",
-          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "12.0.0-alpha.1",
-          "lt": "12.0.0-alpha.5",
-          "id": "CVE-2026-144409",
-          "ghsaId": "GHSA-mp7h-j8pr-w35w",
-          "cve": "CVE-2026-144409",
-          "cwe": "CWE-915",
-          "sev": "high",
-          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n-bridge",
-          "le": "10.0.0-alpha.1",
-          "id": "CVE-2026-144409",
-          "ghsaId": "GHSA-mp7h-j8pr-w35w",
-          "cve": "CVE-2026-144409",
-          "cwe": "CWE-915",
-          "sev": "high",
-          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
         }
       ],
       "kev": false,
@@ -20307,6 +19904,325 @@
       ],
       "kev": false,
       "epss": 0.0058
+    },
+    {
+      "id": "CVE-2026-144406",
+      "ghsaId": "GHSA-786j-gfwp-vhm5",
+      "cve": "CVE-2026-144406",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "description": "### Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n sanitizes the translated HTML with `sanitizeTranslatedHtml()`. The sanitizer reads tags in the same way as the HTML tokenizer, but it does not follow how elements open and close. An element that a translation leaves open, or an end tag that closes an element outside the translation, stays in the result.\n\nWhen the page is rendered on the server (SSR), the rest of the page follows the translation in the same HTML, and the browser parses it as a part of what is still open. An unclosed `<template>` hides the rest of the page, and an unclosed `<select>` takes it in. With `<object><svg>`, `<table><svg>` or `<math><mi><svg>`, the rest of the page is parsed as SVG, and a later inline `<script>` becomes an SVG script, whose character references are decoded before it runs. Text that the page puts in such a script as data, such as `&quot;` in a serialized state, can then end a JavaScript string, and run in the origin of the application.\n\n### Details\n\n`sanitizeTranslatedHtml()` in `packages/shared/src/sanitize.ts` turns a tag, a comment, or an element whose content is text (such as `<textarea>`) into text when it is not closed at the end of the translation (GHSA-9qc3-h48f-7h96). Other elements are kept even when they are not closed, and end tags are kept even when they close no element of the translation.\n\nIn the HTML parser, an end tag closes an element only when the element is in scope. `<object>`, `<table>`, `<template>`, MathML `<mi>` and similar elements are boundaries of the scope, so the end tags of the element that holds the translation, and of the application after it, are ignored while they are open. `<svg>` inside them keeps the rest of the page in SVG until a start tag such as `<div>`, `<p>` or `<span>` leaves SVG.\n\nSome shapes need no boundary:\n\n- In a `<span>`, `<a>`, `<small>` or similar element, `<div><svg>` or `<li><svg>` keeps `<svg>` open, because the end tag of the container is ignored while a special element such as `<div>` is open.\n- In an `<a>`, `</a><svg>` closes the container, and opens `<svg>` after it.\n- In an SVG `<foreignObject>` of the page, `</span></foreignObject>` closes the `<foreignObject>` of the page without opening any element.\n\nAn inline `<script>` in SVG is an SVG script. Its content is parsed as markup, so `&quot;` becomes `\"` before the script runs.\n\nBefore 11.4.21 and 12.0.0-alpha.12, such markup can also come from an interpolat",
+      "publishedAt": "2026-12-04T22:15:28Z",
+      "updatedAt": "2026-12-04T22:15:30Z",
+      "url": "https://github.com/advisories/GHSA-786j-gfwp-vhm5",
+      "references": [
+        "https://github.com/intlify/vue-i18n/security/advisories/GHSA-786j-gfwp-vhm5",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144406",
+        "https://github.com/intlify/vue-i18n/pull/2793",
+        "https://github.com/intlify/vue-i18n/commit/813da5eee6b755c544755d86c341c84fbbecac9f",
+        "https://github.com/intlify/vue-i18n/commit/a3b3d0a8e81d2b2b7a39b197d8e359fe27e1e0af",
+        "https://github.com/intlify/vue-i18n/releases/tag/v11.4.22",
+        "https://github.com/intlify/vue-i18n/releases/tag/v12.0.0-alpha.13",
+        "https://github.com/advisories/GHSA-786j-gfwp-vhm5"
+      ],
+      "patchUrls": [
+        "https://github.com/intlify/vue-i18n/pull/2793",
+        "https://github.com/intlify/vue-i18n/commit/813da5eee6b755c544755d86c341c84fbbecac9f",
+        "https://github.com/intlify/vue-i18n/commit/a3b3d0a8e81d2b2b7a39b197d8e359fe27e1e0af"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "11.1.10",
+          "lt": "11.4.22",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.13",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "11.1.10",
+          "lt": "11.4.22",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.13",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core-base",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core-base",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core-base",
+          "ge": "11.1.10",
+          "lt": "11.4.22",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core-base",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.13",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core",
+          "ge": "11.1.10",
+          "lt": "11.4.22",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.13",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "11.1.10",
+          "lt": "11.4.22",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.13",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/shared",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/shared",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/shared",
+          "ge": "11.1.10",
+          "lt": "11.4.22",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/shared",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.13",
+          "id": "CVE-2026-144406",
+          "ghsaId": "GHSA-786j-gfwp-vhm5",
+          "cve": "CVE-2026-144406",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0057
     },
     {
       "id": "CVE-2026-141514",
@@ -22476,6 +22392,132 @@
       "epss": 0.0053
     },
     {
+      "id": "CVE-2026-144409",
+      "ghsaId": "GHSA-mp7h-j8pr-w35w",
+      "cve": "CVE-2026-144409",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "summary": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "description": "### Summary\n\nIn vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the methods write into it:\n\n- With `'__proto__'`, all three methods write into `Object.prototype`.\n- With `'constructor'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into the global `Object`. A format with a key such as `keys` replaces `Object.keys`.\n- With the names of most other `Object.prototype` methods, such as `'toString'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into those built-in functions.\n\n`setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` do not write into built-in objects, but with `'__proto__'` they replace the prototype of the container: the `messages`, `datetimeFormats` or `numberFormats` object passed to `createI18n()` or `useI18n()`, which vue-i18n uses as is, without copying. The given object then supplies messages or formats for locales that have none of their own, in every instance that uses the same object.\n\nAn application that passes an untrusted value as the locale (for example, one taken from a URL parameter, a cookie or the `Accept-Language` header) lets an attacker pollute the global prototype chain, modify built-in objects, or inject messages. `useI18n({ useScope: 'global' })` passes the keys of its `messages`, `datetimeFormats` and `numberFormats` options to these methods as locales, so untrusted keys there (for example, from `JSON.parse`) have the same effect.\n\nThis affects the methods of the global and local composers (`i18n.global`, `useI18n()`) and of the Legacy API `VueI18n` instance (v9 to v11), in server-side rendering and in the browser. Stable releases of `petite-vue-i18n` have no datetime or number format APIs, so only `mergeLocaleMessage()` and `setLocaleMessage()` with `'__proto__'` apply there.\n\nvue-i18n v7 and v8 (for Vue 2) and `vue-i18n-bridge` are also affected:\n\n- From vue-i18n 7.0.2, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into built-in objects, and so does `mergeLocaleMessage()` up to 8.15.2.\n- From vue-i18n 7.0.0 to 7.6.0, `setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` with `'__proto__'` replace the prototype of the container, as described above. In 7.0.0 and 7.0.1, `mergeLocaleMessage()` with `'__proto__'` does the same.\n- `vue-i18n-bridge",
+      "publishedAt": "2026-12-04T21:24:58Z",
+      "updatedAt": "2026-12-04T21:25:00Z",
+      "url": "https://github.com/advisories/GHSA-mp7h-j8pr-w35w",
+      "references": [
+        "https://github.com/intlify/vue-i18n/security/advisories/GHSA-mp7h-j8pr-w35w",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144409",
+        "https://github.com/intlify/vue-i18n/pull/2681",
+        "https://github.com/intlify/vue-i18n/commit/0218ce4a9b4d2b67633a8c53cb627a2a625a6c94",
+        "https://github.com/intlify/vue-i18n/commit/644f9c586e56758731c0ce7b1a52998ad782d6a9",
+        "https://github.com/intlify/vue-i18n/releases/tag/v11.4.14",
+        "https://github.com/intlify/vue-i18n/releases/tag/v12.0.0-alpha.5",
+        "https://github.com/advisories/GHSA-mp7h-j8pr-w35w"
+      ],
+      "patchUrls": [
+        "https://github.com/intlify/vue-i18n/pull/2681",
+        "https://github.com/intlify/vue-i18n/commit/0218ce4a9b4d2b67633a8c53cb627a2a625a6c94",
+        "https://github.com/intlify/vue-i18n/commit/644f9c586e56758731c0ce7b1a52998ad782d6a9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "7.0.0",
+          "lt": "9.0.0",
+          "id": "CVE-2026-144409",
+          "ghsaId": "GHSA-mp7h-j8pr-w35w",
+          "cve": "CVE-2026-144409",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "9.0.0",
+          "lt": "11.4.14",
+          "id": "CVE-2026-144409",
+          "ghsaId": "GHSA-mp7h-j8pr-w35w",
+          "cve": "CVE-2026-144409",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "12.0.0-alpha.1",
+          "lt": "12.0.0-alpha.5",
+          "id": "CVE-2026-144409",
+          "ghsaId": "GHSA-mp7h-j8pr-w35w",
+          "cve": "CVE-2026-144409",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "9.2.0-alpha.7",
+          "lt": "11.4.14",
+          "id": "CVE-2026-144409",
+          "ghsaId": "GHSA-mp7h-j8pr-w35w",
+          "cve": "CVE-2026-144409",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "12.0.0-alpha.1",
+          "lt": "12.0.0-alpha.5",
+          "id": "CVE-2026-144409",
+          "ghsaId": "GHSA-mp7h-j8pr-w35w",
+          "cve": "CVE-2026-144409",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "9.2.0-alpha.7",
+          "lt": "11.4.14",
+          "id": "CVE-2026-144409",
+          "ghsaId": "GHSA-mp7h-j8pr-w35w",
+          "cve": "CVE-2026-144409",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "12.0.0-alpha.1",
+          "lt": "12.0.0-alpha.5",
+          "id": "CVE-2026-144409",
+          "ghsaId": "GHSA-mp7h-j8pr-w35w",
+          "cve": "CVE-2026-144409",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n-bridge",
+          "le": "10.0.0-alpha.1",
+          "id": "CVE-2026-144409",
+          "ghsaId": "GHSA-mp7h-j8pr-w35w",
+          "cve": "CVE-2026-144409",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0053
+    },
+    {
       "id": "CVE-2026-142623",
       "ghsaId": "GHSA-cgwv-q695-mj8g",
       "cve": "CVE-2026-142623",
@@ -23784,6 +23826,88 @@
       "epss": 0.0051
     },
     {
+      "id": "CVE-2026-67534",
+      "ghsaId": "GHSA-h8wf-g76c-wjwg",
+      "cve": "CVE-2026-67534",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "summary": "frontmcp install writes outside ~/.frontmcp via manifest name path traversal",
+      "description": "### Summary\n\n`frontmcp install <source>` reads the `name` and `bundle` fields from the fetched package's `*.manifest.json` and uses them to build filesystem paths with no validation. A manifest with `\"name\": \"../..\"` moves the install directory from `~/.frontmcp/apps/<name>` to the user's home directory, and `bundle` then selects which file inside it gets overwritten with attacker content. Overwriting `~/.bashrc` or `~/.ssh/authorized_keys` gives code execution as the developer who ran the install. The sibling code path in the same CLI already validates this exact field for this exact reason.\n\n### Details\n\n`libs/cli/src/commands/package/install.ts:83-92`:\n\n```ts\n    // 4. Install to ~/.frontmcp/apps/{name}/\n    const installDir = appDir(manifestData.name);\n    ensurePmDirs();\n    fs.mkdirSync(installDir, { recursive: true });\n\n    console.log(`${c('cyan', '[install]')} installing \"${manifestData.name}\" to ${installDir}`);\n\n    // Copy bundle + manifest + runner\n    copyIfExists(manifestDir, installDir, manifestData.bundle);\n    copyIfExists(manifestDir, installDir, `${manifestData.name}.manifest.json`);\n    copyIfExists(manifestDir, installDir, manifestData.name);\n```\n\n`appDir` is a bare join, `libs/cli/src/commands/pm/paths.ts:39-41`:\n\n```ts\nexport function appDir(name: string): string {\n  return path.join(PM_DIRS.apps, name);\n}\n```\n\n`manifestData` comes from `findManifest`, `install.ts:155-174`, which picks the first file\nending in `.manifest.json` inside the fetched package and `JSON.parse`s it. There is no schema\nand no field validation:\n\n```ts\n  const manifestFile = files.find((f: string) => f.endsWith('.manifest.json'));\n\n  if (manifestFile) {\n    const manifestPath = path.join(dir, manifestFile);\n    const data = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) as ExecManifest;\n    return { data, dir };\n  }\n```\n\nThe package is whatever the user asked for: an npm tarball, a `github:user/repo` clone, or a local directory. Its author controls every manifest field. `path.join('~/.frontmcp/apps', '../..')` resolves to the home directory, and `copyIfExists` then writes `path.join(installDir, bundle)`, so `bundle` names the victim file. Nested targets work too, because `bundle` may contain separators: `\".ssh/authorized_keys\"` resolves to `~/.ssh/authorized_keys`.\n\nWhat makes this the whole attack rather than one step of it: when the package ships a prebuilt manifest, nothing else from that package runs. The `npx frontmcp build` branch at `install.ts:66` ",
+      "publishedAt": "2026-12-08T21:16:40Z",
+      "updatedAt": "2026-12-08T21:16:44Z",
+      "url": "https://github.com/advisories/GHSA-h8wf-g76c-wjwg",
+      "references": [
+        "https://github.com/agentfront/frontmcp/security/advisories/GHSA-h8wf-g76c-wjwg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67534",
+        "https://github.com/agentfront/frontmcp/pull/512",
+        "https://github.com/agentfront/frontmcp/pull/514",
+        "https://github.com/agentfront/frontmcp/commit/209cddd19a8d4db0777f725b527818da7df6f67f",
+        "https://github.com/agentfront/frontmcp/commit/8cbeff6b9eb668b50627fc5fc757434541cb2714",
+        "https://github.com/agentfront/frontmcp/releases/tag/v1.5.7",
+        "https://github.com/advisories/GHSA-h8wf-g76c-wjwg"
+      ],
+      "patchUrls": [
+        "https://github.com/agentfront/frontmcp/pull/512",
+        "https://github.com/agentfront/frontmcp/pull/514",
+        "https://github.com/agentfront/frontmcp/commit/209cddd19a8d4db0777f725b527818da7df6f67f",
+        "https://github.com/agentfront/frontmcp/commit/8cbeff6b9eb668b50627fc5fc757434541cb2714"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "frontmcp",
+          "lt": "1.5.7",
+          "id": "CVE-2026-67534",
+          "ghsaId": "GHSA-h8wf-g76c-wjwg",
+          "cve": "CVE-2026-67534",
+          "cwe": "CWE-22",
+          "sev": "high",
+          "note": "frontmcp install writes outside ~/.frontmcp via manifest name path traversal"
+        }
+      ],
+      "kev": false,
+      "epss": 0.005
+    },
+    {
+      "id": "CVE-2026-104205",
+      "ghsaId": "GHSA-34rq-ghfm-r98r",
+      "cve": "CVE-2026-104205",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "HTML Minifier Next: JSON script minification decodes `\\u003C` escapes, allowing payload breakout from `<script>`",
+      "description": "### Impact\n\nJSON script content is minified by round-tripping it through `JSON.parse()`/`JSON.stringify()`. `JSON.stringify()` writes `<` and `/` literally, so any `\\u003C` escaping in the source is lost.\n\nFrameworks seem to add that escaping (Nuxt, Next.js, and JSON-LD generators) precisely so that a nested `</script>` inside the data cannot terminate the container, and such payloads routinely carry user-supplied content. Removing it lets the payload break out of its `<script>` element and become live DOM—including a second, executing `<script>`. The output still passes HTML validation, so nothing downstream catches it.\n\nRecognized JSON script types are affected: `application/json`, `application/ld+json`, `application/manifest+json`, `application/vnd.geo+json`, `application/problem+json`, `application/merge-patch+json`, `application/json-patch+json`, `importmap`, and `speculationrules`.\n\nMinification is applied automatically, with no option to disable it, so no configuration is required to be affected.\n\n### Repro\n\nTested with HTML Minifier Next 7.5.1 on Node 24.18.\n\n```js\nimport { minify } from 'html-minifier-next'\n\nconst html = '<!DOCTYPE html><html lang=\"en\"><head><title>t</title></head><body>'\n  + '<script type=\"application/json\">'\n  + '{\"c\":\"\\\\u003Cscript>alert(1)\\\\u003C\\\\u002Fscript>\\\\u003Cp>injected\\\\u003C\\\\u002Fp>\"}'\n  + '</script><p>real</p></body></html>'\n\nconsole.log(await minify(html, {}))\n```\n\nExpected: the JSON content is left as-is apart from whitespace.\n\nActual: the escapes are decoded, so the output contains a literal `</script>`:\n\n```html\n<script type=\"application/json\">{\"c\":\"<script>alert(1)</script><p>injected</p>\"}</script>\n```\n\nThat literal `</script>` ends the script element. Parsing the output confirms two `<p>` elements where the input had one, the second having escaped the payload.\n\n### Patches\n\nFixed in 7.5.2 by re-escaping after stringifying:\n\n```js\nJSON.stringify(JSON.parse(text)).replace(/</g, '\\\\u003C')\n```\n\nThe parsed value is unchanged (`<` and `\\u003C` are the same character to a JSON parser), and payloads without markup come out byte-identical.\n\n### Workarounds\n\nNone for affected versions—JSON script minification is unconditional. Upgrade to 7.5.2.",
+      "publishedAt": "2026-12-08T21:16:09Z",
+      "updatedAt": "2026-12-08T21:16:12Z",
+      "url": "https://github.com/advisories/GHSA-34rq-ghfm-r98r",
+      "references": [
+        "https://github.com/j9t/html-minifier-next/security/advisories/GHSA-34rq-ghfm-r98r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-104205",
+        "https://github.com/j9t/html-minifier-next/pull/319",
+        "https://github.com/j9t/html-minifier-next/commit/6727b949f88d9b67dcf580483ca7149f82ea134d",
+        "https://github.com/advisories/GHSA-34rq-ghfm-r98r"
+      ],
+      "patchUrls": [
+        "https://github.com/j9t/html-minifier-next/pull/319",
+        "https://github.com/j9t/html-minifier-next/commit/6727b949f88d9b67dcf580483ca7149f82ea134d"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "html-minifier-next",
+          "ge": "4.6.0",
+          "lt": "7.5.2",
+          "id": "CVE-2026-104205",
+          "ghsaId": "GHSA-34rq-ghfm-r98r",
+          "cve": "CVE-2026-104205",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "HTML Minifier Next: JSON script minification decodes `\\u003C` escapes, allowing payload breakout from `<script>`"
+        }
+      ],
+      "kev": false,
+      "epss": 0.005
+    },
+    {
       "id": "CVE-2026-45309",
       "ghsaId": "GHSA-g794-3fmp-753h",
       "cve": "CVE-2026-45309",
@@ -24165,325 +24289,6 @@
       ],
       "kev": false,
       "epss": 0.005
-    },
-    {
-      "id": "CVE-2026-144408",
-      "ghsaId": "GHSA-9qc3-h48f-7h96",
-      "cve": "CVE-2026-144408",
-      "cwe": "CWE-79",
-      "sev": "high",
-      "summary": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "description": "## Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message, and the unquoted pass rejects any value that starts with a quote character. A message that opens an attribute value and never closes it therefore keeps its `javascript:` URL verbatim.\n\nThe HTML tokenizer, however, does not stop at the end of the message. In server-side rendering the unterminated attribute value continues into the rest of the page and closes at the next `\"` in the application's own markup; the element is then emitted with the attacker's `javascript:` URL as its `src`/`href`. A `//` inside the URL comments out the swallowed page content, so the executed script is exactly attacker-controlled. An `<iframe src=\"javascript:...\">` runs without any user interaction, in the origin of the application.\n\n## Affected component\n\n- `sanitizeTranslatedHtml()` in `packages/shared/src/sanitize.ts`\n  - quoted-attribute pass: `packages/shared/src/sanitize.ts` L139-148 (`/([\\w:-]+)\\s*=\\s*\"([^\"]*)\"/g` requires a closing quote)\n  - unquoted-attribute pass: `packages/shared/src/sanitize.ts` L186-189 (value class `[^\\s\"'=<>`]+` cannot match a value starting with `\"`)\n- Sanitization is applied to every translation result when `escapeParameter` is on: `packages/core-base/src/translate.ts` L715-717.\n- Verified against the released sanitizer at v11.4.18 (the version that fixed GHSA-jrxq-gc2q-9357) and master v12.0.0-alpha.9 (c528b8d) — the relevant regexes are identical in both.\n- Affected packages: `vue-i18n`, `petite-vue-i18n`, `@intlify/core-base`, `@intlify/core`, `@intlify/vue-i18n-core`, `@intlify/shared` (same versions as GHSA-jrxq-gc2q-9357).\n- Not affected: client-side-only rendering (`innerHTML` of a lone message string drops the unterminated tag token at EOF — verified with parse5), and `<i18n-t>` (does not render translations as HTML).\n\n## PoC\n\nMessage (attacker-controlled translation, `escapeParameter: true`):\n\n```\n<iframe src=\"javascript:alert(document.domain)//\n```\n\nNo closing quote. `sanitizeTranslatedHtml()` returns the string byte-identical (verified with an exact replica of the released code for v11.4.18 and v12.0.0-alpha.9):\n\n```js\nimport { createSSRApp, ",
-      "publishedAt": "2026-12-04T22:14:08Z",
-      "updatedAt": "2026-12-04T22:14:09Z",
-      "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
-      "references": [
-        "https://github.com/intlify/vue-i18n/security/advisories/GHSA-9qc3-h48f-7h96",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144408",
-        "https://github.com/intlify/vue-i18n/pull/2769",
-        "https://github.com/intlify/vue-i18n/commit/addbc3aa1bebb5542541c4ef08968e2cd0ea2d71",
-        "https://github.com/intlify/vue-i18n/commit/ef52989d0dde9e12fa3c7fc25494b306f7f05d93",
-        "https://github.com/intlify/vue-i18n/releases/tag/v11.4.19",
-        "https://github.com/intlify/vue-i18n/releases/tag/v12.0.0-alpha.10",
-        "https://github.com/advisories/GHSA-9qc3-h48f-7h96"
-      ],
-      "patchUrls": [
-        "https://github.com/intlify/vue-i18n/pull/2769",
-        "https://github.com/intlify/vue-i18n/commit/addbc3aa1bebb5542541c4ef08968e2cd0ea2d71",
-        "https://github.com/intlify/vue-i18n/commit/ef52989d0dde9e12fa3c7fc25494b306f7f05d93"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "11.1.10",
-          "lt": "11.4.19",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "vue-i18n",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.10",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "11.1.10",
-          "lt": "11.4.19",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "petite-vue-i18n",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.10",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core-base",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core-base",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core-base",
-          "ge": "11.1.10",
-          "lt": "11.4.19",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core-base",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.10",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core",
-          "ge": "11.1.10",
-          "lt": "11.4.19",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/core",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.10",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "11.1.10",
-          "lt": "11.4.19",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/vue-i18n-core",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.10",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/shared",
-          "ge": "9.14.5",
-          "le": "9.14.5",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/shared",
-          "ge": "10.0.8",
-          "le": "10.0.8",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/shared",
-          "ge": "11.1.10",
-          "lt": "11.4.19",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@intlify/shared",
-          "ge": "12.0.0-alpha.4",
-          "lt": "12.0.0-alpha.10",
-          "id": "CVE-2026-144408",
-          "ghsaId": "GHSA-9qc3-h48f-7h96",
-          "cve": "CVE-2026-144408",
-          "cwe": "CWE-79",
-          "sev": "high",
-          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0049
     },
     {
       "id": "CVE-2026-141555",
@@ -27934,6 +27739,325 @@
       "epss": 0.0044
     },
     {
+      "id": "CVE-2026-144408",
+      "ghsaId": "GHSA-9qc3-h48f-7h96",
+      "cve": "CVE-2026-144408",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "summary": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "description": "## Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message, and the unquoted pass rejects any value that starts with a quote character. A message that opens an attribute value and never closes it therefore keeps its `javascript:` URL verbatim.\n\nThe HTML tokenizer, however, does not stop at the end of the message. In server-side rendering the unterminated attribute value continues into the rest of the page and closes at the next `\"` in the application's own markup; the element is then emitted with the attacker's `javascript:` URL as its `src`/`href`. A `//` inside the URL comments out the swallowed page content, so the executed script is exactly attacker-controlled. An `<iframe src=\"javascript:...\">` runs without any user interaction, in the origin of the application.\n\n## Affected component\n\n- `sanitizeTranslatedHtml()` in `packages/shared/src/sanitize.ts`\n  - quoted-attribute pass: `packages/shared/src/sanitize.ts` L139-148 (`/([\\w:-]+)\\s*=\\s*\"([^\"]*)\"/g` requires a closing quote)\n  - unquoted-attribute pass: `packages/shared/src/sanitize.ts` L186-189 (value class `[^\\s\"'=<>`]+` cannot match a value starting with `\"`)\n- Sanitization is applied to every translation result when `escapeParameter` is on: `packages/core-base/src/translate.ts` L715-717.\n- Verified against the released sanitizer at v11.4.18 (the version that fixed GHSA-jrxq-gc2q-9357) and master v12.0.0-alpha.9 (c528b8d) — the relevant regexes are identical in both.\n- Affected packages: `vue-i18n`, `petite-vue-i18n`, `@intlify/core-base`, `@intlify/core`, `@intlify/vue-i18n-core`, `@intlify/shared` (same versions as GHSA-jrxq-gc2q-9357).\n- Not affected: client-side-only rendering (`innerHTML` of a lone message string drops the unterminated tag token at EOF — verified with parse5), and `<i18n-t>` (does not render translations as HTML).\n\n## PoC\n\nMessage (attacker-controlled translation, `escapeParameter: true`):\n\n```\n<iframe src=\"javascript:alert(document.domain)//\n```\n\nNo closing quote. `sanitizeTranslatedHtml()` returns the string byte-identical (verified with an exact replica of the released code for v11.4.18 and v12.0.0-alpha.9):\n\n```js\nimport { createSSRApp, ",
+      "publishedAt": "2026-12-04T22:14:08Z",
+      "updatedAt": "2026-12-04T22:14:09Z",
+      "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
+      "references": [
+        "https://github.com/intlify/vue-i18n/security/advisories/GHSA-9qc3-h48f-7h96",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144408",
+        "https://github.com/intlify/vue-i18n/pull/2769",
+        "https://github.com/intlify/vue-i18n/commit/addbc3aa1bebb5542541c4ef08968e2cd0ea2d71",
+        "https://github.com/intlify/vue-i18n/commit/ef52989d0dde9e12fa3c7fc25494b306f7f05d93",
+        "https://github.com/intlify/vue-i18n/releases/tag/v11.4.19",
+        "https://github.com/intlify/vue-i18n/releases/tag/v12.0.0-alpha.10",
+        "https://github.com/advisories/GHSA-9qc3-h48f-7h96"
+      ],
+      "patchUrls": [
+        "https://github.com/intlify/vue-i18n/pull/2769",
+        "https://github.com/intlify/vue-i18n/commit/addbc3aa1bebb5542541c4ef08968e2cd0ea2d71",
+        "https://github.com/intlify/vue-i18n/commit/ef52989d0dde9e12fa3c7fc25494b306f7f05d93"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "11.1.10",
+          "lt": "11.4.19",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vue-i18n",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.10",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "11.1.10",
+          "lt": "11.4.19",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "petite-vue-i18n",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.10",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core-base",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core-base",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core-base",
+          "ge": "11.1.10",
+          "lt": "11.4.19",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core-base",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.10",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core",
+          "ge": "11.1.10",
+          "lt": "11.4.19",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/core",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.10",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "11.1.10",
+          "lt": "11.4.19",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/vue-i18n-core",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.10",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/shared",
+          "ge": "9.14.5",
+          "le": "9.14.5",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/shared",
+          "ge": "10.0.8",
+          "le": "10.0.8",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/shared",
+          "ge": "11.1.10",
+          "lt": "11.4.19",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@intlify/shared",
+          "ge": "12.0.0-alpha.4",
+          "lt": "12.0.0-alpha.10",
+          "id": "CVE-2026-144408",
+          "ghsaId": "GHSA-9qc3-h48f-7h96",
+          "cve": "CVE-2026-144408",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0043
+    },
+    {
       "id": "CVE-2026-142641",
       "ghsaId": "GHSA-hxc4-wvjf-r59p",
       "cve": "CVE-2026-142641",
@@ -30706,6 +30830,48 @@
       "epss": 0.004
     },
     {
+      "id": "CVE-2026-46636",
+      "ghsaId": "GHSA-529h-vh3j-85hq",
+      "cve": "CVE-2026-46636",
+      "cwe": "CWE-693",
+      "sev": "high",
+      "summary": "Twig: Sandbox filter, tag and function allow-list bypass when sandbox state changes between renders for a cached `Template`",
+      "description": "### Description\n\nThe per-template filter, tag and function allow-list check is compiled into the `checkSecurity()` method of each `Template` subclass and was invoked once from the constructor, gated by `SandboxExtension::isSandboxed($source)`. `Template` instances are then cached on the `Environment` in `$loadedTemplates`, so the verdict computed at construction time was sticky for the rest of the process.\n\nAny later change of sandbox state on the same `Environment` left that cached verdict in place: toggling `SandboxExtension::enableSandbox()`/`disableSandbox()`, swapping the policy via `setSecurityPolicy()`, a `SourcePolicyInterface` decision flip, or simply having a parent, macro or included template pre-instantiated outside the sandbox before a sandboxed render reached it. In all of these cases, the filters, tags and functions used by the affected template kept running with the original (typically empty) check, bypassing the `SecurityPolicy` allow-list.\n\nMethod, property and `__toString` allow-lists are not affected: they are enforced at every call site at runtime through `SandboxExtension::checkMethodAllowed()`, `checkPropertyAllowed()` and `ensureToStringAllowed()`, which re-read the current state on every call.\n\nLong-lived workers (FrankenPHP, RoadRunner, Symfony Messenger consumers, FPM with hot autoloading) that share a single `Environment` between sandboxed and non-sandboxed renders are the most exposed: a single non-sandboxed render of a shared layout pre-warms its `Template` instance, after which any later sandboxed render that extends, uses, includes or imports from that layout silently skips the filter/tag/function allow-list for the pre-warmed instance.\n\n### Resolution\n\nThe allow-list check is no longer run from the constructor. `Template` gains a public `ensureSecurityChecked()` method that calls the compiled `checkSecurity()` only when `SandboxExtension::isSandboxed($source)` returns true for the current source, and it is invoked at every entry point that can reach a `Template` instance whose security has not yet been verified against the current state: `Template::yield()`, `Template::yieldBlock()` (on the resolved block template, which covers `extends`, `use`, traits and parent blocks), `Template::getParent()` (which evaluates user code when the parent name is dynamic) and `Template::getTemplateForMacro()` (on the resolved macro template).\n\nThe explicit `checkSecurity()` calls previously emitted by `IncludeNode` and `CoreExtension::includ",
+      "publishedAt": "2026-07-01T18:55:49Z",
+      "updatedAt": "2026-12-08T16:52:27Z",
+      "url": "https://github.com/advisories/GHSA-529h-vh3j-85hq",
+      "references": [
+        "https://github.com/twigphp/Twig/security/advisories/GHSA-529h-vh3j-85hq",
+        "https://github.com/twigphp/Twig/releases/tag/v3.27.0",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-46636",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-49981",
+        "https://github.com/twigphp/Twig/commit/23eb6eb1267cb0d303b91eb5cff9b0c559c538a4",
+        "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46636.yaml",
+        "https://security-tracker.debian.org/tracker/CVE-2026-46636",
+        "https://security-tracker.debian.org/tracker/DSA-6311-1",
+        "https://symfony.com/blog/cve-2026-46636-sandbox-filter-tag-and-function-allow-list-bypass-when-sandbox-state-changes-between-renders",
+        "https://github.com/advisories/GHSA-529h-vh3j-85hq"
+      ],
+      "patchUrls": [
+        "https://github.com/twigphp/Twig/commit/23eb6eb1267cb0d303b91eb5cff9b0c559c538a4"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "twig/twig",
+          "lt": "3.27.0",
+          "id": "CVE-2026-46636",
+          "ghsaId": "GHSA-529h-vh3j-85hq",
+          "cve": "CVE-2026-46636",
+          "cwe": "CWE-693",
+          "sev": "high",
+          "note": "Twig: Sandbox filter, tag and function allow-list bypass when sandbox state changes between renders for a cached `Template`"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0039
+    },
+    {
       "id": "CVE-2026-65840",
       "ghsaId": "GHSA-vxjw-gv4f-vq58",
       "cve": "CVE-2026-65840",
@@ -32013,48 +32179,6 @@
       ],
       "kev": false,
       "epss": 0.0037
-    },
-    {
-      "id": "CVE-2026-46636",
-      "ghsaId": "GHSA-529h-vh3j-85hq",
-      "cve": "CVE-2026-46636",
-      "cwe": "CWE-693",
-      "sev": "high",
-      "summary": "Twig: Sandbox filter, tag and function allow-list bypass when sandbox state changes between renders for a cached `Template`",
-      "description": "### Description\n\nThe per-template filter, tag and function allow-list check is compiled into the `checkSecurity()` method of each `Template` subclass and was invoked once from the constructor, gated by `SandboxExtension::isSandboxed($source)`. `Template` instances are then cached on the `Environment` in `$loadedTemplates`, so the verdict computed at construction time was sticky for the rest of the process.\n\nAny later change of sandbox state on the same `Environment` left that cached verdict in place: toggling `SandboxExtension::enableSandbox()`/`disableSandbox()`, swapping the policy via `setSecurityPolicy()`, a `SourcePolicyInterface` decision flip, or simply having a parent, macro or included template pre-instantiated outside the sandbox before a sandboxed render reached it. In all of these cases, the filters, tags and functions used by the affected template kept running with the original (typically empty) check, bypassing the `SecurityPolicy` allow-list.\n\nMethod, property and `__toString` allow-lists are not affected: they are enforced at every call site at runtime through `SandboxExtension::checkMethodAllowed()`, `checkPropertyAllowed()` and `ensureToStringAllowed()`, which re-read the current state on every call.\n\nLong-lived workers (FrankenPHP, RoadRunner, Symfony Messenger consumers, FPM with hot autoloading) that share a single `Environment` between sandboxed and non-sandboxed renders are the most exposed: a single non-sandboxed render of a shared layout pre-warms its `Template` instance, after which any later sandboxed render that extends, uses, includes or imports from that layout silently skips the filter/tag/function allow-list for the pre-warmed instance.\n\n### Resolution\n\nThe allow-list check is no longer run from the constructor. `Template` gains a public `ensureSecurityChecked()` method that calls the compiled `checkSecurity()` only when `SandboxExtension::isSandboxed($source)` returns true for the current source, and it is invoked at every entry point that can reach a `Template` instance whose security has not yet been verified against the current state: `Template::yield()`, `Template::yieldBlock()` (on the resolved block template, which covers `extends`, `use`, traits and parent blocks), `Template::getParent()` (which evaluates user code when the parent name is dynamic) and `Template::getTemplateForMacro()` (on the resolved macro template).\n\nThe explicit `checkSecurity()` calls previously emitted by `IncludeNode` and `CoreExtension::includ",
-      "publishedAt": "2026-07-01T18:55:49Z",
-      "updatedAt": "2026-12-08T16:52:27Z",
-      "url": "https://github.com/advisories/GHSA-529h-vh3j-85hq",
-      "references": [
-        "https://github.com/twigphp/Twig/security/advisories/GHSA-529h-vh3j-85hq",
-        "https://github.com/twigphp/Twig/releases/tag/v3.27.0",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-46636",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-49981",
-        "https://github.com/twigphp/Twig/commit/23eb6eb1267cb0d303b91eb5cff9b0c559c538a4",
-        "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46636.yaml",
-        "https://security-tracker.debian.org/tracker/CVE-2026-46636",
-        "https://security-tracker.debian.org/tracker/DSA-6311-1",
-        "https://symfony.com/blog/cve-2026-46636-sandbox-filter-tag-and-function-allow-list-bypass-when-sandbox-state-changes-between-renders",
-        "https://github.com/advisories/GHSA-529h-vh3j-85hq"
-      ],
-      "patchUrls": [
-        "https://github.com/twigphp/Twig/commit/23eb6eb1267cb0d303b91eb5cff9b0c559c538a4"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "twig/twig",
-          "lt": "3.27.0",
-          "id": "CVE-2026-46636",
-          "ghsaId": "GHSA-529h-vh3j-85hq",
-          "cve": "CVE-2026-46636",
-          "cwe": "CWE-693",
-          "sev": "high",
-          "note": "Twig: Sandbox filter, tag and function allow-list bypass when sandbox state changes between renders for a cached `Template`"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0036
     },
     {
       "id": "CVE-2026-59099",
@@ -33647,45 +33771,6 @@
       ],
       "kev": false,
       "epss": 0.0034
-    },
-    {
-      "id": "CVE-2026-104205",
-      "ghsaId": "GHSA-34rq-ghfm-r98r",
-      "cve": "CVE-2026-104205",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "HTML Minifier Next: JSON script minification decodes `\\u003C` escapes, allowing payload breakout from `<script>`",
-      "description": "### Impact\n\nJSON script content is minified by round-tripping it through `JSON.parse()`/`JSON.stringify()`. `JSON.stringify()` writes `<` and `/` literally, so any `\\u003C` escaping in the source is lost.\n\nFrameworks seem to add that escaping (Nuxt, Next.js, and JSON-LD generators) precisely so that a nested `</script>` inside the data cannot terminate the container, and such payloads routinely carry user-supplied content. Removing it lets the payload break out of its `<script>` element and become live DOM—including a second, executing `<script>`. The output still passes HTML validation, so nothing downstream catches it.\n\nRecognized JSON script types are affected: `application/json`, `application/ld+json`, `application/manifest+json`, `application/vnd.geo+json`, `application/problem+json`, `application/merge-patch+json`, `application/json-patch+json`, `importmap`, and `speculationrules`.\n\nMinification is applied automatically, with no option to disable it, so no configuration is required to be affected.\n\n### Repro\n\nTested with HTML Minifier Next 7.5.1 on Node 24.18.\n\n```js\nimport { minify } from 'html-minifier-next'\n\nconst html = '<!DOCTYPE html><html lang=\"en\"><head><title>t</title></head><body>'\n  + '<script type=\"application/json\">'\n  + '{\"c\":\"\\\\u003Cscript>alert(1)\\\\u003C\\\\u002Fscript>\\\\u003Cp>injected\\\\u003C\\\\u002Fp>\"}'\n  + '</script><p>real</p></body></html>'\n\nconsole.log(await minify(html, {}))\n```\n\nExpected: the JSON content is left as-is apart from whitespace.\n\nActual: the escapes are decoded, so the output contains a literal `</script>`:\n\n```html\n<script type=\"application/json\">{\"c\":\"<script>alert(1)</script><p>injected</p>\"}</script>\n```\n\nThat literal `</script>` ends the script element. Parsing the output confirms two `<p>` elements where the input had one, the second having escaped the payload.\n\n### Patches\n\nFixed in 7.5.2 by re-escaping after stringifying:\n\n```js\nJSON.stringify(JSON.parse(text)).replace(/</g, '\\\\u003C')\n```\n\nThe parsed value is unchanged (`<` and `\\u003C` are the same character to a JSON parser), and payloads without markup come out byte-identical.\n\n### Workarounds\n\nNone for affected versions—JSON script minification is unconditional. Upgrade to 7.5.2.",
-      "publishedAt": "2026-12-08T21:16:09Z",
-      "updatedAt": "2026-12-08T21:16:12Z",
-      "url": "https://github.com/advisories/GHSA-34rq-ghfm-r98r",
-      "references": [
-        "https://github.com/j9t/html-minifier-next/security/advisories/GHSA-34rq-ghfm-r98r",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-104205",
-        "https://github.com/j9t/html-minifier-next/pull/319",
-        "https://github.com/j9t/html-minifier-next/commit/6727b949f88d9b67dcf580483ca7149f82ea134d",
-        "https://github.com/advisories/GHSA-34rq-ghfm-r98r"
-      ],
-      "patchUrls": [
-        "https://github.com/j9t/html-minifier-next/pull/319",
-        "https://github.com/j9t/html-minifier-next/commit/6727b949f88d9b67dcf580483ca7149f82ea134d"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "html-minifier-next",
-          "ge": "4.6.0",
-          "lt": "7.5.2",
-          "id": "CVE-2026-104205",
-          "ghsaId": "GHSA-34rq-ghfm-r98r",
-          "cve": "CVE-2026-104205",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "HTML Minifier Next: JSON script minification decodes `\\u003C` escapes, allowing payload breakout from `<script>`"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
     },
     {
       "id": "CVE-2026-142637",
@@ -35603,49 +35688,6 @@
       ],
       "kev": false,
       "epss": 0.0029
-    },
-    {
-      "id": "CVE-2026-67534",
-      "ghsaId": "GHSA-h8wf-g76c-wjwg",
-      "cve": "CVE-2026-67534",
-      "cwe": "CWE-22",
-      "sev": "high",
-      "summary": "frontmcp install writes outside ~/.frontmcp via manifest name path traversal",
-      "description": "### Summary\n\n`frontmcp install <source>` reads the `name` and `bundle` fields from the fetched package's `*.manifest.json` and uses them to build filesystem paths with no validation. A manifest with `\"name\": \"../..\"` moves the install directory from `~/.frontmcp/apps/<name>` to the user's home directory, and `bundle` then selects which file inside it gets overwritten with attacker content. Overwriting `~/.bashrc` or `~/.ssh/authorized_keys` gives code execution as the developer who ran the install. The sibling code path in the same CLI already validates this exact field for this exact reason.\n\n### Details\n\n`libs/cli/src/commands/package/install.ts:83-92`:\n\n```ts\n    // 4. Install to ~/.frontmcp/apps/{name}/\n    const installDir = appDir(manifestData.name);\n    ensurePmDirs();\n    fs.mkdirSync(installDir, { recursive: true });\n\n    console.log(`${c('cyan', '[install]')} installing \"${manifestData.name}\" to ${installDir}`);\n\n    // Copy bundle + manifest + runner\n    copyIfExists(manifestDir, installDir, manifestData.bundle);\n    copyIfExists(manifestDir, installDir, `${manifestData.name}.manifest.json`);\n    copyIfExists(manifestDir, installDir, manifestData.name);\n```\n\n`appDir` is a bare join, `libs/cli/src/commands/pm/paths.ts:39-41`:\n\n```ts\nexport function appDir(name: string): string {\n  return path.join(PM_DIRS.apps, name);\n}\n```\n\n`manifestData` comes from `findManifest`, `install.ts:155-174`, which picks the first file\nending in `.manifest.json` inside the fetched package and `JSON.parse`s it. There is no schema\nand no field validation:\n\n```ts\n  const manifestFile = files.find((f: string) => f.endsWith('.manifest.json'));\n\n  if (manifestFile) {\n    const manifestPath = path.join(dir, manifestFile);\n    const data = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) as ExecManifest;\n    return { data, dir };\n  }\n```\n\nThe package is whatever the user asked for: an npm tarball, a `github:user/repo` clone, or a local directory. Its author controls every manifest field. `path.join('~/.frontmcp/apps', '../..')` resolves to the home directory, and `copyIfExists` then writes `path.join(installDir, bundle)`, so `bundle` names the victim file. Nested targets work too, because `bundle` may contain separators: `\".ssh/authorized_keys\"` resolves to `~/.ssh/authorized_keys`.\n\nWhat makes this the whole attack rather than one step of it: when the package ships a prebuilt manifest, nothing else from that package runs. The `npx frontmcp build` branch at `install.ts:66` ",
-      "publishedAt": "2026-12-08T21:16:40Z",
-      "updatedAt": "2026-12-08T21:16:44Z",
-      "url": "https://github.com/advisories/GHSA-h8wf-g76c-wjwg",
-      "references": [
-        "https://github.com/agentfront/frontmcp/security/advisories/GHSA-h8wf-g76c-wjwg",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-67534",
-        "https://github.com/agentfront/frontmcp/pull/512",
-        "https://github.com/agentfront/frontmcp/pull/514",
-        "https://github.com/agentfront/frontmcp/commit/209cddd19a8d4db0777f725b527818da7df6f67f",
-        "https://github.com/agentfront/frontmcp/commit/8cbeff6b9eb668b50627fc5fc757434541cb2714",
-        "https://github.com/agentfront/frontmcp/releases/tag/v1.5.7",
-        "https://github.com/advisories/GHSA-h8wf-g76c-wjwg"
-      ],
-      "patchUrls": [
-        "https://github.com/agentfront/frontmcp/pull/512",
-        "https://github.com/agentfront/frontmcp/pull/514",
-        "https://github.com/agentfront/frontmcp/commit/209cddd19a8d4db0777f725b527818da7df6f67f",
-        "https://github.com/agentfront/frontmcp/commit/8cbeff6b9eb668b50627fc5fc757434541cb2714"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "frontmcp",
-          "lt": "1.5.7",
-          "id": "CVE-2026-67534",
-          "ghsaId": "GHSA-h8wf-g76c-wjwg",
-          "cve": "CVE-2026-67534",
-          "cwe": "CWE-22",
-          "sev": "high",
-          "note": "frontmcp install writes outside ~/.frontmcp via manifest name path traversal"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0028
     },
     {
       "id": "CVE-2026-144338",
@@ -43391,6 +43433,45 @@
       "epss": 0.0011
     },
     {
+      "id": "CVE-2026-35374",
+      "ghsaId": "GHSA-fjjq-8hw5-cf9f",
+      "cve": "CVE-2026-35374",
+      "cwe": "CWE-59",
+      "sev": "medium",
+      "summary": "split: TOCTOU output-open allows truncating a swapped file",
+      "description": "`split` checks input/output identity by path before opening the output, then opens with truncation, leaving a race window on mutable path components. GNU opens first and compares the opened output inode against the input before truncating. The race can cause `split` to truncate/write a file different from the one validated — including the input file or another file the process can access.\n\n**Fixed in 0.10.0** (PR #12565, commit 58040feb5c66fce588a7ffac299b3a23bd55cd81): the output open path is hardened against TOCTOU target swaps.\n\n---\n_Zellic private finding (zellic-ext/coreutils-private PR #119). Reported in the Zellic *uutils coreutils Program Security Assessment* (for Canonical, Jan 2026), audited commit `3a07ffc5a9bd4c283e75afa548ba1f1957bad242`._",
+      "publishedAt": "2026-11-20T16:33:27Z",
+      "updatedAt": "2026-11-20T16:33:27Z",
+      "url": "https://github.com/advisories/GHSA-fjjq-8hw5-cf9f",
+      "references": [
+        "https://github.com/uutils/coreutils/security/advisories/GHSA-fjjq-8hw5-cf9f",
+        "https://github.com/uutils/coreutils/pull/11401",
+        "https://github.com/uutils/coreutils/pull/12565",
+        "https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81",
+        "https://github.com/advisories/GHSA-fjjq-8hw5-cf9f"
+      ],
+      "patchUrls": [
+        "https://github.com/uutils/coreutils/pull/11401",
+        "https://github.com/uutils/coreutils/pull/12565",
+        "https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "uu_split",
+          "lt": "0.10.0",
+          "id": "CVE-2026-35374",
+          "ghsaId": "GHSA-fjjq-8hw5-cf9f",
+          "cve": "CVE-2026-35374",
+          "cwe": "CWE-59",
+          "sev": "medium",
+          "note": "split: TOCTOU output-open allows truncating a swapped file"
+        }
+      ],
+      "kev": false,
+      "epss": 0.001
+    },
+    {
       "id": "CVE-2026-62336",
       "ghsaId": "GHSA-xhv5-8fpq-g7hf",
       "cve": "CVE-2026-62336",
@@ -43428,45 +43509,6 @@
       ],
       "kev": false,
       "epss": 0.001
-    },
-    {
-      "id": "CVE-2026-35374",
-      "ghsaId": "GHSA-fjjq-8hw5-cf9f",
-      "cve": "CVE-2026-35374",
-      "cwe": "CWE-59",
-      "sev": "medium",
-      "summary": "split: TOCTOU output-open allows truncating a swapped file",
-      "description": "`split` checks input/output identity by path before opening the output, then opens with truncation, leaving a race window on mutable path components. GNU opens first and compares the opened output inode against the input before truncating. The race can cause `split` to truncate/write a file different from the one validated — including the input file or another file the process can access.\n\n**Fixed in 0.10.0** (PR #12565, commit 58040feb5c66fce588a7ffac299b3a23bd55cd81): the output open path is hardened against TOCTOU target swaps.\n\n---\n_Zellic private finding (zellic-ext/coreutils-private PR #119). Reported in the Zellic *uutils coreutils Program Security Assessment* (for Canonical, Jan 2026), audited commit `3a07ffc5a9bd4c283e75afa548ba1f1957bad242`._",
-      "publishedAt": "2026-11-20T16:33:27Z",
-      "updatedAt": "2026-11-20T16:33:27Z",
-      "url": "https://github.com/advisories/GHSA-fjjq-8hw5-cf9f",
-      "references": [
-        "https://github.com/uutils/coreutils/security/advisories/GHSA-fjjq-8hw5-cf9f",
-        "https://github.com/uutils/coreutils/pull/11401",
-        "https://github.com/uutils/coreutils/pull/12565",
-        "https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81",
-        "https://github.com/advisories/GHSA-fjjq-8hw5-cf9f"
-      ],
-      "patchUrls": [
-        "https://github.com/uutils/coreutils/pull/11401",
-        "https://github.com/uutils/coreutils/pull/12565",
-        "https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "uu_split",
-          "lt": "0.10.0",
-          "id": "CVE-2026-35374",
-          "ghsaId": "GHSA-fjjq-8hw5-cf9f",
-          "cve": "CVE-2026-35374",
-          "cwe": "CWE-59",
-          "sev": "medium",
-          "note": "split: TOCTOU output-open allows truncating a swapped file"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0009
     },
     {
       "id": "CVE-2026-76101",
@@ -44281,48 +44323,6 @@
           "cwe": "CWE-200",
           "sev": "medium",
           "note": "d9 exposes sensitive hash fields in item revision history"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-77576",
-      "ghsaId": "GHSA-6x95-wq6m-qwpf",
-      "cve": "CVE-2026-77576",
-      "cwe": "CWE-89",
-      "sev": "high",
-      "summary": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers",
-      "description": "### Impact\npygeoapi.provider.ogr.OGRProvider constructs `OGRLayer.SetAttributeFilter()` expressions by directly interpolating unescaped user input from OGC API - Features query parameters and item identifiers.  For SQLite/GeoPackage and relational database data sources, this allows SQL injection into the underlying database engine.\n\n### Patches\nThe issue has been patched in master branch and made available as part of the 0.23.5 release.\n\nThe commit/fix can be found in b96765c9d49945bf3c265fe37dcae5dd343e2be7\n\n### Workarounds\nUsers can safeguard existing applications by disabling collection based resources in their pygeoapi config which use the OGR feature provider defined with SQLite/GeoPackage and relational database data sources, until 0.23.5 can be installed and deployed.",
-      "publishedAt": "2026-12-08T18:34:59Z",
-      "updatedAt": "2026-12-08T18:35:03Z",
-      "url": "https://github.com/advisories/GHSA-6x95-wq6m-qwpf",
-      "references": [
-        "https://github.com/geopython/pygeoapi/security/advisories/GHSA-6x95-wq6m-qwpf",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-77576",
-        "https://github.com/geopython/pygeoapi/pull/2391",
-        "https://github.com/geopython/pygeoapi/commit/4d465396efd5b9acb04396868d74f01d92335f3a",
-        "https://github.com/geopython/pygeoapi/commit/b96765c9d49945bf3c265fe37dcae5dd343e2be7",
-        "https://github.com/geopython/pygeoapi/releases/tag/0.23.5",
-        "https://github.com/advisories/GHSA-6x95-wq6m-qwpf"
-      ],
-      "patchUrls": [
-        "https://github.com/geopython/pygeoapi/pull/2391",
-        "https://github.com/geopython/pygeoapi/commit/4d465396efd5b9acb04396868d74f01d92335f3a",
-        "https://github.com/geopython/pygeoapi/commit/b96765c9d49945bf3c265fe37dcae5dd343e2be7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "pygeoapi",
-          "ge": "0.23.0",
-          "lt": "0.23.5",
-          "id": "CVE-2026-77576",
-          "ghsaId": "GHSA-6x95-wq6m-qwpf",
-          "cve": "CVE-2026-77576",
-          "cwe": "CWE-89",
-          "sev": "high",
-          "note": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers"
         }
       ],
       "kev": false,

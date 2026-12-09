@@ -1,11 +1,11 @@
 {
   "version": "0.7241126",
-  "generatedAt": "2026-12-08T13:53:52.727Z",
-  "totalRules": 760,
+  "generatedAt": "2026-12-09T15:52:12.351Z",
+  "totalRules": 761,
   "categories": {
     "AI_SECURITY": 13,
     "AUTH": 116,
-    "INJECTION": 190,
+    "INJECTION": 191,
     "GENERAL": 77,
     "CRYPTO": 26,
     "DESERIALIZATION": 52,
@@ -19,7 +19,7 @@
   "severities": {
     "HIGH": 469,
     "MEDIUM": 154,
-    "CRITICAL": 102,
+    "CRITICAL": 103,
     "LOW": 35
   },
   "rules": [
@@ -15984,11 +15984,12 @@
       ],
       "metadata": {
         "source": "wide-rules-auto-learn",
-        "status": "experimental",
+        "status": "verified",
         "quarantineUntil": "2026-12-08T20:19:30.924Z",
         "epss": 0.0212,
         "learnedAt": "2026-12-01T20:19:30.924Z",
-        "advisoryUrl": "https://github.com/advisories/GHSA-8w3f-4r8f-pf53"
+        "advisoryUrl": "https://github.com/advisories/GHSA-8w3f-4r8f-pf53",
+        "promotedAt": "2026-12-09T15:51:33.957Z"
       },
       "tests": {
         "positive": [
@@ -16068,11 +16069,12 @@
       ],
       "metadata": {
         "source": "wide-rules-auto-learn",
-        "status": "experimental",
+        "status": "verified",
         "quarantineUntil": "2026-12-08T20:19:11.072Z",
         "epss": 0.0229,
         "learnedAt": "2026-12-01T20:19:11.072Z",
-        "advisoryUrl": "https://github.com/advisories/GHSA-4xm8-rg9h-jhq2"
+        "advisoryUrl": "https://github.com/advisories/GHSA-4xm8-rg9h-jhq2",
+        "promotedAt": "2026-12-09T15:51:33.957Z"
       },
       "tests": {
         "positive": [
@@ -16255,6 +16257,46 @@
         "negative": [
           "flow = await session.execute(select(Flow).where(Flow.id == flow_id, Flow.user_id == user_id))",
           "flow = await session.execute(select(Flow).where(Flow.endpoint_name == endpoint_name, Flow.user_id == user_id))"
+        ]
+      }
+    },
+    {
+      "id": "wide/vuln-cve-2026-64854",
+      "name": "vuln-cve-2026-64854",
+      "category": "INJECTION",
+      "severity": "CRITICAL",
+      "languages": [
+        "go"
+      ],
+      "cwe": "CWE-90",
+      "cve": "CVE-2026-64854",
+      "pattern": "searchFilter\\.WriteString\\(fmt\\.Sprintf\\(\"\\(%v=%v\\)\",\\s*ld\\.accessAtr,\\s*[a-zA-Z0-9_]+\\)\\)",
+      "not-match": "ldap\\.EscapeFilter",
+      "confidence": "high",
+      "message": "Unsanitized input interpolated directly into LDAP search filter",
+      "why": "The application constructs an LDAP search filter by directly formatting user-controlled input without sanitization using `ldap.EscapeFilter()`, allowing attackers to inject arbitrary LDAP syntax and perform filter injection or blind data extraction.",
+      "remediation": "Sanitize all user-supplied inputs using `ldap.EscapeFilter()` before interpolating them into LDAP search queries.",
+      "references": [
+        "https://github.com/versity/versitygw/security/advisories/GHSA-h9jm-vfr6-ppcp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-64854",
+        "https://github.com/versity/versitygw/commit/9ac52cd5c7fe210db5d2323f7cff65d3c76c9f6e",
+        "https://github.com/versity/versitygw/releases/tag/v1.7.0",
+        "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp"
+      ],
+      "metadata": {
+        "source": "wide-rules-auto-learn",
+        "status": "experimental",
+        "quarantineUntil": "2026-12-16T15:52:03.479Z",
+        "epss": 0.0108,
+        "learnedAt": "2026-12-09T15:52:03.479Z",
+        "advisoryUrl": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp"
+      },
+      "tests": {
+        "positive": [
+          "searchFilter.WriteString(fmt.Sprintf(\"(%v=%v)\", ld.accessAtr, access))"
+        ],
+        "negative": [
+          "searchFilter.WriteString(fmt.Sprintf(\"(%v=%v)\", ld.accessAtr, ldap.EscapeFilter(access)))"
         ]
       }
     },
