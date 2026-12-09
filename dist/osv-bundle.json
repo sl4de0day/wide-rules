@@ -1,22 +1,22 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T15:51:33.763Z",
+  "generatedAt": "2026-12-09T19:55:37.790Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
     "first-epss"
   ],
   "stats": {
-    "total": 1876,
+    "total": 1910,
     "kevCount": 157,
     "highEpssCount": 103,
     "byEcosystem": {
       "npm": 500,
-      "pip": 306,
-      "maven": 241,
-      "go": 205,
-      "cargo": 76,
-      "nuget": 169,
+      "pip": 309,
+      "maven": 244,
+      "go": 212,
+      "cargo": 85,
+      "nuget": 181,
       "composer": 287,
       "rubygems": 92
     }
@@ -268,6 +268,17 @@
       "epss": 0.0063
     },
     {
+      "name": "@enclave-vm/core",
+      "lt": "2.15.1",
+      "id": "CVE-2026-103934",
+      "ghsaId": "GHSA-r2vf-x7cg-3g52",
+      "cve": "CVE-2026-103934",
+      "cwe": "CWE-693",
+      "sev": "critical",
+      "note": "Enclave: Protection Mechanism Failure in @enclave-vm/core",
+      "epss": 0.0053
+    },
+    {
       "name": "@enspirit/elo",
       "lt": "1.0.1",
       "id": "CVE-2026-44266",
@@ -288,6 +299,29 @@
       "sev": "critical",
       "note": "Elo JavaScript emitter has sandbox escape to arbitrary Node.js / browser code execution via unfiltered `.constructor` member access",
       "epss": 0.0083
+    },
+    {
+      "name": "@fastify/reply-from",
+      "ge": "10.0.0",
+      "lt": "11.0.0",
+      "id": "CVE-2023-51701",
+      "ghsaId": "GHSA-v2v2-hph8-q5xp",
+      "cve": "CVE-2023-51701",
+      "cwe": "CWE-444",
+      "sev": "medium",
+      "note": "@fastify/reply-from JSON Content-Type parsing confusion",
+      "epss": 0.0048
+    },
+    {
+      "name": "@fastify/reply-from",
+      "lt": "9.6.0",
+      "id": "CVE-2023-51701",
+      "ghsaId": "GHSA-v2v2-hph8-q5xp",
+      "cve": "CVE-2023-51701",
+      "cwe": "CWE-444",
+      "sev": "medium",
+      "note": "@fastify/reply-from JSON Content-Type parsing confusion",
+      "epss": 0.0048
     },
     {
       "name": "@frontmcp/adapters",
@@ -2823,6 +2857,28 @@
       "epss": 0.0049
     },
     {
+      "name": "enclave-vm",
+      "lt": "2.15.0",
+      "id": "CVE-2026-85282",
+      "ghsaId": "GHSA-grmc-r8vw-226r",
+      "cve": "CVE-2026-85282",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "Enclave: Sandbox Escape - callTool().then() leaks unwrapped host Promise",
+      "epss": 0.006
+    },
+    {
+      "name": "enclave-vm",
+      "lt": "2.15.0",
+      "id": "CVE-2026-85283",
+      "ghsaId": "GHSA-6mpw-63xj-mghh",
+      "cve": "CVE-2026-85283",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "Enclave: Sandbox Escape - return-value sanitizer leaks host callback via Proxy .map()",
+      "epss": 0.0083
+    },
+    {
       "name": "engine.io",
       "lt": "6.6.12",
       "id": "CVE-2026-137200",
@@ -4176,65 +4232,6 @@
       "sev": "medium",
       "note": "Next.js: SVG rejection bypass in the image optimization",
       "epss": 0.0044
-    },
-    {
-      "name": "next",
-      "ge": "16.0.0",
-      "lt": "16.4.5",
-      "id": "CVE-2026-119347",
-      "ghsaId": "GHSA-7qx7-33qx-rqx2",
-      "cve": "CVE-2026-119347",
-      "cwe": "CWE-1287",
-      "sev": "medium",
-      "note": "Next.js: SVG rejection bypass in the image optimization",
-      "epss": 0.0044
-    },
-    {
-      "name": "next",
-      "lt": "15.5.29",
-      "id": "CVE-2026-119348",
-      "ghsaId": "GHSA-pc58-hwjq-p385",
-      "cve": "CVE-2026-119348",
-      "cwe": "CWE-444",
-      "sev": "medium",
-      "note": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
-      "epss": 0.0048
-    },
-    {
-      "name": "next",
-      "ge": "16.0.0",
-      "lt": "16.4.5",
-      "id": "CVE-2026-119348",
-      "ghsaId": "GHSA-pc58-hwjq-p385",
-      "cve": "CVE-2026-119348",
-      "cwe": "CWE-444",
-      "sev": "medium",
-      "note": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
-      "epss": 0.0048
-    },
-    {
-      "name": "next",
-      "ge": "16.0.0",
-      "lt": "16.4.5",
-      "id": "CVE-2026-119349",
-      "ghsaId": "GHSA-rhh4-g77r-r9qj",
-      "cve": "CVE-2026-119349",
-      "cwe": "CWE-694",
-      "sev": "medium",
-      "note": "Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments",
-      "epss": 0.0041
-    },
-    {
-      "name": "next",
-      "ge": "16.4.0",
-      "lt": "16.4.5",
-      "id": "CVE-2026-119350",
-      "ghsaId": "GHSA-vvgp-ww4w-46vf",
-      "cve": "CVE-2026-119350",
-      "cwe": "CWE-349",
-      "sev": "medium",
-      "note": "Next.js: Cache poisoning of shared fallback shells in Cache Components via request-supplied placeholder route params",
-      "epss": 0.0022
     },
     {
       "name": "next",
@@ -6461,6 +6458,17 @@
       "epss": 0.0045
     },
     {
+      "name": "django-email-learning",
+      "lt": "1.17.0",
+      "id": "CVE-2026-77419",
+      "ghsaId": "GHSA-6w35-hmhh-pv63",
+      "cve": "CVE-2026-77419",
+      "cwe": "CWE-639",
+      "sev": "medium",
+      "note": "django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization's course",
+      "epss": 0.0043
+    },
+    {
       "name": "dnspython",
       "lt": "2.9.0",
       "id": "CVE-2026-114605",
@@ -6957,6 +6965,17 @@
       "sev": "low",
       "note": "FileLock on Unix lets two processes hold one lock after another user removes the lock file",
       "epss": 0.0017
+    },
+    {
+      "name": "fittrackee",
+      "lt": "1.3.3",
+      "id": "CVE-2026-77479",
+      "ghsaId": "GHSA-ccv3-xq4j-5gw7",
+      "cve": "CVE-2026-77479",
+      "cwe": "CWE-863",
+      "sev": "high",
+      "note": "FitTrackee: Map/route privacy bypass: precise GPS coordinates of a private route exposed via the chart_data API",
+      "epss": 0.0037
     },
     {
       "name": "flexviz",
@@ -9251,6 +9270,17 @@
       "epss": 0.0027
     },
     {
+      "name": "thrift",
+      "lt": "0.24.0",
+      "id": "CVE-2026-48586",
+      "ghsaId": "GHSA-6h9h-5c4r-fqgf",
+      "cve": "CVE-2026-48586",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "note": "Apache Thrift: Improper Handling of Highly Compressed Data",
+      "epss": 0.0062
+    },
+    {
       "name": "tornado",
       "lt": "6.6.1",
       "id": "CVE-2026-126347",
@@ -10156,6 +10186,17 @@
       "note": "Apache Struts RCE Vulnerability",
       "kev": true,
       "epss": 0.9692
+    },
+    {
+      "name": "org.apache.thrift:libthrift",
+      "lt": "0.24.0",
+      "id": "CVE-2026-48586",
+      "ghsaId": "GHSA-6h9h-5c4r-fqgf",
+      "cve": "CVE-2026-48586",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "note": "Apache Thrift: Improper Handling of Highly Compressed Data",
+      "epss": 0.0062
     },
     {
       "name": "org.apache.tomcat:tomcat",
@@ -11476,6 +11517,29 @@
       "note": "Duplicate Advisory: Privilege Escalation in Eclipse hawkBit DDI allows Tenant-Isolated Firmware Exfiltration"
     },
     {
+      "name": "org.geoserver:gs-restconfig",
+      "lt": "2.27.6",
+      "id": "CVE-2024-35233",
+      "ghsaId": "GHSA-hw87-7mx2-47cw",
+      "cve": "CVE-2024-35233",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload",
+      "epss": 0.0168
+    },
+    {
+      "name": "org.geoserver:gs-restconfig",
+      "ge": "2.28.0",
+      "lt": "2.28.5",
+      "id": "CVE-2024-35233",
+      "ghsaId": "GHSA-hw87-7mx2-47cw",
+      "cve": "CVE-2024-35233",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload",
+      "epss": 0.0168
+    },
+    {
       "name": "org.geoserver:gs-wms",
       "lt": "2.25.6",
       "id": "CVE-2025-58360",
@@ -12191,6 +12255,17 @@
       "epss": 0.0041
     },
     {
+      "name": "github.com/apache/thrift",
+      "lt": "0.24.0",
+      "id": "CVE-2026-48586",
+      "ghsaId": "GHSA-6h9h-5c4r-fqgf",
+      "cve": "CVE-2026-48586",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "note": "Apache Thrift: Improper Handling of Highly Compressed Data",
+      "epss": 0.0062
+    },
+    {
       "name": "github.com/aquasecurity/trivy",
       "ge": "0.69.4",
       "le": "0.69.4",
@@ -12249,6 +12324,26 @@
       "sev": "medium",
       "note": "Argo CD: Login screen allows message spoofing if SSO is enabled",
       "epss": 0.0152
+    },
+    {
+      "name": "github.com/authorizerdev/authorizer",
+      "lt": "0.0.0-20260327055742-73679faa53cd",
+      "id": "CVE-2026-145480",
+      "ghsaId": "GHSA-jfwg-rxf3-p7r9",
+      "cve": "CVE-2026-145480",
+      "cwe": "CWE-209",
+      "sev": "high",
+      "note": "Authorizer: CQL/N1QL Injection in Cassandra and Couchbase Backends via fmt.Sprintf String Interpolation"
+    },
+    {
+      "name": "github.com/authorizerdev/authorizer",
+      "lt": "0.0.0-20260329085140-6d9bef1aaba3",
+      "id": "CVE-2026-146404",
+      "ghsaId": "GHSA-x3f4-v83f-7wp2",
+      "cve": "CVE-2026-146404",
+      "cwe": "CWE-601",
+      "sev": "high",
+      "note": "Authorizer: Password reset token theft and full auth token redirect via unvalidated redirect_uri"
     },
     {
       "name": "github.com/bep/imagemeta",
@@ -14046,6 +14141,52 @@
       "epss": 0.0075
     },
     {
+      "name": "github.com/yaronf/httpsign",
+      "lt": "0.5.2",
+      "id": "CVE-2026-73859",
+      "ghsaId": "GHSA-6wwm-chj6-h3p2",
+      "cve": "CVE-2026-73859",
+      "cwe": "CWE-20",
+      "sev": "high",
+      "note": "httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via crafted Signature-Input component parameters",
+      "epss": 0.0046
+    },
+    {
+      "name": "github.com/zitadel/zitadel",
+      "ge": "1.80.0-v2.20.0.20250304110930-0c87a96e2c35",
+      "lt": "1.80.0-v2.20.0.20260729034556-6fa5c0e66275",
+      "id": "CVE-2026-110796",
+      "ghsaId": "GHSA-45f2-5q3r-xgg6",
+      "cve": "CVE-2026-110796",
+      "cwe": "CWE-287",
+      "sev": "critical",
+      "note": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
+      "epss": 0.0094
+    },
+    {
+      "name": "github.com/zitadel/zitadel",
+      "lt": "1.80.0-v2.20.0.20260729034627-fe935d91b87d",
+      "id": "CVE-2026-110800",
+      "ghsaId": "GHSA-93hm-8q29-c8cr",
+      "cve": "CVE-2026-110800",
+      "cwe": "CWE-918",
+      "sev": "low",
+      "note": "ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP Verification",
+      "epss": 0.0045
+    },
+    {
+      "name": "github.com/zitadel/zitadel",
+      "ge": "1.80.0-v2.20.0.20250304110930-0c87a96e2c35",
+      "lt": "1.80.0-v2.20.0.20260729035040-a17af0fe934f",
+      "id": "CVE-2026-110801",
+      "ghsaId": "GHSA-738m-7888-jfv8",
+      "cve": "CVE-2026-110801",
+      "cwe": "CWE-290",
+      "sev": "critical",
+      "note": "ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity Provider Callback in Login V1",
+      "epss": 0.0111
+    },
+    {
       "name": "github.com/zzet/gortex",
       "lt": "0.55.0",
       "id": "CVE-2026-62964",
@@ -14520,6 +14661,113 @@
       "sev": "medium",
       "note": "Ammonia: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
       "epss": 0.0027
+    },
+    {
+      "name": "apollo-federation",
+      "ge": "2.16.0",
+      "lt": "2.16.1",
+      "id": "CVE-2026-102283",
+      "ghsaId": "GHSA-6p7q-4gq4-4vf7",
+      "cve": "CVE-2026-102283",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "note": "Apollo Router information disclosure via improper validation of GraphQL values in supergraph schemas",
+      "epss": 0.0042
+    },
+    {
+      "name": "apollo-router",
+      "ge": "2.16.0",
+      "lt": "2.16.1",
+      "id": "CVE-2026-102283",
+      "ghsaId": "GHSA-6p7q-4gq4-4vf7",
+      "cve": "CVE-2026-102283",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "note": "Apollo Router information disclosure via improper validation of GraphQL values in supergraph schemas",
+      "epss": 0.0042
+    },
+    {
+      "name": "apollo-router",
+      "lt": "2.10.5",
+      "id": "CVE-2026-102284",
+      "ghsaId": "GHSA-69r6-7hv4-h9f2",
+      "cve": "CVE-2026-102284",
+      "cwe": "CWE-284",
+      "sev": "medium",
+      "note": "Apollo Router forwards @inaccessible input-object fields and enum values supplied through GraphQL variables",
+      "epss": 0.0043
+    },
+    {
+      "name": "apollo-router",
+      "ge": "2.11.0",
+      "lt": "2.16.1",
+      "id": "CVE-2026-102284",
+      "ghsaId": "GHSA-69r6-7hv4-h9f2",
+      "cve": "CVE-2026-102284",
+      "cwe": "CWE-284",
+      "sev": "medium",
+      "note": "Apollo Router forwards @inaccessible input-object fields and enum values supplied through GraphQL variables",
+      "epss": 0.0043
+    },
+    {
+      "name": "apollo-router",
+      "ge": "2.0.0",
+      "lt": "2.10.5",
+      "id": "CVE-2026-102285",
+      "ghsaId": "GHSA-m5q4-q9rr-m3vr",
+      "cve": "CVE-2026-102285",
+      "cwe": "CWE-1284",
+      "sev": "high",
+      "note": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes",
+      "epss": 0.0045
+    },
+    {
+      "name": "apollo-router",
+      "ge": "2.11.0",
+      "lt": "2.16.1",
+      "id": "CVE-2026-102285",
+      "ghsaId": "GHSA-m5q4-q9rr-m3vr",
+      "cve": "CVE-2026-102285",
+      "cwe": "CWE-1284",
+      "sev": "high",
+      "note": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes",
+      "epss": 0.0045
+    },
+    {
+      "name": "apollo-router",
+      "ge": "2.12.0",
+      "lt": "2.16.1",
+      "id": "CVE-2026-102286",
+      "ghsaId": "GHSA-8j6q-96xg-96rr",
+      "cve": "CVE-2026-102286",
+      "cwe": "CWE-209",
+      "sev": "medium",
+      "note": "Apollo Router leaks composed schema SDL in input-object variable validation errors",
+      "epss": 0.0059
+    },
+    {
+      "name": "apollo-router",
+      "ge": "1.8.0",
+      "lt": "2.10.5",
+      "id": "CVE-2026-102287",
+      "ghsaId": "GHSA-gr6h-4wpf-xp52",
+      "cve": "CVE-2026-102287",
+      "cwe": "CWE-20",
+      "sev": "high",
+      "note": "Apollo Router: Stack overflow (DoS) in query planner via duplicate `@defer` labels",
+      "epss": 0.0121
+    },
+    {
+      "name": "apollo-router",
+      "ge": "2.11.0",
+      "lt": "2.16.1",
+      "id": "CVE-2026-102287",
+      "ghsaId": "GHSA-gr6h-4wpf-xp52",
+      "cve": "CVE-2026-102287",
+      "cwe": "CWE-20",
+      "sev": "high",
+      "note": "Apollo Router: Stack overflow (DoS) in query planner via duplicate `@defer` labels",
+      "epss": 0.0121
     },
     {
       "name": "atomic-server",
@@ -15540,6 +15788,134 @@
       "sev": "high",
       "note": "AutoMapper: Uncontrolled Recursion with Constructor Parameters",
       "epss": 0.0066
+    },
+    {
+      "name": "Microsoft.Identity.Web",
+      "lt": "3.16.0",
+      "id": "CVE-2026-80092",
+      "ghsaId": "GHSA-699m-v2jh-245p",
+      "cve": "CVE-2026-80092",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "epss": 0.0062
+    },
+    {
+      "name": "Microsoft.Identity.Web",
+      "ge": "4.0.0",
+      "le": "4.15.0",
+      "id": "CVE-2026-80092",
+      "ghsaId": "GHSA-699m-v2jh-245p",
+      "cve": "CVE-2026-80092",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "epss": 0.0062
+    },
+    {
+      "name": "Microsoft.Identity.Web",
+      "ge": "4.16.0",
+      "lt": "4.16.1",
+      "id": "CVE-2026-80092",
+      "ghsaId": "GHSA-699m-v2jh-245p",
+      "cve": "CVE-2026-80092",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "epss": 0.0062
+    },
+    {
+      "name": "Microsoft.Identity.Web",
+      "lt": "3.16.0",
+      "id": "GHSA-xm6v-frgw-qpq9",
+      "ghsaId": "GHSA-xm6v-frgw-qpq9",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+    },
+    {
+      "name": "Microsoft.Identity.Web",
+      "ge": "4.0.0",
+      "le": "4.15.0",
+      "id": "GHSA-xm6v-frgw-qpq9",
+      "ghsaId": "GHSA-xm6v-frgw-qpq9",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+    },
+    {
+      "name": "Microsoft.Identity.Web",
+      "ge": "4.16.0",
+      "lt": "4.16.1",
+      "id": "GHSA-xm6v-frgw-qpq9",
+      "ghsaId": "GHSA-xm6v-frgw-qpq9",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+    },
+    {
+      "name": "Microsoft.Identity.Web.OWIN",
+      "lt": "3.16.0",
+      "id": "CVE-2026-80092",
+      "ghsaId": "GHSA-699m-v2jh-245p",
+      "cve": "CVE-2026-80092",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "epss": 0.0062
+    },
+    {
+      "name": "Microsoft.Identity.Web.OWIN",
+      "ge": "4.0.0",
+      "le": "4.15.0",
+      "id": "CVE-2026-80092",
+      "ghsaId": "GHSA-699m-v2jh-245p",
+      "cve": "CVE-2026-80092",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "epss": 0.0062
+    },
+    {
+      "name": "Microsoft.Identity.Web.OWIN",
+      "ge": "4.16.0",
+      "lt": "4.16.1",
+      "id": "CVE-2026-80092",
+      "ghsaId": "GHSA-699m-v2jh-245p",
+      "cve": "CVE-2026-80092",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "epss": 0.0062
+    },
+    {
+      "name": "Microsoft.Identity.Web.OWIN",
+      "lt": "3.16.0",
+      "id": "GHSA-xm6v-frgw-qpq9",
+      "ghsaId": "GHSA-xm6v-frgw-qpq9",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+    },
+    {
+      "name": "Microsoft.Identity.Web.OWIN",
+      "ge": "4.0.0",
+      "le": "4.15.0",
+      "id": "GHSA-xm6v-frgw-qpq9",
+      "ghsaId": "GHSA-xm6v-frgw-qpq9",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+    },
+    {
+      "name": "Microsoft.Identity.Web.OWIN",
+      "ge": "4.16.0",
+      "lt": "4.16.1",
+      "id": "GHSA-xm6v-frgw-qpq9",
+      "ghsaId": "GHSA-xm6v-frgw-qpq9",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm",
