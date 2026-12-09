@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T03:11:54.114Z",
+  "generatedAt": "2026-12-09T15:51:33.763Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -391,7 +391,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/core",
@@ -403,7 +403,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/core",
@@ -415,7 +415,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/core",
@@ -427,7 +427,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/core",
@@ -439,7 +439,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/core",
@@ -451,7 +451,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/core",
@@ -463,7 +463,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/core",
@@ -475,7 +475,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/core-base",
@@ -487,7 +487,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/core-base",
@@ -499,7 +499,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/core-base",
@@ -511,7 +511,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/core-base",
@@ -523,7 +523,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/core-base",
@@ -535,7 +535,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/core-base",
@@ -547,7 +547,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/core-base",
@@ -559,7 +559,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/core-base",
@@ -571,7 +571,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/shared",
@@ -583,7 +583,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/shared",
@@ -595,7 +595,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/shared",
@@ -607,7 +607,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/shared",
@@ -619,7 +619,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/shared",
@@ -631,7 +631,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/shared",
@@ -643,7 +643,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/shared",
@@ -655,7 +655,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/shared",
@@ -667,7 +667,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -679,7 +679,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -691,7 +691,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -703,7 +703,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -715,7 +715,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -727,7 +727,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -739,7 +739,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -751,7 +751,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -763,7 +763,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -775,7 +775,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0062
+      "epss": 0.0053
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -787,7 +787,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0062
+      "epss": 0.0053
     },
     {
       "name": "@libp2p/crypto",
@@ -1652,7 +1652,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/eslint-plugin-router",
@@ -1665,7 +1665,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/eslint-plugin-start",
@@ -1678,7 +1678,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/history",
@@ -1691,7 +1691,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/nitro-v2-vite-plugin",
@@ -1704,7 +1704,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/react-router",
@@ -1717,7 +1717,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/react-router-devtools",
@@ -1730,7 +1730,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/react-router-ssr-query",
@@ -1743,7 +1743,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/react-start",
@@ -1756,7 +1756,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/react-start-client",
@@ -1769,7 +1769,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/react-start-rsc",
@@ -1782,7 +1782,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/react-start-server",
@@ -1795,7 +1795,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/router-cli",
@@ -1808,7 +1808,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/router-core",
@@ -1821,7 +1821,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/router-devtools",
@@ -1834,7 +1834,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/router-devtools-core",
@@ -1847,7 +1847,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/router-generator",
@@ -1860,7 +1860,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/router-plugin",
@@ -1873,7 +1873,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/router-ssr-query-core",
@@ -1886,7 +1886,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/router-utils",
@@ -1899,7 +1899,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/router-vite-plugin",
@@ -1912,7 +1912,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/solid-router",
@@ -1925,7 +1925,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/solid-router-devtools",
@@ -1938,7 +1938,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/solid-router-ssr-query",
@@ -1951,7 +1951,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/solid-start",
@@ -1964,7 +1964,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/solid-start-client",
@@ -1977,7 +1977,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/solid-start-server",
@@ -1990,7 +1990,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/start-client-core",
@@ -2003,7 +2003,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/start-fn-stubs",
@@ -2016,7 +2016,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/start-plugin-core",
@@ -2029,7 +2029,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/start-server-core",
@@ -2042,7 +2042,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/start-static-server-functions",
@@ -2055,7 +2055,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/start-storage-context",
@@ -2068,7 +2068,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/valibot-adapter",
@@ -2081,7 +2081,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/virtual-file-routes",
@@ -2094,7 +2094,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/vue-router",
@@ -2107,7 +2107,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/vue-router-devtools",
@@ -2120,7 +2120,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/vue-router-ssr-query",
@@ -2133,7 +2133,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/vue-start",
@@ -2146,7 +2146,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/vue-start-client",
@@ -2159,7 +2159,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/vue-start-server",
@@ -2172,7 +2172,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@tanstack/zod-adapter",
@@ -2185,7 +2185,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0328
+      "epss": 0.0333
     },
     {
       "name": "@theia/core",
@@ -2993,7 +2993,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "frontmcp install writes outside ~/.frontmcp via manifest name path traversal",
-      "epss": 0.0028
+      "epss": 0.005
     },
     {
       "name": "glob",
@@ -3134,7 +3134,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "HTML Minifier Next: JSON script minification decodes `\\u003C` escapes, allowing payload breakout from `<script>`",
-      "epss": 0.0033
+      "epss": 0.005
     },
     {
       "name": "html-minifier-next",
@@ -4439,7 +4439,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "petite-vue-i18n",
@@ -4451,7 +4451,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "petite-vue-i18n",
@@ -4463,7 +4463,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "petite-vue-i18n",
@@ -4475,7 +4475,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "petite-vue-i18n",
@@ -4487,7 +4487,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "petite-vue-i18n",
@@ -4499,7 +4499,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "petite-vue-i18n",
@@ -4511,7 +4511,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "petite-vue-i18n",
@@ -4523,7 +4523,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "petite-vue-i18n",
@@ -4535,7 +4535,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0062
+      "epss": 0.0053
     },
     {
       "name": "petite-vue-i18n",
@@ -4547,7 +4547,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0062
+      "epss": 0.0053
     },
     {
       "name": "picomatch",
@@ -5585,7 +5585,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "vue-i18n",
@@ -5597,7 +5597,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "vue-i18n",
@@ -5609,7 +5609,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "vue-i18n",
@@ -5621,7 +5621,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "epss": 0.0065
+      "epss": 0.0057
     },
     {
       "name": "vue-i18n",
@@ -5633,7 +5633,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "vue-i18n",
@@ -5645,7 +5645,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "vue-i18n",
@@ -5657,7 +5657,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "vue-i18n",
@@ -5669,7 +5669,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0049
+      "epss": 0.0043
     },
     {
       "name": "vue-i18n",
@@ -5681,7 +5681,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0062
+      "epss": 0.0053
     },
     {
       "name": "vue-i18n",
@@ -5693,7 +5693,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0062
+      "epss": 0.0053
     },
     {
       "name": "vue-i18n",
@@ -5705,7 +5705,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0062
+      "epss": 0.0053
     },
     {
       "name": "vue-i18n-bridge",
@@ -5716,7 +5716,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0062
+      "epss": 0.0053
     },
     {
       "name": "webpack-dev-middleware",
@@ -5727,7 +5727,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath",
-      "epss": 0.0076
+      "epss": 0.0078
     },
     {
       "name": "webpack-dev-middleware",
@@ -5739,7 +5739,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath",
-      "epss": 0.0076
+      "epss": 0.0078
     },
     {
       "name": "websocket-driver",
@@ -7631,7 +7631,7 @@
       "sev": "high",
       "note": "MLflow: Unauthenticated full-read SSRF in webhook delivery: _validate_webhook_url bypassed via unvalidated HTTP redirects (and DNS rebinding)",
       "kev": true,
-      "epss": 0.5374
+      "epss": 0.4737
     },
     {
       "name": "mobsf",
@@ -8668,7 +8668,8 @@
       "cve": "CVE-2026-77576",
       "cwe": "CWE-89",
       "sev": "high",
-      "note": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers"
+      "note": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers",
+      "epss": 0.0089
     },
     {
       "name": "pyload-ng",
@@ -14967,7 +14968,7 @@
       "cwe": "CWE-59",
       "sev": "medium",
       "note": "split: TOCTOU output-open allows truncating a swapped file",
-      "epss": 0.0009
+      "epss": 0.001
     },
     {
       "name": "uv",
@@ -19094,7 +19095,7 @@
       "cwe": "CWE-345",
       "sev": "high",
       "note": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook",
-      "epss": 0.0075
+      "epss": 0.0079
     },
     {
       "name": "sylius/paypal-plugin",
@@ -19106,7 +19107,7 @@
       "cwe": "CWE-345",
       "sev": "high",
       "note": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook",
-      "epss": 0.0075
+      "epss": 0.0079
     },
     {
       "name": "symbiote/silverstripe-advancedworkflow",
@@ -20506,7 +20507,7 @@
       "cwe": "CWE-693",
       "sev": "high",
       "note": "Twig: Sandbox filter, tag and function allow-list bypass when sandbox state changes between renders for a cached `Template`",
-      "epss": 0.0036
+      "epss": 0.0039
     },
     {
       "name": "typo3/cms-backend",

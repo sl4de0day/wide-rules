@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:53:52.094Z",
+  "updatedAt": "2026-12-09T15:52:11.599Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -288,6 +288,32 @@
       "status": "skipped",
       "reason": "The vulnerability is specific to LightningApp internal framework endpoints and components rather than a generalizable user-written pattern.",
       "at": "2026-12-08T13:53:52.094Z"
+    },
+    "CVE-2026-28501": {
+      "status": "skipped",
+      "reason": "internal vendor application implementation detail handled by OSV SCA",
+      "at": "2026-12-09T15:51:37.959Z"
+    },
+    "CVE-2026-130001": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-09T15:51:51.216Z"
+    },
+    "CVE-2026-137199": {
+      "status": "skipped",
+      "reason": "internal library parsing and escaping implementation detail handled by OSV SCA",
+      "at": "2026-12-09T15:51:55.227Z"
+    },
+    "CVE-2026-64854": {
+      "status": "learned",
+      "ruleId": "wide/vuln-cve-2026-64854",
+      "file": "rules/learned/vuln-cve-2026-64854.yml",
+      "at": "2026-12-09T15:52:05.109Z"
+    },
+    "CVE-2026-104088": {
+      "status": "skipped",
+      "reason": "Internal framework request handling and operation type validation logic specific to OpenBao's core engine implementation.",
+      "at": "2026-12-09T15:52:11.599Z"
     }
   }
 }
