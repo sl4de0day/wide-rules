@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T05:02:48.413Z",
+  "generatedAt": "2026-12-12T21:31:21.661Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -221,7 +221,8 @@
       "cve": "CVE-2026-141544",
       "cwe": "CWE-307",
       "sev": "high",
-      "note": "Convex Auth: Sign-in rate limiting bypass allows verification code brute force"
+      "note": "Convex Auth: Sign-in rate limiting bypass allows verification code brute force",
+      "epss": 0.0044
     },
     {
       "name": "@convex-dev/auth",
@@ -342,7 +343,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
-      "epss": 0.0042
+      "epss": 0.0068
     },
     {
       "name": "@frontmcp/sdk",
@@ -353,7 +354,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
-      "epss": 0.0042
+      "epss": 0.0068
     },
     {
       "name": "@imrrd/powershell-mcp",
@@ -1971,7 +1972,7 @@
       "cwe": "CWE-20",
       "sev": "medium",
       "note": "tinyhttp: Open Redirect via Backslash Preservation in @tinyhttp/res",
-      "epss": 0.0057
+      "epss": 0.0067
     },
     {
       "name": "@tinyhttp/send",
@@ -3091,7 +3092,7 @@
       "cwe": "CWE-288",
       "sev": "high",
       "note": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass",
-      "epss": 0.007
+      "epss": 0.011
     },
     {
       "name": "minimatch",
@@ -3969,7 +3970,7 @@
       "cwe": "CWE-674",
       "sev": "high",
       "note": "Parse Server crash via deeply nested query condition operators",
-      "epss": 0.0054
+      "epss": 0.0053
     },
     {
       "name": "parse-server",
@@ -3981,7 +3982,7 @@
       "cwe": "CWE-674",
       "sev": "high",
       "note": "Parse Server crash via deeply nested query condition operators",
-      "epss": 0.0054
+      "epss": 0.0053
     },
     {
       "name": "petite-vue-i18n",
@@ -5613,7 +5614,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "Bracex: Denial of Service via Omission of Empty Comma-Slot Counting",
-      "epss": 0.0124
+      "epss": 0.0122
     },
     {
       "name": "bracex",
@@ -5624,7 +5625,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "Bracex: Denial of Service via Exponential-Time Backtracking on Unbalanced Braces",
-      "epss": 0.0106
+      "epss": 0.0105
     },
     {
       "name": "braintrust",
@@ -5719,7 +5720,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "chainlit : Chainlit allows authenticated arbitrary file reads through custom element updates",
-      "epss": 0.0729
+      "epss": 0.0723
     },
     {
       "name": "ckan",
@@ -6157,7 +6158,8 @@
       "cve": "CVE-2026-149038",
       "cwe": "CWE-269",
       "sev": "high",
-      "note": "Delegated django CMS administrators can take over superuser accounts"
+      "note": "Delegated django CMS administrators can take over superuser accounts",
+      "epss": 0.0119
     },
     {
       "name": "django-cms",
@@ -6168,7 +6170,8 @@
       "cve": "CVE-2026-149038",
       "cwe": "CWE-269",
       "sev": "high",
-      "note": "Delegated django CMS administrators can take over superuser accounts"
+      "note": "Delegated django CMS administrators can take over superuser accounts",
+      "epss": 0.0119
     },
     {
       "name": "django-cms",
@@ -6919,7 +6922,7 @@
       "cwe": "CWE-306",
       "sev": "high",
       "note": "mem0 server lacks authentication and authorization controls for its memory management API endpoints",
-      "epss": 0.0037
+      "epss": 0.0039
     },
     {
       "name": "mistune",
@@ -11639,7 +11642,8 @@
       "cve": "CVE-2026-77279",
       "cwe": "CWE-73",
       "sev": "critical",
-      "note": "OpenDJ unauthenticated SSRF, local file read and unbounded-read DoS in the DSMLv2 gateway"
+      "note": "OpenDJ unauthenticated SSRF, local file read and unbounded-read DoS in the DSMLv2 gateway",
+      "epss": 0.0118
     },
     {
       "name": "org.openidentityplatform.opendj:opendj-server-legacy",
@@ -12533,7 +12537,7 @@
       "cwe": "CWE-20",
       "sev": "medium",
       "note": "DevGuard: Missing server-side validation of dependency-proxy \"Minimum release age\" allows silently disabling the cooldown supply-chain protection",
-      "epss": 0.0068
+      "epss": 0.0072
     },
     {
       "name": "github.com/l3montree-dev/devguard",
@@ -13171,7 +13175,7 @@
       "cwe": "CWE-672",
       "sev": "high",
       "note": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
-      "epss": 0.0077
+      "epss": 0.0113
     },
     {
       "name": "github.com/semihalev/sdns",
@@ -13182,7 +13186,7 @@
       "cwe": "CWE-345",
       "sev": "high",
       "note": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
-      "epss": 0.0032
+      "epss": 0.0042
     },
     {
       "name": "github.com/siyuan-note/siyuan/kernel",
@@ -21553,7 +21557,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
-      "epss": 0.0115
+      "epss": 0.0138
     },
     {
       "name": "spiral/framework",
@@ -21565,7 +21569,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
-      "epss": 0.0115
+      "epss": 0.0138
     },
     {
       "name": "spiral/session",
@@ -21576,7 +21580,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
-      "epss": 0.0115
+      "epss": 0.0138
     },
     {
       "name": "spiral/session",
@@ -21588,7 +21592,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
-      "epss": 0.0115
+      "epss": 0.0138
     },
     {
       "name": "sylius/paypal-plugin",

