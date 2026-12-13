@@ -1,6 +1,6 @@
 {
   "version": "0.7241126",
-  "generatedAt": "2026-12-09T15:52:12.351Z",
+  "generatedAt": "2026-12-13T16:57:20.073Z",
   "totalRules": 761,
   "categories": {
     "AI_SECURITY": 13,
@@ -15726,11 +15726,12 @@
       ],
       "metadata": {
         "source": "wide-rules-auto-learn",
-        "status": "experimental",
+        "status": "verified",
         "quarantineUntil": "2026-12-13T11:18:31.143Z",
         "epss": 0.0169,
         "learnedAt": "2026-12-06T11:18:31.143Z",
-        "advisoryUrl": "https://github.com/advisories/GHSA-3f63-hfp8-52jq"
+        "advisoryUrl": "https://github.com/advisories/GHSA-3f63-hfp8-52jq",
+        "promotedAt": "2026-12-13T16:57:05.185Z"
       },
       "tests": {
         "positive": [
@@ -16030,11 +16031,12 @@
       ],
       "metadata": {
         "source": "wide-rules-auto-learn",
-        "status": "experimental",
+        "status": "verified",
         "quarantineUntil": "2026-12-13T11:18:17.336Z",
         "epss": 0.0184,
         "learnedAt": "2026-12-06T11:18:17.336Z",
-        "advisoryUrl": "https://github.com/advisories/GHSA-48rp-jc79-2264"
+        "advisoryUrl": "https://github.com/advisories/GHSA-48rp-jc79-2264",
+        "promotedAt": "2026-12-13T16:57:05.185Z"
       },
       "tests": {
         "positive": [

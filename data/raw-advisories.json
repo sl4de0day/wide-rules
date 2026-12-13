@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:34:28.251Z",
+  "generatedAt": "2026-12-13T16:57:04.990Z",
   "count": 1000,
   "advisories": [
     {
@@ -827,53 +827,6 @@
       "epss": 0.9613
     },
     {
-      "id": "CVE-2025-34291",
-      "ghsaId": "GHSA-577h-p2hh-v4mv",
-      "cve": "CVE-2025-34291",
-      "cwe": "CWE-346",
-      "sev": "critical",
-      "summary": "Langflow CORS misconfiguration enables Account Takeover and RCE",
-      "description": "Langflow versions up to and including 1.6.9 contain a chained vulnerability that enables account takeover and remote code execution. An overly permissive CORS configuration (allow_origins='*' with allow_credentials=True) combined with a refresh token cookie configured as SameSite=None allows a malicious webpage to perform cross-origin requests that include credentials and successfully call the refresh endpoint. An attacker-controlled origin can therefore obtain fresh access_token / refresh_token pairs for a victim session. Obtained tokens permit access to authenticated endpoints — including built-in code-execution functionality — allowing the attacker to execute arbitrary code and achieve full system compromise.",
-      "publishedAt": "2025-12-06T00:31:36Z",
-      "updatedAt": "2026-05-29T20:51:09Z",
-      "url": "https://github.com/advisories/GHSA-577h-p2hh-v4mv",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-34291",
-        "https://github.com/langflow-ai/langflow",
-        "https://www.obsidiansecurity.com/blog/cve-2025-34291-critical-account-takeover-and-rce-vulnerability-in-the-langflow-ai-agent-workflow-platform",
-        "https://www.vulncheck.com/advisories/langflow-cors-misconfiguration-to-token-hijack-and-rce",
-        "https://github.com/langflow-ai/langflow/pull/10139",
-        "https://github.com/langflow-ai/langflow/pull/10696",
-        "https://github.com/langflow-ai/langflow/pull/9240",
-        "https://github.com/langflow-ai/langflow/pull/9441",
-        "https://github.com/pypa/advisory-database/tree/main/vulns/langflow/PYSEC-2025-78.yaml",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-34291",
-        "https://www.crowdsec.net/vulntracking-report/cve-2025-34291",
-        "https://github.com/advisories/GHSA-577h-p2hh-v4mv"
-      ],
-      "patchUrls": [
-        "https://github.com/langflow-ai/langflow/pull/10139",
-        "https://github.com/langflow-ai/langflow/pull/10696",
-        "https://github.com/langflow-ai/langflow/pull/9240",
-        "https://github.com/langflow-ai/langflow/pull/9441"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "langflow",
-          "lt": "1.7.0",
-          "id": "CVE-2025-34291",
-          "ghsaId": "GHSA-577h-p2hh-v4mv",
-          "cve": "CVE-2025-34291",
-          "cwe": "CWE-346",
-          "sev": "critical",
-          "note": "Langflow CORS misconfiguration enables Account Takeover and RCE"
-        }
-      ],
-      "kev": true,
-      "epss": 0.9223
-    },
-    {
       "id": "CVE-2025-11953",
       "ghsaId": "GHSA-399j-vxmf-hjvr",
       "cve": "CVE-2025-11953",
@@ -980,7 +933,54 @@
         }
       ],
       "kev": true,
-      "epss": 0.9205
+      "epss": 0.9278
+    },
+    {
+      "id": "CVE-2025-34291",
+      "ghsaId": "GHSA-577h-p2hh-v4mv",
+      "cve": "CVE-2025-34291",
+      "cwe": "CWE-346",
+      "sev": "critical",
+      "summary": "Langflow CORS misconfiguration enables Account Takeover and RCE",
+      "description": "Langflow versions up to and including 1.6.9 contain a chained vulnerability that enables account takeover and remote code execution. An overly permissive CORS configuration (allow_origins='*' with allow_credentials=True) combined with a refresh token cookie configured as SameSite=None allows a malicious webpage to perform cross-origin requests that include credentials and successfully call the refresh endpoint. An attacker-controlled origin can therefore obtain fresh access_token / refresh_token pairs for a victim session. Obtained tokens permit access to authenticated endpoints — including built-in code-execution functionality — allowing the attacker to execute arbitrary code and achieve full system compromise.",
+      "publishedAt": "2025-12-06T00:31:36Z",
+      "updatedAt": "2026-05-29T20:51:09Z",
+      "url": "https://github.com/advisories/GHSA-577h-p2hh-v4mv",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-34291",
+        "https://github.com/langflow-ai/langflow",
+        "https://www.obsidiansecurity.com/blog/cve-2025-34291-critical-account-takeover-and-rce-vulnerability-in-the-langflow-ai-agent-workflow-platform",
+        "https://www.vulncheck.com/advisories/langflow-cors-misconfiguration-to-token-hijack-and-rce",
+        "https://github.com/langflow-ai/langflow/pull/10139",
+        "https://github.com/langflow-ai/langflow/pull/10696",
+        "https://github.com/langflow-ai/langflow/pull/9240",
+        "https://github.com/langflow-ai/langflow/pull/9441",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/langflow/PYSEC-2025-78.yaml",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-34291",
+        "https://www.crowdsec.net/vulntracking-report/cve-2025-34291",
+        "https://github.com/advisories/GHSA-577h-p2hh-v4mv"
+      ],
+      "patchUrls": [
+        "https://github.com/langflow-ai/langflow/pull/10139",
+        "https://github.com/langflow-ai/langflow/pull/10696",
+        "https://github.com/langflow-ai/langflow/pull/9240",
+        "https://github.com/langflow-ai/langflow/pull/9441"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "langflow",
+          "lt": "1.7.0",
+          "id": "CVE-2025-34291",
+          "ghsaId": "GHSA-577h-p2hh-v4mv",
+          "cve": "CVE-2025-34291",
+          "cwe": "CWE-346",
+          "sev": "critical",
+          "note": "Langflow CORS misconfiguration enables Account Takeover and RCE"
+        }
+      ],
+      "kev": true,
+      "epss": 0.9223
     },
     {
       "id": "CVE-2021-43798",
@@ -6602,6 +6602,49 @@
       "epss": 0.0315
     },
     {
+      "id": "CVE-2026-110796",
+      "ghsaId": "GHSA-45f2-5q3r-xgg6",
+      "cve": "CVE-2026-110796",
+      "cwe": "CWE-287",
+      "sev": "critical",
+      "summary": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
+      "description": "### Summary\n\nZITADEL’s hosted login UIs allowed an unauthenticated attacker who knows only a victim’s login name to register an attacker-controlled passkey (or other authenticator) on the victim’s account, then complete login as that user. Enrollment was accepted on an identify-only login session/request—after the username was submitted, but before any password or other primary factor was verified.\n\n### Impact\n\nAn attacker who knows a valid login name can take over the corresponding account without knowing the password, using an existing passkey, completing MFA, or interacting with the victim.\n\nThis affects applications that authenticate users through ZITADEL’s hosted **Login V2** and/or legacy **Login V1** UI (OIDC/SAML). Existing passwords or second factors on the account do not prevent enrollment of the additional attacker-controlled authenticator.\n\nLegitimate passkey registration via emailed init/registration codes is unaffected in intent; the vulnerability was that login flows accepted enrollment without that proof of possession (or a prior authentication).\n\n### Affected Versions\n\nSystems running one of the following versions are affected:\n\n* **4.x:** `4.0.0` through `4.16.1` (including RC versions)\n* **3.x:** `3.0.0` through `3.4.13` (including RC versions)\n\n### Patches\n\nThe vulnerability has been addressed in the latest releases. Login V2 now requires a verified primary factor (or a legitimate onboarding/user-verification path) before authenticator enrollment. Login V1 no longer allows passwordless setup from an auth request and only accepts the emailed init-code registration path.\n\n* **4.x**: Upgrade to $\\ge$ [4.16.2](https://github.com/zitadel/zitadel/releases/tag/v4.16.2)\n* **3.x**: Upgrade to $\\ge$ [3.4.14](https://github.com/zitadel/zitadel/releases/tag/v3.4.14)\n\n### Workarounds\n\nThe recommended solution is to upgrade to a patched version. There is no configuration that fully closes this gap on unpatched versions.\n\n### Questions\n\nIf you have any questions or comments about this advisory, please email us at [security@zitadel.com](mailto:security@zitadel.com)\n\n### Credits\n\nThanks to:\n\n- Michael Wollner from Deutsche Telekom AG ([@Ibonok](https://github.com/Ibonok)) for reporting the Login V2 issue\n- Lucas Dodgson from InfoGuard Labs ([@lucasdodgson](https://github.com/lucasdodgson)) for independently reporting the Login V1 and Login V2 issues\n- [Dor Konis](http://github.com/dkonis), [Feras Daragma](http://github.com/FerasTr) and [Peleg Wasserman]",
+      "publishedAt": "2026-12-09T19:50:49Z",
+      "updatedAt": "2026-12-09T19:50:54Z",
+      "url": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6",
+      "references": [
+        "https://github.com/zitadel/zitadel/security/advisories/GHSA-45f2-5q3r-xgg6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110796",
+        "https://github.com/zitadel/zitadel/commit/6fa5c0e662756d34b933a4eedc4a1ab8da72e596",
+        "https://github.com/zitadel/zitadel/commit/c20d6132965654bb761cd9009a5f013be2b5cf68",
+        "https://github.com/zitadel/zitadel/commit/dd975b8fc5bb20236b8ad535ebf4567d4e10f2f8",
+        "https://github.com/zitadel/zitadel/releases/tag/v3.4.14",
+        "https://github.com/zitadel/zitadel/releases/tag/v4.16.2",
+        "https://github.com/advisories/GHSA-45f2-5q3r-xgg6"
+      ],
+      "patchUrls": [
+        "https://github.com/zitadel/zitadel/commit/6fa5c0e662756d34b933a4eedc4a1ab8da72e596",
+        "https://github.com/zitadel/zitadel/commit/c20d6132965654bb761cd9009a5f013be2b5cf68",
+        "https://github.com/zitadel/zitadel/commit/dd975b8fc5bb20236b8ad535ebf4567d4e10f2f8"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/zitadel/zitadel",
+          "ge": "1.80.0-v2.20.0.20250304110930-0c87a96e2c35",
+          "lt": "1.80.0-v2.20.0.20260729034556-6fa5c0e66275",
+          "id": "CVE-2026-110796",
+          "ghsaId": "GHSA-45f2-5q3r-xgg6",
+          "cve": "CVE-2026-110796",
+          "cwe": "CWE-287",
+          "sev": "critical",
+          "note": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0299
+    },
+    {
       "id": "CVE-2026-55957",
       "ghsaId": "GHSA-7895-gffq-w6jq",
       "cve": "CVE-2026-55957",
@@ -9062,49 +9105,6 @@
       ],
       "kev": false,
       "epss": 0.0122
-    },
-    {
-      "id": "CVE-2026-110796",
-      "ghsaId": "GHSA-45f2-5q3r-xgg6",
-      "cve": "CVE-2026-110796",
-      "cwe": "CWE-287",
-      "sev": "critical",
-      "summary": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
-      "description": "### Summary\n\nZITADEL’s hosted login UIs allowed an unauthenticated attacker who knows only a victim’s login name to register an attacker-controlled passkey (or other authenticator) on the victim’s account, then complete login as that user. Enrollment was accepted on an identify-only login session/request—after the username was submitted, but before any password or other primary factor was verified.\n\n### Impact\n\nAn attacker who knows a valid login name can take over the corresponding account without knowing the password, using an existing passkey, completing MFA, or interacting with the victim.\n\nThis affects applications that authenticate users through ZITADEL’s hosted **Login V2** and/or legacy **Login V1** UI (OIDC/SAML). Existing passwords or second factors on the account do not prevent enrollment of the additional attacker-controlled authenticator.\n\nLegitimate passkey registration via emailed init/registration codes is unaffected in intent; the vulnerability was that login flows accepted enrollment without that proof of possession (or a prior authentication).\n\n### Affected Versions\n\nSystems running one of the following versions are affected:\n\n* **4.x:** `4.0.0` through `4.16.1` (including RC versions)\n* **3.x:** `3.0.0` through `3.4.13` (including RC versions)\n\n### Patches\n\nThe vulnerability has been addressed in the latest releases. Login V2 now requires a verified primary factor (or a legitimate onboarding/user-verification path) before authenticator enrollment. Login V1 no longer allows passwordless setup from an auth request and only accepts the emailed init-code registration path.\n\n* **4.x**: Upgrade to $\\ge$ [4.16.2](https://github.com/zitadel/zitadel/releases/tag/v4.16.2)\n* **3.x**: Upgrade to $\\ge$ [3.4.14](https://github.com/zitadel/zitadel/releases/tag/v3.4.14)\n\n### Workarounds\n\nThe recommended solution is to upgrade to a patched version. There is no configuration that fully closes this gap on unpatched versions.\n\n### Questions\n\nIf you have any questions or comments about this advisory, please email us at [security@zitadel.com](mailto:security@zitadel.com)\n\n### Credits\n\nThanks to:\n\n- Michael Wollner from Deutsche Telekom AG ([@Ibonok](https://github.com/Ibonok)) for reporting the Login V2 issue\n- Lucas Dodgson from InfoGuard Labs ([@lucasdodgson](https://github.com/lucasdodgson)) for independently reporting the Login V1 and Login V2 issues\n- [Dor Konis](http://github.com/dkonis), [Feras Daragma](http://github.com/FerasTr) and [Peleg Wasserman]",
-      "publishedAt": "2026-12-09T19:50:49Z",
-      "updatedAt": "2026-12-09T19:50:54Z",
-      "url": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6",
-      "references": [
-        "https://github.com/zitadel/zitadel/security/advisories/GHSA-45f2-5q3r-xgg6",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-110796",
-        "https://github.com/zitadel/zitadel/commit/6fa5c0e662756d34b933a4eedc4a1ab8da72e596",
-        "https://github.com/zitadel/zitadel/commit/c20d6132965654bb761cd9009a5f013be2b5cf68",
-        "https://github.com/zitadel/zitadel/commit/dd975b8fc5bb20236b8ad535ebf4567d4e10f2f8",
-        "https://github.com/zitadel/zitadel/releases/tag/v3.4.14",
-        "https://github.com/zitadel/zitadel/releases/tag/v4.16.2",
-        "https://github.com/advisories/GHSA-45f2-5q3r-xgg6"
-      ],
-      "patchUrls": [
-        "https://github.com/zitadel/zitadel/commit/6fa5c0e662756d34b933a4eedc4a1ab8da72e596",
-        "https://github.com/zitadel/zitadel/commit/c20d6132965654bb761cd9009a5f013be2b5cf68",
-        "https://github.com/zitadel/zitadel/commit/dd975b8fc5bb20236b8ad535ebf4567d4e10f2f8"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/zitadel/zitadel",
-          "ge": "1.80.0-v2.20.0.20250304110930-0c87a96e2c35",
-          "lt": "1.80.0-v2.20.0.20260729034556-6fa5c0e66275",
-          "id": "CVE-2026-110796",
-          "ghsaId": "GHSA-45f2-5q3r-xgg6",
-          "cve": "CVE-2026-110796",
-          "cwe": "CWE-287",
-          "sev": "critical",
-          "note": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0121
     },
     {
       "id": "CVE-2026-102287",
@@ -16191,6 +16191,45 @@
       ],
       "kev": false,
       "epss": 0.0079
+    },
+    {
+      "id": "CVE-2026-95858",
+      "ghsaId": "GHSA-xv5j-cwgj-22r4",
+      "cve": "CVE-2026-95858",
+      "cwe": "CWE-287",
+      "sev": "critical",
+      "summary": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
+      "description": "### Summary\n@circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network — but nothing enforced that. The transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a Host/Origin check introduced in 0.17.0 to mitigate browser-based DNS rebinding, validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check. A network-adjacent, unauthenticated attacker could reach /mcp, pass the check, and invoke tools — including run_pipeline, which accepts arbitrary pipeline YAML — using the server's org PAT, yielding code execution in the org's CI with access to its secrets and OIDC identity.\n\nThis is not a new class of bug for this package: it reopens, for non-browser attackers, the same unauthenticated-network-exposure that the 0.17.0 advisory's Host/Origin guard was meant to close. The guard stops browsers (which can't forge Host); it was never capable of stopping direct clients.\n\n### Impact\nUnder the documented shared-token remote deployment, an unauthenticated, network-adjacent attacker gets code execution in the org's CI environment with access to that CI's secrets and OIDC identity.\n\n### Patches\nFixed in 0.19.2 (PR [#185](https://github.com/CircleCI-Public/mcp-server-circleci/pull/185)):\n\nThe remote transport now refuses to start when REQUIRE_REQUEST_TOKEN=false and the bind address is non-loopback, before ever calling listen(). The error names the ways to resolve it.\nOperators whose port is genuinely restricted to a trusted network can opt back in with MCP_ALLOW_UNAUTHENTICATED_NETWORK_ACCESS=true.\nA warning is logged whenever request auth is off, loopback or not.\nLoopback detection was hardened to cover all of 127.0.0.0/8, localhost, ::1, and IPv4-mapped forms; wildcard binds (0.0.0.0, ::) and blank bind values are treated as exposed.\nDocumentation now states explicitly that the Host/Origin check is a DNS-rebinding mitigation, not authentication.\n\nDeliberately not changed:\n\nOrigin absence is still allowed — requiring it would break mcp-remote, curl, and other non-browser clients while stopping no attacker, who would simply omit the header.\nMCP_BIND_HOST still defaults to 0.0.0.0 — binding loopback inside a container breaks do",
+      "publishedAt": "2026-12-11T22:26:20Z",
+      "updatedAt": "2026-12-11T22:26:22Z",
+      "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+      "references": [
+        "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-xv5j-cwgj-22r4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-95858",
+        "https://github.com/CircleCI-Public/mcp-server-circleci/pull/185",
+        "https://github.com/CircleCI-Public/mcp-server-circleci/commit/8353082804d8bac091e1f9dd4e762cd3ec77fa4d",
+        "https://github.com/advisories/GHSA-xv5j-cwgj-22r4"
+      ],
+      "patchUrls": [
+        "https://github.com/CircleCI-Public/mcp-server-circleci/pull/185",
+        "https://github.com/CircleCI-Public/mcp-server-circleci/commit/8353082804d8bac091e1f9dd4e762cd3ec77fa4d"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@circleci/mcp-server-circleci",
+          "ge": "0.16.1",
+          "lt": "0.19.2",
+          "id": "CVE-2026-95858",
+          "ghsaId": "GHSA-xv5j-cwgj-22r4",
+          "cve": "CVE-2026-95858",
+          "cwe": "CWE-287",
+          "sev": "critical",
+          "note": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0078
     },
     {
       "id": "CVE-2026-84362",
@@ -39919,45 +39958,6 @@
       ],
       "kev": false,
       "epss": 0.0035
-    },
-    {
-      "id": "CVE-2026-95858",
-      "ghsaId": "GHSA-xv5j-cwgj-22r4",
-      "cve": "CVE-2026-95858",
-      "cwe": "CWE-287",
-      "sev": "critical",
-      "summary": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
-      "description": "### Summary\n@circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network — but nothing enforced that. The transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a Host/Origin check introduced in 0.17.0 to mitigate browser-based DNS rebinding, validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check. A network-adjacent, unauthenticated attacker could reach /mcp, pass the check, and invoke tools — including run_pipeline, which accepts arbitrary pipeline YAML — using the server's org PAT, yielding code execution in the org's CI with access to its secrets and OIDC identity.\n\nThis is not a new class of bug for this package: it reopens, for non-browser attackers, the same unauthenticated-network-exposure that the 0.17.0 advisory's Host/Origin guard was meant to close. The guard stops browsers (which can't forge Host); it was never capable of stopping direct clients.\n\n### Impact\nUnder the documented shared-token remote deployment, an unauthenticated, network-adjacent attacker gets code execution in the org's CI environment with access to that CI's secrets and OIDC identity.\n\n### Patches\nFixed in 0.19.2 (PR [#185](https://github.com/CircleCI-Public/mcp-server-circleci/pull/185)):\n\nThe remote transport now refuses to start when REQUIRE_REQUEST_TOKEN=false and the bind address is non-loopback, before ever calling listen(). The error names the ways to resolve it.\nOperators whose port is genuinely restricted to a trusted network can opt back in with MCP_ALLOW_UNAUTHENTICATED_NETWORK_ACCESS=true.\nA warning is logged whenever request auth is off, loopback or not.\nLoopback detection was hardened to cover all of 127.0.0.0/8, localhost, ::1, and IPv4-mapped forms; wildcard binds (0.0.0.0, ::) and blank bind values are treated as exposed.\nDocumentation now states explicitly that the Host/Origin check is a DNS-rebinding mitigation, not authentication.\n\nDeliberately not changed:\n\nOrigin absence is still allowed — requiring it would break mcp-remote, curl, and other non-browser clients while stopping no attacker, who would simply omit the header.\nMCP_BIND_HOST still defaults to 0.0.0.0 — binding loopback inside a container breaks do",
-      "publishedAt": "2026-12-11T22:26:20Z",
-      "updatedAt": "2026-12-11T22:26:22Z",
-      "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
-      "references": [
-        "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-xv5j-cwgj-22r4",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-95858",
-        "https://github.com/CircleCI-Public/mcp-server-circleci/pull/185",
-        "https://github.com/CircleCI-Public/mcp-server-circleci/commit/8353082804d8bac091e1f9dd4e762cd3ec77fa4d",
-        "https://github.com/advisories/GHSA-xv5j-cwgj-22r4"
-      ],
-      "patchUrls": [
-        "https://github.com/CircleCI-Public/mcp-server-circleci/pull/185",
-        "https://github.com/CircleCI-Public/mcp-server-circleci/commit/8353082804d8bac091e1f9dd4e762cd3ec77fa4d"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@circleci/mcp-server-circleci",
-          "ge": "0.16.1",
-          "lt": "0.19.2",
-          "id": "CVE-2026-95858",
-          "ghsaId": "GHSA-xv5j-cwgj-22r4",
-          "cve": "CVE-2026-95858",
-          "cwe": "CWE-287",
-          "sev": "critical",
-          "note": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0034
     },
     {
       "id": "CVE-2026-73087",
