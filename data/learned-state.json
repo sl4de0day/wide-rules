@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T15:52:11.599Z",
+  "updatedAt": "2026-12-13T16:57:19.284Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -314,6 +314,31 @@
       "status": "skipped",
       "reason": "Internal framework request handling and operation type validation logic specific to OpenBao's core engine implementation.",
       "at": "2026-12-09T15:52:11.599Z"
+    },
+    "CVE-2026-129245": {
+      "status": "skipped",
+      "reason": "Internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-13T16:57:06.059Z"
+    },
+    "CVE-2026-110796": {
+      "status": "skipped",
+      "reason": "application-specific logic flaw in a specific hosted login project workflow rather than a general library vulnerability",
+      "at": "2026-12-13T16:57:09.381Z"
+    },
+    "CVE-2024-35233": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-13T16:57:12.667Z"
+    },
+    "CVE-2026-104711": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-13T16:57:15.967Z"
+    },
+    "CVE-2026-77402": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-13T16:57:19.284Z"
     }
   }
 }

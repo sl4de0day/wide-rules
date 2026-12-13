@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T11:34:28.251Z",
+  "generatedAt": "2026-12-13T16:57:04.990Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -155,7 +155,7 @@
       "cwe": "CWE-287",
       "sev": "critical",
       "note": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
-      "epss": 0.0034
+      "epss": 0.0078
     },
     {
       "name": "@connorbritain/mssql-mcp-core",
@@ -1206,7 +1206,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9205
+      "epss": 0.9278
     },
     {
       "name": "@react-native-community/cli",
@@ -1219,7 +1219,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9205
+      "epss": 0.9278
     },
     {
       "name": "@react-native-community/cli",
@@ -1232,7 +1232,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9205
+      "epss": 0.9278
     },
     {
       "name": "@react-native-community/cli-server-api",
@@ -1245,7 +1245,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9205
+      "epss": 0.9278
     },
     {
       "name": "@react-native-community/cli-server-api",
@@ -1258,7 +1258,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9205
+      "epss": 0.9278
     },
     {
       "name": "@react-native-community/cli-server-api",
@@ -1271,7 +1271,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9205
+      "epss": 0.9278
     },
     {
       "name": "@saulx/utils",
@@ -13374,7 +13374,7 @@
       "cwe": "CWE-287",
       "sev": "critical",
       "note": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
-      "epss": 0.0121
+      "epss": 0.0299
     },
     {
       "name": "github.com/zitadel/zitadel",
