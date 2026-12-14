@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:57:19.284Z",
+  "updatedAt": "2026-12-14T18:22:54.569Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -339,6 +339,31 @@
       "status": "skipped",
       "reason": "internal vendor implementation detail handled by OSV SCA",
       "at": "2026-12-13T16:57:19.284Z"
+    },
+    "CVE-2026-110801": {
+      "status": "skipped",
+      "reason": "Internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-14T18:22:16.317Z"
+    },
+    "CVE-2026-85283": {
+      "status": "skipped",
+      "reason": "internal vendor library implementation detail for vm sanitization handled by package update",
+      "at": "2026-12-14T18:22:27.328Z"
+    },
+    "CVE-2026-95856": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-14T18:22:30.814Z"
+    },
+    "CVE-2026-77279": {
+      "status": "skipped",
+      "reason": "The vulnerability is an architectural and configuration flaw in a specific Java servlet container web application deployment (OpenDJ DSMLv2 gateway) rather than a generalizable source-code pattern or API misuse.",
+      "at": "2026-12-14T18:22:41.800Z"
+    },
+    "CVE-2026-133644": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-14T18:22:54.569Z"
     }
   }
 }

