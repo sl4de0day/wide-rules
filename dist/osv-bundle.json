@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T03:11:35.661Z",
+  "generatedAt": "2026-12-14T18:22:13.631Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -11,14 +11,14 @@
     "kevCount": 157,
     "highEpssCount": 103,
     "byEcosystem": {
-      "npm": 468,
-      "pip": 260,
-      "maven": 291,
+      "npm": 474,
+      "pip": 261,
+      "maven": 288,
       "go": 163,
       "cargo": 60,
       "nuget": 500,
       "composer": 208,
-      "rubygems": 50
+      "rubygems": 46
     }
   },
   "npm": [
@@ -226,6 +226,24 @@
     },
     {
       "name": "@convex-dev/auth",
+      "lt": "0.0.96",
+      "id": "GHSA-579h-4cfp-fh53",
+      "ghsaId": "GHSA-579h-4cfp-fh53",
+      "cwe": "CWE-639",
+      "sev": "high",
+      "note": "convex-dev/auth: Unauthorized cross-table document modification via caller-controlled IDs"
+    },
+    {
+      "name": "@convex-dev/auth",
+      "lt": "0.0.99",
+      "id": "GHSA-8294-qrgq-r2pw",
+      "ghsaId": "GHSA-8294-qrgq-r2pw",
+      "cwe": "CWE-307",
+      "sev": "critical",
+      "note": "Convex Auth v1: Password brute force bypassing the sign-in rate limit"
+    },
+    {
+      "name": "@convex-dev/auth",
       "ge": "0.0.25",
       "lt": "0.0.98",
       "id": "GHSA-hmvv-g278-4x95",
@@ -233,6 +251,15 @@
       "cwe": "CWE-287",
       "sev": "critical",
       "note": "Convex-dev/auth: Account takeover via verification-code brute force"
+    },
+    {
+      "name": "@convex-dev/auth",
+      "lt": "0.0.99",
+      "id": "GHSA-v5f6-vr9p-5pr6",
+      "ghsaId": "GHSA-v5f6-vr9p-5pr6",
+      "cwe": "CWE-287",
+      "sev": "critical",
+      "note": "Convex Auth v1: Account takeover with phone sign-in"
     },
     {
       "name": "@doist/todoist-mcp",
@@ -2391,6 +2418,16 @@
       "note": "convex: DNS rebinding can execute code on a developer’s computer in anonymous mode"
     },
     {
+      "name": "convex",
+      "ge": "1.15.0",
+      "lt": "1.41.0",
+      "id": "GHSA-x7w9-v9f4-288p",
+      "ghsaId": "GHSA-x7w9-v9f4-288p",
+      "cwe": "CWE-321",
+      "sev": "high",
+      "note": "Convex CLI hardcoded local deployment secret enables code execution via malicious websites"
+    },
+    {
       "name": "convex-helpers",
       "ge": "0.1.64",
       "lt": "0.1.127",
@@ -2791,7 +2828,7 @@
       "cwe": "CWE-79",
       "sev": "medium",
       "note": "grapesjs before 0.19.5 vulnerable to Cross-site Scripting",
-      "epss": 0.0081
+      "epss": 0.0083
     },
     {
       "name": "html-minifier",
@@ -3962,6 +3999,27 @@
       "epss": 0.01
     },
     {
+      "name": "parse-nested-form-data",
+      "ge": "1.0.0",
+      "lt": "1.1.0",
+      "id": "CVE-2026-150447",
+      "ghsaId": "GHSA-27g4-8gfp-mm2j",
+      "cve": "CVE-2026-150447",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "parse-nested-form-data vulnerable to denial of service via large array indices",
+      "epss": 0.0105
+    },
+    {
+      "name": "parse-nested-form-data",
+      "lt": "1.1.0",
+      "id": "GHSA-rxmq-gmrf-5fpx",
+      "ghsaId": "GHSA-rxmq-gmrf-5fpx",
+      "cwe": "CWE-407",
+      "sev": "high",
+      "note": "Duplicate Advisory: Unbounded array index in field names causes event loop DoS"
+    },
+    {
       "name": "parse-server",
       "lt": "8.6.45",
       "id": "CVE-2026-32944",
@@ -4181,7 +4239,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "protobufjs has an arbitrary code execution issue",
-      "epss": 0.0082
+      "epss": 0.0088
     },
     {
       "name": "protobufjs",
@@ -4193,7 +4251,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "protobufjs has an arbitrary code execution issue",
-      "epss": 0.0082
+      "epss": 0.0088
     },
     {
       "name": "protobufjs",
@@ -4205,7 +4263,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "protobufjs has an arbitrary code execution issue",
-      "epss": 0.0082
+      "epss": 0.0088
     },
     {
       "name": "react-router",
@@ -7301,6 +7359,17 @@
       "sev": "high",
       "note": "JupyterLab: Cross-site scripting (XSS) in JupyterLab via notebook cells pasted from the system clipboard",
       "epss": 0.0024
+    },
+    {
+      "name": "open-webui",
+      "lt": "0.3.33",
+      "id": "CVE-2024-7044",
+      "ghsaId": "GHSA-j274-m559-cj4j",
+      "cve": "CVE-2024-7044",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Open WebUI Vulnerable to Cross-Site Scripting (XSS) via Chat File Upload",
+      "epss": 0.0053
     },
     {
       "name": "open-webui",
@@ -11737,30 +11806,6 @@
       "epss": 0.0072
     },
     {
-      "name": "org.springframework:spring-web",
-      "ge": "6.2.0",
-      "le": "6.2.19",
-      "id": "CVE-2026-59281",
-      "ghsaId": "GHSA-549f-4rpc-3rw9",
-      "cve": "CVE-2026-59281",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "Spring Framework Cross-site Scripting via EscapedErrors",
-      "epss": 0.0019
-    },
-    {
-      "name": "org.springframework:spring-web",
-      "ge": "7.0.0-M1",
-      "lt": "7.0.9",
-      "id": "CVE-2026-59281",
-      "ghsaId": "GHSA-549f-4rpc-3rw9",
-      "cve": "CVE-2026-59281",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "Spring Framework Cross-site Scripting via EscapedErrors",
-      "epss": 0.0019
-    },
-    {
       "name": "org.xwiki.platform:xwiki-platform-rest-server",
       "ge": "4.3-milestone-1",
       "lt": "16.10.18",
@@ -11832,17 +11877,6 @@
       "sev": "high",
       "note": "zt-zip: Path traversal in fluent API unpack",
       "epss": 0.0038
-    },
-    {
-      "name": "org.zeroturnaround:zt-zip",
-      "lt": "1.18.1",
-      "id": "CVE-2026-63499",
-      "ghsaId": "GHSA-v2g6-7r9j-v6px",
-      "cve": "CVE-2026-63499",
-      "cwe": "CWE-23",
-      "sev": "medium",
-      "note": "zt-zip: ZipUtil.unpack can change file permissions of output directory",
-      "epss": 0.0019
     },
     {
       "name": "software.amazon.jdbc:aws-advanced-jdbc-wrapper",
@@ -22977,41 +23011,6 @@
     {
       "name": "rack",
       "lt": "2.2.26",
-      "id": "CVE-2026-142590",
-      "ghsaId": "GHSA-frgv-948x-h96g",
-      "cve": "CVE-2026-142590",
-      "cwe": "CWE-93",
-      "sev": "medium",
-      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
-      "epss": 0.0048
-    },
-    {
-      "name": "rack",
-      "ge": "3.1.16",
-      "lt": "3.1.24",
-      "id": "CVE-2026-142590",
-      "ghsaId": "GHSA-frgv-948x-h96g",
-      "cve": "CVE-2026-142590",
-      "cwe": "CWE-93",
-      "sev": "medium",
-      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
-      "epss": 0.0048
-    },
-    {
-      "name": "rack",
-      "ge": "3.2.0",
-      "lt": "3.2.9",
-      "id": "CVE-2026-142590",
-      "ghsaId": "GHSA-frgv-948x-h96g",
-      "cve": "CVE-2026-142590",
-      "cwe": "CWE-93",
-      "sev": "medium",
-      "note": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
-      "epss": 0.0048
-    },
-    {
-      "name": "rack",
-      "lt": "2.2.26",
       "id": "CVE-2026-142591",
       "ghsaId": "GHSA-f7cc-57h7-qrcg",
       "cve": "CVE-2026-142591",
@@ -23103,18 +23102,6 @@
       "sev": "medium",
       "note": "Rack: `Rack::Directory` lists directories outside the root when `..` follows a symbolic link",
       "epss": 0.0082
-    },
-    {
-      "name": "rails-html-sanitizer",
-      "ge": "1.0.3",
-      "lt": "1.7.2",
-      "id": "CVE-2026-128068",
-      "ghsaId": "GHSA-cpgf-5mjf-73p7",
-      "cve": "CVE-2026-128068",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "rails-html-sanitizer: Possible regular expression denial of service with certain configurations",
-      "epss": 0.0045
     },
     {
       "name": "rails-html-sanitizer",
