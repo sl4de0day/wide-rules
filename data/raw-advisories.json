@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:22:13.631Z",
+  "generatedAt": "2026-12-15T00:26:20.691Z",
   "count": 1000,
   "advisories": [
     {
@@ -9248,6 +9248,42 @@
       "epss": 0.0121
     },
     {
+      "id": "CVE-2025-58450",
+      "ghsaId": "GHSA-p46v-f2x8-qp98",
+      "cve": "CVE-2025-58450",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "summary": "pREST has a Systemic SQL Injection Vulnerability",
+      "description": "# Summary\npREST provides a simple way for users to expose access their database via a REST-full API. The project is implemented using the Go programming language and is designed to expose access to Postgres database tables.\n\nDuring an independent review of the project, Doyensec engineers found that SQL injection is a systemic problem in the current implementation (version `v2.0.0-rc2`). Even though there are several instances of attempts to sanitize user input and mitigate injection attempts, we have found that on most code-paths, the protection is faulty or non-existent.\n\n## Core Endpoints\nThe main functionality providing REST operations on the data stored in the Postgres database is exposed via the following endpoints:\n- `GET /{database}/{schema}/{table}` \n- `POST /{database}/{schema}/{table}` \n- `PUT|PATCH /{database}/{schema}/{table}` \n- `DELETE /{database}/{schema}/{table}` \n\nHandlers for the above endpoints execute very similar logic. At a high-level they:\n1. Perform authentication and authorization\n2. Build the SQL query based on the incoming request\n3. Execute the query on the database\n4. Return the data to the user\n\nThe query construction logic uses data from the request (e.g query, body or path parameters) and incorporates them in the SQL query.\n\nAs an example, let us look at the `GET` request or the read operation. After completing the authentication and authorization steps, the `SelectFromTables` function will first compile a list of all columns/fields, that will be returned in the HTTP response.\n```go\ncols, err := config.PrestConf.Adapter.FieldsPermissions(r, table, \"read\", userName)\n// ---snip---\nselectStr, err := config.PrestConf.Adapter.SelectFields(cols)\n```\n\nThe `SelectFields` function will validate the requested columns using the `chkInvalidIdentifier` function, and will ultimately return the beginning of the generated SQL statement. Assuming the request specifies that only the `id` and `task` columns should be returned, the generated SQL will look something like:\n```sql\nSELECT \"id\", \"task\" FROM\n```\n\nThe next step involves generating the table name, from which the data will be queried.\n```go\nquery := config.PrestConf.Adapter.SelectSQL(selectStr, database, schema, table)\n// ...\nfunc (adapter *Postgres) SelectSQL(selectStr string, database string, schema string, table string) string {\n\treturn fmt.Sprintf(`%s \"%s\".\"%s\".\"%s\"`, selectStr, database, schema, table)\n}\n```\n\nThe `SelectSQL` function will receive the `database`, `schema` and `table",
+      "publishedAt": "2025-09-08T21:48:26Z",
+      "updatedAt": "2026-12-14T20:24:12Z",
+      "url": "https://github.com/advisories/GHSA-p46v-f2x8-qp98",
+      "references": [
+        "https://github.com/prest/prest/security/advisories/GHSA-p46v-f2x8-qp98",
+        "https://github.com/prest/prest/commit/47d02b87842900f77d76fc694d9aa7e983b0711c",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-58450",
+        "https://github.com/advisories/GHSA-p46v-f2x8-qp98"
+      ],
+      "patchUrls": [
+        "https://github.com/prest/prest/commit/47d02b87842900f77d76fc694d9aa7e983b0711c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/prest/prest/v2",
+          "lt": "2.0.0-rc3",
+          "id": "CVE-2025-58450",
+          "ghsaId": "GHSA-p46v-f2x8-qp98",
+          "cve": "CVE-2025-58450",
+          "cwe": "CWE-89",
+          "sev": "critical",
+          "note": "pREST has a Systemic SQL Injection Vulnerability"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0119
+    },
+    {
       "id": "CVE-2026-59972",
       "ghsaId": "GHSA-2756-j7rr-9464",
       "cve": "CVE-2026-59972",
@@ -13339,6 +13375,45 @@
       "epss": 0.0089
     },
     {
+      "id": "CVE-2024-7983",
+      "ghsaId": "GHSA-5v9m-57mq-qc75",
+      "cve": "CVE-2024-7983",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "Open WebUI denial of service through endpoint for converting markdown",
+      "description": "In version 0.3.8 of open-webui, an endpoint for converting markdown to HTML is exposed without authentication. A maliciously crafted markdown payload can cause the server to spend excessive time converting it, leading to a denial of service. The server becomes unresponsive to other requests until the conversion is complete.",
+      "publishedAt": "2025-03-20T12:32:47Z",
+      "updatedAt": "2026-12-14T19:46:36Z",
+      "url": "https://github.com/advisories/GHSA-5v9m-57mq-qc75",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-7983",
+        "https://huntr.com/bounties/f8156ca5-1328-480f-a72b-8d3dfdad87dc",
+        "https://github.com/open-webui/open-webui/blob/eff736acd2e0bbbdd0eeca4cc209b216a1f23b6a/backend/apps/webui/routers/utils.py#L49",
+        "https://github.com/open-webui/open-webui/commit/2f75eef499cc5cb48deb639cebebf86c405640bd",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/open-webui/PYSEC-2026-1723.yaml",
+        "https://pypi.org/project/open-webui",
+        "https://github.com/advisories/GHSA-5v9m-57mq-qc75"
+      ],
+      "patchUrls": [
+        "https://github.com/open-webui/open-webui/commit/2f75eef499cc5cb48deb639cebebf86c405640bd"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "open-webui",
+          "lt": "0.5.13",
+          "id": "CVE-2024-7983",
+          "ghsaId": "GHSA-5v9m-57mq-qc75",
+          "cve": "CVE-2024-7983",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "Open WebUI denial of service through endpoint for converting markdown"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0088
+    },
+    {
       "id": "CVE-2026-130175",
       "ghsaId": "GHSA-8hq6-r8cw-gqwh",
       "cve": "CVE-2026-130175",
@@ -16233,6 +16308,43 @@
       "epss": 0.0079
     },
     {
+      "id": "CVE-2026-28502",
+      "ghsaId": "GHSA-v8jw-8w5p-23g3",
+      "cve": "CVE-2026-28502",
+      "cwe": "CWE-434",
+      "sev": "critical",
+      "summary": "AVideo has Authenticated Remote Code Execution via Unsafe Plugin ZIP Extraction",
+      "description": "## Summary\nAn authenticated Remote Code Execution (RCE) vulnerability was identified in AVideo related to the plugin upload/import functionality.\n\nThe issue allowed an authenticated administrator to upload a specially crafted ZIP archive containing executable server-side files. Due to insufficient validation of extracted file contents, the archive was extracted directly into a web-accessible plugin directory, allowing arbitrary PHP code execution.\n\n## Vulnerability Type\n- Remote Code Execution (RCE)\n- CWE-434: Unrestricted Upload of File with Dangerous Type\n\n## Affected Versions\n- All versions up to and including 22.x\n\n## Fixed Version\n- 23\n\n## Root Cause\nThe system validated only the ZIP extension of uploaded plugin packages but did not enforce a strict allowlist of file types within the archive. Extracted files were placed directly in a web-accessible directory without preventing execution of server-side scripts.\n\n## Impact\nAn authenticated administrator could execute arbitrary code on the server, resulting in full system compromise, including:\n- Confidentiality loss\n- Integrity loss\n- Availability impact\n\n## Remediation\nUpgrade immediately to **AVideo version 23 or later**.\n\nVersion 23 introduces improved validation and secure handling of plugin extraction.\n\n## Workarounds\nIf upgrade is not immediately possible:\n- Disable plugin upload/import functionality.\n- Configure the web server to prevent execution of PHP files inside plugin upload directories.",
+      "publishedAt": "2026-03-02T20:56:52Z",
+      "updatedAt": "2026-12-14T20:39:54Z",
+      "url": "https://github.com/advisories/GHSA-v8jw-8w5p-23g3",
+      "references": [
+        "https://github.com/WWBN/AVideo/security/advisories/GHSA-v8jw-8w5p-23g3",
+        "https://github.com/WWBN/AVideo/commit/b739aeeb9ce34aed9961d2c155d597810f8229db",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-28502",
+        "https://github.com/WWBN/AVideo/releases/tag/24.0",
+        "https://github.com/advisories/GHSA-v8jw-8w5p-23g3"
+      ],
+      "patchUrls": [
+        "https://github.com/WWBN/AVideo/commit/b739aeeb9ce34aed9961d2c155d597810f8229db"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "wwbn/avideo",
+          "lt": "24",
+          "id": "CVE-2026-28502",
+          "ghsaId": "GHSA-v8jw-8w5p-23g3",
+          "cve": "CVE-2026-28502",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "AVideo has Authenticated Remote Code Execution via Unsafe Plugin ZIP Extraction"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0078
+    },
+    {
       "id": "CVE-2026-95858",
       "ghsaId": "GHSA-xv5j-cwgj-22r4",
       "cve": "CVE-2026-95858",
@@ -18650,6 +18762,47 @@
       ],
       "kev": false,
       "epss": 0.0071
+    },
+    {
+      "id": "CVE-2026-150442",
+      "ghsaId": "GHSA-2mw9-3rwf-qwcg",
+      "cve": "CVE-2026-150442",
+      "cwe": "CWE-1284",
+      "sev": "high",
+      "summary": "tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE",
+      "description": "### Summary\n\nThe client accepts a server-sent ENVCHANGE PACKET_SIZE value without validating it. `OutgoingMessageStream._write()` computes the payload length as `packetSize - 8`. With a packet size of 8 the length is 0, so `slice(0, 0)` and `consume(0)` never shrink the buffer and the `while` loop never ends; it runs synchronously, blocking the Node.js event loop while pushing packets and growing the heap. Negative values make the length negative, which also keeps the loop condition true.\n\n### Details\n\n- `src/token/env-change-token-parser.ts:85-86`: the server-sent PACKET_SIZE value is `parseInt`ed with no bounds check\n- `src/token/handler.ts:399` (`Login7TokenHandler`, during login) and `:461` (`RequestTokenHandler`): pass it to `messageIo.packetSize()`\n- `src/message-io.ts:58`: assigns it to `outgoingMessageStream.packetSize` unchecked\n- `src/outgoing-message-stream.ts:30-41`: `_write()` splits outgoing data into packets of `packetSize - HEADER_LENGTH` bytes\n\n### Proof of concept\n\n1. Run a fake TDS server over loopback that sends an ENVCHANGE PACKET_SIZE token with a value of 8 or less during login.\n2. Connect to it with the unmodified tedious 20.3.8 npm package and send a request.\n3. The client spins forever in OutgoingMessageStream or exhausts the heap, and the Node.js process stops serving.\n\n### Impact\n\nA malicious SQL Server, or an attacker who can impersonate one, can hang or crash any Node.js process that connects to it with tedious. The token is accepted during login, before authentication completes. Because the loop blocks the event loop, the whole process and every other connection and request it serves are affected, not only the malicious connection. Impersonation by a network attacker requires encryption to be off or certificate validation to be disabled (`trustServerCertificate`).\n\n\n### Patches\n\nFixed in **tedious 20.4.1**. tedious now rejects packet sizes outside the 512–32767 range allowed by the TDS protocol. An invalid value fails the login or the current request, closes the connection, and is never used.\n\n- Fix: https://github.com/tediousjs/tedious/pull/1852 (commit https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5)\n- Release: https://github.com/tediousjs/tedious/releases/tag/v20.4.1\n\n### Workarounds\n\nUpgrade to 20.4.1. If you can't upgrade right away, connect only to trusted servers with `encrypt: true` (or `strict`) and certificate validation on (`trustServerCertificate: false`), so a network attacker",
+      "publishedAt": "2026-12-14T22:07:23Z",
+      "updatedAt": "2026-12-14T22:07:27Z",
+      "url": "https://github.com/advisories/GHSA-2mw9-3rwf-qwcg",
+      "references": [
+        "https://github.com/tediousjs/tedious/security/advisories/GHSA-2mw9-3rwf-qwcg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-150442",
+        "https://github.com/tediousjs/tedious/pull/1852",
+        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5",
+        "https://github.com/tediousjs/tedious/blob/v20.4.0/src/outgoing-message-stream.ts#L29-L43",
+        "https://github.com/tediousjs/tedious/releases/tag/v20.4.1",
+        "https://www.vulncheck.com/advisories/tedious-from-0.0.5-before-20.4.1-infinite-loop-via-envchange-packet-size",
+        "https://github.com/advisories/GHSA-2mw9-3rwf-qwcg"
+      ],
+      "patchUrls": [
+        "https://github.com/tediousjs/tedious/pull/1852",
+        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "tedious",
+          "lt": "20.4.1",
+          "id": "CVE-2026-150442",
+          "ghsaId": "GHSA-2mw9-3rwf-qwcg",
+          "cve": "CVE-2026-150442",
+          "cwe": "CWE-1284",
+          "sev": "high",
+          "note": "tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE"
+        }
+      ],
+      "kev": false,
+      "epss": 0.007
     },
     {
       "id": "CVE-2026-120701",
@@ -21619,6 +21772,45 @@
       "epss": 0.0063
     },
     {
+      "id": "CVE-2024-42368",
+      "ghsaId": "GHSA-rfxf-mf63-cpqv",
+      "cve": "CVE-2024-42368",
+      "cwe": "CWE-208",
+      "sev": "medium",
+      "summary": "open-telemetry has an Observable Timing Discrepancy",
+      "description": "### Summary\n\nThe bearertokenauth extension's server authenticator performs a simple, non-constant time string comparison of the received & configured bearer tokens.\n\n### Details\n\nhttps://github.com/open-telemetry/opentelemetry-collector-contrib/blob/9128a9258fe1fee36f198f97b1e3371fc7b77a93/extension/bearertokenauthextension/bearertokenauth.go#L189-L196\n\nFor background on the type of vulnerability, see https://ropesec.com/articles/timing-attacks/.\n\n### Impact\n\nThis impacts anyone using the `bearertokenauth` server authenticator. Malicious clients with network access to the collector may perform a timing attack against a collector with this authenticator to guess the configured token, by iteratively sending tokens and comparing the response time. This would allow an attacker to introduce fabricated or bad data into the collector's telemetry pipeline.\n\n### Fix\n\nThe observable timing vulnerability was fixed by @axw in v0.107.0 (PR https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/34516) by using constant-time comparison.\n\n### Workarounds\n\n- upgrade to v0.107.0 or above, or, if you're unable to upgrade at this time,\n- don't expose the receiver using `bearertokenauth` to network segments accessible by potential attackers, or\n- change the receiver to use a different authentication extension instead, or\n- disable the receiver relying on `bearertokenauth`",
+      "publishedAt": "2024-08-13T18:59:32Z",
+      "updatedAt": "2026-12-14T21:31:56Z",
+      "url": "https://github.com/advisories/GHSA-rfxf-mf63-cpqv",
+      "references": [
+        "https://github.com/open-telemetry/opentelemetry-collector-contrib/security/advisories/GHSA-rfxf-mf63-cpqv",
+        "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/34516",
+        "https://github.com/open-telemetry/opentelemetry-collector-contrib/commit/c9bd3eff0bb357d9c812a0d8defd3b09db95699a",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-42368",
+        "https://github.com/advisories/GHSA-rfxf-mf63-cpqv"
+      ],
+      "patchUrls": [
+        "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/34516",
+        "https://github.com/open-telemetry/opentelemetry-collector-contrib/commit/c9bd3eff0bb357d9c812a0d8defd3b09db95699a"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/open-telemetry/opentelemetry-collector-contrib/extension/bearertokenauthextension",
+          "ge": "0.80.0",
+          "lt": "0.107.0",
+          "id": "CVE-2024-42368",
+          "ghsaId": "GHSA-rfxf-mf63-cpqv",
+          "cve": "CVE-2024-42368",
+          "cwe": "CWE-208",
+          "sev": "medium",
+          "note": "open-telemetry has an Observable Timing Discrepancy"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0062
+    },
+    {
       "id": "CVE-2026-125673",
       "ghsaId": "GHSA-6v66-qxmf-99r3",
       "cve": "CVE-2026-125673",
@@ -24288,6 +24480,44 @@
       ],
       "kev": false,
       "epss": 0.0058
+    },
+    {
+      "id": "CVE-2026-6410",
+      "ghsaId": "GHSA-pr96-94w5-mx2h",
+      "cve": "CVE-2026-6410",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "summary": "@fastify/static vulnerable to path traversal in directory listing",
+      "description": "### Impact\n\n`@fastify/static` v9.1.0 and earlier serves directory listings outside the configured static root when the `list` option is enabled. A request such as `/public/../outside/` causes `dirList.path()` to resolve a directory outside the root via `path.join()` without a containment check.\n\nA remote unauthenticated attacker can obtain directory listings for arbitrary directories accessible to the Node.js process, disclosing directory names and filenames that should not be exposed. File contents are not disclosed.\n\n### Patches\n\nUpgrade to `@fastify/static` >= 9.1.1.\n\n### Workarounds\n\nDisable directory listing by removing the `list` option from the plugin configuration.",
+      "publishedAt": "2026-04-16T22:34:30Z",
+      "updatedAt": "2026-12-14T21:02:51Z",
+      "url": "https://github.com/advisories/GHSA-pr96-94w5-mx2h",
+      "references": [
+        "https://github.com/fastify/fastify-static/security/advisories/GHSA-pr96-94w5-mx2h",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-6410",
+        "https://cna.openjsf.org/security-advisories.html",
+        "https://github.com/fastify/fastify-static/commit/9921faa7ffe4931f4bbd2d1a8b6d90e720081856",
+        "https://github.com/advisories/GHSA-pr96-94w5-mx2h"
+      ],
+      "patchUrls": [
+        "https://github.com/fastify/fastify-static/commit/9921faa7ffe4931f4bbd2d1a8b6d90e720081856"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@fastify/static",
+          "ge": "8.0.0",
+          "lt": "9.1.1",
+          "id": "CVE-2026-6410",
+          "ghsaId": "GHSA-pr96-94w5-mx2h",
+          "cve": "CVE-2026-6410",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "@fastify/static vulnerable to path traversal in directory listing"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0057
     },
     {
       "id": "CVE-2026-96635",
@@ -32988,6 +33218,45 @@
       ],
       "kev": false,
       "epss": 0.0045
+    },
+    {
+      "id": "CVE-2026-31309",
+      "ghsaId": "GHSA-p7gf-g6r8-g65h",
+      "cve": "CVE-2026-31309",
+      "cwe": "CWE-862",
+      "sev": "high",
+      "summary": "Mysterium Node: Improper authorization in the /tequilapi/config/user endpoint",
+      "description": "Improper authorization in the /tequilapi/config/user endpoint of Mysterium Node before v1.36.0 allows unauthenticated attackers to arbitrarily overwrite the node's configuration and achieve a full node takeover via supplying a crafted POST request.",
+      "publishedAt": "2026-07-09T00:31:14Z",
+      "updatedAt": "2026-12-14T22:06:50Z",
+      "url": "https://github.com/advisories/GHSA-p7gf-g6r8-g65h",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-31309",
+        "https://github.com/mysteriumnetwork/node/commit/bc099fcaff59fee9c8a8f8e07ffff5b3c5df2bb9",
+        "https://github.com/mysteriumnetwork/node/blob/1.35.5/tequilapi/tequil/routes.go#L26",
+        "https://github.com/mysteriumnetwork/node/releases/tag/1.36.0",
+        "https://github.com/sch8ill/CVE-2026-31309",
+        "https://github.com/advisories/GHSA-p7gf-g6r8-g65h"
+      ],
+      "patchUrls": [
+        "https://github.com/mysteriumnetwork/node/commit/bc099fcaff59fee9c8a8f8e07ffff5b3c5df2bb9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/mysteriumnetwork/node",
+          "ge": "0.0.0-20230518140606-83051199cd64",
+          "lt": "0.0.0-20251114073527-bc099fcaff59",
+          "id": "CVE-2026-31309",
+          "ghsaId": "GHSA-p7gf-g6r8-g65h",
+          "cve": "CVE-2026-31309",
+          "cwe": "CWE-862",
+          "sev": "high",
+          "note": "Mysterium Node: Improper authorization in the /tequilapi/config/user endpoint"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0044
     },
     {
       "id": "CVE-2026-142643",
@@ -51286,6 +51555,126 @@
       "epss": 0.0007
     },
     {
+      "id": "GHSA-667v-p4hv-c6vx",
+      "ghsaId": "GHSA-667v-p4hv-c6vx",
+      "cve": null,
+      "cwe": "CWE-835",
+      "sev": "high",
+      "summary": "Duplicate Advisory: tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE",
+      "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-2mw9-3rwf-qwcg. This link is maintained to preserve external references.\n\n### Original Description\ntedious from 0.0.5 before 20.4.1 contains an infinite loop vulnerability that allows malicious servers to hang clients by sending an unvalidated ENVCHANGE PACKET_SIZE token. Attackers impersonating a SQL Server can send a packet size of 8 or less during login, so the loop in OutgoingMessageStream._write() never ends. This blocks the Node.js event loop or exhausts the heap, denying service to the client process.",
+      "publishedAt": "2026-12-11T21:32:53Z",
+      "updatedAt": "2026-12-14T22:06:51Z",
+      "url": "https://github.com/advisories/GHSA-667v-p4hv-c6vx",
+      "references": [
+        "https://github.com/tediousjs/tedious/security/advisories/GHSA-2mw9-3rwf-qwcg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-150442",
+        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5",
+        "https://github.com/tediousjs/tedious/blob/v20.4.0/src/outgoing-message-stream.ts#L29-L43",
+        "https://github.com/tediousjs/tedious/releases/tag/v20.4.1",
+        "https://www.vulncheck.com/advisories/tedious-from-0.0.5-before-20.4.1-infinite-loop-via-envchange-packet-size",
+        "https://github.com/advisories/GHSA-667v-p4hv-c6vx"
+      ],
+      "patchUrls": [
+        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "tedious",
+          "le": "20.4.0",
+          "id": "GHSA-667v-p4hv-c6vx",
+          "ghsaId": "GHSA-667v-p4hv-c6vx",
+          "cwe": "CWE-835",
+          "sev": "high",
+          "note": "Duplicate Advisory: tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
+      "id": "GHSA-xg43-5579-qw6v",
+      "ghsaId": "GHSA-xg43-5579-qw6v",
+      "cve": null,
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "summary": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files",
+      "description": "### Impact\n\n`adawolfa/isdoc` reads ISDOC invoices from ISDOCX (ZIP) archives and from PDF files with embedded ISDOC documents and supplements. Affected versions inflate ZIP entries and read embedded files **without validating their uncompressed size**, so a small crafted file can amplify into gigabytes:\n\n- **ISDOCX decompression bomb** — `getFromName()` inflates the ISDOC document and binary supplements with no size cap.\n- **`saveTo()` disk-fill** — the supplement copy loop writes inflated bytes to disk with no running byte budget, so a bomb can exhaust disk even if the central-directory size is under-reported.\n- **PDF embedded files** — an embedded file whose declared `Length` is enormous is read and digested with no upper bound.\n\nExploitation requires the application to parse an attacker-supplied `.isdocx` or `.pdf` (the typical use is generating files or parsing files from trusted vendors, so a user must be induced to process a malicious file). When that happens the process can be driven to exhaust memory or disk, causing denial of service. There is **no confidentiality or integrity impact** — availability only.\n\n### Patches\n\nFixed in **1.3.7**, **1.4.3**, **1.5.1**, **1.6.1** and **2.0.0**. The readers now:\n\n- read the uncompressed size from the ZIP central directory (`statName()`) and reject entries over a cap **before inflating** — 256 KB (`DocumentSizeLimit`) for the ISDOC document, 32 MB (`SizeLimit`) for supplements;\n- enforce a running byte budget in `saveTo()` and unlink the partial file on overflow;\n- reject PDF-embedded files whose declared `Length` exceeds 256 MB before reading or digesting them.\n\nNew exceptions `ReaderException::zipEntryTooLarge()`, `SupplementException::supplementTooLarge()` and `ReaderException::pdfSupplementTooLarge()` surface the rejection.\n\n### Unsupported versions\n\nThe **1.0–1.2** lines are also affected and will **not** receive a fix, because they target end-of-life PHP. Users on those lines should upgrade to a maintained release — 1.3.7 (PHP 8.0+), or 1.4.3 / 1.5.1 / 1.6.1 / 2.0.0 (PHP 8.3+).\n\n### Workarounds\n\nNo code-level workaround exists in affected versions; upgrading is the fix. As mitigation, restrict parsing to trusted input, or enforce an external size / decompression limit (validate ZIP entry sizes, cap process memory) before handing files to the library.\n\n### References\n\n- Decompression-bomb fix: commit [`935fb2a`](https://github.com/adawolfa/isdoc/commit/935fb2aa41ceddfcf43174a61a36ec620611a105) (backport",
+      "publishedAt": "2026-07-15T23:30:55Z",
+      "updatedAt": "2026-12-14T20:28:46Z",
+      "url": "https://github.com/advisories/GHSA-xg43-5579-qw6v",
+      "references": [
+        "https://github.com/adawolfa/isdoc/security/advisories/GHSA-xg43-5579-qw6v",
+        "https://github.com/adawolfa/isdoc/commit/02a10123a3d5fd92950b8e4952959317c0a18952",
+        "https://github.com/adawolfa/isdoc/commit/935fb2aa41ceddfcf43174a61a36ec620611a105",
+        "https://github.com/adawolfa/isdoc/commit/ce0831bd3aba81c445142353ff0e7a85ba21f369",
+        "https://github.com/advisories/GHSA-xg43-5579-qw6v"
+      ],
+      "patchUrls": [
+        "https://github.com/adawolfa/isdoc/commit/02a10123a3d5fd92950b8e4952959317c0a18952",
+        "https://github.com/adawolfa/isdoc/commit/935fb2aa41ceddfcf43174a61a36ec620611a105",
+        "https://github.com/adawolfa/isdoc/commit/ce0831bd3aba81c445142353ff0e7a85ba21f369"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "adawolfa/isdoc",
+          "ge": "1.6.0",
+          "lt": "1.6.1",
+          "id": "GHSA-xg43-5579-qw6v",
+          "ghsaId": "GHSA-xg43-5579-qw6v",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "adawolfa/isdoc",
+          "ge": "1.5.0",
+          "lt": "1.5.1",
+          "id": "GHSA-xg43-5579-qw6v",
+          "ghsaId": "GHSA-xg43-5579-qw6v",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "adawolfa/isdoc",
+          "ge": "1.4.0",
+          "lt": "1.4.3",
+          "id": "GHSA-xg43-5579-qw6v",
+          "ghsaId": "GHSA-xg43-5579-qw6v",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "adawolfa/isdoc",
+          "ge": "1.3.0",
+          "lt": "1.3.7",
+          "id": "GHSA-xg43-5579-qw6v",
+          "ghsaId": "GHSA-xg43-5579-qw6v",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "adawolfa/isdoc",
+          "lt": "1.3.0",
+          "id": "GHSA-xg43-5579-qw6v",
+          "ghsaId": "GHSA-xg43-5579-qw6v",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
       "id": "GHSA-rxmq-gmrf-5fpx",
       "ghsaId": "GHSA-rxmq-gmrf-5fpx",
       "cve": null,
@@ -51912,450 +52301,6 @@
           "cwe": "CWE-400",
           "sev": "high",
           "note": "d9: Denial of service via image-transform endpoint accepting unvalidated target dimensions"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-8fq9-3c25-x53p",
-      "ghsaId": "GHSA-8fq9-3c25-x53p",
-      "cve": null,
-      "cwe": "CWE-407",
-      "sev": "medium",
-      "summary": "d9: Quadratic permission-rule growth in batch writes exhausts the database connection pool (denial of service)",
-      "description": "> Fixed in d9 by #539, released in `@wbce-d9/api` 12.9.2, `@wbce-d9/directus9` 12.0.30.\n\n### Summary\n\nAuthorizationService.validatePayload writes the validation rules it builds back into the permission object of the request's accountability. Every item of a batch write reuses that object, so item k is validated against a rule nested k levels deep and validating N items costs O(N²). A batch of 2,000 small items keeps one database connection for about 70 seconds instead of 6. About ten such requests at once — the default connection-pool size — make every other database-backed request, including logins, time out. Any role with create (or update) permission on a collection with a required field or a field validation rule can do it; with public create permission, no account is needed.\n\n### Details\n\nIn `api/src/services/authorization.ts` (`validatePayload`, unchanged since the fork from Directus 9.26.0):\n\n- the permission is taken by reference from `this.accountability.permissions` (`permission = …find(…)`);\n- when the collection has required (non-nullable, non-generated) fields, `permission.validation` is replaced with\n  `{ _and: [permission.validation, …required-field rules] }`, and again with `{ _and: [permission.validation,\n  …fieldValidationRules] }` when fields have validation rules.\n\n`ItemsService.createMany` calls `createOne`, and so `validatePayload`, once per item with the same accountability; `updateBatch` does the same through `updateOne`, and nested one-to-many writes do it on the child collection. Each call wraps the previous call's result again. Logging `permission.validation` during a 12-item batch shows its `_and` depth going 1, 2, … 12 (about 90 bytes more per item) on the very object held by the accountability.\n\nEach item's validation is synchronous, but items are separated by the `await` of their database write, so the event loop keeps serving other requests. The whole batch runs in one transaction that holds one pooled connection until it ends. `MAX_BATCH_MUTATION` defaults to `Infinity` and `MAX_PAYLOAD_SIZE` to `1mb` (about 70,000 items of `{\"title\":\"x\"}`).\n\nDirectus ≥ 11.0.0 is not affected: its permissions rewrite (directus/directus#22773) replaced this code with one that builds the rule in local variables. We found no existing CVE or GHSA for this issue.\n\n### Proof of concept\n\n1. A collection `articles` with a required field `title` (`NOT NULL`, no default); a non-admin role with `create` on\n   `articles`; a user of that role. Default e",
-      "publishedAt": "2026-12-11T23:00:55Z",
-      "updatedAt": "2026-12-11T23:00:58Z",
-      "url": "https://github.com/advisories/GHSA-8fq9-3c25-x53p",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-8fq9-3c25-x53p",
-        "https://github.com/LaWebcapsule/d9/pull/539",
-        "https://github.com/LaWebcapsule/d9/commit/dc3b3cb4f4f08034a9005e2935f5e2be44981f6a",
-        "https://github.com/advisories/GHSA-8fq9-3c25-x53p"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/pull/539",
-        "https://github.com/LaWebcapsule/d9/commit/dc3b3cb4f4f08034a9005e2935f5e2be44981f6a"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.9.2",
-          "id": "GHSA-8fq9-3c25-x53p",
-          "ghsaId": "GHSA-8fq9-3c25-x53p",
-          "cwe": "CWE-407",
-          "sev": "medium",
-          "note": "d9: Quadratic permission-rule growth in batch writes exhausts the database connection pool (denial of service)"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/directus9",
-          "lt": "12.0.30",
-          "id": "GHSA-8fq9-3c25-x53p",
-          "ghsaId": "GHSA-8fq9-3c25-x53p",
-          "cwe": "CWE-407",
-          "sev": "medium",
-          "note": "d9: Quadratic permission-rule growth in batch writes exhausts the database connection pool (denial of service)"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-8882-8vh7-g5jc",
-      "ghsaId": "GHSA-8882-8vh7-g5jc",
-      "cve": null,
-      "cwe": "CWE-706",
-      "sev": "medium",
-      "summary": "d9: Public registration sends the verification email to the submitted address instead of the matched account",
-      "description": "> Port of upstream [GHSA-8xp8-xrh2-88vr](https://github.com/directus/directus/security/advisories/GHSA-8xp8-xrh2-88vr). The same vulnerability affects d9's public registration (#375). Fixed in d9 by #533, released in `@wbce-d9/api` 12.9.2, `@wbce-d9/directus9` 12.0.30.\n\n## Summary\n\nPublic registration resolves existing accounts with a case-normalized email comparison, but it builds the email verification token and selects the email recipient from the address exactly as submitted in the request. On MySQL and MariaDB, whose default collations are accent insensitive, an accented variant of an existing address matches that account's row while the verification link is delivered to the mailbox of the submitted variant. This separates the account that gets verified from the address that receives the verification link.\n\n## Details\n\nRegistration matches an existing account with a lowercased comparison against the stored email. When a matching account is found and its status is `unverified`, the request is treated as a verification resend rather than rejected. The token payload and the mail recipient are then taken from the submitted address rather than from the account that was matched, and the verification endpoint resolves the address in the token back to an account through the same collation-sensitive comparison.\n\nUnder an accent-insensitive collation, `vïctïm@example.com` and `victim@example.com` are the same row for the lookup and two different mailboxes for delivery. An attacker registers the victim's canonical address, which creates an unverified account with a password the attacker chooses, then registers an accented variant of that same address. The second request matches the account created by the first, takes the resend path because the account is still unverified, and mails a verification link addressed to the accented variant, which the attacker controls. Following that link resolves back to the account holding the victim's canonical address and activates it.\n\nThis was confirmed against MariaDB 11.8.8 with no collation configured, where the server default is `utf8mb4_uca1400_ai_ci` and the accented variant matches the stored canonical address. PostgreSQL, SQLite and SQL Server do not compare accented characters as equal under their default collations, so those deployments are not affected.\n\nThe related email canonicalization issue in password reset and invite was addressed in CVE-2024-27295. Public registration was introduced after that fix and did not",
-      "publishedAt": "2026-12-11T23:00:24Z",
-      "updatedAt": "2026-12-11T23:00:27Z",
-      "url": "https://github.com/advisories/GHSA-8882-8vh7-g5jc",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-8882-8vh7-g5jc",
-        "https://github.com/LaWebcapsule/d9/pull/533",
-        "https://github.com/LaWebcapsule/d9/commit/221750104acb8a4a2fcd265a13271031f0d7a50a",
-        "https://github.com/advisories/GHSA-8882-8vh7-g5jc"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/pull/533",
-        "https://github.com/LaWebcapsule/d9/commit/221750104acb8a4a2fcd265a13271031f0d7a50a"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.9.2",
-          "id": "GHSA-8882-8vh7-g5jc",
-          "ghsaId": "GHSA-8882-8vh7-g5jc",
-          "cwe": "CWE-706",
-          "sev": "medium",
-          "note": "d9: Public registration sends the verification email to the submitted address instead of the matched account"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/directus9",
-          "lt": "12.0.30",
-          "id": "GHSA-8882-8vh7-g5jc",
-          "ghsaId": "GHSA-8882-8vh7-g5jc",
-          "cwe": "CWE-706",
-          "sev": "medium",
-          "note": "d9: Public registration sends the verification email to the submitted address instead of the matched account"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-x9gr-mm2r-m58r",
-      "ghsaId": "GHSA-x9gr-mm2r-m58r",
-      "cve": null,
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "summary": "d9: Unauthenticated invite re-send ignores permissions and `invite_url` allow list, enabling takeover of pending accounts",
-      "description": "> Fixed in d9 by #535, released in `@wbce-d9/api` 12.9.2, `@wbce-d9/directus9` 12.0.30.\n\n### Summary\n\n`POST /users/invite` re-sends the invitation of a user who is already invited with the same role without any permission check, and without checking `invite_url` against `USER_INVITE_URL_ALLOW_LIST`. Any caller, unauthenticated included, who knows the email of a pending invitee and the UUID of its role can have a fresh invitation mailed to the invitee, with a link to a URL they control. If the invitee follows that link, the invite token reaches the attacker, who can accept the invitation, set the password and take over the pending account.\n\n### Details\n\n`UsersService.inviteUser` relied on `createOne` (new user) or `updateOne` (invited user whose role changes) to run the permission check, and to throw the `invite_url` allow-list error stored as `preMutationException`. When the user is already `invited` and the role is unchanged, neither is called: nothing is written, so no check runs and the pre-mutation exception is never thrown, but the invitation mail is still sent with a token signed for that user and a link built from the submitted `invite_url`.\n\n### Impact\n\nTakeover of a pending (invited, not yet accepted) account, with the role it was invited with, possibly an administrator role. The attacker needs the invitee's email and the role UUID, and the invitee has to follow the link in a genuine mail sent by the instance.\n\n### Fix\n\nRe-sending an unchanged invite now runs the same checks as an invite that changes the role, before the mail goes out: non-admin callers need update access to the invited user (`AuthorizationService.checkAccess('update', 'directus_users', id)`), and a disallowed `invite_url` is rejected.\n\n### Workaround\n\nUntil upgrading, revoke pending invitations (delete users with status `invited`) and invite them again after upgrading, or block `POST /users/invite` at the reverse proxy for unauthenticated requests.",
-      "publishedAt": "2026-12-11T22:36:47Z",
-      "updatedAt": "2026-12-11T22:36:51Z",
-      "url": "https://github.com/advisories/GHSA-x9gr-mm2r-m58r",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-x9gr-mm2r-m58r",
-        "https://github.com/LaWebcapsule/d9/pull/535",
-        "https://github.com/LaWebcapsule/d9/commit/bcbd0c69dce22447b454b081bf3d43821edf0431",
-        "https://github.com/advisories/GHSA-x9gr-mm2r-m58r"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/pull/535",
-        "https://github.com/LaWebcapsule/d9/commit/bcbd0c69dce22447b454b081bf3d43821edf0431"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.9.2",
-          "id": "GHSA-x9gr-mm2r-m58r",
-          "ghsaId": "GHSA-x9gr-mm2r-m58r",
-          "cwe": "CWE-862",
-          "sev": "medium",
-          "note": "d9: Unauthenticated invite re-send ignores permissions and `invite_url` allow list, enabling takeover of pending accounts"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/directus9",
-          "lt": "12.0.30",
-          "id": "GHSA-x9gr-mm2r-m58r",
-          "ghsaId": "GHSA-x9gr-mm2r-m58r",
-          "cwe": "CWE-862",
-          "sev": "medium",
-          "note": "d9: Unauthenticated invite re-send ignores permissions and `invite_url` allow list, enabling takeover of pending accounts"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-g5c8-w9fp-h5vm",
-      "ghsaId": "GHSA-g5c8-w9fp-h5vm",
-      "cve": null,
-      "cwe": "CWE-20",
-      "sev": "high",
-      "summary": "convex-helpers stream and paginator cursors can bypass index range constraints",
-      "description": "## Summary\n\nIn `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#composable-querystreams) (`convex-helpers/server/stream`) and the [`paginator` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#manual-pagination) (`convex-helpers/server/pagination`) may not validate the `cursor` / `endCursor` it receives against the index range the query was declared with.\n\nWhen such a cursor falls outside the declared range (for example `q.eq(\"userId\", …)`), the helper may execute queries that escape that range.\n\nThese cursors are plain JSON-encoded index keys, so a client can supply one that was issued for a different query, or craft one by hand.\n\nWe rolled out a temporary server-side fix to all Convex cloud deployments that applies the fix at runtime. **We strongly recommend that all users of convex-helpers update to `convex-helpers@0.1.127` (or newer).**\n\n## Proof of concept\n\nThis is a minimal application that reproduces the issue:\n\n```ts\n// convex/schema.ts\nimport { defineSchema, defineTable } from \"convex/server\";\nimport { v } from \"convex/values\";\n\nexport default defineSchema({\n  users: defineTable({ /* … */ }),\n  documents: defineTable({\n    userId: v.id(\"users\"),\n    title: v.string(),\n  }).index(\"by_user\", [\"userId\"]),\n});\n```\n\n```ts\n// convex/documents.ts\nimport { query } from \"./_generated/server\";\nimport { paginationOptsValidator } from \"convex/server\";\nimport { getAuthUserId } from \"@convex-dev/auth/server\";\nimport { stream } from \"convex-helpers/server/stream\"; // or `paginator` from \"convex-helpers/server/pagination\"\nimport schema from \"./schema\";\n\n// Lists the signed-in user's own documents. The only client-controlled input\n// is `paginationOpts`; the index range is what scopes the result to the caller.\nexport const getMyDocuments = query({\n  args: { paginationOpts: paginationOptsValidator },\n  handler: async (ctx, { paginationOpts }) => {\n    const userId = await getAuthUserId(ctx);\n    if (userId === null) {\n      throw new Error(\"Not signed in\");\n    }\n\n    return stream(ctx.db, schema)\n      .query(\"documents\")\n      .withIndex(\"by_user\", (q) => q.eq(\"userId\", userId))\n      .paginate(paginationOpts);\n  },\n});\n```\n\nAn attacker can read documents belonging to another user by calling `api.documents.getMyDocuments` with the following arguments:\n\n```json\n{\n  \"paginationOpts\": {\n    \"numItems",
-      "publishedAt": "2026-12-11T22:28:20Z",
-      "updatedAt": "2026-12-11T22:28:22Z",
-      "url": "https://github.com/advisories/GHSA-g5c8-w9fp-h5vm",
-      "references": [
-        "https://github.com/get-convex/convex-helpers/security/advisories/GHSA-g5c8-w9fp-h5vm",
-        "https://github.com/convex/convex-helpers/pull/1017",
-        "https://github.com/convex/convex-helpers/commit/b4007730e114096188e531a7e2ff8a6b2b0d7de7",
-        "https://github.com/convex/convex-helpers/releases/tag/npm/0.1.127",
-        "https://github.com/advisories/GHSA-g5c8-w9fp-h5vm"
-      ],
-      "patchUrls": [
-        "https://github.com/convex/convex-helpers/pull/1017",
-        "https://github.com/convex/convex-helpers/commit/b4007730e114096188e531a7e2ff8a6b2b0d7de7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "convex-helpers",
-          "ge": "0.1.64",
-          "lt": "0.1.127",
-          "id": "GHSA-g5c8-w9fp-h5vm",
-          "ghsaId": "GHSA-g5c8-w9fp-h5vm",
-          "cwe": "CWE-20",
-          "sev": "high",
-          "note": "convex-helpers stream and paginator cursors can bypass index range constraints"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-q6gh-6v2r-hjv3",
-      "ghsaId": "GHSA-q6gh-6v2r-hjv3",
-      "cve": null,
-      "cwe": "CWE-1395",
-      "sev": "medium",
-      "summary": "Micronaut: DefaultHttpClient follows redirects, forwarding Authorization, Cookie, and Proxy-Authorization headers",
-      "description": "### Impact\n\n> DefaultHttpClient follows redirects and forwards Authorization, Cookie, and Proxy-Authorization headers to redirect targets across domain boundaries. The blocklist only filters Host/Connection/TE/CT/CL.\n> Additionally, no maximum redirect count exists, enabling infinite loop DoS.\n> Affected: DefaultHttpClient.java lines 231-245, 1591, 2071\n\n> Suggested fix: Strip sensitive headers on cross-domain redirects\n\n### Patches\nIt has been patched for versions: \n\nFor Micronaut 5, versions equal or greater than 5.0.1 >=\nFor Micronaut 4, versions equal or greater than 4.10.24 >=\nFor Micronaut 3, versions equal or greater than 3.10.6 >=\n\n### Workarounds\nNo\n\n### References\nMicronaut 5 Patch: https://github.com/micronaut-projects/micronaut-core/commit/9770328999f490bdfbb9e25addd45bf73d4a173a\nMicronaut 4 Patch: https://github.com/micronaut-projects/micronaut-core/commit/70cab4b44fbf985faba2846091f2356b5bd70719\nMicronaut 3 Patch: https://github.com/micronaut-projects/micronaut-core/commit/64e539736b8168f201d868b02ace50fe14f57418",
-      "publishedAt": "2026-07-09T13:36:56Z",
-      "updatedAt": "2026-12-10T08:36:17Z",
-      "url": "https://github.com/advisories/GHSA-q6gh-6v2r-hjv3",
-      "references": [
-        "https://github.com/micronaut-projects/micronaut-core/security/advisories/GHSA-q6gh-6v2r-hjv3",
-        "https://github.com/micronaut-projects/micronaut-core/commit/64e539736b8168f201d868b02ace50fe14f57418",
-        "https://github.com/micronaut-projects/micronaut-core/commit/70cab4b44fbf985faba2846091f2356b5bd70719",
-        "https://github.com/micronaut-projects/micronaut-core/commit/9770328999f490bdfbb9e25addd45bf73d4a173a",
-        "https://github.com/advisories/GHSA-q6gh-6v2r-hjv3"
-      ],
-      "patchUrls": [
-        "https://github.com/micronaut-projects/micronaut-core/commit/64e539736b8168f201d868b02ace50fe14f57418",
-        "https://github.com/micronaut-projects/micronaut-core/commit/70cab4b44fbf985faba2846091f2356b5bd70719",
-        "https://github.com/micronaut-projects/micronaut-core/commit/9770328999f490bdfbb9e25addd45bf73d4a173a"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "io.micronaut:micronaut-http-client",
-          "ge": "1.2.8",
-          "lt": "3.10.6",
-          "id": "GHSA-q6gh-6v2r-hjv3",
-          "ghsaId": "GHSA-q6gh-6v2r-hjv3",
-          "cwe": "CWE-1395",
-          "sev": "medium",
-          "note": "Micronaut: DefaultHttpClient follows redirects, forwarding Authorization, Cookie, and Proxy-Authorization headers"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "io.micronaut:micronaut-http-client",
-          "ge": "4.0.0-M1",
-          "lt": "4.10.24",
-          "id": "GHSA-q6gh-6v2r-hjv3",
-          "ghsaId": "GHSA-q6gh-6v2r-hjv3",
-          "cwe": "CWE-1395",
-          "sev": "medium",
-          "note": "Micronaut: DefaultHttpClient follows redirects, forwarding Authorization, Cookie, and Proxy-Authorization headers"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "io.micronaut:micronaut-http-client",
-          "ge": "5.0.0-M1",
-          "lt": "5.0.1",
-          "id": "GHSA-q6gh-6v2r-hjv3",
-          "ghsaId": "GHSA-q6gh-6v2r-hjv3",
-          "cwe": "CWE-1395",
-          "sev": "medium",
-          "note": "Micronaut: DefaultHttpClient follows redirects, forwarding Authorization, Cookie, and Proxy-Authorization headers"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-387m-935m-c4vw",
-      "ghsaId": "GHSA-387m-935m-c4vw",
-      "cve": null,
-      "cwe": "CWE-1395",
-      "sev": "high",
-      "summary": "Micronaut doesn't set a maximum redirect count for its HTTP Client, enabling infinite loop DoS",
-      "description": "The Netty-based Micronaut HTTP Client does not impose a limit on HTTP redirections, potentially allowing an infinite redirect loop that could lead to a denial-of-service attack.\n\n### Patches\n\nThe following versions are patched: \n\n- For Micronaut 5, versions equal or greater than [5.0.1](https://github.com/micronaut-projects/micronaut-core/releases/v5.0.1) >=\n- For Micronaut 4, versions equal or greater than [4.10.24](https://github.com/micronaut-projects/micronaut-core/releases/v4.10.24) >=\n- For Micronaut 3, versions equal or greater than [3.10.7](https://github.com/micronaut-projects/micronaut-core/releases/v3.10.7) >=\n\n### Workarounds\nNo\n\n### Resources\nMicronaut 5 Patch: https://github.com/micronaut-projects/micronaut-core/commit/6e88a972718d6e1521c5b3bb7766451798dba4e3\nMicronaut 4 Patch: https://github.com/micronaut-projects/micronaut-core/commit/f1dffffec8fb5e3b7e94ae907ce0be3831e499d4\nMicronaut 3 Patch: https://github.com/micronaut-projects/micronaut-core/commit/c06a2715ca7f78321bc3ca05f41cca78cd351320",
-      "publishedAt": "2026-07-09T13:36:49Z",
-      "updatedAt": "2026-12-10T08:35:51Z",
-      "url": "https://github.com/advisories/GHSA-387m-935m-c4vw",
-      "references": [
-        "https://github.com/micronaut-projects/micronaut-core/security/advisories/GHSA-387m-935m-c4vw",
-        "https://github.com/micronaut-projects/micronaut-core/commit/6e88a972718d6e1521c5b3bb7766451798dba4e3",
-        "https://github.com/micronaut-projects/micronaut-core/commit/c06a2715ca7f78321bc3ca05f41cca78cd351320",
-        "https://github.com/micronaut-projects/micronaut-core/commit/f1dffffec8fb5e3b7e94ae907ce0be3831e499d4",
-        "https://github.com/advisories/GHSA-387m-935m-c4vw"
-      ],
-      "patchUrls": [
-        "https://github.com/micronaut-projects/micronaut-core/commit/6e88a972718d6e1521c5b3bb7766451798dba4e3",
-        "https://github.com/micronaut-projects/micronaut-core/commit/c06a2715ca7f78321bc3ca05f41cca78cd351320",
-        "https://github.com/micronaut-projects/micronaut-core/commit/f1dffffec8fb5e3b7e94ae907ce0be3831e499d4"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "io.micronaut:micronaut-http-client",
-          "lt": "3.10.7",
-          "id": "GHSA-387m-935m-c4vw",
-          "ghsaId": "GHSA-387m-935m-c4vw",
-          "cwe": "CWE-1395",
-          "sev": "high",
-          "note": "Micronaut doesn't set a maximum redirect count for its HTTP Client, enabling infinite loop DoS"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "io.micronaut:micronaut-http-client",
-          "ge": "4.0.0-M1",
-          "lt": "4.10.24",
-          "id": "GHSA-387m-935m-c4vw",
-          "ghsaId": "GHSA-387m-935m-c4vw",
-          "cwe": "CWE-1395",
-          "sev": "high",
-          "note": "Micronaut doesn't set a maximum redirect count for its HTTP Client, enabling infinite loop DoS"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "io.micronaut:micronaut-http-client",
-          "ge": "5.0.0-M1",
-          "lt": "5.0.1",
-          "id": "GHSA-387m-935m-c4vw",
-          "ghsaId": "GHSA-387m-935m-c4vw",
-          "cwe": "CWE-1395",
-          "sev": "high",
-          "note": "Micronaut doesn't set a maximum redirect count for its HTTP Client, enabling infinite loop DoS"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-3hmc-phch-vq53",
-      "ghsaId": "GHSA-3hmc-phch-vq53",
-      "cve": null,
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver",
-      "description": "> Port of upstream [GHSA-6q22-g298-grjh](https://github.com/advisories/GHSA-6q22-g298-grjh). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #468, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25.\n\n## Summary\n\nThe GraphQL specification permits a single query to repeat the same field multiple times using aliases, with each alias resolved independently by default. Directus did not deduplicate resolver invocations within a single request, meaning each alias triggered a full, independent execution of the underlying resolver.\n\nThe health check resolver ran all backend checks (database connectivity, cache, storage writes, and SMTP verification) on every invocation. Combined with unauthenticated access to the system GraphQL endpoint, this allowed an attacker to amplify resource consumption significantly from a single HTTP request, exhausting the database connection pool, storage I/O, and SMTP connections.\n\n## Fix\n\nA request-scoped resolver deduplication mechanism was introduced and applied broadly across all GraphQL read resolvers, both system and items endpoints. When multiple aliases in a single request invoke the same resolver with identical arguments, only the first call executes; all subsequent aliases share its result. This eliminates the amplification factor regardless of how many aliases an attacker includes in a query.\n\n## Impact\n\n- **Service degradation or outage:** Database connection pool exhaustion prevents all Directus operations for all users\n- **Storage I/O saturation:** Concurrent file writes can overwhelm disk I/O\n- **SMTP resource exhaustion:** Concurrent SMTP verification calls may overwhelm the mail server\n- **No authentication required:** Any network-accessible attacker can trigger this condition\n- **Single-request impact:** A single request is sufficient to cause significant resource consumption\n\n## Credit\n\nThis vulnerability was discovered and reported by [bugbunny.ai](https://bugbunny.ai).",
-      "publishedAt": "2026-12-09T22:46:27Z",
-      "updatedAt": "2026-12-09T22:46:30Z",
-      "url": "https://github.com/advisories/GHSA-3hmc-phch-vq53",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-3hmc-phch-vq53",
-        "https://github.com/github/advisory-database-curation/issues/468",
-        "https://github.com/LaWebcapsule/d9/commit/cfb05b8fc5bb00d15b00ed385caa848f694b2ccf",
-        "https://github.com/advisories/GHSA-3hmc-phch-vq53"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/commit/cfb05b8fc5bb00d15b00ed385caa848f694b2ccf"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.7.3",
-          "id": "GHSA-3hmc-phch-vq53",
-          "ghsaId": "GHSA-3hmc-phch-vq53",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/directus9",
-          "lt": "12.0.25",
-          "id": "GHSA-3hmc-phch-vq53",
-          "ghsaId": "GHSA-3hmc-phch-vq53",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-7w35-v7pm-5hfg",
-      "ghsaId": "GHSA-7w35-v7pm-5hfg",
-      "cve": null,
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "summary": "d9: Directus Has GraphQL Alias Amplification Denial of Service Due to Missing Query Cost/Complexity Limits",
-      "description": "> Port of upstream [GHSA-ph52-67fq-75wj](https://github.com/advisories/GHSA-ph52-67fq-75wj) (CVE-2026-35441). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #476, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\n\nDirectus' GraphQL endpoints (`/graphql` and `/graphql/system`) did not deduplicate resolver invocations within a single request. An authenticated user could exploit GraphQL aliasing to repeat an expensive relational query many times in a single request, forcing the server to execute a large number of independent complex database queries concurrently, multiplying database load linearly with the number of aliases. The existing token limit on GraphQL queries still permitted enough aliases for significant resource exhaustion, while the relational depth limit applied per alias without reducing the total number executed. Rate limiting is disabled by default, meaning no built-in throttle prevented this from causing CPU, memory, and I/O exhaustion that could degrade or crash the service. Any authenticated user, including those with minimal read-only permissions, could trigger this condition.\n\n### Fix\n\nA request-scoped resolver deduplication mechanism was introduced and applied broadly across all GraphQL read resolvers, both system and items endpoints. When multiple aliases in a single request invoke the same resolver with identical arguments, only the first call executes; all subsequent aliases share its result. This eliminates the amplification factor regardless of how many aliases a query contains.\n\n### Impact\n\n- **Service degradation or outage:** Concurrent complex database queries exhaust the connection pool and server resources, affecting all users\n- **Low privilege required:** Any authenticated user, including those with read-only access to a single collection, can trigger this condition\n- **Linear scaling:** Impact scales with the number of aliases and depth of relational queries\n- **Compounded by concurrency:** Multiple simultaneous requests multiply the effect further",
-      "publishedAt": "2026-12-09T22:46:11Z",
-      "updatedAt": "2026-12-09T22:46:13Z",
-      "url": "https://github.com/advisories/GHSA-7w35-v7pm-5hfg",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-7w35-v7pm-5hfg",
-        "https://github.com/LaWebcapsule/d9/pull/476",
-        "https://github.com/LaWebcapsule/d9/commit/86ade753e889713fd59b543b482150a655a64cf2",
-        "https://github.com/advisories/GHSA-7w35-v7pm-5hfg"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/pull/476",
-        "https://github.com/LaWebcapsule/d9/commit/86ade753e889713fd59b543b482150a655a64cf2"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.7.3",
-          "id": "GHSA-7w35-v7pm-5hfg",
-          "ghsaId": "GHSA-7w35-v7pm-5hfg",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "d9: Directus Has GraphQL Alias Amplification Denial of Service Due to Missing Query Cost/Complexity Limits"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/directus9",
-          "lt": "12.0.25",
-          "id": "GHSA-7w35-v7pm-5hfg",
-          "ghsaId": "GHSA-7w35-v7pm-5hfg",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "d9: Directus Has GraphQL Alias Amplification Denial of Service Due to Missing Query Cost/Complexity Limits"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-q27g-6v5j-m8v3",
-      "ghsaId": "GHSA-q27g-6v5j-m8v3",
-      "cve": null,
-      "cwe": "CWE-770",
-      "sev": "medium",
-      "summary": "d9: Directus's S3 assets become unavailable after a burst of malformed transformations",
-      "description": "> Port of upstream [GHSA-j8xj-7jff-46mx](https://github.com/advisories/GHSA-j8xj-7jff-46mx) (CVE-2025-30225). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #475, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/storage-driver-s3` 10.0.6, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\nWhen making many malformed transformation requests at once, at some point, all assets are being served as 403.\n\n### Details\nWhen I was investigating this issue, I have found that after a burst of malformed asset transformation requests, the amount of `sockets` held on [Agent on NodeHttpHandler](https://github.com/smithy-lang/smithy-typescript/blob/main/packages/node-http-handler/src/node-http-handler.ts#L189) was always equal to [`STORAGE_CLOUD_MAX_SOCKETS`](https://github.com/directus/directus/blob/main/packages/storage-driver-s3/src/index.ts#L89) making it impossible to have new connections causing assets to be inaccessible.\n\nAfter looking into this [issue on AWS SDK](https://github.com/aws/aws-sdk-js-v3/issues/6691) I found that if the [stream is requested](https://github.com/directus/directus/blob/main/api/src/services/assets.ts#L213), it needs to be consumed otherwise will hang forever. And as can be [seen here](https://github.com/directus/directus/blob/main/api/src/services/assets.ts#L184) the stream is not consumed, because `sharp` will throw an error on the invalid arguments. For example `?height=xyz`\n\nThe [timeouts set here](https://github.com/directus/directus/blob/main/packages/storage-driver-s3/src/index.ts#L87-L88)  had no noticeable effect on tests made.\n\n### PoC\nThis can be easily reproduced with the following steps:\n- setup AWS S3 storage\n- set STORAGE_CLOUD_MAX_SOCKETS: \"50\" (this value is lower than default for easier reproduction)\n- upload a file to your project\n- run this file (Replace the the file ID with the one you just uploaded):\n```ts\nimport axios from \"axios\";\n\nasync function start() {\n  Array.from({ length: 400 }, (_, i) => {\n    axios\n      .get(\n        \"http://localhost:8055/assets/e536aa35-3a81-4fa9-b856-3780584d38d8?width=100&height=XYZ\"\n      )\n      .then(() => console.log(\"✅\"))\n      .catch((e) =>\n        console.log(\"⛔\", e.response?.status || e.code || e.message)\n      );\n  });\n}\n\nstart();\n```\n\nHere's an example:\n\n\n\nhttps://github.com/user-attachments/assets/7f5a6f51-1c51-4d4d-aa4f-c4953e91714c\n\n\n\n\n\n### Impact\nThis causes denial of assets for all policies of Directus, including Admin and Public.",
-      "publishedAt": "2026-12-09T22:23:37Z",
-      "updatedAt": "2026-12-09T22:23:39Z",
-      "url": "https://github.com/advisories/GHSA-q27g-6v5j-m8v3",
-      "references": [
-        "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-q27g-6v5j-m8v3",
-        "https://github.com/LaWebcapsule/d9/pull/475",
-        "https://github.com/LaWebcapsule/d9/commit/7914db700b5134d019074a18b958480d5819e0fd",
-        "https://github.com/advisories/GHSA-q27g-6v5j-m8v3"
-      ],
-      "patchUrls": [
-        "https://github.com/LaWebcapsule/d9/pull/475",
-        "https://github.com/LaWebcapsule/d9/commit/7914db700b5134d019074a18b958480d5819e0fd"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/api",
-          "lt": "12.7.3",
-          "id": "GHSA-q27g-6v5j-m8v3",
-          "ghsaId": "GHSA-q27g-6v5j-m8v3",
-          "cwe": "CWE-770",
-          "sev": "medium",
-          "note": "d9: Directus's S3 assets become unavailable after a burst of malformed transformations"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/storage-driver-s3",
-          "lt": "10.0.6",
-          "id": "GHSA-q27g-6v5j-m8v3",
-          "ghsaId": "GHSA-q27g-6v5j-m8v3",
-          "cwe": "CWE-770",
-          "sev": "medium",
-          "note": "d9: Directus's S3 assets become unavailable after a burst of malformed transformations"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@wbce-d9/directus9",
-          "lt": "12.0.25",
-          "id": "GHSA-q27g-6v5j-m8v3",
-          "ghsaId": "GHSA-q27g-6v5j-m8v3",
-          "cwe": "CWE-770",
-          "sev": "medium",
-          "note": "d9: Directus's S3 assets become unavailable after a burst of malformed transformations"
         }
       ],
       "kev": false,
