@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T00:26:20.691Z",
+  "generatedAt": "2026-12-16T01:53:13.825Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -8,16 +8,16 @@
   ],
   "stats": {
     "total": 2000,
-    "kevCount": 157,
+    "kevCount": 160,
     "highEpssCount": 103,
     "byEcosystem": {
-      "npm": 479,
+      "npm": 482,
       "pip": 262,
       "maven": 288,
       "go": 166,
-      "cargo": 57,
+      "cargo": 55,
       "nuget": 500,
-      "composer": 204,
+      "composer": 203,
       "rubygems": 44
     }
   },
@@ -66,7 +66,7 @@
       "cwe": "CWE-59",
       "sev": "high",
       "note": "Claude Code: TOCTOU Race in Edit Tool Allows File Writes Outside the Workspace",
-      "epss": 0.0032
+      "epss": 0.0038
     },
     {
       "name": "@appium/storage-plugin",
@@ -869,7 +869,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "@microsoft/aspire-cli-linux-arm64",
@@ -893,7 +893,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "@microsoft/aspire-cli-linux-musl-x64",
@@ -917,7 +917,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "@microsoft/aspire-cli-linux-x64",
@@ -941,7 +941,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "@microsoft/aspire-cli-osx-arm64",
@@ -965,7 +965,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "@microsoft/aspire-cli-osx-x64",
@@ -989,7 +989,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "@mobilenext/mobile-mcp",
@@ -1012,7 +1012,7 @@
       "cwe": "CWE-345",
       "sev": "high",
       "note": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
-      "epss": 0.0026
+      "epss": 0.0032
     },
     {
       "name": "@modelcontextprotocol/sdk",
@@ -1024,7 +1024,7 @@
       "cwe": "CWE-345",
       "sev": "high",
       "note": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
-      "epss": 0.0026
+      "epss": 0.0032
     },
     {
       "name": "@n8n/task-runner",
@@ -1232,7 +1232,7 @@
       "sev": "high",
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
-      "epss": 0.0512
+      "epss": 0.053
     },
     {
       "name": "@react-native-community/cli",
@@ -1245,7 +1245,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9278
+      "epss": 0.9405
     },
     {
       "name": "@react-native-community/cli",
@@ -1258,7 +1258,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9278
+      "epss": 0.9405
     },
     {
       "name": "@react-native-community/cli",
@@ -1271,7 +1271,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9278
+      "epss": 0.9405
     },
     {
       "name": "@react-native-community/cli-server-api",
@@ -1284,7 +1284,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9278
+      "epss": 0.9405
     },
     {
       "name": "@react-native-community/cli-server-api",
@@ -1297,7 +1297,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9278
+      "epss": 0.9405
     },
     {
       "name": "@react-native-community/cli-server-api",
@@ -1310,7 +1310,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9278
+      "epss": 0.9405
     },
     {
       "name": "@saulx/utils",
@@ -1357,7 +1357,7 @@
       "sev": "high",
       "note": "Strapi leaking sensitive user information by filtering on private fields",
       "kev": true,
-      "epss": 0.0319
+      "epss": 0.0375
     },
     {
       "name": "@sveltejs/adapter-node",
@@ -2214,7 +2214,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "adm-zip: Crafted ZIP file triggers 4GB memory allocation",
-      "epss": 0.0052
+      "epss": 0.0072
     },
     {
       "name": "aedes",
@@ -2308,6 +2308,18 @@
       "epss": 0.0026
     },
     {
+      "name": "bootbox",
+      "ge": "3.2.0",
+      "le": "6.0.4",
+      "id": "CVE-2023-46998",
+      "ghsaId": "GHSA-m4ch-4m5f-2gp6",
+      "cve": "CVE-2023-46998",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "note": "Bootbox.js Cross Site Scripting vulnerability",
+      "epss": 0.0162
+    },
+    {
       "name": "bootstrap",
       "ge": "6.0.0-alpha.1",
       "lt": "6.0.0-alpha.2",
@@ -2386,6 +2398,18 @@
       "sev": "high",
       "note": "codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity",
       "epss": 0.0024
+    },
+    {
+      "name": "coder.coder-remote",
+      "ge": "0.1.20",
+      "lt": "1.14.6",
+      "id": "CVE-2026-69154",
+      "ghsaId": "GHSA-9q2g-22gh-hmgg",
+      "cve": "CVE-2026-69154",
+      "cwe": "CWE-15",
+      "sev": "high",
+      "note": "Coder VS Code extension allowed workspace settings to trigger command execution",
+      "epss": 0.0019
     },
     {
       "name": "codewhale",
@@ -2575,7 +2599,7 @@
       "cwe": "CWE-1321",
       "sev": "high",
       "note": "DOMPurify allows tampering by prototype pollution",
-      "epss": 0.0082
+      "epss": 0.0091
     },
     {
       "name": "dompurify",
@@ -2587,7 +2611,7 @@
       "cwe": "CWE-1321",
       "sev": "high",
       "note": "DOMPurify allows tampering by prototype pollution",
-      "epss": 0.0082
+      "epss": 0.0091
     },
     {
       "name": "dompurify",
@@ -2701,7 +2725,7 @@
       "sev": "high",
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
-      "epss": 0.0512
+      "epss": 0.053
     },
     {
       "name": "eslint-config-prettier",
@@ -2714,7 +2738,7 @@
       "sev": "high",
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
-      "epss": 0.0512
+      "epss": 0.053
     },
     {
       "name": "eslint-config-prettier",
@@ -2727,7 +2751,7 @@
       "sev": "high",
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
-      "epss": 0.0512
+      "epss": 0.053
     },
     {
       "name": "eslint-plugin-prettier",
@@ -2740,7 +2764,7 @@
       "sev": "high",
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
-      "epss": 0.0512
+      "epss": 0.053
     },
     {
       "name": "express-restify-mongoose",
@@ -2851,7 +2875,7 @@
       "sev": "high",
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
-      "epss": 0.0512
+      "epss": 0.053
     },
     {
       "name": "grapesjs",
@@ -3047,7 +3071,7 @@
       "cwe": "CWE-1321",
       "sev": "medium",
       "note": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
-      "epss": 0.0081
+      "epss": 0.0182
     },
     {
       "name": "lodash-amd",
@@ -3059,7 +3083,7 @@
       "cwe": "CWE-1321",
       "sev": "medium",
       "note": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
-      "epss": 0.0081
+      "epss": 0.0182
     },
     {
       "name": "lodash-es",
@@ -3071,7 +3095,7 @@
       "cwe": "CWE-1321",
       "sev": "medium",
       "note": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
-      "epss": 0.0081
+      "epss": 0.0182
     },
     {
       "name": "lodash.omit",
@@ -3083,7 +3107,7 @@
       "cwe": "CWE-1321",
       "sev": "medium",
       "note": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
-      "epss": 0.0081
+      "epss": 0.0182
     },
     {
       "name": "lodash.unset",
@@ -3095,7 +3119,7 @@
       "cwe": "CWE-1321",
       "sev": "medium",
       "note": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
-      "epss": 0.0081
+      "epss": 0.0182
     },
     {
       "name": "maplibre-gl",
@@ -3624,7 +3648,7 @@
       "sev": "critical",
       "note": "n8n Vulnerable to Remote Code Execution via Expression Injection",
       "kev": true,
-      "epss": 0.9655
+      "epss": 0.9798
     },
     {
       "name": "n8n",
@@ -3637,7 +3661,7 @@
       "sev": "critical",
       "note": "n8n Vulnerable to Remote Code Execution via Expression Injection",
       "kev": true,
-      "epss": 0.9655
+      "epss": 0.9798
     },
     {
       "name": "n8n",
@@ -3683,7 +3707,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "n8n has Potential Remote Code Execution via Merge Node",
-      "epss": 0.0068
+      "epss": 0.009
     },
     {
       "name": "n8n",
@@ -3695,7 +3719,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "n8n has Potential Remote Code Execution via Merge Node",
-      "epss": 0.0068
+      "epss": 0.009
     },
     {
       "name": "n8n",
@@ -3707,7 +3731,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "n8n has Potential Remote Code Execution via Merge Node",
-      "epss": 0.0068
+      "epss": 0.009
     },
     {
       "name": "n8n",
@@ -3788,7 +3812,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "n8n has Potential Remote Code Execution via Merge Node",
-      "epss": 0.0068
+      "epss": 0.009
     },
     {
       "name": "n8n-nodes-base",
@@ -3800,7 +3824,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "n8n has Potential Remote Code Execution via Merge Node",
-      "epss": 0.0068
+      "epss": 0.009
     },
     {
       "name": "n8n-nodes-base",
@@ -3812,7 +3836,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "n8n has Potential Remote Code Execution via Merge Node",
-      "epss": 0.0068
+      "epss": 0.009
     },
     {
       "name": "n8n-workflow",
@@ -3860,7 +3884,16 @@
       "sev": "high",
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
-      "epss": 0.0512
+      "epss": 0.053
+    },
+    {
+      "name": "network-ai",
+      "lt": "5.13.4",
+      "id": "GHSA-3jf7-33vc-hgf4",
+      "ghsaId": "GHSA-3jf7-33vc-hgf4",
+      "cwe": "CWE-347",
+      "sev": "high",
+      "note": "network-ai: APSAdapter fail-open signature verification enables privilege escalation"
     },
     {
       "name": "next",
@@ -3872,7 +3905,7 @@
       "cwe": "CWE-288",
       "sev": "high",
       "note": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up",
-      "epss": 0.0058
+      "epss": 0.0089
     },
     {
       "name": "next",
@@ -3884,7 +3917,7 @@
       "cwe": "CWE-288",
       "sev": "high",
       "note": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up",
-      "epss": 0.0058
+      "epss": 0.0089
     },
     {
       "name": "node-forge",
@@ -4273,7 +4306,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "protobufjs has an arbitrary code execution issue",
-      "epss": 0.0088
+      "epss": 0.0153
     },
     {
       "name": "protobufjs",
@@ -4285,7 +4318,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "protobufjs has an arbitrary code execution issue",
-      "epss": 0.0088
+      "epss": 0.0153
     },
     {
       "name": "protobufjs",
@@ -4297,7 +4330,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "protobufjs has an arbitrary code execution issue",
-      "epss": 0.0088
+      "epss": 0.0153
     },
     {
       "name": "react-router",
@@ -4454,7 +4487,7 @@
       "sev": "critical",
       "note": "React Server Components are Vulnerable to RCE",
       "kev": true,
-      "epss": 0.9955
+      "epss": 0.9973
     },
     {
       "name": "react-server-dom-parcel",
@@ -4467,7 +4500,7 @@
       "sev": "critical",
       "note": "React Server Components are Vulnerable to RCE",
       "kev": true,
-      "epss": 0.9955
+      "epss": 0.9973
     },
     {
       "name": "react-server-dom-parcel",
@@ -4480,7 +4513,7 @@
       "sev": "critical",
       "note": "React Server Components are Vulnerable to RCE",
       "kev": true,
-      "epss": 0.9955
+      "epss": 0.9973
     },
     {
       "name": "react-server-dom-parcel",
@@ -4541,7 +4574,7 @@
       "sev": "critical",
       "note": "React Server Components are Vulnerable to RCE",
       "kev": true,
-      "epss": 0.9955
+      "epss": 0.9973
     },
     {
       "name": "react-server-dom-turbopack",
@@ -4554,7 +4587,7 @@
       "sev": "critical",
       "note": "React Server Components are Vulnerable to RCE",
       "kev": true,
-      "epss": 0.9955
+      "epss": 0.9973
     },
     {
       "name": "react-server-dom-turbopack",
@@ -4567,7 +4600,7 @@
       "sev": "critical",
       "note": "React Server Components are Vulnerable to RCE",
       "kev": true,
-      "epss": 0.9955
+      "epss": 0.9973
     },
     {
       "name": "react-server-dom-turbopack",
@@ -4628,7 +4661,7 @@
       "sev": "critical",
       "note": "React Server Components are Vulnerable to RCE",
       "kev": true,
-      "epss": 0.9955
+      "epss": 0.9973
     },
     {
       "name": "react-server-dom-webpack",
@@ -4641,7 +4674,7 @@
       "sev": "critical",
       "note": "React Server Components are Vulnerable to RCE",
       "kev": true,
-      "epss": 0.9955
+      "epss": 0.9973
     },
     {
       "name": "react-server-dom-webpack",
@@ -4654,7 +4687,7 @@
       "sev": "critical",
       "note": "React Server Components are Vulnerable to RCE",
       "kev": true,
-      "epss": 0.9955
+      "epss": 0.9973
     },
     {
       "name": "react-server-dom-webpack",
@@ -4762,7 +4795,7 @@
       "sev": "high",
       "note": "eslint-config-prettier, eslint-plugin-prettier, synckit, @pkgr/core, napi-postinstall have embedded malicious code",
       "kev": true,
-      "epss": 0.0512
+      "epss": 0.053
     },
     {
       "name": "tar",
@@ -5124,7 +5157,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7194
+      "epss": 0.7494
     },
     {
       "name": "vite",
@@ -5137,7 +5170,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7194
+      "epss": 0.7494
     },
     {
       "name": "vite",
@@ -5150,7 +5183,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7194
+      "epss": 0.7494
     },
     {
       "name": "vite",
@@ -5163,7 +5196,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7194
+      "epss": 0.7494
     },
     {
       "name": "vite",
@@ -5176,7 +5209,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7194
+      "epss": 0.7494
     },
     {
       "name": "vite",
@@ -5386,7 +5419,7 @@
     },
     {
       "name": "vue-i18n",
-      "ge": "9.0.0",
+      "ge": "7.0.0",
       "lt": "11.4.14",
       "id": "CVE-2026-144409",
       "ghsaId": "GHSA-mp7h-j8pr-w35w",
@@ -5774,7 +5807,7 @@
       "sev": "critical",
       "note": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package",
       "kev": true,
-      "epss": 0.9999
+      "epss": 1
     },
     {
       "name": "brotlicffi",
@@ -5798,7 +5831,7 @@
       "sev": "critical",
       "note": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package",
       "kev": true,
-      "epss": 0.9999
+      "epss": 1
     },
     {
       "name": "brotlipy",
@@ -6744,7 +6777,7 @@
       "sev": "critical",
       "note": "Langflow Unauth RCE",
       "kev": true,
-      "epss": 0.9998
+      "epss": 0.9999
     },
     {
       "name": "langflow",
@@ -6756,7 +6789,7 @@
       "sev": "critical",
       "note": "Langflow CORS misconfiguration enables Account Takeover and RCE",
       "kev": true,
-      "epss": 0.9223
+      "epss": 0.9366
     },
     {
       "name": "langflow",
@@ -6780,7 +6813,7 @@
       "sev": "critical",
       "note": "Unauthenticated Remote Code Execution in Langflow via Public Flow Build Endpoint",
       "kev": true,
-      "epss": 0.9613
+      "epss": 0.9681
     },
     {
       "name": "langflow",
@@ -6792,7 +6825,7 @@
       "sev": "high",
       "note": "Langflow: IDOR Vulnerability in `/api/v1/responses` Endpoint Allows Authenticated Attackers to Access Another User's Flow",
       "kev": true,
-      "epss": 0.6484
+      "epss": 0.6916
     },
     {
       "name": "langflow",
@@ -6804,7 +6837,7 @@
       "cwe": "CWE-94",
       "sev": "high",
       "note": "Langflow: Prompt injection in Langflow Smart Transform can lead to code execution",
-      "epss": 0.0037
+      "epss": 0.0043
     },
     {
       "name": "langflow-base",
@@ -6816,7 +6849,7 @@
       "sev": "critical",
       "note": "Langflow Unauth RCE",
       "kev": true,
-      "epss": 0.9998
+      "epss": 0.9999
     },
     {
       "name": "lightning",
@@ -6875,7 +6908,7 @@
       "sev": "critical",
       "note": "LiteLLM has SQL Injection in Proxy API key verification",
       "kev": true,
-      "epss": 0.8744
+      "epss": 0.8942
     },
     {
       "name": "litellm",
@@ -6900,7 +6933,7 @@
       "sev": "high",
       "note": "LiteLLM: MCP Authentication Bypass via OAuth2 Passthrough Fallback",
       "kev": true,
-      "epss": 0.1224
+      "epss": 0.1354
     },
     {
       "name": "lmcache",
@@ -6999,7 +7032,7 @@
       "sev": "critical",
       "note": "Marimo: Pre-Auth Remote Code Execution via Terminal WebSocket Authentication Bypass",
       "kev": true,
-      "epss": 0.9961
+      "epss": 0.9977
     },
     {
       "name": "mcp",
@@ -14135,28 +14168,6 @@
       "epss": 0.0067
     },
     {
-      "name": "snark-verifier",
-      "lt": "0.2.5",
-      "id": "CVE-2026-61618",
-      "ghsaId": "GHSA-265x-v3qf-ff6p",
-      "cve": "CVE-2026-61618",
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "note": "snark-verifier accepts non-canonical KZG accumulator limb encodings",
-      "epss": 0.0045
-    },
-    {
-      "name": "snark-verifier",
-      "lt": "0.2.6",
-      "id": "CVE-2026-62337",
-      "ghsaId": "GHSA-x26x-7f4v-cqx7",
-      "cve": "CVE-2026-62337",
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "note": "snark-verifier: Halo 2 aggregation circuit mishandles point-at-infinity proof elements",
-      "epss": 0.0049
-    },
-    {
       "name": "uu_chcon",
       "lt": "0.10.0",
       "id": "CVE-2026-35376",
@@ -14574,7 +14585,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "Aspire.Cli.linux-arm64",
@@ -14598,7 +14609,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "Aspire.Cli.linux-musl-x64",
@@ -14622,7 +14633,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "Aspire.Cli.linux-x64",
@@ -14646,7 +14657,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "Aspire.Cli.osx-arm64",
@@ -14670,7 +14681,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "Aspire.Cli.osx-x64",
@@ -14694,7 +14705,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0036
+      "epss": 0.0041
     },
     {
       "name": "AutoMapper",
@@ -20374,6 +20385,17 @@
       "epss": 0.0057
     },
     {
+      "name": "alextselegidis/easyappointments",
+      "lt": "1.6.1",
+      "id": "CVE-2026-55651",
+      "ghsaId": "GHSA-4vmm-5qvc-w5p7",
+      "cve": "CVE-2026-55651",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "Easy!Appointments Vulnerable to Appointments Takeover via Excessive Data Exposure",
+      "epss": 0.0023
+    },
+    {
       "name": "baserproject/baser-core",
       "lt": "5.3.0",
       "id": "CVE-2026-62955",
@@ -20589,6 +20611,44 @@
       "note": "Craft CMS stores arbitrary content provided by unauthenticated users in session files",
       "kev": true,
       "epss": 0.0137
+    },
+    {
+      "name": "drupal/core",
+      "lt": "10.6.22",
+      "id": "CVE-2026-132165",
+      "ghsaId": "GHSA-rxxp-22w8-2353",
+      "cve": "CVE-2026-132165",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "note": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels",
+      "kev": true,
+      "epss": 0.1685
+    },
+    {
+      "name": "drupal/core",
+      "ge": "11.0.0",
+      "lt": "11.3.22",
+      "id": "CVE-2026-132165",
+      "ghsaId": "GHSA-rxxp-22w8-2353",
+      "cve": "CVE-2026-132165",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "note": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels",
+      "kev": true,
+      "epss": 0.1685
+    },
+    {
+      "name": "drupal/core",
+      "ge": "11.4.0",
+      "lt": "11.4.13",
+      "id": "CVE-2026-132165",
+      "ghsaId": "GHSA-rxxp-22w8-2353",
+      "cve": "CVE-2026-132165",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "note": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels",
+      "kev": true,
+      "epss": 0.1685
     },
     {
       "name": "drupal/core",
@@ -21395,40 +21455,6 @@
     },
     {
       "name": "silverstripe/framework",
-      "ge": "6.3.0-beta1",
-      "lt": "6.3.0",
-      "id": "CVE-2026-91110",
-      "ghsaId": "GHSA-m5w3-5gq7-2crg",
-      "cve": "CVE-2026-91110",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
-      "epss": 0.0026
-    },
-    {
-      "name": "silverstripe/framework",
-      "lt": "6.2.13",
-      "id": "CVE-2026-91112",
-      "ghsaId": "GHSA-rg72-5958-c65m",
-      "cve": "CVE-2026-91112",
-      "cwe": "CWE-269",
-      "sev": "medium",
-      "note": "Silverstripe Framework: CMS_ACCESS_SecurityAdmin privilege escalation",
-      "epss": 0.0028
-    },
-    {
-      "name": "silverstripe/framework",
-      "lt": "6.2.13",
-      "id": "CVE-2026-91113",
-      "ghsaId": "GHSA-4qv2-g5vp-wjjw",
-      "cve": "CVE-2026-91113",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "note": "Silverstripe Framework: User-controlled ClassName allows unauthorized record type change",
-      "epss": 0.0027
-    },
-    {
-      "name": "silverstripe/framework",
       "ge": "6.0.0",
       "lt": "6.2.13",
       "id": "CVE-2026-91115",
@@ -21470,26 +21496,6 @@
       "cwe": "CWE-1336",
       "sev": "high",
       "note": "silverstripe/userforms allows server-side template injection in email subjects"
-    },
-    {
-      "name": "silverstripe/userforms",
-      "lt": "7.1.4",
-      "id": "CVE-2026-88992",
-      "ghsaId": "GHSA-c7hh-3mcg-3rjx",
-      "cve": "CVE-2026-88992",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "note": "silverstripe/userforms exposes restricted uploaded files through CSV export"
-    },
-    {
-      "name": "silverstripe/userforms",
-      "lt": "7.1.4",
-      "id": "CVE-2026-91111",
-      "ghsaId": "GHSA-xp2r-69xx-wgx3",
-      "cve": "CVE-2026-91111",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "silverstripe/userforms allows cross-site scripting through uploaded XML-based files"
     },
     {
       "name": "simplesamlphp/saml2",
