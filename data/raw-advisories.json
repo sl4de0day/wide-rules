@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T16:40:25.566Z",
+  "generatedAt": "2026-12-16T23:44:44.279Z",
   "count": 1000,
   "advisories": [
     {
@@ -476,6 +476,87 @@
       "epss": 0.996
     },
     {
+      "id": "CVE-2025-29927",
+      "ghsaId": "GHSA-f82v-jwr5-mffw",
+      "cve": "CVE-2025-29927",
+      "cwe": "CWE-285",
+      "sev": "critical",
+      "summary": "Authorization Bypass in Next.js Middleware",
+      "description": "# Impact\nIt is possible to bypass authorization checks within a Next.js application, if the authorization check occurs in middleware.\n\n# Patches\n* For Next.js 15.x, this issue is fixed in `15.2.3`\n* For Next.js 14.x, this issue is fixed in `14.2.25`\n* For Next.js 13.x, this issue is fixed in 13.5.9\n* For Next.js 12.x, this issue is fixed in 12.3.5\n* For Next.js 11.x, consult the below workaround.\n\n_Note: Next.js deployments hosted on Vercel are automatically protected against this vulnerability._\n\n# Workaround\nIf patching to a safe version is infeasible, we recommend that you prevent external user requests which contain the `x-middleware-subrequest` header from reaching your Next.js application.\n\n## Credits\n\n- Allam Rachid (zhero;)\n- Allam Yasser (inzo_)",
+      "publishedAt": "2025-03-21T15:20:12Z",
+      "updatedAt": "2026-03-02T16:59:05Z",
+      "url": "https://github.com/advisories/GHSA-f82v-jwr5-mffw",
+      "references": [
+        "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw",
+        "https://github.com/vercel/next.js/commit/52a078da3884efe6501613c7834a3d02a91676d2",
+        "https://github.com/vercel/next.js/commit/5fd3ae8f8542677c6294f32d18022731eab6fe48",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
+        "https://github.com/vercel/next.js/releases/tag/v12.3.5",
+        "https://github.com/vercel/next.js/releases/tag/v13.5.9",
+        "https://vercel.com/changelog/vercel-firewall-proactively-protects-against-vulnerability-with-middleware",
+        "http://www.openwall.com/lists/oss-security/2025/03/23/3",
+        "http://www.openwall.com/lists/oss-security/2025/03/23/4",
+        "https://security.netapp.com/advisory/ntap-20250328-0002",
+        "https://github.com/advisories/GHSA-f82v-jwr5-mffw"
+      ],
+      "patchUrls": [
+        "https://github.com/vercel/next.js/commit/52a078da3884efe6501613c7834a3d02a91676d2",
+        "https://github.com/vercel/next.js/commit/5fd3ae8f8542677c6294f32d18022731eab6fe48"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "next",
+          "ge": "13.0.0",
+          "lt": "13.5.9",
+          "id": "CVE-2025-29927",
+          "ghsaId": "GHSA-f82v-jwr5-mffw",
+          "cve": "CVE-2025-29927",
+          "cwe": "CWE-285",
+          "sev": "critical",
+          "note": "Authorization Bypass in Next.js Middleware"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "next",
+          "ge": "14.0.0",
+          "lt": "14.2.25",
+          "id": "CVE-2025-29927",
+          "ghsaId": "GHSA-f82v-jwr5-mffw",
+          "cve": "CVE-2025-29927",
+          "cwe": "CWE-285",
+          "sev": "critical",
+          "note": "Authorization Bypass in Next.js Middleware"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "next",
+          "ge": "15.0.0",
+          "lt": "15.2.3",
+          "id": "CVE-2025-29927",
+          "ghsaId": "GHSA-f82v-jwr5-mffw",
+          "cve": "CVE-2025-29927",
+          "cwe": "CWE-285",
+          "sev": "critical",
+          "note": "Authorization Bypass in Next.js Middleware"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "next",
+          "ge": "12.0.0",
+          "lt": "12.3.5",
+          "id": "CVE-2025-29927",
+          "ghsaId": "GHSA-f82v-jwr5-mffw",
+          "cve": "CVE-2025-29927",
+          "cwe": "CWE-285",
+          "sev": "critical",
+          "note": "Authorization Bypass in Next.js Middleware"
+        }
+      ],
+      "kev": true,
+      "epss": 0.9922
+    },
+    {
       "id": "CVE-2026-34486",
       "ghsaId": "GHSA-69r9-qgr7-g2wj",
       "cve": "CVE-2026-34486",
@@ -740,6 +821,45 @@
       ],
       "kev": true,
       "epss": 0.9748
+    },
+    {
+      "id": "CVE-2025-4123",
+      "ghsaId": "GHSA-q53q-gxq9-mgrj",
+      "cve": "CVE-2025-4123",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "summary": "Grafana Cross-Site-Scripting (XSS) via custom loaded frontend plugin",
+      "description": "A cross-site scripting (XSS) vulnerability exists in Grafana caused by combining a client path traversal and open redirect. This allows attackers to redirect users to a website that hosts a frontend plugin that will execute arbitrary JavaScript. This vulnerability does not require editor permissions and if anonymous access is enabled, the XSS will work. If the Grafana Image Renderer plugin is installed, it is possible to exploit the open redirect to achieve a full read SSRF.\n\nThe default Content-Security-Policy (CSP) in Grafana will block the XSS though the `connect-src` directive.",
+      "publishedAt": "2025-05-22T09:33:21Z",
+      "updatedAt": "2026-05-06T18:37:38Z",
+      "url": "https://github.com/advisories/GHSA-q53q-gxq9-mgrj",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
+        "https://grafana.com/security/security-advisories/cve-2025-4123",
+        "https://github.com/grafana/grafana/commit/c7a690348df761d41b659224cbc50a46a0c0e4cc",
+        "https://pkg.go.dev/vuln/GO-2025-3702",
+        "https://grafana.com/blog/2025/05/23/grafana-security-release-medium-and-high-severity-security-fixes-for-cve-2025-4123-and-cve-2025-3580",
+        "https://www.exploit-db.com/exploits/52491",
+        "https://github.com/advisories/GHSA-q53q-gxq9-mgrj"
+      ],
+      "patchUrls": [
+        "https://github.com/grafana/grafana/commit/c7a690348df761d41b659224cbc50a46a0c0e4cc"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/grafana/grafana",
+          "lt": "0.0.0-20250521183405-c7a690348df7",
+          "id": "CVE-2025-4123",
+          "ghsaId": "GHSA-q53q-gxq9-mgrj",
+          "cve": "CVE-2025-4123",
+          "cwe": "CWE-79",
+          "sev": "high",
+          "note": "Grafana Cross-Site-Scripting (XSS) via custom loaded frontend plugin"
+        }
+      ],
+      "kev": true,
+      "epss": 0.974
     },
     {
       "id": "CVE-2026-33017",
@@ -1201,6 +1321,185 @@
       "epss": 0.8025
     },
     {
+      "id": "CVE-2026-133968",
+      "ghsaId": "GHSA-qc22-rmgc-vg94",
+      "cve": "CVE-2026-133968",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "summary": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
+      "description": "Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622\n\nSolved here (https://github.com/Project-MONAI/MONAILabel/pull/1915) and re-reported to generate CVE in the correct repository. \n### Impact\n\nThe `PUT /datastore/image` endpoint accepts a caller-controlled `image` query parameter that is used as the image ID without validation. `LocalDatastore.add_image()` appends the file extension to this ID, joins it onto the datastore image directory, and writes the uploaded file to the resulting path with `shutil.copy()`. Because the resolved path is never checked to be inside the datastore, a value such as `../../../tmp/x` writes the uploaded content to any location the MONAI Label process can write to. `LocalDatastore.save_label()` (`PUT /datastore/label`) builds its destination from the image ID and label tag in the same way.\n\nAn arbitrary file write can lead to remote code execution (for example by overwriting application code or adding entries to `.ssh/authorized_keys` or cron), or to denial of service by overwriting configuration files.\n\nAuthentication is disabled by default (`MONAI_LABEL_AUTH_ENABLE=False`), so in the default configuration any network client that can reach the server can exploit this. With authentication enabled, the `ANNOTATOR` role is sufficient.\n\nThis issue was originally reported privately against the MONAI repository (GHSA-cxx7-378q-5622) and is tracked here because the affected code is in MONAI Label.\n\n### Patches\n\nFixed in https://github.com/Project-MONAI/MONAILabel/pull/1915. Both `add_image()` and `save_label()` now resolve the destination (including the label tag directory) and reject any path outside the datastore image/labels directories. The `/datastore/image` endpoint also reduces the image ID to its basename and rejects empty or dot-prefixed IDs with HTTP 400. The fix will be included in the next MONAI Label release.\n\n### Workarounds\n\nUntil you can upgrade:\n\n- Enable authentication (`MONAI_LABEL_AUTH_ENABLE=True`) and do not grant the `ANNOTATOR` role to untrusted users.\n- Do not expose the MONAI Label server to untrusted networks.\n- Run the server as an unprivileged user with write access limited to the datastore directory.",
+      "publishedAt": "2026-12-16T21:47:55Z",
+      "updatedAt": "2026-12-16T22:15:54Z",
+      "url": "https://github.com/advisories/GHSA-qc22-rmgc-vg94",
+      "references": [
+        "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
+        "https://github.com/Project-MONAI/MONAILabel/pull/1915",
+        "https://github.com/Project-MONAI/MONAILabel/commit/113527bf638585ee5de6a1839b985829331ea272",
+        "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own",
+        "https://github.com/Project-MONAI/MONAILabel/releases/tag/0.8.6",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/monailabel/PYSEC-2026-4401.yaml",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133968",
+        "https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382",
+        "https://github.com/advisories/GHSA-qc22-rmgc-vg94"
+      ],
+      "patchUrls": [
+        "https://github.com/Project-MONAI/MONAILabel/pull/1915",
+        "https://github.com/Project-MONAI/MONAILabel/commit/113527bf638585ee5de6a1839b985829331ea272"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "monailabel",
+          "lt": "0.8.6",
+          "id": "CVE-2026-133968",
+          "ghsaId": "GHSA-qc22-rmgc-vg94",
+          "cve": "CVE-2026-133968",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write"
+        }
+      ],
+      "kev": true,
+      "epss": 0.7821
+    },
+    {
+      "id": "CVE-2026-48356",
+      "ghsaId": "GHSA-p3ch-8535-fp8j",
+      "cve": "CVE-2026-48356",
+      "cwe": "CWE-434",
+      "sev": "critical",
+      "summary": "Magento Open Source allows unrestricted file upload via REST API cart item custom options",
+      "description": "Adobe Commerce is affected by an unrestricted and unauthenticated upload of files, leading to stored XSS or, depending on web-server configuration, arbitrary code execution in the context of the current user. An attacker could exploit this vulnerability to inject malicious scripts into a web page, potentially gaining elevated access or control over the victim's account or session. Exploitation of this issue requires user interaction in that a victim must visit a maliciously crafted URL or interact with a compromised web page.",
+      "publishedAt": "2026-07-14T21:32:19Z",
+      "updatedAt": "2026-12-16T22:15:37Z",
+      "url": "https://github.com/advisories/GHSA-p3ch-8535-fp8j",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-48356",
+        "https://sansec.io/research/magento-cms-block-loader-deepveindrilling#indicators-of-compromise",
+        "https://sansec.io/research/polyshell-mass-attack-wave",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-48356",
+        "https://github.com/magento/magento2/commit/796c4ce195cee0814ac92e5a19fc2ecfa79dae69",
+        "https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-37421",
+        "https://sansec.io/research/magento-polyshell",
+        "https://www.adobe.com/trust/security/products/commerce/apsb26-73.html",
+        "https://github.com/advisories/GHSA-p3ch-8535-fp8j"
+      ],
+      "patchUrls": [
+        "https://github.com/magento/magento2/commit/796c4ce195cee0814ac92e5a19fc2ecfa79dae69"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "le": "2.4.6-p15",
+          "id": "CVE-2026-48356",
+          "ghsaId": "GHSA-p3ch-8535-fp8j",
+          "cve": "CVE-2026-48356",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "Magento Open Source allows unrestricted file upload via REST API cart item custom options"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.6",
+          "le": "2.4.6",
+          "id": "CVE-2026-48356",
+          "ghsaId": "GHSA-p3ch-8535-fp8j",
+          "cve": "CVE-2026-48356",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "Magento Open Source allows unrestricted file upload via REST API cart item custom options"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.7-beta1",
+          "le": "2.4.7-p10",
+          "id": "CVE-2026-48356",
+          "ghsaId": "GHSA-p3ch-8535-fp8j",
+          "cve": "CVE-2026-48356",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "Magento Open Source allows unrestricted file upload via REST API cart item custom options"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.7",
+          "le": "2.4.7",
+          "id": "CVE-2026-48356",
+          "ghsaId": "GHSA-p3ch-8535-fp8j",
+          "cve": "CVE-2026-48356",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "Magento Open Source allows unrestricted file upload via REST API cart item custom options"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.8-beta1",
+          "le": "2.4.8-p5",
+          "id": "CVE-2026-48356",
+          "ghsaId": "GHSA-p3ch-8535-fp8j",
+          "cve": "CVE-2026-48356",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "Magento Open Source allows unrestricted file upload via REST API cart item custom options"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.8",
+          "le": "2.4.8",
+          "id": "CVE-2026-48356",
+          "ghsaId": "GHSA-p3ch-8535-fp8j",
+          "cve": "CVE-2026-48356",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "Magento Open Source allows unrestricted file upload via REST API cart item custom options"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.9-alpha1",
+          "le": "2.4.9-beta1",
+          "id": "CVE-2026-48356",
+          "ghsaId": "GHSA-p3ch-8535-fp8j",
+          "cve": "CVE-2026-48356",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "Magento Open Source allows unrestricted file upload via REST API cart item custom options"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/project-community-edition",
+          "le": "2.0.2",
+          "id": "CVE-2026-48356",
+          "ghsaId": "GHSA-p3ch-8535-fp8j",
+          "cve": "CVE-2026-48356",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "Magento Open Source allows unrestricted file upload via REST API cart item custom options"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.9",
+          "le": "2.4.9",
+          "id": "CVE-2026-48356",
+          "ghsaId": "GHSA-p3ch-8535-fp8j",
+          "cve": "CVE-2026-48356",
+          "cwe": "CWE-434",
+          "sev": "critical",
+          "note": "Magento Open Source allows unrestricted file upload via REST API cart item custom options"
+        }
+      ],
+      "kev": true,
+      "epss": 0.759
+    },
+    {
       "id": "CVE-2025-31125",
       "ghsaId": "GHSA-4r4m-qw57-chr8",
       "cve": "CVE-2025-31125",
@@ -1286,6 +1585,57 @@
       "epss": 0.7528
     },
     {
+      "id": "CVE-2026-90436",
+      "ghsaId": "GHSA-988f-c54m-f8jj",
+      "cve": "CVE-2026-90436",
+      "cwe": "CWE-470",
+      "sev": "critical",
+      "summary": "Apache Axis 1.x: Unauthenticated SOAP faults can trigger remote code execution",
+      "description": "** UNSUPPORTED WHEN ASSIGNED ** Deserialization of an inbound SOAP fault in Apache Axis 1.x allows unauthenticated remote class instantiation. When a SOAP <Fault> carries a <detail><exceptionName> element, Axis loads the named class and, if a String <data> element is also present, instantiates it through its String constructor before checking that it is an AxisFault. Loading alone runs the class's static initializer. With a suitable class on the application's classpath this leads to remote code execution. The fault is parsed while the engine resolves the target service, before any per-service handler chain runs, so authentication handlers configured on a service do not protect against it. This affects all Apache Axis 1.x versions through 1.4.\n\nAs Axis 1 has been EOL we recommend you migrate to a different SOAP engine, such as Apache Axis 2/Java. Alternatively you could use a build of Axis with the patch from https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd applied. The Apache Axis project does not expect to create an Axis 1.x release fixing this problem.",
+      "publishedAt": "2026-11-06T18:35:15Z",
+      "updatedAt": "2026-12-16T19:37:59Z",
+      "url": "https://github.com/advisories/GHSA-988f-c54m-f8jj",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-90436",
+        "https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd",
+        "https://lists.apache.org/thread.html/8slf0j9gz35z56t0glt5h0ncwlbn4bdz",
+        "http://www.openwall.com/lists/oss-security/2026/11/06/12",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436",
+        "https://github.com/advisories/GHSA-988f-c54m-f8jj"
+      ],
+      "patchUrls": [
+        "https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.axis:axis",
+          "ge": "1.0",
+          "le": "1.4",
+          "id": "CVE-2026-90436",
+          "ghsaId": "GHSA-988f-c54m-f8jj",
+          "cve": "CVE-2026-90436",
+          "cwe": "CWE-470",
+          "sev": "critical",
+          "note": "Apache Axis 1.x: Unauthenticated SOAP faults can trigger remote code execution"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "axis:axis",
+          "ge": "1.0",
+          "le": "1.4",
+          "id": "CVE-2026-90436",
+          "ghsaId": "GHSA-988f-c54m-f8jj",
+          "cve": "CVE-2026-90436",
+          "cwe": "CWE-470",
+          "sev": "critical",
+          "note": "Apache Axis 1.x: Unauthenticated SOAP faults can trigger remote code execution"
+        }
+      ],
+      "kev": true,
+      "epss": 0.7186
+    },
+    {
       "id": "CVE-2026-48710",
       "ghsaId": "GHSA-86qp-5c8j-p5mr",
       "cve": "CVE-2026-48710",
@@ -1369,6 +1719,155 @@
       ],
       "kev": true,
       "epss": 0.6916
+    },
+    {
+      "id": "CVE-2026-140097",
+      "ghsaId": "GHSA-p4f5-76q4-ffq7",
+      "cve": "CVE-2026-140097",
+      "cwe": "CWE-116",
+      "sev": "critical",
+      "summary": "Vite: Network-exposed development server permits remote code execution",
+      "description": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n\n### Details\n\nVite's resolver plugin has `__vite-browser-external:<suffix>` virtual module and `__vite-optional-peer-dep:<suffix>` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `<suffix>` can be any value, so any code was able to be injected in those modules.\n\nSince Vite trusts the module code, there was two problems with this injection.\n\nFirst, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/to/some-secret-file.txt` can be fetched.\n\nSecond, Vite uses `eval` to extract the value in the module code for `new Worker` and `import.meta.glob`. By using that functionality, the attacker can make Vite evaluate the injected code on the server. Vite prevents some module / global variables like `exports`, `require` to avoid bugs, but because this is not a security boundary, there's a bypass like `globalThis.process.getBuiltinModule`.\n\n### PoC\n\n```sh\nprintf 'CANARY-SECRET-not-valid-js\\n' > /tmp/decoy-secret.txt   # outside the project\nvite\n```\n`/tmp/decoy-secret.txt` stands in for any sensitive file outside the allow list.\n\n1. Check that the target is correctly blocked. `GET /@fs/tmp/decoy-secret.txt` returns 403 Restricted (\"outside of Vite serving allow list\").\n2. Perform the injection. Send a request carrying the crafted id (it is shown decoded. \\n are real newlines in the sent URL, percent-encoded on the wire):\n   ```\n   GET /@id/__vite-browser-external:`);}});\n   import '/@fs/tmp/decoy-secret.txt';\n   var z=new Proxy({}, {get(_, key) {throw new Error(`?import\n   ```\n   This pulls `/tmp/decoy-secret.txt` into the module graph.\n3. Extract the file. `GET /@fs/tmp/decoy-secret.txt` returns the content in the body (`CANARY-SECRET-not-valid-js`).\n\n### Notes on the fixes\n\nThe vulnerable code in v8 lives in the Rolldown binary. The code is only meant to be used by Vite and thus the report is not linked to Rolldown. Vite 8.3.7 and Vite 8.2.5 relies on the fix in Rolldown 1.2.17. Vite 8.1.7 relies on the fix in Rolldown 1.1.7.",
+      "publishedAt": "2026-12-16T17:26:37Z",
+      "updatedAt": "2026-12-16T17:26:42Z",
+      "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+      "references": [
+        "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+        "https://github.com/vitejs/vite/pull/24043",
+        "https://github.com/vitejs/vite/pull/24044",
+        "https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1",
+        "https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946",
+        "https://github.com/vitejs/vite/commit/8ef8a1b27bcd0e8e7693569f98b52b1b111025ca",
+        "https://github.com/vitejs/vite/commit/e5f23b60f0c46a906a60986faad88a5bd7611a15",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097",
+        "https://github.com/vitejs/vite/releases/tag/v8.3.7",
+        "https://github.com/vitejs/vite/releases/tag/v8.2.5",
+        "https://github.com/vitejs/vite/releases/tag/v8.1.7"
+      ],
+      "patchUrls": [
+        "https://github.com/vitejs/vite/pull/24043",
+        "https://github.com/vitejs/vite/pull/24044",
+        "https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1",
+        "https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946",
+        "https://github.com/vitejs/vite/commit/8ef8a1b27bcd0e8e7693569f98b52b1b111025ca",
+        "https://github.com/vitejs/vite/commit/e5f23b60f0c46a906a60986faad88a5bd7611a15"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "vite",
+          "ge": "8.3.0",
+          "lt": "8.3.7",
+          "id": "CVE-2026-140097",
+          "ghsaId": "GHSA-p4f5-76q4-ffq7",
+          "cve": "CVE-2026-140097",
+          "cwe": "CWE-116",
+          "sev": "critical",
+          "note": "Vite: Network-exposed development server permits remote code execution"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vite",
+          "ge": "8.2.0",
+          "lt": "8.2.5",
+          "id": "CVE-2026-140097",
+          "ghsaId": "GHSA-p4f5-76q4-ffq7",
+          "cve": "CVE-2026-140097",
+          "cwe": "CWE-116",
+          "sev": "critical",
+          "note": "Vite: Network-exposed development server permits remote code execution"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vite",
+          "ge": "8.0.0",
+          "lt": "8.1.7",
+          "id": "CVE-2026-140097",
+          "ghsaId": "GHSA-p4f5-76q4-ffq7",
+          "cve": "CVE-2026-140097",
+          "cwe": "CWE-116",
+          "sev": "critical",
+          "note": "Vite: Network-exposed development server permits remote code execution"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vite",
+          "ge": "7.0.0",
+          "lt": "7.3.8",
+          "id": "CVE-2026-140097",
+          "ghsaId": "GHSA-p4f5-76q4-ffq7",
+          "cve": "CVE-2026-140097",
+          "cwe": "CWE-116",
+          "sev": "critical",
+          "note": "Vite: Network-exposed development server permits remote code execution"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vite",
+          "ge": "4.0.0",
+          "lt": "6.4.6",
+          "id": "CVE-2026-140097",
+          "ghsaId": "GHSA-p4f5-76q4-ffq7",
+          "cve": "CVE-2026-140097",
+          "cwe": "CWE-116",
+          "sev": "critical",
+          "note": "Vite: Network-exposed development server permits remote code execution"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vite-plus",
+          "lt": "1.5.1",
+          "id": "CVE-2026-140097",
+          "ghsaId": "GHSA-p4f5-76q4-ffq7",
+          "cve": "CVE-2026-140097",
+          "cwe": "CWE-116",
+          "sev": "critical",
+          "note": "Vite: Network-exposed development server permits remote code execution"
+        }
+      ],
+      "kev": true,
+      "epss": 0.5638
+    },
+    {
+      "id": "CVE-2026-61500",
+      "ghsaId": "GHSA-xxrm-3f86-v97j",
+      "cve": "CVE-2026-61500",
+      "cwe": "CWE-338",
+      "sev": "critical",
+      "summary": "Rejetto HFS: Predictable session signing enables remote code execution",
+      "description": "Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.",
+      "publishedAt": "2026-07-13T18:30:54Z",
+      "updatedAt": "2026-12-16T19:29:09Z",
+      "url": "https://github.com/advisories/GHSA-xxrm-3f86-v97j",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+        "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
+        "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500",
+        "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
+        "https://github.com/rejetto/hfs/commit/59472e534bf7e056d708382d02935c2eaf956927",
+        "https://github.com/advisories/GHSA-xxrm-3f86-v97j"
+      ],
+      "patchUrls": [
+        "https://github.com/rejetto/hfs/commit/59472e534bf7e056d708382d02935c2eaf956927"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "hfs",
+          "ge": "3.0.0",
+          "lt": "3.2.1",
+          "id": "CVE-2026-61500",
+          "ghsaId": "GHSA-xxrm-3f86-v97j",
+          "cve": "CVE-2026-61500",
+          "cwe": "CWE-338",
+          "sev": "critical",
+          "note": "Rejetto HFS: Predictable session signing enables remote code execution"
+        }
+      ],
+      "kev": true,
+      "epss": 0.5559
     },
     {
       "id": "CVE-2026-64849",
@@ -1541,6 +2040,186 @@
       "epss": 0.1354
     },
     {
+      "id": "CVE-2023-45648",
+      "ghsaId": "GHSA-r6j3-px5g-cq3x",
+      "cve": "CVE-2023-45648",
+      "cwe": "CWE-20",
+      "sev": "medium",
+      "summary": "Apache Tomcat Improper Input Validation vulnerability",
+      "description": "Improper Input Validation vulnerability in Apache Tomcat.\n\nTomcat from 11.0.0-M1 through 11.0.0-M11, from 10.1.0-M1 through 10.1.13, from 9.0.0-M1 through 9.0.81 and from 8.5.0 through 8.5.93 did not correctly parse HTTP trailer headers. A specially crafted, invalid trailer header could cause Tomcat to treat a single \nrequest as multiple requests leading to the possibility of request smuggling when behind a reverse proxy. Older, EOL versions may also be affected.\n\nUsers are recommended to upgrade to version 11.0.0-M12 onwards, 10.1.14 onwards, 9.0.81 onwards or 8.5.94 onwards, which fix the issue.",
+      "publishedAt": "2023-10-10T21:31:12Z",
+      "updatedAt": "2026-06-12T19:57:53Z",
+      "url": "https://github.com/advisories/GHSA-r6j3-px5g-cq3x",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-45648",
+        "https://lists.apache.org/thread/2pv8yz1pyp088tsxfb7ogltk9msk0jdp",
+        "http://www.openwall.com/lists/oss-security/2023/10/10/10",
+        "https://lists.debian.org/debian-lts-announce/2023/10/msg00020.html",
+        "https://www.debian.org/security/2023/dsa-5521",
+        "https://www.debian.org/security/2023/dsa-5522",
+        "https://github.com/apache/tomcat/commit/59583245639d8c42ae0009f4a4a70464d3ea70a0",
+        "https://github.com/apache/tomcat/commit/8ecff306507be8e4fd3adee1ae5de1ea6661a8f4",
+        "https://github.com/apache/tomcat/commit/eb5c094e5560764cda436362254997511a3ca1f6",
+        "https://github.com/apache/tomcat/commit/c83fe47725f7ae9ae213568d9039171124fb7ec6",
+        "https://security.netapp.com/advisory/ntap-20231103-0007",
+        "https://github.com/advisories/GHSA-r6j3-px5g-cq3x"
+      ],
+      "patchUrls": [
+        "https://github.com/apache/tomcat/commit/59583245639d8c42ae0009f4a4a70464d3ea70a0",
+        "https://github.com/apache/tomcat/commit/8ecff306507be8e4fd3adee1ae5de1ea6661a8f4",
+        "https://github.com/apache/tomcat/commit/eb5c094e5560764cda436362254997511a3ca1f6",
+        "https://github.com/apache/tomcat/commit/c83fe47725f7ae9ae213568d9039171124fb7ec6"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat:tomcat",
+          "ge": "11.0.0-M1",
+          "lt": "11.0.0-M12",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat:tomcat",
+          "ge": "10.1.0-M1",
+          "lt": "10.1.14",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat:tomcat",
+          "ge": "9.0.0-M1",
+          "lt": "9.0.81",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat:tomcat",
+          "ge": "8.5.0",
+          "lt": "8.5.94",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat.embed:tomcat-embed-core",
+          "ge": "11.0.0-M1",
+          "lt": "11.0.0-M12",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat.embed:tomcat-embed-core",
+          "ge": "10.1.0-M1",
+          "lt": "10.1.14",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat.embed:tomcat-embed-core",
+          "ge": "9.0.0-M1",
+          "lt": "9.0.81",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat.embed:tomcat-embed-core",
+          "ge": "8.5.0",
+          "lt": "8.5.94",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat:tomcat-coyote",
+          "ge": "11.0.0-M1",
+          "lt": "11.0.0-M12",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat:tomcat-coyote",
+          "ge": "10.1.0-M1",
+          "lt": "10.1.14",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat:tomcat-coyote",
+          "ge": "9.0.0-M1",
+          "lt": "9.0.81",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.tomcat:tomcat-coyote",
+          "ge": "8.5.0",
+          "lt": "8.5.94",
+          "id": "CVE-2023-45648",
+          "ghsaId": "GHSA-r6j3-px5g-cq3x",
+          "cve": "CVE-2023-45648",
+          "cwe": "CWE-20",
+          "sev": "medium",
+          "note": "Apache Tomcat Improper Input Validation vulnerability"
+        }
+      ],
+      "kev": true,
+      "epss": 0.0588
+    },
+    {
       "id": "CVE-2025-54313",
       "ghsaId": "GHSA-f29h-pxvx-f335",
       "cve": "CVE-2025-54313",
@@ -1674,6 +2353,42 @@
       "epss": 0.053
     },
     {
+      "id": "CVE-2025-4388",
+      "ghsaId": "GHSA-p2f8-vq4r-gqg3",
+      "cve": "CVE-2025-4388",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "Liferay Portal Reflected XSS in marketplace-app-manager-web",
+      "description": "A reflected cross-site scripting (XSS) vulnerability in the Liferay Portal 7.4.0 through 7.4.3.131, and Liferay DXP 2024.Q4.0 through 2024.Q4.5, 2024.Q3.1 through 2024.Q3.13, 2024.Q2.0 through 2024.Q2.13, 2024.Q1.1 through 2024.Q1.12, 7.4 GA through update 92 allows an remote non-authenticated attacker to inject JavaScript into the modules/apps/marketplace/marketplace-app-manager-web.",
+      "publishedAt": "2025-05-06T18:30:39Z",
+      "updatedAt": "2025-05-06T20:00:46Z",
+      "url": "https://github.com/advisories/GHSA-p2f8-vq4r-gqg3",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-4388",
+        "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388",
+        "https://github.com/liferay/liferay-portal/commit/0c3ab8936429a1bc48d915fdd801580de592fd9e",
+        "https://github.com/advisories/GHSA-p2f8-vq4r-gqg3"
+      ],
+      "patchUrls": [
+        "https://github.com/liferay/liferay-portal/commit/0c3ab8936429a1bc48d915fdd801580de592fd9e"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.liferay:com.liferay.marketplace.app.manager.web",
+          "lt": "5.0.50",
+          "id": "CVE-2025-4388",
+          "ghsaId": "GHSA-p2f8-vq4r-gqg3",
+          "cve": "CVE-2025-4388",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Liferay Portal Reflected XSS in marketplace-app-manager-web"
+        }
+      ],
+      "kev": true,
+      "epss": 0.0389
+    },
+    {
       "id": "CVE-2025-62593",
       "ghsaId": "GHSA-q279-jhrf-cc6v",
       "cve": "CVE-2025-62593",
@@ -1714,6 +2429,68 @@
       ],
       "kev": true,
       "epss": 0.027
+    },
+    {
+      "id": "CVE-2024-37152",
+      "ghsaId": "GHSA-87p9-x75h-p4j2",
+      "cve": "CVE-2024-37152",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "summary": "Unauthenticated Access to sensitive settings in Argo CD",
+      "description": "# Summary\nThe CVE allows unauthorized access to the sensitive settings exposed by  /api/v1/settings endpoint without authentication. \n\n# Details\n## **Unauthenticated Access:**\n\n### Endpoint: /api/v1/settings\nDescription: This endpoint is accessible without any form of authentication as expected. All sensitive settings are hidden except `passwordPattern`. \n\nPatches\nA patch for this vulnerability has been released in the following Argo CD versions:\n\nv2.11.3\nv2.10.12\nv2.9.17\n\n\n# Impact\n## Unauthenticated Access:\n\n* Type: Unauthorized Information Disclosure.\n* Affected Parties: All users and administrators of the Argo CD instance.\n* Potential Risks: Exposure of sensitive configuration data, including but not limited to deployment settings, security configurations, and internal network information.\n\n",
+      "publishedAt": "2024-06-06T21:27:43Z",
+      "updatedAt": "2024-06-17T15:26:56Z",
+      "url": "https://github.com/advisories/GHSA-87p9-x75h-p4j2",
+      "references": [
+        "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-37152",
+        "https://github.com/argoproj/argo-cd/commit/256d90178b11b04bc8174d08d7b663a2a7b1771b",
+        "https://pkg.go.dev/vuln/GO-2024-2902",
+        "https://github.com/advisories/GHSA-87p9-x75h-p4j2"
+      ],
+      "patchUrls": [
+        "https://github.com/argoproj/argo-cd/commit/256d90178b11b04bc8174d08d7b663a2a7b1771b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/argoproj/argo-cd/v2/server",
+          "ge": "2.9.3",
+          "lt": "2.9.17",
+          "id": "CVE-2024-37152",
+          "ghsaId": "GHSA-87p9-x75h-p4j2",
+          "cve": "CVE-2024-37152",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "Unauthenticated Access to sensitive settings in Argo CD"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/argoproj/argo-cd/v2/server",
+          "ge": "2.10.0",
+          "lt": "2.10.12",
+          "id": "CVE-2024-37152",
+          "ghsaId": "GHSA-87p9-x75h-p4j2",
+          "cve": "CVE-2024-37152",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "Unauthenticated Access to sensitive settings in Argo CD"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/argoproj/argo-cd/v2/server",
+          "ge": "2.11.0",
+          "lt": "2.11.3",
+          "id": "CVE-2024-37152",
+          "ghsaId": "GHSA-87p9-x75h-p4j2",
+          "cve": "CVE-2024-37152",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "Unauthenticated Access to sensitive settings in Argo CD"
+        }
+      ],
+      "kev": true,
+      "epss": 0.0235
     },
     {
       "id": "CVE-2025-35939",
@@ -1768,6 +2545,156 @@
       ],
       "kev": true,
       "epss": 0.0137
+    },
+    {
+      "id": "CVE-2024-25608",
+      "ghsaId": "GHSA-548x-j6x6-hcv4",
+      "cve": "CVE-2024-25608",
+      "cwe": "CWE-601",
+      "sev": "medium",
+      "summary": "Liferay Portal and Liferay DXP's HtmlUtil.escapeRedirect Can Be Circumvented via Replacement Character",
+      "description": "HtmlUtil.escapeRedirect in Liferay Portal 7.2.0 through 7.4.3.18, and older unsupported versions, and Liferay DXP 7.4 before update 19, 7.3 before update 4, 7.2 before fix pack 19, and older unsupported versions can be circumvented by using the 'REPLACEMENT CHARACTER' (U+FFFD), which allows remote attackers to redirect users to arbitrary external URLs via the (1) 'redirect` parameter (2) `FORWARD_URL` parameter, (3) `noSuchEntryRedirect` parameter, and (4) others parameters that rely on HtmlUtil.escapeRedirect.",
+      "publishedAt": "2024-02-20T12:31:00Z",
+      "updatedAt": "2026-03-15T05:06:05Z",
+      "url": "https://github.com/advisories/GHSA-548x-j6x6-hcv4",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-25608",
+        "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608",
+        "https://github.com/liferay/liferay-portal/commit/36adf82ef7a09c7035d4f19a1982dcde1ae3f6ae",
+        "https://github.com/liferay/liferay-portal/commit/aea651fa5110934b6a00d93391fac87985e27786",
+        "https://github.com/advisories/GHSA-548x-j6x6-hcv4"
+      ],
+      "patchUrls": [
+        "https://github.com/liferay/liferay-portal/commit/36adf82ef7a09c7035d4f19a1982dcde1ae3f6ae",
+        "https://github.com/liferay/liferay-portal/commit/aea651fa5110934b6a00d93391fac87985e27786"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.liferay.portal:release.portal.bom",
+          "ge": "7.2.0",
+          "lt": "7.4.3.19-ga19",
+          "id": "CVE-2024-25608",
+          "ghsaId": "GHSA-548x-j6x6-hcv4",
+          "cve": "CVE-2024-25608",
+          "cwe": "CWE-601",
+          "sev": "medium",
+          "note": "Liferay Portal and Liferay DXP's HtmlUtil.escapeRedirect Can Be Circumvented via Replacement Character"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.liferay.portal:release.dxp.bom",
+          "lt": "7.2.10.fp19",
+          "id": "CVE-2024-25608",
+          "ghsaId": "GHSA-548x-j6x6-hcv4",
+          "cve": "CVE-2024-25608",
+          "cwe": "CWE-601",
+          "sev": "medium",
+          "note": "Liferay Portal and Liferay DXP's HtmlUtil.escapeRedirect Can Be Circumvented via Replacement Character"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.liferay.portal:release.dxp.bom",
+          "ge": "7.3.0",
+          "lt": "7.3.10.u4",
+          "id": "CVE-2024-25608",
+          "ghsaId": "GHSA-548x-j6x6-hcv4",
+          "cve": "CVE-2024-25608",
+          "cwe": "CWE-601",
+          "sev": "medium",
+          "note": "Liferay Portal and Liferay DXP's HtmlUtil.escapeRedirect Can Be Circumvented via Replacement Character"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.liferay.portal:release.dxp.bom",
+          "ge": "7.4.0",
+          "lt": "7.4.13.u19",
+          "id": "CVE-2024-25608",
+          "ghsaId": "GHSA-548x-j6x6-hcv4",
+          "cve": "CVE-2024-25608",
+          "cwe": "CWE-601",
+          "sev": "medium",
+          "note": "Liferay Portal and Liferay DXP's HtmlUtil.escapeRedirect Can Be Circumvented via Replacement Character"
+        }
+      ],
+      "kev": true,
+      "epss": 0.0097
+    },
+    {
+      "id": "CVE-2025-46337",
+      "ghsaId": "GHSA-8x27-jwjr-8545",
+      "cve": "CVE-2025-46337",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "summary": "SQL injection in ADOdb PostgreSQL driver pg_insert_id() method",
+      "description": "Improper escaping of a query parameter may allow an attacker to execute arbitrary SQL statements when the code using ADOdb connects to a PostgreSQL database and calls pg_insert_id() with user-supplied data.\n\nNote that the indicated Severity corresponds to a worst-case usage scenario.\n\n### Impact\nPostgreSQL drivers (postgres64, postgres7, postgres8, postgres9).\n\n### Patches\nVulnerability is fixed in ADOdb 5.22.9 (11107d6d6e5160b62e05dff8a3a2678cf0e3a426).\n\n### Workarounds\nOnly pass controlled data to pg_insert_id() method's $fieldname parameter, or escape it with pg_escape_identifier() first.\n\n### References\n- Issue https://github.com/ADOdb/ADOdb/issues/1070\n- [Blog post](https://xaliom.blogspot.com/2025/05/from-sast-to-cve-2025-46337.html) by Marco Nappi\n\n### Credits\nThanks to Marco Nappi (@mrcnpp) for reporting this vulnerability.",
+      "publishedAt": "2025-05-01T13:59:51Z",
+      "updatedAt": "2025-05-26T18:30:25Z",
+      "url": "https://github.com/advisories/GHSA-8x27-jwjr-8545",
+      "references": [
+        "https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545",
+        "https://github.com/ADOdb/ADOdb/issues/1070",
+        "https://github.com/ADOdb/ADOdb/commit/11107d6d6e5160b62e05dff8a3a2678cf0e3a426",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-46337",
+        "https://xaliom.blogspot.com/2025/05/from-sast-to-cve-2025-46337.html",
+        "https://lists.debian.org/debian-lts-announce/2025/05/msg00029.html",
+        "https://github.com/advisories/GHSA-8x27-jwjr-8545"
+      ],
+      "patchUrls": [
+        "https://github.com/ADOdb/ADOdb/commit/11107d6d6e5160b62e05dff8a3a2678cf0e3a426"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "adodb/adodb-php",
+          "lt": "5.22.9",
+          "id": "CVE-2025-46337",
+          "ghsaId": "GHSA-8x27-jwjr-8545",
+          "cve": "CVE-2025-46337",
+          "cwe": "CWE-89",
+          "sev": "critical",
+          "note": "SQL injection in ADOdb PostgreSQL driver pg_insert_id() method"
+        }
+      ],
+      "kev": true,
+      "epss": 0.0077
+    },
+    {
+      "id": "CVE-2025-4576",
+      "ghsaId": "GHSA-6qcg-28jh-hm7r",
+      "cve": "CVE-2025-4576",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "Liferay Portal Reflected XSS in blogs-web",
+      "description": "A reflected cross-site scripting (XSS) vulnerability in the Liferay Portal 7.4.0 through 7.4.3.133, and Liferay DXP 2025.Q1.0 through 2025.Q1.4 ,2024.Q4.0 through 2024.Q4.7, 2024.Q3.1 through 2024.Q3.13, 2024.Q2.0 through 2024.Q2.13, 2024.Q1.1 through 2024.Q1.15, 7.4 GA through update 92 allows an remote non-authenticated attacker to inject JavaScript into the `modules/apps/blogs/blogs-web/src/main/resources/META-INF/resources/blogs/entry_cover_image_caption.jsp`.",
+      "publishedAt": "2025-08-08T18:32:22Z",
+      "updatedAt": "2025-12-16T23:45:10Z",
+      "url": "https://github.com/advisories/GHSA-6qcg-28jh-hm7r",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-4576",
+        "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576",
+        "https://github.com/liferay/liferay-portal/commit/afd9e7751fff6f573699ef1169da279957f72428",
+        "https://liferay.atlassian.net/browse/LPE-18194",
+        "https://github.com/advisories/GHSA-6qcg-28jh-hm7r"
+      ],
+      "patchUrls": [
+        "https://github.com/liferay/liferay-portal/commit/afd9e7751fff6f573699ef1169da279957f72428"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.liferay:com.liferay.blogs.web",
+          "lt": "6.0.139",
+          "id": "CVE-2025-4576",
+          "ghsaId": "GHSA-6qcg-28jh-hm7r",
+          "cve": "CVE-2025-4576",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Liferay Portal Reflected XSS in blogs-web"
+        }
+      ],
+      "kev": true,
+      "epss": 0.0065
     },
     {
       "id": "CVE-2016-10033",
@@ -12191,6 +13118,128 @@
       "epss": 0.0101
     },
     {
+      "id": "CVE-2022-29567",
+      "ghsaId": "GHSA-qfr3-323w-qv27",
+      "cve": "CVE-2022-29567",
+      "cwe": "CWE-200",
+      "sev": "medium",
+      "summary": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider",
+      "description": "### Description\n\nThe default configuration of a TreeGrid component uses Object::toString as a key on the client-side and server communication in Vaadin 14.8.5 through 14.8.9, 22.0.6 through 22.0.14, 23.0.0.beta2 through 23.0.8 and 23.1.0.alpha1 through 23.1.0.alpha4, resulting in potential information disclosure of values that should not be available on the client-side.",
+      "publishedAt": "2022-05-25T22:40:03Z",
+      "updatedAt": "2026-12-16T22:50:51Z",
+      "url": "https://github.com/advisories/GHSA-qfr3-323w-qv27",
+      "references": [
+        "https://github.com/vaadin/platform/security/advisories/GHSA-qfr3-323w-qv27",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-29567",
+        "https://github.com/vaadin/flow-components/pull/3046",
+        "https://vaadin.com/security/cve-2022-29567",
+        "https://github.com/advisories/GHSA-qfr3-323w-qv27"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/flow-components/pull/3046"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "14.8.5",
+          "lt": "14.8.10",
+          "id": "CVE-2022-29567",
+          "ghsaId": "GHSA-qfr3-323w-qv27",
+          "cve": "CVE-2022-29567",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "22.0.6",
+          "lt": "22.0.15",
+          "id": "CVE-2022-29567",
+          "ghsaId": "GHSA-qfr3-323w-qv27",
+          "cve": "CVE-2022-29567",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-grid-flow",
+          "ge": "14.8.5",
+          "lt": "14.8.10",
+          "id": "CVE-2022-29567",
+          "ghsaId": "GHSA-qfr3-323w-qv27",
+          "cve": "CVE-2022-29567",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-grid-flow",
+          "ge": "22.0.6",
+          "lt": "22.0.15",
+          "id": "CVE-2022-29567",
+          "ghsaId": "GHSA-qfr3-323w-qv27",
+          "cve": "CVE-2022-29567",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-grid-flow",
+          "ge": "23.0.0.beta2",
+          "lt": "23.0.9",
+          "id": "CVE-2022-29567",
+          "ghsaId": "GHSA-qfr3-323w-qv27",
+          "cve": "CVE-2022-29567",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "23.0.0.beta2",
+          "lt": "23.0.9",
+          "id": "CVE-2022-29567",
+          "ghsaId": "GHSA-qfr3-323w-qv27",
+          "cve": "CVE-2022-29567",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "23.1.0.alpha1",
+          "lt": "23.1.0.beta1",
+          "id": "CVE-2022-29567",
+          "ghsaId": "GHSA-qfr3-323w-qv27",
+          "cve": "CVE-2022-29567",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-grid-flow",
+          "ge": "23.1.0.alpha1",
+          "lt": "23.1.0.beta1",
+          "id": "CVE-2022-29567",
+          "ghsaId": "GHSA-qfr3-323w-qv27",
+          "cve": "CVE-2022-29567",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider"
+        }
+      ],
+      "kev": false,
+      "epss": 0.01
+    },
+    {
       "id": "CVE-2026-41900",
       "ghsaId": "GHSA-8h25-q488-4hxw",
       "cve": "CVE-2026-41900",
@@ -19574,6 +20623,43 @@
       "epss": 0.007
     },
     {
+      "id": "CVE-2025-66455",
+      "ghsaId": "GHSA-2vh9-42vm-xmv2",
+      "cve": "CVE-2025-66455",
+      "cwe": "CWE-502",
+      "sev": "critical",
+      "summary": "LMDeploy has Remote Code Execution by Pickle Deserialization via handle_zmq_recv in lmdeploy/lmdeploy/pytorch/disagg/conn/engine_conn.py",
+      "description": "## Summary\n\nLMDeploy's PyTorch DistServe/PD-disaggregation control plane used\n`recv_pyobj()` to deserialize messages received through a ZeroMQ PULL\nsocket. PyZMQ implements `recv_pyobj()` using Python pickle\ndeserialization, which can execute arbitrary code while reconstructing\nan object.\n\nThe peer address used by the receiver was supplied through the\n`POST /distserve/p2p_connect` HTTP endpoint. An attacker who could reach\nan affected DistServe API server could cause the server to connect to an\nattacker-controlled ZeroMQ endpoint and deserialize a crafted pickle\npayload.\n\nAPI-key authentication is not enabled unless the operator explicitly\nconfigures it. As a result, affected DistServe deployments without API\nkeys allowed unauthenticated remote code execution with the privileges\nof the LMDeploy serving process.\n\nThis issue affects the PyTorch backend when PD-disaggregation/DistServe\nis enabled. Ordinary deployments that do not use the affected\ndisaggregated-serving path do not expose this data flow.\n\n## Affected components\n\n- HTTP entry point:\n  `lmdeploy/serve/openai/endpoints/distserve.py`,\n  `POST /distserve/p2p_connect`\n- Attacker-controlled peer address:\n  `DistServeConnectionRequest.remote_engine_endpoint_info.zmq_address`\n- Vulnerable receiver:\n  `lmdeploy/pytorch/disagg/conn/engine_conn.py`,\n  `EngineP2PConnection.handle_zmq_recv()`\n- Unsafe operation: `recv_pyobj()`, which performs pickle deserialization\n\n## Vulnerable data flow\n\n1. A caller submits a DistServe P2P connection request containing a\n   ZeroMQ address.\n2. The LMDeploy engine connects its ZeroMQ PULL socket to that address.\n3. `handle_zmq_recv()` receives messages using `recv_pyobj()`.\n4. A malicious peer sends a crafted pickle object.\n5. Python code executes during deserialization, before LMDeploy can\n   perform any type or field validation.\n\n  A type check performed after `recv_pyobj()` cannot mitigate this issue\n  because pickle payload execution occurs during deserialization.\n\n## Impact\n\nSuccessful exploitation allows arbitrary code execution as the\nLMDeploy serving process. This can expose model weights, prompts,\ncredentials, attached storage, cluster-network services, and host or\nGPU resources. An attacker may also modify or terminate the serving\nprocess.\n\n## Affected versions\n\nAffected versions:\n\n- `lmdeploy >= 0.9.2, < 0.16.0`\n\nThe vulnerable P2P receiver was introduced in commit `b0b705f7`.\n\n## Remediation\n\nThe issue was fixed by replacing the pickle-based ZeroMQ protocol with",
+      "publishedAt": "2026-09-18T17:03:56Z",
+      "updatedAt": "2026-12-16T20:17:46Z",
+      "url": "https://github.com/advisories/GHSA-2vh9-42vm-xmv2",
+      "references": [
+        "https://github.com/InternLM/lmdeploy/security/advisories/GHSA-2vh9-42vm-xmv2",
+        "https://github.com/InternLM/lmdeploy/commit/f05b4ad8bf2e2d84101a1d63b3c44fadd99223b2",
+        "https://github.com/InternLM/lmdeploy/releases/tag/v0.16.0",
+        "https://github.com/advisories/GHSA-2vh9-42vm-xmv2"
+      ],
+      "patchUrls": [
+        "https://github.com/InternLM/lmdeploy/commit/f05b4ad8bf2e2d84101a1d63b3c44fadd99223b2"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "lmdeploy",
+          "ge": "0.9.2",
+          "lt": "0.16.0",
+          "id": "CVE-2025-66455",
+          "ghsaId": "GHSA-2vh9-42vm-xmv2",
+          "cve": "CVE-2025-66455",
+          "cwe": "CWE-502",
+          "sev": "critical",
+          "note": "LMDeploy has Remote Code Execution by Pickle Deserialization via handle_zmq_recv in lmdeploy/lmdeploy/pytorch/disagg/conn/engine_conn.py"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0069
+    },
+    {
       "id": "CVE-2026-63008",
       "ghsaId": "GHSA-9cxw-hp3c-637x",
       "cve": "CVE-2026-63008",
@@ -24235,6 +25321,188 @@
       "epss": 0.006
     },
     {
+      "id": "CVE-2023-25499",
+      "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+      "cve": "CVE-2023-25499",
+      "cwe": "CWE-200",
+      "sev": "medium",
+      "summary": "Vaadin vulnerable to possible information disclosure in non visible components.",
+      "description": "### Description\nWhen adding non-visible components to the UI in server side, content is sent to the browser in Vaadin 10.0.0 through 10.0.22, 11.0.0 through 14.10.0, 15.0.0 through 22.0.28, 23.0.0 through 23.3.12, 24.0.0 through 24.0.5 and 24.1.0.alpha1 to 24.1.0.beta1, resulting in potential information disclosure.\n\n* https://vaadin.com/security/cve-2023-25499",
+      "publishedAt": "2023-06-22T20:01:11Z",
+      "updatedAt": "2026-12-16T22:38:55Z",
+      "url": "https://github.com/advisories/GHSA-5f9v-mv5g-jh5q",
+      "references": [
+        "https://github.com/vaadin/platform/security/advisories/GHSA-5f9v-mv5g-jh5q",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-25499",
+        "https://github.com/vaadin/flow/pull/15885",
+        "https://vaadin.com/security/CVE-2023-25499",
+        "https://github.com/advisories/GHSA-5f9v-mv5g-jh5q"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/flow/pull/15885"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "10.0.0",
+          "lt": "10.0.23",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "11.0.0",
+          "lt": "14.10.1",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "23.0.0",
+          "lt": "23.3.13",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.0.0",
+          "lt": "24.0.6",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.1.0.alpha1",
+          "lt": "24.1.0",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "1.0.0",
+          "lt": "1.0.20",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "1.1.0",
+          "lt": "2.8.10",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "3.0.0",
+          "lt": "9.1.1",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "23.0.0",
+          "lt": "23.3.11",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.0.0",
+          "lt": "24.0.8",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.1.0.alpha1",
+          "lt": "24.1.0",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "15.0.0",
+          "lt": "22.1.0",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "2.9.0",
+          "lt": "2.9.1",
+          "id": "CVE-2023-25499",
+          "ghsaId": "GHSA-5f9v-mv5g-jh5q",
+          "cve": "CVE-2023-25499",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vaadin vulnerable to possible information disclosure in non visible components."
+        }
+      ],
+      "kev": false,
+      "epss": 0.0059
+    },
+    {
       "id": "CVE-2026-77562",
       "ghsaId": "GHSA-2r59-v6hw-47v8",
       "cve": "CVE-2026-77562",
@@ -28501,6 +29769,176 @@
       ],
       "kev": false,
       "epss": 0.0053
+    },
+    {
+      "id": "CVE-2023-25500",
+      "ghsaId": "GHSA-ch48-9r3q-pv7x",
+      "cve": "CVE-2023-25500",
+      "cwe": "CWE-200",
+      "sev": "low",
+      "summary": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response",
+      "description": "### Description\nPossible information disclosure in Vaadin 10.0.0 to 10.0.23, 11.0.0 to 14.10.1, 15.0.0 to 22.0.28, 23.0.0 to 23.3.13, 24.0.0 to 24.0.6, 24.1.0.alpha1 to 24.1.0.rc2, resulting in potential information disclosure of class and method names in RPC responses by sending modified requests.\n\nhttps://vaadin.com/security/cve-2023-25500",
+      "publishedAt": "2023-06-22T20:01:03Z",
+      "updatedAt": "2026-12-16T22:45:56Z",
+      "url": "https://github.com/advisories/GHSA-ch48-9r3q-pv7x",
+      "references": [
+        "https://github.com/vaadin/platform/security/advisories/GHSA-ch48-9r3q-pv7x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-25500",
+        "https://github.com/vaadin/flow/pull/16935",
+        "https://vaadin.com/security/cve-2023-25500",
+        "https://github.com/advisories/GHSA-ch48-9r3q-pv7x"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/flow/pull/16935"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "1.0.0",
+          "lt": "1.0.21",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "1.1.0",
+          "lt": "2.9.3",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "3.0.0",
+          "lt": "9.1.2",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "23.0.0",
+          "lt": "23.3.13",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.0.0",
+          "lt": "24.0.9",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "10.0.0",
+          "lt": "10.0.24",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "11.0.0",
+          "lt": "14.10.2",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "15.0.0",
+          "lt": "22.1.0",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "23.0.0",
+          "lt": "23.3.14",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.0.0",
+          "lt": "24.0.7",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.1.0.alpha1",
+          "lt": "24.1.0",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.1.0.alpha1",
+          "lt": "24.1.0",
+          "id": "CVE-2023-25500",
+          "ghsaId": "GHSA-ch48-9r3q-pv7x",
+          "cve": "CVE-2023-25500",
+          "cwe": "CWE-200",
+          "sev": "low",
+          "note": "Vaadin vulnerable to possible information disclosure of class and method names in RPC response"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0052
     },
     {
       "id": "CVE-2026-115774",
@@ -33292,6 +34730,184 @@
       ],
       "kev": false,
       "epss": 0.0045
+    },
+    {
+      "id": "CVE-2026-2742",
+      "ghsaId": "GHSA-rjgh-wgc7-m37j",
+      "cve": "CVE-2026-2742",
+      "cwe": "CWE-284",
+      "sev": "medium",
+      "summary": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash",
+      "description": "An authentication bypass vulnerability exists in Vaadin 10.0.0 through 14.14.0, 15.0.0 through 23.6.6, 24.0.0 through 24.4.23, 24.5.0 through 24.7.15, 24.8.0 through 24.9.7 and 25.0.0 through 25.0.1, applications using Spring Security due to inconsistent path pattern matching of reserved framework paths. \n\nAccessing the /VAADIN endpoint without a trailing slash bypasses security filters, and allowing unauthenticated users to trigger framework initialization and create sessions without proper authorization. \n\nUsers of affected versions using Spring Security should upgrade as follows: 14.0.0-14.14.0 upgrade to 14.14.1, 23.0.0-23.6.6 to 23.6.7, 24.0.0 - 24.4.23 to 24.4.24, 24.5.0 - 24.7.15 to 24.7.16, 24.8.0 - 24.9.7 to 24.9.8, and 25.0.0-25.0.1 upgrade to 25.0.2 or newer. \n\nPlease note that Vaadin versions 10-13 and 15-22 are no longer supported and you should update either to the latest 14, 23, 24, 25 version.",
+      "publishedAt": "2026-03-10T18:31:21Z",
+      "updatedAt": "2026-12-16T23:08:06Z",
+      "url": "https://github.com/advisories/GHSA-rjgh-wgc7-m37j",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-2742",
+        "https://github.com/vaadin/flow/pull/22998",
+        "https://github.com/vaadin/flow/pull/23033",
+        "https://github.com/vaadin/flow/pull/23034",
+        "https://github.com/vaadin/flow/pull/23037",
+        "https://github.com/vaadin/flow/pull/23052",
+        "https://github.com/vaadin/flow/pull/23057",
+        "https://vaadin.com/security/cve-2026-2742",
+        "https://github.com/advisories/GHSA-rjgh-wgc7-m37j"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/flow/pull/22998",
+        "https://github.com/vaadin/flow/pull/23033",
+        "https://github.com/vaadin/flow/pull/23034",
+        "https://github.com/vaadin/flow/pull/23037",
+        "https://github.com/vaadin/flow/pull/23052",
+        "https://github.com/vaadin/flow/pull/23057"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.0.0",
+          "lt": "25.0.2",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "lt": "2.13.1",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "3.0.0",
+          "lt": "23.6.8",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.0.0",
+          "lt": "24.4.18",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.5.0",
+          "lt": "24.7.15",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.8.0",
+          "lt": "24.9.8",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "25.0.0",
+          "lt": "25.0.1",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "10.0.0",
+          "lt": "14.14.1",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "15.0.0",
+          "lt": "23.6.7",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.0.0",
+          "lt": "24.4.24",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.5.0",
+          "lt": "24.7.16",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.8.0",
+          "lt": "24.9.8",
+          "id": "CVE-2026-2742",
+          "ghsaId": "GHSA-rjgh-wgc7-m37j",
+          "cve": "CVE-2026-2742",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "Vaadin Vulnerable to Authentication Bypass When Accessing the /VAADIN Endpoint Without a Trailing Slash"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0044
     },
     {
       "id": "CVE-2026-31309",
@@ -39888,6 +41504,91 @@
       ],
       "kev": false,
       "epss": 0.0036
+    },
+    {
+      "id": "CVE-2026-69209",
+      "ghsaId": "GHSA-jrxx-w2m8-5hf5",
+      "cve": "CVE-2026-69209",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "http4s: Unbounded WebSocket message buffering enables denial of service",
+      "description": "Two related WebSocket buffering defects allow a client that completes the handshake to exhaust server memory:\n\n- Defragmentation accumulates fragments into an unbounded accumulator.\n- The frame transcoder accepts any declared length up to `Int.MaxValue`\n\n## Impact\n\nUnauthenticated (post-handshake) remote denial of service via memory exhaustion on\nany server exposing a WebSocket endpoint.\n\nThe issues are in the core shared websocket model shared by\nhttp4s-blaze-server and http4s-ember-server.\n\n## Preconditions\n\n- Server exposes a WebSocket endpoint.\n- A remote client completes the WebSocket handshake.\n\n## Workarounds\n\nNone\n\n## Patches\n\nA default of 64 MiB is applied to the transcoder (for a single frame) and defragmenter (for a stream).\n\nBoth limits are configurable in ember-server via the new `withMaxWebSocketMessageSize` on `EmberServerBuilder`.\n\n## Related\n\n- [RFC6455 §5.4](https://www.rfc-editor.org/info/rfc6455/#section-5.4): Fragmentation",
+      "publishedAt": "2026-12-16T18:24:14Z",
+      "updatedAt": "2026-12-16T18:24:17Z",
+      "url": "https://github.com/advisories/GHSA-jrxx-w2m8-5hf5",
+      "references": [
+        "https://github.com/http4s/http4s/security/advisories/GHSA-jrxx-w2m8-5hf5",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-69209",
+        "https://github.com/http4s/http4s/commit/d578c3c9da6193627d40fa785e612cda7fcd77b3",
+        "https://github.com/http4s/http4s/releases/tag/v0.23.35",
+        "https://github.com/http4s/http4s/releases/tag/v1.0.0-M47",
+        "https://www.rfc-editor.org/info/rfc6455/#section-5.4",
+        "https://github.com/advisories/GHSA-jrxx-w2m8-5hf5"
+      ],
+      "patchUrls": [
+        "https://github.com/http4s/http4s/commit/d578c3c9da6193627d40fa785e612cda7fcd77b3"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.http4s:http4s-ember-core_2.12",
+          "lt": "0.23.35",
+          "id": "CVE-2026-69209",
+          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
+          "cve": "CVE-2026-69209",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.http4s:http4s-ember-core_2.13",
+          "lt": "0.23.35",
+          "id": "CVE-2026-69209",
+          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
+          "cve": "CVE-2026-69209",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.http4s:http4s-ember-core_3",
+          "lt": "0.23.35",
+          "id": "CVE-2026-69209",
+          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
+          "cve": "CVE-2026-69209",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.http4s:http4s-ember-core_2.13",
+          "ge": "1.0.0-M1",
+          "lt": "1.0.0-M47",
+          "id": "CVE-2026-69209",
+          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
+          "cve": "CVE-2026-69209",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.http4s:http4s-ember-core_3",
+          "ge": "1.0.0-M1",
+          "lt": "1.0.0-M47",
+          "id": "CVE-2026-69209",
+          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
+          "cve": "CVE-2026-69209",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0035
     },
     {
       "id": "CVE-2026-97383",
@@ -51458,825 +53159,6 @@
       ],
       "kev": false,
       "epss": 0.0014
-    },
-    {
-      "id": "CVE-2026-128079",
-      "ghsaId": "GHSA-jv6m-48w5-5rpr",
-      "cve": "CVE-2026-128079",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "summary": "envd: Host file disclosure through requirements path traversal and TOCTOU",
-      "description": "### Summary\n\nenvd’s `install.python_packages(requirements=...)` could read files outside the build context on the host. Content interpreted as dependency entries could appear in build logs and build-step metadata.\n\nCommit f576c92, released in v1.3.5, added path containment validation but left a time-of-check/time-of-use (TOCTOU) race between symlink resolution and opening the requirements file. Commit 9d575b3 addresses this race by opening requirements files through a directory-rooted filesystem handle.\n\n### Details\n\nenvd reads requirements files on the host to determine whether their contents can be embedded directly into a pip installation build step.\n\nThe vulnerable host-side requirements read was introduced in v0.3.38. Version v1.3.5 added containment checks for static path escapes but remained vulnerable to a TOCTOU race. The complete fix is included in v1.3.6.\n\nBefore f576c92, this host read lacked a build-context containment check. That commit added frontend path validation and a compile-time check using filepath.EvalSymlinks followed by a containment comparison.\n\nHowever, symlink resolution returns a pathname rather than a pinned filesystem object. The subsequent os.Open independently resolves that pathname. Concurrent filesystem changes could therefore invalidate the containment check before the file was opened.\n\nThe complete fix uses os.OpenRoot and Root.Open to enforce containment during filesystem traversal.\n\nResources:\n- first commit: be783264fdd79ad7262cea0485b7d449ca514f80\n- Initial containment fix: f576c92\n- TOCTOU fix: 9d575b3\n\n### Proof of concept\n\nThe security-relevant condition is a requirements-file pathname whose filesystem resolution changes between validation and opening. The containment check describes the filesystem at validation time, while the later pathname-based open may access a different object.\n\nThe fix includes a deterministic regression test for the underlying object-pinning guarantee. It opens a context directory handle, moves that directory, and creates a replacement directory at the original pathname containing different requirements. The rooted reader continues reading the original context; a pathname-based reader reads the replacement.\n\nThis regression test demonstrates the distinction between rooted and pathname-based reads. It is not an end-to-end demonstration of host file disclosure.\n\n### Impact\n\nAn attacker who can influence the build input—and, for the residual race in v1.3.5, concurrently modify the relevant f",
-      "publishedAt": "2026-11-13T18:05:15Z",
-      "updatedAt": "2026-11-13T18:05:16Z",
-      "url": "https://github.com/advisories/GHSA-jv6m-48w5-5rpr",
-      "references": [
-        "https://github.com/tensorchord/envd/security/advisories/GHSA-jv6m-48w5-5rpr",
-        "https://github.com/tensorchord/envd/pull/2112",
-        "https://github.com/tensorchord/envd/pull/2119",
-        "https://github.com/tensorchord/envd/commit/9d575b354ce17a02ef9698b6ff0d5d14296c5734",
-        "https://github.com/tensorchord/envd/commit/f576c92c1e6dcb9b00b60995534aeb2a83b0b407",
-        "https://github.com/tensorchord/envd/releases/tag/v1.3.6",
-        "https://github.com/advisories/GHSA-jv6m-48w5-5rpr"
-      ],
-      "patchUrls": [
-        "https://github.com/tensorchord/envd/pull/2112",
-        "https://github.com/tensorchord/envd/pull/2119",
-        "https://github.com/tensorchord/envd/commit/9d575b354ce17a02ef9698b6ff0d5d14296c5734",
-        "https://github.com/tensorchord/envd/commit/f576c92c1e6dcb9b00b60995534aeb2a83b0b407"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "envd",
-          "ge": "0.3.38",
-          "lt": "1.3.6",
-          "id": "CVE-2026-128079",
-          "ghsaId": "GHSA-jv6m-48w5-5rpr",
-          "cve": "CVE-2026-128079",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "envd: Host file disclosure through requirements path traversal and TOCTOU"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0013
-    },
-    {
-      "id": "CVE-2026-118774",
-      "ghsaId": "GHSA-9wg5-mj3p-v49q",
-      "cve": "CVE-2026-118774",
-      "cwe": "CWE-347",
-      "sev": "low",
-      "summary": "Forge: Certificate signature verified with the issuer's RSA signature scheme",
-      "description": "### Summary\n\nWhen verifying a certificate, node-forge chose the RSA padding scheme (PKCS#1 v1.5 or RSASSA-PSS) and PSS parameters from the issuer certificate's own signature algorithm instead of the certificate being verified. A certificate labeled as signed with RSASSA-PSS could pass `verifyCertificateChain()` with a PKCS#1 v1.5 signature. Fixed in node-forge 1.4.1.\n\n### Details\n\n`certificate.verify(child)` in `lib/x509.js` hashes the child's TBSCertificate with the digest of the child's signature algorithm, then calls `_verifySignature()` with the issuer certificate. `_verifySignature()` selected the padding scheme from that certificate's `signatureOid` and `signatureParameters`, so the child was verified with the issuer's own scheme rather than the one the child declares.\n\nAs a result, a child certificate whose signature algorithm says RSASSA-PSS was accepted with a PKCS#1 v1.5 signature when the issuer itself was signed with PKCS#1 v1.5. The outer `signatureAlgorithm` field of a certificate is not covered by the signature, so an existing PKCS#1 v1.5 (SHA-256) certificate can be relabeled as RSASSA-PSS and still pass verification. The signature itself must still be made with the issuer's private key over the certificate's contents; no certificate can be forged.\n\nThe same cause made correctly signed chains fail: a PKCS#1 v1.5 certificate issued by an RSASSA-PSS-signed certificate, or the reverse, was rejected.\n\nThe fix verifies with the child certificate's signature scheme and parameters and the issuer's public key.\n\n### Patches\nFixed in node-forge 1.4.1. Certificate signatures are verified with the scheme of the certificate's own signature algorithm.\n\n### Workarounds\nApplications that make decisions based on a certificate's signature algorithm can verify the signature themselves with that algorithm's scheme and the issuer's public key.\n\n### References\n- https://www.rfc-editor.org/rfc/rfc4055#section-3 (RSASSA-PSS signature algorithm in certificates)\n- https://www.rfc-editor.org/rfc/rfc5280#section-4.1.1.2 (Certificate signatureAlgorithm)\n- https://cwe.mitre.org/data/definitions/347.html (CWE-347: Improper Verification of Cryptographic Signature)\n\n### Severity\nCVSS 3.1: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N (3.7, Low)\nCVSS 4.0 (informational): CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N (6.3)\nCVSS 4.0 rates this Moderate because its integrity weighting is higher; the severity rating follows CVSS 3.1.\n\n### Credits\nReported by Br",
-      "publishedAt": "2026-11-10T15:57:48Z",
-      "updatedAt": "2026-11-10T15:57:49Z",
-      "url": "https://github.com/advisories/GHSA-9wg5-mj3p-v49q",
-      "references": [
-        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-9wg5-mj3p-v49q",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-118774",
-        "https://github.com/digitalbazaar/forge/commit/c7f42614d5166a77ddf11ce174b2601b14f6956b",
-        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.1",
-        "https://github.com/advisories/GHSA-9wg5-mj3p-v49q"
-      ],
-      "patchUrls": [
-        "https://github.com/digitalbazaar/forge/commit/c7f42614d5166a77ddf11ce174b2601b14f6956b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "lt": "1.4.1",
-          "id": "CVE-2026-118774",
-          "ghsaId": "GHSA-9wg5-mj3p-v49q",
-          "cve": "CVE-2026-118774",
-          "cwe": "CWE-347",
-          "sev": "low",
-          "note": "Forge: Certificate signature verified with the issuer's RSA signature scheme"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0013
-    },
-    {
-      "id": "CVE-2026-86057",
-      "ghsaId": "GHSA-vr25-6vrh-869j",
-      "cve": "CVE-2026-86057",
-      "cwe": "CWE-311",
-      "sev": "medium",
-      "summary": "btrfs-backup-ng: Raw-target encryption silently ignored — backups written in plaintext",
-      "description": "### Summary\nA raw target (`raw://` / `raw+ssh://`) configured with `encrypt = \"gpg\"` or `encrypt = \"openssl_enc\"` was written **unencrypted**. The configuration loader dropped the `encrypt` / `gpg_recipient` / `gpg_keyring` / `openssl_cipher` settings, so the raw endpoint received no encryption method and produced plaintext stream files — with no error or warning.\n\n### Impact\nAnyone who configured GPG or OpenSSL encryption for a raw target has backups stored in cleartext, potentially on offsite or untrusted destinations. A documented feature silently failed to a security downgrade.\n\n### Patches\nUpgrade to **0.8.4**. The loader now carries the encryption settings and threads them to the endpoint; the whole path **fails closed** — if encryption is requested but cannot be applied, the backup aborts with an error instead of writing plaintext. Encryption is validated at config load (gpg requires a recipient; encryption is rejected on non-raw targets). Verified end-to-end against real gpg and openssl (local and `raw+ssh`).\n\n### Workarounds\nNone prior to 0.8.4; do not rely on raw-target encryption before then.\n\n### Remediation for existing backups\nThe fix protects **future** backups only; it cannot retroactively encrypt or un-expose data already written in cleartext (it may already have been replicated, cloud-synced, or written to media that cannot be reliably wiped). Treat existing raw \"encrypted\" backups as cleartext and, where practical, recreate them from source with 0.8.4. A utility to encrypt existing raw backups in place is planned for a follow-up release.",
-      "publishedAt": "2026-12-11T22:15:09Z",
-      "updatedAt": "2026-12-11T22:15:15Z",
-      "url": "https://github.com/advisories/GHSA-vr25-6vrh-869j",
-      "references": [
-        "https://github.com/berrym/btrfs-backup-ng/security/advisories/GHSA-vr25-6vrh-869j",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-86057",
-        "https://github.com/berrym/btrfs-backup-ng/commit/470fa48592b9469fd65d95abad9d1df8ce6a3192",
-        "https://github.com/berrym/btrfs-backup-ng/commit/cf5b0f9cecfd08b85fb982db42c1e7bae3ecbca5",
-        "https://github.com/berrym/btrfs-backup-ng/releases/tag/v0.8.4",
-        "https://github.com/advisories/GHSA-vr25-6vrh-869j"
-      ],
-      "patchUrls": [
-        "https://github.com/berrym/btrfs-backup-ng/commit/470fa48592b9469fd65d95abad9d1df8ce6a3192",
-        "https://github.com/berrym/btrfs-backup-ng/commit/cf5b0f9cecfd08b85fb982db42c1e7bae3ecbca5"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "btrfs-backup-ng",
-          "lt": "0.8.4",
-          "id": "CVE-2026-86057",
-          "ghsaId": "GHSA-vr25-6vrh-869j",
-          "cve": "CVE-2026-86057",
-          "cwe": "CWE-311",
-          "sev": "medium",
-          "note": "btrfs-backup-ng: Raw-target encryption silently ignored — backups written in plaintext"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0012
-    },
-    {
-      "id": "CVE-2026-125323",
-      "ghsaId": "GHSA-vq9p-w6wv-cr25",
-      "cve": "CVE-2026-125323",
-      "cwe": "CWE-306",
-      "sev": "high",
-      "summary": "pgEdge Control Plane generates pg_hba.conf with trust authentication for local and loopback connections",
-      "description": "### Summary\n\nEvery `pg_hba.conf` generated by the pgEdge Control Plane begins with a hard-coded block of `trust` entries covering Unix-socket and loopback connections. Any operating-system account that can reach the Postgres socket or the loopback interface on a database host can authenticate as any Postgres role, including the superuser, without presenting a credential.\n\n### Details\n\nThe generated file opens with the following six entries:\n\n```\nlocal   all         all                     trust\nhost    all         all     127.0.0.1/32    trust\nhost    all         all     ::1/128         trust\nlocal   replication all                     trust\nhost    replication all     127.0.0.1/32    trust\nhost    replication all     ::1/128         trust\n```\n\nPostgres evaluates `pg_hba.conf` top-down and stops at the first matching rule. Because these entries are emitted at the top of the file, they also pre-empt every rule below them — including entries supplied by an operator through the `pg_hba_conf` field of a database node specification, which are appended lower in the file and are therefore never reached for local or loopback connections.\n\nBoth supported orchestrators emit these entries, but exposure differs by deployment model:\n\n* **systemd** — the database runs on a shared multi-user host. Any local account\n  on that host can connect as the Postgres superuser. This is the\n  higher-severity case and the one the CVSS score below reflects.\n* **Docker Swarm** — the Unix socket and the loopback interface belong to the\n  Postgres container, so reaching these entries requires code execution inside\n  that container. Publishing the Postgres port to the host does not change this:\n  such connections are not seen by Postgres as originating from `127.0.0.1` or\n  `::1`, so they do not match the entries above. The practical exposure is\n  correspondingly narrower.\n\nAn operator who verifies their own deployment can confirm the issue by inspecting the generated `pg_hba.conf` on a database node for the entries above.\n\n### Impact\n\nAn unprivileged local operating-system account on an affected database host obtains full control of every Postgres database on that host: read of all data, modification or destruction of all data, and any action available to a Postgres superuser. Under the systemd orchestrator this converts any local account into a database superuser with no additional prerequisites.\n\n### Affected versions\n\npgEdge Control Plane v0.1.0 through v0.10.1, inclusive.\n\n### Patch",
-      "publishedAt": "2026-11-12T20:46:03Z",
-      "updatedAt": "2026-11-12T20:46:05Z",
-      "url": "https://github.com/advisories/GHSA-vq9p-w6wv-cr25",
-      "references": [
-        "https://github.com/pgEdge/control-plane/security/advisories/GHSA-vq9p-w6wv-cr25",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-125323",
-        "https://github.com/pgEdge/control-plane/pull/470",
-        "https://github.com/pgEdge/control-plane/commit/88659f7388fc6c86125e60475aa83810171145b7",
-        "https://github.com/pgEdge/control-plane/blob/main/changes/v0.11.0.md",
-        "https://github.com/pgEdge/control-plane/releases/tag/v0.11.0",
-        "https://github.com/advisories/GHSA-vq9p-w6wv-cr25"
-      ],
-      "patchUrls": [
-        "https://github.com/pgEdge/control-plane/pull/470",
-        "https://github.com/pgEdge/control-plane/commit/88659f7388fc6c86125e60475aa83810171145b7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/pgEdge/control-plane",
-          "lt": "0.11.0",
-          "id": "CVE-2026-125323",
-          "ghsaId": "GHSA-vq9p-w6wv-cr25",
-          "cve": "CVE-2026-125323",
-          "cwe": "CWE-306",
-          "sev": "high",
-          "note": "pgEdge Control Plane generates pg_hba.conf with trust authentication for local and loopback connections"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0012
-    },
-    {
-      "id": "CVE-2026-119345",
-      "ghsaId": "GHSA-ghwv-vrp2-2975",
-      "cve": "CVE-2026-119345",
-      "cwe": "CWE-367",
-      "sev": "high",
-      "summary": "Cocos AI Intra-handshake attested TLS implementation is vulnerable to TOCTOU Attacks",
-      "description": "### Summary\nAn attacker who can modify the attested workload’s code, memory-backed state, or configuration after the initial attestation — but without necessarily terminating the existing TLS connection — can cause the peer to continue trusting the connection as if the originally attested state were still running.\n\n### Details\nOnce attestation is successfully appraised and connection is established, there is a window of vulnerability from the establishment of connection to the termination of connection where an attacker can modify the state of the workload and platform at runtime on the TLS endpoint acting as the Attester. Workload state includes code, data, and configuration. Other examples of state changes at the workload level include cases where a new device (such as a GPU) is connected, or where a connected device is disconnected, since the connection establishment.\n\nIn Cocos AI, there is no mechanism for the peer to know that some state has changed in the Attester after the connection establishment. The vulnerability is particularly concerning for long-lived connections.\n\nIn short, this vulnerability was possible because Cocos AI performs attestation only once in the lifetime of the connection (at connection establishment time) and the verifying peer continues to believe that the state is the same as in initial Evidence throughout, whereas it could be stale at some point in time.\n\nThis vulnerability for Cocos AI was found and demonstrated by Muhammad Usama Sardar via formal analysis. Formal analysis was performed in the state-of-the-art tool, ProVerif.\n\n### Workarounds\nThe proposed workaround is to allow re-attestation of the workload after periodic or user-defined intervals using post-handshake attestation.\n\n### Background and General Technical Details\nFor background and general (not specific to Cocos AI) technical details on this vulnerability, please see `G-RA2: Freshness of Evidence` in Sec. 5.1.1 of [Identity Crisis in Confidential Computing: Formal Analysis of Attested TLS](https://doi.org/10.1145/3779208.3785387). Also, see the corresponding [formal analysis](https://github.com/CCC-Attestation/formal-spec-id-crisis).\n\n### Credits\nThis vulnerability for Cocos AI was found and _responsibly_ disclosed by Muhammad Usama Sardar (TU Dresden, Germany).",
-      "publishedAt": "2026-11-10T15:56:54Z",
-      "updatedAt": "2026-11-10T15:57:15Z",
-      "url": "https://github.com/advisories/GHSA-ghwv-vrp2-2975",
-      "references": [
-        "https://github.com/ultravioletrs/cocos/security/advisories/GHSA-ghwv-vrp2-2975",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-119345",
-        "https://github.com/ultravioletrs/cocos/pull/582",
-        "https://github.com/ultravioletrs/cocos/commit/80bf813c48300f02259b338b91f844c71be582ea",
-        "https://dl.acm.org/doi/10.1145/3779208.3785387",
-        "https://github.com/CCC-Attestation/formal-spec-id-crisis",
-        "https://github.com/ultravioletrs/cocos/releases/tag/v0.9.0",
-        "https://github.com/advisories/GHSA-ghwv-vrp2-2975"
-      ],
-      "patchUrls": [
-        "https://github.com/ultravioletrs/cocos/pull/582",
-        "https://github.com/ultravioletrs/cocos/commit/80bf813c48300f02259b338b91f844c71be582ea"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/ultravioletrs/cocos",
-          "lt": "0.9.0",
-          "id": "CVE-2026-119345",
-          "ghsaId": "GHSA-ghwv-vrp2-2975",
-          "cve": "CVE-2026-119345",
-          "cwe": "CWE-367",
-          "sev": "high",
-          "note": "Cocos AI Intra-handshake attested TLS implementation is vulnerable to TOCTOU Attacks"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0012
-    },
-    {
-      "id": "CVE-2026-116696",
-      "ghsaId": "GHSA-9wfm-jcj8-jfv9",
-      "cve": "CVE-2026-116696",
-      "cwe": "CWE-770",
-      "sev": "low",
-      "summary": "russh's SSH agent server is susceptible to unbound allocations via repeated SSH_AGENT_CONSTRAIN_CONFIRM messages",
-      "description": "### Summary\n\n**All evidence, reproduction steps, and scripts in the report were verified against a real running instance. Nothing is fabricated or synthetic; every verdict is backed by captured output from an actual deployment.**\n\nThe SSH agent server that ships with russh (`russh::keys::agent::server::serve`) parses client key-addition requests and, for each `SSH_AGENT_CONSTRAIN_CONFIRM` (0x02) record it finds, pushes one `Constraint::Confirm` value into a per-key vector inside an unbounded loop, then stores the resulting pair permanently in its keystore (`russh/src/keys/agent/server.rs:296-303`). Neither the constraint vector nor the keystore has a size or count limit: the only boundary is the 256 KiB agent frame cap, and every 1-byte record a client sends becomes a 56-byte enum retained for the life of the process. Any process that can connect to the agent socket - the same trust model the project itself established when fixing a prior advisory about this same request handler - can therefore grow the agent's memory without bound and renew the growth at will: six 256 KiB requests retained 72.4 MiB (about 12.1 MiB per request, a roughly 48-fold amplification) while an equal number of unconstrained key additions retained nothing, measured against the unmodified server through its public API on v0.64.1. The earlier fix for that prior advisory deduplicates only the sibling `SSH_AGENT_CONSTRAIN_LIFETIME` (0x01) record type and leaves this parallel variant untouched, and since constrained keys never expire the retained memory is never reclaimed.\n\n### Details\n\nWhen a client adds a key with constraints, the server walks the constraint section byte by byte and collects typed values with no upper bound on how many it will accept:\n\n```text\nrussh/src/keys/agent/server.rs:296-297 (v0.64.1 = main = e5d80a07dc554480b6ea3b2e14adfc190407b627)\n    } else if t == msg::CONSTRAIN_CONFIRM {\n        c.push(Constraint::Confirm)      // inside the record loop, no length cap\nrussh/src/keys/agent/server.rs:303-308\n    - the (key, timestamp, constraints) triple is inserted into the keystore,\n      and keys without a LIFETIME constraint never expire\n```\n\nThe `Constraint` enum is aligned to its largest variant, so each 1-byte `0x02` record on the wire costs 56 bytes of retained heap, and the frame cap of 256 KiB (`server.rs:23,109`) is the only thing shaping a single request - the number of requests, and the number of keys in the keystore, are unbounded. The project's fix for its pri",
-      "publishedAt": "2026-10-30T22:58:47Z",
-      "updatedAt": "2026-10-30T22:58:48Z",
-      "url": "https://github.com/advisories/GHSA-9wfm-jcj8-jfv9",
-      "references": [
-        "https://github.com/Eugeny/russh/security/advisories/GHSA-9wfm-jcj8-jfv9",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-116696",
-        "https://github.com/Eugeny/russh/commit/23aa5d28fe9601c5bdfe9e60b7ec5d4f882c3de6",
-        "https://github.com/Eugeny/russh/releases/tag/v0.65.0",
-        "https://github.com/advisories/GHSA-9wfm-jcj8-jfv9"
-      ],
-      "patchUrls": [
-        "https://github.com/Eugeny/russh/commit/23aa5d28fe9601c5bdfe9e60b7ec5d4f882c3de6"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "russh",
-          "lt": "0.65.0",
-          "id": "CVE-2026-116696",
-          "ghsaId": "GHSA-9wfm-jcj8-jfv9",
-          "cve": "CVE-2026-116696",
-          "cwe": "CWE-770",
-          "sev": "low",
-          "note": "russh's SSH agent server is susceptible to unbound allocations via repeated SSH_AGENT_CONSTRAIN_CONFIRM messages"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0011
-    },
-    {
-      "id": "CVE-2026-35374",
-      "ghsaId": "GHSA-fjjq-8hw5-cf9f",
-      "cve": "CVE-2026-35374",
-      "cwe": "CWE-59",
-      "sev": "medium",
-      "summary": "split: TOCTOU output-open allows truncating a swapped file",
-      "description": "`split` checks input/output identity by path before opening the output, then opens with truncation, leaving a race window on mutable path components. GNU opens first and compares the opened output inode against the input before truncating. The race can cause `split` to truncate/write a file different from the one validated — including the input file or another file the process can access.\n\n**Fixed in 0.10.0** (PR #12565, commit 58040feb5c66fce588a7ffac299b3a23bd55cd81): the output open path is hardened against TOCTOU target swaps.\n\n---\n_Zellic private finding (zellic-ext/coreutils-private PR #119). Reported in the Zellic *uutils coreutils Program Security Assessment* (for Canonical, Jan 2026), audited commit `3a07ffc5a9bd4c283e75afa548ba1f1957bad242`._",
-      "publishedAt": "2026-11-20T16:33:27Z",
-      "updatedAt": "2026-11-20T16:33:27Z",
-      "url": "https://github.com/advisories/GHSA-fjjq-8hw5-cf9f",
-      "references": [
-        "https://github.com/uutils/coreutils/security/advisories/GHSA-fjjq-8hw5-cf9f",
-        "https://github.com/uutils/coreutils/pull/11401",
-        "https://github.com/uutils/coreutils/pull/12565",
-        "https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81",
-        "https://github.com/advisories/GHSA-fjjq-8hw5-cf9f"
-      ],
-      "patchUrls": [
-        "https://github.com/uutils/coreutils/pull/11401",
-        "https://github.com/uutils/coreutils/pull/12565",
-        "https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "uu_split",
-          "lt": "0.10.0",
-          "id": "CVE-2026-35374",
-          "ghsaId": "GHSA-fjjq-8hw5-cf9f",
-          "cve": "CVE-2026-35374",
-          "cwe": "CWE-59",
-          "sev": "medium",
-          "note": "split: TOCTOU output-open allows truncating a swapped file"
-        }
-      ],
-      "kev": false,
-      "epss": 0.001
-    },
-    {
-      "id": "CVE-2026-62336",
-      "ghsaId": "GHSA-xhv5-8fpq-g7hf",
-      "cve": "CVE-2026-62336",
-      "cwe": "CWE-22",
-      "sev": "high",
-      "summary": "qbee-agent: Local Privilege Escalation and Arbitrary File Tampering via Symlink Following in createFile helper",
-      "description": "This is a Local Privilege Escalation (LPE) vulnerability stemming from improper symlink handling (CWE-59: Link Following) and improper ownership management (CWE-282) inside the qbee-agent file manager logic.\n\n### Impact\n\nAny managed device running qbee-agent up to the affected versions. The impact manifests in three distinct vectors:\n\n1. **Primary Vector (Full Privilege Escalation to Root - Default Configuration)**: If an unprivileged user's account is managed by the SSH Keys bundle, they can replace or remove their own `~/.ssh` directory and create a symlink pointing to `/root/.ssh`. On the next configuration apply, qbee-agent follows the symlink and writes the user's server-provisioned public key directly into `/root/.ssh/authorized_keys`. Since the symlink resides inside the user's own home directory, kernel protections like `fs.protected_symlinks` do not block this execution. The attacker can then instantly log in as root via SSH.\n\n2. **Secondary Vector (Arbitrary File Overwrite / DoS via RAUC Staging)**: On devices utilizing RAUC download mode, the agent uses a predictable, world-writable staging path (`/tmp/.bundle.raucb.part`). If `fs.protected_symlinks` is disabled `(0)`, an unprivileged user can symlink this path to a vital system file (e.g., `/etc/shadow` or `/etc/pam.d/*`), causing the agent to truncate or overwrite it with server-supplied update data during a RAUC update deployment.\n\n3. **Tertiary Vector (Arbitrary File Re-ownership via File Distribution)**: If an operator configures a file-distribution/template destination under a directory owned by an unprivileged user, the attacker can create a symlink at the partial download path targeting a sensitive system file. The agent will then inadvertently execute `file.Chown()` on the targeted file, handing ownership over to the unprivileged attacker.\n\n### Patches\n\nThe vulnerability has been addressed by hardening file creation and directory traversal inside `app/configuration/file_manager.go`. Specifically, the agent now enforces `syscall.O_NOFOLLOW` and proper existence validation flags during privileged operations to prevent link resolution outside intended directories.\n\nUsers should upgrade to version 2026.27 (or newer) to fully mitigate these vectors.\n\n### Workarounds\n\nIf upgrading immediately is not feasible, administrators can apply the following mitigations:\n\n1. Disable the SSH Keys Bundle: Temporarily turn off SSH key management within the Qbee platform for non-trusted local accounts to el",
-      "publishedAt": "2026-11-17T20:48:02Z",
-      "updatedAt": "2026-11-17T20:48:03Z",
-      "url": "https://github.com/advisories/GHSA-xhv5-8fpq-g7hf",
-      "references": [
-        "https://github.com/qbee-io/qbee-agent/security/advisories/GHSA-xhv5-8fpq-g7hf",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-62336",
-        "https://github.com/qbee-io/qbee-agent/pull/131",
-        "https://github.com/qbee-io/qbee-agent/commit/0fdf8e411de5d0c142ae2590cf1c54bdfc2e529a",
-        "https://github.com/qbee-io/qbee-agent/releases/tag/2026.27",
-        "https://github.com/advisories/GHSA-xhv5-8fpq-g7hf"
-      ],
-      "patchUrls": [
-        "https://github.com/qbee-io/qbee-agent/pull/131",
-        "https://github.com/qbee-io/qbee-agent/commit/0fdf8e411de5d0c142ae2590cf1c54bdfc2e529a"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "go.qbee.io/agent",
-          "lt": "0.0.0-20260615134032-0fdf8e411de5",
-          "id": "CVE-2026-62336",
-          "ghsaId": "GHSA-xhv5-8fpq-g7hf",
-          "cve": "CVE-2026-62336",
-          "cwe": "CWE-22",
-          "sev": "high",
-          "note": "qbee-agent: Local Privilege Escalation and Arbitrary File Tampering via Symlink Following in createFile helper"
-        }
-      ],
-      "kev": false,
-      "epss": 0.001
-    },
-    {
-      "id": "CVE-2026-76101",
-      "ghsaId": "GHSA-j282-pjg5-j643",
-      "cve": "CVE-2026-76101",
-      "cwe": "CWE-252",
-      "sev": "high",
-      "summary": "keystore-go: Keystore integrity and password verification bypass via stripped trailing digest in Decode()",
-      "description": "### Summary\n`keystore.Decode()` fails to check the error returned when reading the trailing SHA-1 integrity digest of a JKS keystore. If an attacker removes the final 20 bytes from a `.jks` file, the digest read returns an empty slice and the byte-comparison loop never executes, so `Decode()` returns the parsed keystore with `err == nil`. This defeats both tamper detection and — for certificate-only truststores — the password check itself, allowing an attacker with write access to a keystore file (but without knowledge of the keystore password) to silently inject or replace trusted CA certificates.\n\n### Details\n**Affected versions:** `github.com/pavel-v-chernykh/keystore-go` ≤ `v2.1.0+incompatible` (the final release on this module path).  v3 and v4 releases are not impacted.\n\nIn `decoder.go`, function `Decode`, lines 264-272:\n\n```go\ncomputedDigest := ksd.md.Sum(nil)\nactualDigest, err := ksd.readBytes(uint32(ksd.md.Size()))\nfor i := 0; i < len(actualDigest); i++ {\n    if actualDigest[i] != computedDigest[i] {\n        return nil, ErrInvalidDigest\n    }\n}\n\nreturn keyStore, nil\n```\n\nTwo defects combine here:\n\n1. The `err` returned by `ksd.readBytes(20)` on line 265 is assigned but never inspected.\n2. The comparison loop on line 266 is bounded by `len(actualDigest)` rather than `len(computedDigest)`.\n\n`readBytes` (`decoder.go` lines 75-94) reads the requested bytes via `io.ReadFull`; on EOF/short read it returns `(nil, ErrIo)`:\n\n```go\n_, err := io.ReadFull(ksd.r, ksd.b[:blockSize])\nif err != nil {\n    return result, ErrIo\n}\n```\n\nWhen the trailing 20-byte digest is absent from the input stream, `actualDigest` is therefore `nil`, `len(actualDigest) == 0`, the `for` loop body never executes, and `Decode()` falls through to `return keyStore, nil`.\n\nThe JKS format's only integrity guarantee is this trailing `SHA1(passwordBytes || \"Mighty Aphrodite\" || body)` digest. For truststores containing only `TrustedCertificateEntry` values it is also the *only* place the password is verified. Consequently:\n\n- An attacker who can modify a `.jks` truststore on disk — but does **not** know the keystore password — can replace or add trusted CA certificates, drop the last 20 bytes of the file, and the consuming Go process will load the forged truststore as valid.\n- After the digest is stripped, `Decode()` accepts **any** password, so operators who believe the password gates integrity receive no error even when the wrong password is supplied.\n\nThe reference Java `JavaKeyStore` imp",
-      "publishedAt": "2026-11-19T20:35:35Z",
-      "updatedAt": "2026-11-19T20:35:35Z",
-      "url": "https://github.com/advisories/GHSA-j282-pjg5-j643",
-      "references": [
-        "https://github.com/pavlo-v-chernykh/keystore-go/security/advisories/GHSA-j282-pjg5-j643",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-76101",
-        "https://github.com/pavlo-v-chernykh/keystore-go/commit/af93effd832cf1aef7794e69c31e1b668e17b851",
-        "https://github.com/pavlo-v-chernykh/keystore-go/releases/tag/v3.0.0",
-        "https://github.com/advisories/GHSA-j282-pjg5-j643"
-      ],
-      "patchUrls": [
-        "https://github.com/pavlo-v-chernykh/keystore-go/commit/af93effd832cf1aef7794e69c31e1b668e17b851"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/pavel-v-chernykh/keystore-go",
-          "le": "2.1.0",
-          "id": "CVE-2026-76101",
-          "ghsaId": "GHSA-j282-pjg5-j643",
-          "cve": "CVE-2026-76101",
-          "cwe": "CWE-252",
-          "sev": "high",
-          "note": "keystore-go: Keystore integrity and password verification bypass via stripped trailing digest in Decode()"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/pavel-v-chernykh/keystore-go/v3",
-          "lt": "3.0.0",
-          "id": "CVE-2026-76101",
-          "ghsaId": "GHSA-j282-pjg5-j643",
-          "cve": "CVE-2026-76101",
-          "cwe": "CWE-252",
-          "sev": "high",
-          "note": "keystore-go: Keystore integrity and password verification bypass via stripped trailing digest in Decode()"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0009
-    },
-    {
-      "id": "CVE-2026-74871",
-      "ghsaId": "GHSA-vxf9-vwp6-2w43",
-      "cve": "CVE-2026-74871",
-      "cwe": "CWE-916",
-      "sev": "medium",
-      "summary": "openssl-encrypt sequential XOR cancels the last key-derivation stage",
-      "description": "## Summary\n\nFiles encrypted in **sequential XOR** composition mode (`--xor` / `--use-xor-composition`, on-disk `format_version` 8 or 10) derive a key in which the **last stage cancels out**. The weakness is only security-relevant for a **specific, non-default configuration** (see Exploitability below). In that case the key derivation collapses to a single cheap `SHA256(password ‖ salt)`, completely bypassing the configured memory-hard KDF (e.g. Argon2) and allowing offline password guessing at plain-SHA256 speed.\n\n## Exploitability — preconditions (important)\n\nThe flaw cancels **only the last stage** of the derivation. It is exploitable **only when BOTH** of the following hold:\n\n1. **Exactly one KDF** is configured (e.g. Argon2 alone), **and**\n2. **No prior hashing** stage precedes it.\n\nOnly then does the cancellation remove the sole expensive stage, leaving just the initial `SHA256(pw‖salt)`.\n\n**Neither condition is the default — so default-configured files are NOT exploitable:**\n\n- The default uses **3 chained KDFs**, and **chained hash stages** are also on by default.\n- With multiple stages the cancellation drops only the *last* one; the surviving earlier KDF/hash snapshots remain XOR'd into the key, so the derivation stays memory-hard. The work factor is marginally reduced (one trailing stage removed), **not** bypassed.\n\nA file is therefore only at real risk if it was deliberately encrypted with a **single KDF and no preceding hash** — both departures from the shipped defaults.\n\n## Affected configurations\n\n- **Affected (on-disk):** files written in sequential XOR mode — `format_version ∈ {8, 10}`, produced by the `--xor` / `--use-xor-composition` option, **and** configured with a single KDF and no prior hashing.\n- **Not affected:** the default sequential-XOR configuration (3 chained KDFs + chained hashes); the default `format_version 9`; Independent XOR (`v11`/`v13` with `xor_mode=independent`); streaming (`v12`); and any single-algorithm (non-XOR) configuration.\n\n## Root cause\n\nIn sequential XOR mode the key is the XOR of every stage's normalized output snapshot. The code additionally appended the chain's **final** value to that accumulator — but the final value is identical to the **last stage's own snapshot** already present in the accumulator, so the two XOR to zero and the last stage drops out of the key:\n\n```python\n# xor_accumulator already contains the last stage's snapshot, then:\nsequential_result = normalize(final_chain_value)   # == last stag",
-      "publishedAt": "2026-12-03T22:52:57Z",
-      "updatedAt": "2026-12-03T22:52:58Z",
-      "url": "https://github.com/advisories/GHSA-vxf9-vwp6-2w43",
-      "references": [
-        "https://github.com/jahlives/openssl_encrypt/security/advisories/GHSA-vxf9-vwp6-2w43",
-        "https://github.com/jahlives/openssl_encrypt/commit/1c122790d6d914909514dbe026d051bc06c50844",
-        "https://github.com/jahlives/openssl_encrypt/commit/a7d2c9054f5b4374561c82665b24adfe3fad360c",
-        "https://github.com/jahlives/openssl_encrypt/commit/e1b6731fae6ed9d6b17ecdc3b72edc3b364ee339",
-        "https://github.com/jahlives/openssl_encrypt/releases/tag/v1.4.8",
-        "https://github.com/pypa/advisory-database/blob/main/vulns/openssl-encrypt/PYSEC-2026-3976.yaml",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-74871",
-        "https://www.vulncheck.com/advisories/openssl-encrypt-before-kdf-bypass-via-sequential-xor",
-        "https://github.com/advisories/GHSA-vxf9-vwp6-2w43"
-      ],
-      "patchUrls": [
-        "https://github.com/jahlives/openssl_encrypt/commit/1c122790d6d914909514dbe026d051bc06c50844",
-        "https://github.com/jahlives/openssl_encrypt/commit/a7d2c9054f5b4374561c82665b24adfe3fad360c",
-        "https://github.com/jahlives/openssl_encrypt/commit/e1b6731fae6ed9d6b17ecdc3b72edc3b364ee339"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "openssl_encrypt",
-          "lt": "1.4.8",
-          "id": "CVE-2026-74871",
-          "ghsaId": "GHSA-vxf9-vwp6-2w43",
-          "cve": "CVE-2026-74871",
-          "cwe": "CWE-916",
-          "sev": "medium",
-          "note": "openssl-encrypt sequential XOR cancels the last key-derivation stage"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0008
-    },
-    {
-      "id": "CVE-2026-92542",
-      "ghsaId": "GHSA-6m9p-4h64-m6vh",
-      "cve": "CVE-2026-92542",
-      "cwe": "CWE-290",
-      "sev": "medium",
-      "summary": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
-      "description": "The firewall rules which mark VXLAN datagrams for encryption indiscriminately match both authentic VXLAN datagrams sent from the kernel and forged datagrams sent by user processes. Any packet sent from the host network namespace of a Linux Swarm node is encrypted with the overlay-network IPsec parameters which meets the following criteria:\n- UDP datagram\n- Destination port is the Swarm data-path port\n- Datagram starts with a VXLAN header for the VNI of an encrypted overlay network which any running container on the node is connected to\n\n### Impact\nAn unprivileged user on a Linux Swarm node can trivially inject forged Ethernet frames into an encrypted overlay network on another Linux Swarm node. \n\n### Patches\n\nThe issue is fixed in Docker Engine v29.8.2. Users should upgrade to v29.8.2 or later.\n\n### Workarounds\nBlock userspace processes from sending UDP packets to the Swarm data-path port.\n```\niptables -I OUTPUT -p udp --dport \"$(docker info --format '{{.Swarm.Cluster.DataPathPort}}')\" -m owner --socket-exists -j DROP\n```",
-      "publishedAt": "2026-12-03T01:24:21Z",
-      "updatedAt": "2026-12-03T01:24:23Z",
-      "url": "https://github.com/advisories/GHSA-6m9p-4h64-m6vh",
-      "references": [
-        "https://github.com/moby/moby/security/advisories/GHSA-6m9p-4h64-m6vh",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-92542",
-        "https://github.com/moby/moby/commit/1150173bb7e8c76866125aafe107eb3135e8e6eb",
-        "https://github.com/moby/moby/commit/250d0dd1b69942c9aa05fddd851414d1824c0534",
-        "https://github.com/moby/moby/commit/7661845b294b7dc0dcfda5b755cd99a65ef511b8",
-        "https://github.com/moby/moby/releases/tag/docker-v29.8.2",
-        "https://github.com/advisories/GHSA-6m9p-4h64-m6vh"
-      ],
-      "patchUrls": [
-        "https://github.com/moby/moby/commit/1150173bb7e8c76866125aafe107eb3135e8e6eb",
-        "https://github.com/moby/moby/commit/250d0dd1b69942c9aa05fddd851414d1824c0534",
-        "https://github.com/moby/moby/commit/7661845b294b7dc0dcfda5b755cd99a65ef511b8"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/moby/moby/v2",
-          "lt": "2.0.0-beta.25",
-          "id": "CVE-2026-92542",
-          "ghsaId": "GHSA-6m9p-4h64-m6vh",
-          "cve": "CVE-2026-92542",
-          "cwe": "CWE-290",
-          "sev": "medium",
-          "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/docker/docker",
-          "lt": "25.0.19-0.20260930191804-250d0dd1b699",
-          "id": "CVE-2026-92542",
-          "ghsaId": "GHSA-6m9p-4h64-m6vh",
-          "cve": "CVE-2026-92542",
-          "cwe": "CWE-290",
-          "sev": "medium",
-          "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/docker/docker",
-          "ge": "26.0.0-rc1",
-          "le": "28.5.2",
-          "id": "CVE-2026-92542",
-          "ghsaId": "GHSA-6m9p-4h64-m6vh",
-          "cve": "CVE-2026-92542",
-          "cwe": "CWE-290",
-          "sev": "medium",
-          "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/moby/moby",
-          "lt": "25.0.19-0.20260930191804-250d0dd1b699",
-          "id": "CVE-2026-92542",
-          "ghsaId": "GHSA-6m9p-4h64-m6vh",
-          "cve": "CVE-2026-92542",
-          "cwe": "CWE-290",
-          "sev": "medium",
-          "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/moby/moby",
-          "ge": "26.0.0-rc1",
-          "le": "28.5.2",
-          "id": "CVE-2026-92542",
-          "ghsaId": "GHSA-6m9p-4h64-m6vh",
-          "cve": "CVE-2026-92542",
-          "cwe": "CWE-290",
-          "sev": "medium",
-          "note": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0007
-    },
-    {
-      "id": "GHSA-8cqv-vvq2-6p8c",
-      "ghsaId": "GHSA-8cqv-vvq2-6p8c",
-      "cve": null,
-      "cwe": "CWE-22",
-      "sev": "high",
-      "summary": "Duplicate Advisory: Mistune: Path Traversal and XSS in Include directive",
-      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-h7ww-273w-6cm8. This link is maintained to preserve external references.\n\n## Original Description\nMistune before 3.3.0 contains a path traversal vulnerability in the Include directive that allows attackers to read arbitrary files by supplying ../ sequences in include paths. Attackers can also inject HTML through unescaped error messages and included file contents to perform cross-site scripting even when escape=True is set.",
-      "publishedAt": "2026-10-22T21:32:36Z",
-      "updatedAt": "2026-12-16T14:54:57Z",
-      "url": "https://github.com/advisories/GHSA-8cqv-vvq2-6p8c",
-      "references": [
-        "https://github.com/lepture/mistune/security/advisories/GHSA-h7ww-273w-6cm8",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-115355",
-        "https://www.vulncheck.com/advisories/mistune-before-3.3.0-path-traversal-and-xss-via-include-directive",
-        "https://github.com/lepture/mistune/commit/1bef343ade163fc3bb95572b15be720084cdb993",
-        "https://github.com/lepture/mistune/releases/tag/v3.3.0",
-        "https://github.com/advisories/GHSA-8cqv-vvq2-6p8c"
-      ],
-      "patchUrls": [
-        "https://github.com/lepture/mistune/commit/1bef343ade163fc3bb95572b15be720084cdb993"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "mistune",
-          "lt": "3.3.0",
-          "id": "GHSA-8cqv-vvq2-6p8c",
-          "ghsaId": "GHSA-8cqv-vvq2-6p8c",
-          "cwe": "CWE-22",
-          "sev": "high",
-          "note": "Duplicate Advisory: Mistune: Path Traversal and XSS in Include directive"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-6jjj-57g2-ph6c",
-      "ghsaId": "GHSA-6jjj-57g2-ph6c",
-      "cve": null,
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "summary": "go.qbee.io/transport: Symlink-chain path traversal in TAR extraction",
-      "description": "### Summary\n\ngo.qbee.io/transport contains an incomplete fix for the symlink-chain path traversal issue previously tracked as GHSA-f9m7-vc86-p6jj / CVE-2026-55828.\n\nWhile the patch in v1.26.25 successfully blocked the final-symlink overwrite variant, it remained possible to bypass this validation by utilizing an intermediate symlink path component during directory and file extraction. This allowed deterministic file creation and writing outside the intended extraction destination.\n\n**This issue has been fully resolved in version v1.26.27.**\n\n### Technical Details\n\nThe root cause stems from a mismatch between lexical path validation and kernel symlink resolution during archive extraction.\n\nIn v1.26.25, extractFile removed the final target path before opening the regular file with O_EXCL, effectively blocking final-symlink exploitation. However, if an intermediate directory component is a symlink, the extraction logic failed to safely evaluate the fully resolved path.\n\n#### The Intermediate Symlink Bypass\n\nAn attacker could structure a malicious TAR archive containing an intermediate directory symlink that resolves to a parent or system directory.\n\nFor example, consider an archive layout structured like this:\n\n```\n1.\td -> . (A symlink pointing to the current directory)\n2.\tevil -> d/.. (A symlink pointing to d/.., which lexically collapses to the extraction root)\n3.\tevil/outside-dir/ (A directory entry)\n4.\tevil/outside-dir/payload.txt (A regular file entry)\n```\n\nWhen validateSymlink evaluated dest/evil, lexical cleaning collapsed `dest/d/..` back into dest, falsely determining it to be safe.\n\nHowever, during actual filesystem resolution by the kernel:\n```dest/evil/outside-dir \n  => dest/d/../outside-dir \n  => dest/./../outside-dir \n  => [parent-of-dest]/outside-dir\n```\n\nConsequently, operations like `os.MkdirAll` and `os.OpenFile` followed the intermediate evil symlink, allowing directories and payloads to be created completely outside the designated extraction folder. This bypass logic could also be chained multi-levels deep (e.g., `d/d/../..`) to escape deeper directory bounds.\n\n### Impact\n\nThis path traversal vulnerability allows an attacker capable of providing a malicious TAR stream to create or overwrite files outside the intended extraction target.\n\n- Integrity/Write Primitive: The vulnerability provides an arbitrary file creation and write primitive. It does not provide a read primitive.\n\n- Privilege Escalation Risk: In flows where the extraction agen",
-      "publishedAt": "2026-12-15T22:28:04Z",
-      "updatedAt": "2026-12-15T22:28:07Z",
-      "url": "https://github.com/advisories/GHSA-6jjj-57g2-ph6c",
-      "references": [
-        "https://github.com/qbee-io/transport/security/advisories/GHSA-6jjj-57g2-ph6c",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-55828",
-        "https://github.com/qbee-io/transport/commit/efafee959ac192f4082f2667f5c2adfd2afb8105",
-        "https://github.com/qbee-io/transport/releases#release-v1.26.27",
-        "https://github.com/advisories/GHSA-6jjj-57g2-ph6c"
-      ],
-      "patchUrls": [
-        "https://github.com/qbee-io/transport/commit/efafee959ac192f4082f2667f5c2adfd2afb8105"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "go.qbee.io/transport",
-          "lt": "1.26.27",
-          "id": "GHSA-6jjj-57g2-ph6c",
-          "ghsaId": "GHSA-6jjj-57g2-ph6c",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "go.qbee.io/transport: Symlink-chain path traversal in TAR extraction"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-vp5h-xh25-44wf",
-      "ghsaId": "GHSA-vp5h-xh25-44wf",
-      "cve": null,
-      "cwe": "CWE-294",
-      "sev": "high",
-      "summary": "MPP EVM payment proofs can be replayed across challenges",
-      "description": "## Impact\n\n`MPP.Methods.EVM.verify/2` (up to and including v0.6.2) verified an already-broadcast on-chain payment by fetching the transaction receipt and matching a transfer purely on `token`/`to`/`amount` (ERC-20) or `to`/`value` (native). It performed **no single-use binding** of the transaction-hash proof to a challenge or to prior use.\n\nThe generic `MPP.Plug` dedup store keys on `challenge.id`, which is freshly generated per 402 response, so it did **not** prevent reuse of the same settled transaction hash. On a static-price route, one historical transfer matching the charge's `token`/`to`/`amount` could therefore satisfy an unbounded number of future charges (payment-proof replay). Unlike the Tempo method — which enforces single-use via an attribution-memo binding plus an optional tx-hash dedup store — the EVM method had neither guard.\n\n## Patch\n\nThe EVM method now supports an optional `\"store\"` config (a module implementing `MPP.Tempo.Store`, or `{MPP.Tempo.ConCacheStore, opts}`) that makes each on-chain transaction hash single-use: the canonical (lowercased) hash is checked before verification and atomically committed (`check_and_mark/2`, with a non-atomic `put/2` fallback) after successful verification — keyed on the tx hash, not the per-402 challenge id. Store misconfiguration is rejected at init via `validate_config!`.\n\n## Residual limitation\n\nWith a store configured each transaction is single-use, but the hash-pointer credential carries no on-chain binding to a specific challenge, so on its first presentation any unrelated transfer matching `token`/`to`/`amount` is accepted. Per-challenge on-chain attribution is provided by the EIP-3009 authorization path (nonce = keccak256(challengeId ‖ realm)), tracked as a separate roadmap item.\n\n## Workarounds\n\nUse per-challenge/single-use pricing, a short challenge expiry, or the Tempo method for on-chain payments until upgraded; after upgrading, configure a dedup `\"store\"` with a TTL >= the challenge expiry.",
-      "publishedAt": "2026-12-15T16:57:31Z",
-      "updatedAt": "2026-12-15T16:57:35Z",
-      "url": "https://github.com/advisories/GHSA-vp5h-xh25-44wf",
-      "references": [
-        "https://github.com/ZenHive/mpp/security/advisories/GHSA-vp5h-xh25-44wf",
-        "https://github.com/ZenHive/mpp/commit/ecc038088b1cda09ad8a84acc6cc112addb4a68f",
-        "https://github.com/ZenHive/mpp/tree/v0.6.3",
-        "https://github.com/advisories/GHSA-vp5h-xh25-44wf"
-      ],
-      "patchUrls": [
-        "https://github.com/ZenHive/mpp/commit/ecc038088b1cda09ad8a84acc6cc112addb4a68f"
-      ],
-      "packages": [],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-m4jg-6w3q-gm86",
-      "ghsaId": "GHSA-m4jg-6w3q-gm86",
-      "cve": null,
-      "cwe": "CWE-352",
-      "sev": "medium",
-      "summary": "Network AI: ApprovalInbox read endpoints expose queued action details despite configured authentication",
-      "description": "## Summary\n\nThe new `secret` / `checkAuth()` in v5.12.2 is sound, but it is wired into only the two POST mutating routes\n(`/approve`, `/deny`). The advisory's Recommended fix #1 (\"verify it … on the list/stats/SSE routes\") and #2 (\"Remove the hardcoded `Access-Control-Allow-Origin: *`\") were not implemented, so an operator who follows the new guidance and constructs `new ApprovalInbox({ secret })` still exposes, with no authentication:\n\n- `GET /approvals/?status=all` and `GET /approvals/:id` — full `ApprovalEntry.request`\n  content (action, target shell-command string, file paths, justification, riskLevel);\n- `GET /approvals/stats`; `GET /approvals/sse` — a live stream of all of the above;\n- all of these carry the still-hardcoded `Access-Control-Allow-Origin: *`, so any\n  website the operator visits can read them cross-origin.\n\nThis is the same disclosure the original report flagged (\"Read pending requests →\ndisclosure of queued action details: command strings, file paths, justifications\").\n\n## Reproduction (published 5.13.3, mitigation applied)\n\n```bash\nnpm i network-ai@5.13.3\nnode poc.mjs   # constructs ApprovalInbox({ secret }), one benign high-risk request\n```\n\nObserved:\n- `POST /approvals/:id/approve` with no Bearer → **401** (correctly gated).\n- `GET /approvals/?status=all` with no Bearer → **200**, leaks the request `target`\n  and `justification`.\n- `GET` response `Access-Control-Allow-Origin: *`.\n- `GET /approvals/<bogus>` → 404 (negative control).\n\nNo destructive action was executed; a benign sentinel marker was used as the gated\ncommand.\n\n## Recommended fix\n\n1. Apply `checkAuth()` (read-scoped if desired) to `GET /`, `/stats`, `/sse`, `/:id`,\n   or gate the whole pipeline before `routeRequest()`.\n2. Remove the hardcoded `Access-Control-Allow-Origin: *` (handler + `addSSEClient`);\n   default to same-origin or an explicit allowlist.",
-      "publishedAt": "2026-12-15T16:28:57Z",
-      "updatedAt": "2026-12-15T16:31:41Z",
-      "url": "https://github.com/advisories/GHSA-m4jg-6w3q-gm86",
-      "references": [
-        "https://github.com/Jovancoding/Network-AI/security/advisories/GHSA-m4jg-6w3q-gm86",
-        "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11",
-        "https://github.com/Jovancoding/Network-AI/releases/tag/v5.13.4",
-        "https://github.com/advisories/GHSA-m4jg-6w3q-gm86"
-      ],
-      "patchUrls": [
-        "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "network-ai",
-          "ge": "5.12.2",
-          "lt": "5.13.4",
-          "id": "GHSA-m4jg-6w3q-gm86",
-          "ghsaId": "GHSA-m4jg-6w3q-gm86",
-          "cwe": "CWE-352",
-          "sev": "medium",
-          "note": "Network AI: ApprovalInbox read endpoints expose queued action details despite configured authentication"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-3jf7-33vc-hgf4",
-      "ghsaId": "GHSA-3jf7-33vc-hgf4",
-      "cve": null,
-      "cwe": "CWE-347",
-      "sev": "high",
-      "summary": "network-ai: APSAdapter fail-open signature verification enables privilege escalation",
-      "description": "### Summary\n\n`APSAdapter` in `network-ai` initialises with a `verificationMode` of `'local'` by default. When no custom `verifySignature` callback is provided, the built-in fallback verifier at `adapters/aps-adapter.ts:267–269` treats **any non-empty string** as a valid cryptographic signature. An unauthenticated network attacker can submit a forged APS delegation payload carrying an arbitrary `scope` (e.g. `shell:exec`) and a single-character `signature`, bypass signature verification entirely, and obtain a signed `SHELL_EXEC` permission-grant token from `AuthGuardian`. This constitutes a complete privilege-escalation path with no authentication requirement at the adapter layer.\n\n### Details\n\n`APSAdapter.verifyDelegation()` contains the following default implementation:\n\n```ts\n// adapters/aps-adapter.ts:267-269\n// Default: non-empty signature + valid depth = trusted\n// In production, replace with actual crypto verification\nreturn delegation.signature.length > 0;\n```\n\nThe vulnerability arises from a fail-open default: if a caller initialises `APSAdapter` without supplying a `verifySignature` callback, the library never performs any real cryptographic check.\n\nThe full exploit chain is as follows:\n\n1. **`adapters/adapter-registry.ts:437`** — The public `executeAgent(agentId, payload, context)` entry point accepts caller-controlled payload with no authentication guard at the adapter layer.\n2. **`adapters/adapter-registry.ts:525`** — The registry dispatches the payload verbatim to the resolved adapter: `return adapter.executeAgent(resolvedAgentId, payload, context)`.\n3. **`adapters/aps-adapter.ts:327`** — The payload parameters are cast directly to the internal type: `const delegation = payload.params as unknown as APSDelegation`.\n4. **`adapters/aps-adapter.ts:341`** — The attacker-controlled delegation is forwarded: `const trust = await this.apsDelegationToTrust(delegation)`.\n5. **`adapters/aps-adapter.ts:208`** — Trust calculation branches on the result of `verifyDelegation(delegation)`, which the default verifier passes unconditionally.\n6. **`adapters/aps-adapter.ts:219–223`** — The attacker-chosen `scope` array is mapped: `scope.map(s => SCOPE_TO_RESOURCE[s])`, converting `shell:exec` → `SHELL_EXEC`.\n7. **`lib/auth-guardian.ts:140–151`** — `registerAgentTrust(config)` stores the forged trust configuration permanently for the target `agentId`.\n8. **`lib/auth-guardian.ts:189–190`** — `agentConfig.allowedResources.includes(resourceType)` uses the forged `allo",
-      "publishedAt": "2026-12-15T16:30:33Z",
-      "updatedAt": "2026-12-15T16:30:37Z",
-      "url": "https://github.com/advisories/GHSA-3jf7-33vc-hgf4",
-      "references": [
-        "https://github.com/Jovancoding/Network-AI/security/advisories/GHSA-3jf7-33vc-hgf4",
-        "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11",
-        "https://github.com/Jovancoding/Network-AI/releases/tag/v5.13.4",
-        "https://github.com/advisories/GHSA-3jf7-33vc-hgf4"
-      ],
-      "patchUrls": [
-        "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "network-ai",
-          "lt": "5.13.4",
-          "id": "GHSA-3jf7-33vc-hgf4",
-          "ghsaId": "GHSA-3jf7-33vc-hgf4",
-          "cwe": "CWE-347",
-          "sev": "high",
-          "note": "network-ai: APSAdapter fail-open signature verification enables privilege escalation"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-667v-p4hv-c6vx",
-      "ghsaId": "GHSA-667v-p4hv-c6vx",
-      "cve": null,
-      "cwe": "CWE-835",
-      "sev": "high",
-      "summary": "Duplicate Advisory: tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE",
-      "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-2mw9-3rwf-qwcg. This link is maintained to preserve external references.\n\n### Original Description\ntedious from 0.0.5 before 20.4.1 contains an infinite loop vulnerability that allows malicious servers to hang clients by sending an unvalidated ENVCHANGE PACKET_SIZE token. Attackers impersonating a SQL Server can send a packet size of 8 or less during login, so the loop in OutgoingMessageStream._write() never ends. This blocks the Node.js event loop or exhausts the heap, denying service to the client process.",
-      "publishedAt": "2026-12-11T21:32:53Z",
-      "updatedAt": "2026-12-14T22:06:51Z",
-      "url": "https://github.com/advisories/GHSA-667v-p4hv-c6vx",
-      "references": [
-        "https://github.com/tediousjs/tedious/security/advisories/GHSA-2mw9-3rwf-qwcg",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-150442",
-        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5",
-        "https://github.com/tediousjs/tedious/blob/v20.4.0/src/outgoing-message-stream.ts#L29-L43",
-        "https://github.com/tediousjs/tedious/releases/tag/v20.4.1",
-        "https://www.vulncheck.com/advisories/tedious-from-0.0.5-before-20.4.1-infinite-loop-via-envchange-packet-size",
-        "https://github.com/advisories/GHSA-667v-p4hv-c6vx"
-      ],
-      "patchUrls": [
-        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "tedious",
-          "le": "20.4.0",
-          "id": "GHSA-667v-p4hv-c6vx",
-          "ghsaId": "GHSA-667v-p4hv-c6vx",
-          "cwe": "CWE-835",
-          "sev": "high",
-          "note": "Duplicate Advisory: tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-xg43-5579-qw6v",
-      "ghsaId": "GHSA-xg43-5579-qw6v",
-      "cve": null,
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "summary": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files",
-      "description": "### Impact\n\n`adawolfa/isdoc` reads ISDOC invoices from ISDOCX (ZIP) archives and from PDF files with embedded ISDOC documents and supplements. Affected versions inflate ZIP entries and read embedded files **without validating their uncompressed size**, so a small crafted file can amplify into gigabytes:\n\n- **ISDOCX decompression bomb** — `getFromName()` inflates the ISDOC document and binary supplements with no size cap.\n- **`saveTo()` disk-fill** — the supplement copy loop writes inflated bytes to disk with no running byte budget, so a bomb can exhaust disk even if the central-directory size is under-reported.\n- **PDF embedded files** — an embedded file whose declared `Length` is enormous is read and digested with no upper bound.\n\nExploitation requires the application to parse an attacker-supplied `.isdocx` or `.pdf` (the typical use is generating files or parsing files from trusted vendors, so a user must be induced to process a malicious file). When that happens the process can be driven to exhaust memory or disk, causing denial of service. There is **no confidentiality or integrity impact** — availability only.\n\n### Patches\n\nFixed in **1.3.7**, **1.4.3**, **1.5.1**, **1.6.1** and **2.0.0**. The readers now:\n\n- read the uncompressed size from the ZIP central directory (`statName()`) and reject entries over a cap **before inflating** — 256 KB (`DocumentSizeLimit`) for the ISDOC document, 32 MB (`SizeLimit`) for supplements;\n- enforce a running byte budget in `saveTo()` and unlink the partial file on overflow;\n- reject PDF-embedded files whose declared `Length` exceeds 256 MB before reading or digesting them.\n\nNew exceptions `ReaderException::zipEntryTooLarge()`, `SupplementException::supplementTooLarge()` and `ReaderException::pdfSupplementTooLarge()` surface the rejection.\n\n### Unsupported versions\n\nThe **1.0–1.2** lines are also affected and will **not** receive a fix, because they target end-of-life PHP. Users on those lines should upgrade to a maintained release — 1.3.7 (PHP 8.0+), or 1.4.3 / 1.5.1 / 1.6.1 / 2.0.0 (PHP 8.3+).\n\n### Workarounds\n\nNo code-level workaround exists in affected versions; upgrading is the fix. As mitigation, restrict parsing to trusted input, or enforce an external size / decompression limit (validate ZIP entry sizes, cap process memory) before handing files to the library.\n\n### References\n\n- Decompression-bomb fix: commit [`935fb2a`](https://github.com/adawolfa/isdoc/commit/935fb2aa41ceddfcf43174a61a36ec620611a105) (backport",
-      "publishedAt": "2026-07-15T23:30:55Z",
-      "updatedAt": "2026-12-14T20:28:46Z",
-      "url": "https://github.com/advisories/GHSA-xg43-5579-qw6v",
-      "references": [
-        "https://github.com/adawolfa/isdoc/security/advisories/GHSA-xg43-5579-qw6v",
-        "https://github.com/adawolfa/isdoc/commit/02a10123a3d5fd92950b8e4952959317c0a18952",
-        "https://github.com/adawolfa/isdoc/commit/935fb2aa41ceddfcf43174a61a36ec620611a105",
-        "https://github.com/adawolfa/isdoc/commit/ce0831bd3aba81c445142353ff0e7a85ba21f369",
-        "https://github.com/advisories/GHSA-xg43-5579-qw6v"
-      ],
-      "patchUrls": [
-        "https://github.com/adawolfa/isdoc/commit/02a10123a3d5fd92950b8e4952959317c0a18952",
-        "https://github.com/adawolfa/isdoc/commit/935fb2aa41ceddfcf43174a61a36ec620611a105",
-        "https://github.com/adawolfa/isdoc/commit/ce0831bd3aba81c445142353ff0e7a85ba21f369"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "adawolfa/isdoc",
-          "ge": "1.6.0",
-          "lt": "1.6.1",
-          "id": "GHSA-xg43-5579-qw6v",
-          "ghsaId": "GHSA-xg43-5579-qw6v",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "adawolfa/isdoc",
-          "ge": "1.5.0",
-          "lt": "1.5.1",
-          "id": "GHSA-xg43-5579-qw6v",
-          "ghsaId": "GHSA-xg43-5579-qw6v",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "adawolfa/isdoc",
-          "ge": "1.4.0",
-          "lt": "1.4.3",
-          "id": "GHSA-xg43-5579-qw6v",
-          "ghsaId": "GHSA-xg43-5579-qw6v",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "adawolfa/isdoc",
-          "ge": "1.3.0",
-          "lt": "1.3.7",
-          "id": "GHSA-xg43-5579-qw6v",
-          "ghsaId": "GHSA-xg43-5579-qw6v",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "adawolfa/isdoc",
-          "lt": "1.3.0",
-          "id": "GHSA-xg43-5579-qw6v",
-          "ghsaId": "GHSA-xg43-5579-qw6v",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "adawolfa/isdoc: Uncontrolled resource consumption (decompression bomb) when reading untrusted ISDOCX or PDF files"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-rxmq-gmrf-5fpx",
-      "ghsaId": "GHSA-rxmq-gmrf-5fpx",
-      "cve": null,
-      "cwe": "CWE-407",
-      "sev": "high",
-      "summary": "Duplicate Advisory: Unbounded array index in field names causes event loop DoS",
-      "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-27g4-8gfp-mm2j. This link is maintained to preserve external references.\n\n### Original Description\nparse-nested-form-data from 1.0.0 before 1.1.0 contains an inefficient algorithmic complexity vulnerability in parseFormData that allows unauthenticated remote attackers to block the Node.js event loop. Attackers can submit a form field name with a large array index, forcing sparse array compaction via flat and splice to stall the server and deny service.",
-      "publishedAt": "2026-12-11T21:32:55Z",
-      "updatedAt": "2026-12-14T18:00:28Z",
-      "url": "https://github.com/advisories/GHSA-rxmq-gmrf-5fpx",
-      "references": [
-        "https://github.com/milamer/parse-nested-form-data/security/advisories/GHSA-27g4-8gfp-mm2j",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-150447",
-        "https://github.com/milamer/parse-nested-form-data/commit/cd88e9e2f8ff087b6aff85904a581363fcc08834",
-        "https://github.com/milamer/parse-nested-form-data/blob/v1.0.1/src/index.ts#L527-L531",
-        "https://github.com/milamer/parse-nested-form-data/releases/tag/v1.1.0",
-        "https://www.vulncheck.com/advisories/parse-nested-form-data-from-1.0.0-before-1.1.0-inefficient-algorithmic-complexity-via-parseformdata",
-        "https://github.com/advisories/GHSA-rxmq-gmrf-5fpx"
-      ],
-      "patchUrls": [
-        "https://github.com/milamer/parse-nested-form-data/commit/cd88e9e2f8ff087b6aff85904a581363fcc08834"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "parse-nested-form-data",
-          "lt": "1.1.0",
-          "id": "GHSA-rxmq-gmrf-5fpx",
-          "ghsaId": "GHSA-rxmq-gmrf-5fpx",
-          "cwe": "CWE-407",
-          "sev": "high",
-          "note": "Duplicate Advisory: Unbounded array index in field names causes event loop DoS"
-        }
-      ],
-      "kev": false,
-      "epss": 0
     }
   ]
 }
