@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:53:13.825Z",
+  "generatedAt": "2026-12-16T16:40:25.566Z",
   "count": 1000,
   "advisories": [
     {
@@ -1283,7 +1283,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.7494
+      "epss": 0.7528
     },
     {
       "id": "CVE-2026-48710",
@@ -1338,7 +1338,7 @@
       "summary": "Langflow: IDOR Vulnerability in `/api/v1/responses` Endpoint Allows Authenticated Attackers to Access Another User's Flow",
       "description": "## Summary\n\nInsecure Direct Object Reference (IDOR) vulnerability in `/api/v1/responses` endpoint allows an authenticated attacker to execute any flow belonging to another user by specifying the victim's flow ID in the request.\n\n## Details\n\nThe vulnerability exists in the `get_flow_by_id_or_endpoint_name` helper function in [`src/backend/base/langflow/helpers/flow.py` (lines 399-414)](https://github.com/langflow-ai/langflow/blob/v1.9.0/src/backend/base/langflow/helpers/flow.py#L399C1-L414C67).\n\nWhen a flow is accessed via UUID (flow_id), the function queries the database directly without verifying if the authenticated user owns that flow:\n\n```python\n# src/backend/base/langflow/helpers/flow.py:399-414\nasync def get_flow_by_id_or_endpoint_name(flow_id_or_name: str, user_id: str | UUID | None = None) -> FlowRead:\n    async with session_scope() as session:\n        try:\n            flow_id = UUID(flow_id_or_name)\n            # When using UUID, query directly WITHOUT checking user_id\n            flow = await session.get(Flow, flow_id)  # ❌ No user_id check!\n        except ValueError:\n            endpoint_name = flow_id_or_name\n            stmt = select(Flow).where(Flow.endpoint_name == endpoint_name)\n            # Only when using endpoint_name is user_id checked\n            if user_id:\n                stmt = stmt.where(Flow.user_id == uuid_user_id)\n```\n\nThis function is used by the `/api/v1/responses` endpoint (defined in [`src/backend/base/langflow/api/v1/openai_responses.py:589`](https://github.com/langflow-ai/langflow/blob/v1.9.0/src/backend/base/langflow/api/v1/openai_responses.py#L589)).\n\n## PoC (Proof of Concept)\n\n```bash\n# Attacker (user A) with API_KEY_A tries to execute victim (user B)'s flow\ncurl -X POST \"http://localhost:7860/api/v1/responses\" \\\n  -H \"x-api-key: sk-ATTACKER_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"VICTIM_FLOW_ID\",\n    \"input_value\": \"test\",\n    \"stream\": false\n  }'\n# Returns 200 and executes the victim's flow\n```\n\n## Impact\n\nAny authenticated user can:\n1. Execute any flow in the system by knowing its flow ID\n2. Access potentially sensitive data processed by victim's flows\n3. Consume victim's resources\n\n## Fixes\n\nFixed in **PR #12832** (`fix(security): close IDOR in get_flow_by_id_or_endpoint_name`), merged 2026-04-22, released in **Langflow 1.9.1**.\n\nThe helper normalizes `user_id` once and enforces ownership on **both** lookup branches (UUID *and* `endpoint_name`):\n\n```python\nflow_id = UUID(flow_id_or_",
       "publishedAt": "2026-06-19T21:16:46Z",
-      "updatedAt": "2026-07-07T22:14:37Z",
+      "updatedAt": "2026-12-16T12:22:24Z",
       "url": "https://github.com/advisories/GHSA-qrpv-q767-xqq2",
       "references": [
         "https://github.com/langflow-ai/langflow/security/advisories/GHSA-qrpv-q767-xqq2",
@@ -3934,7 +3934,7 @@
         }
       ],
       "kev": false,
-      "epss": 0.2163
+      "epss": 0.2424
     },
     {
       "id": "CVE-2026-27577",
@@ -6989,6 +6989,78 @@
       "epss": 0.0245
     },
     {
+      "id": "CVE-2026-132809",
+      "ghsaId": "GHSA-hp5x-9rj6-742r",
+      "cve": "CVE-2026-132809",
+      "cwe": "CWE-131",
+      "sev": "medium",
+      "summary": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB",
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\n`django.contrib.gis.gdal.OGRGeometry.wkb` allocates an undersized buffer for geometries larger than 4GB on 64-bit platforms, which can cause service degradation when GDAL subsequently writes  to it.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Zhixi \"Jace\" Sun for reporting this issue.",
+      "publishedAt": "2026-12-02T15:32:19Z",
+      "updatedAt": "2026-12-12T00:31:09Z",
+      "url": "https://github.com/advisories/GHSA-hp5x-9rj6-742r",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-132809",
+        "https://github.com/django/django/commit/06768e69078df785496f2987effd3e902c07f53d",
+        "https://github.com/django/django/commit/51dcaaf51d1ccb9db8e5755b641d6dd34facb7f7",
+        "https://github.com/django/django/commit/7f7d6ca6999de67321f5c0a7d8aaf56e192426ef",
+        "https://github.com/django/django/commit/c2ccd78ec0a9fe6fe897815db941e09a845a6e91",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
+        "https://pypi.org/project/Django/5.2.20",
+        "https://pypi.org/project/Django/6.0.11",
+        "https://pypi.org/project/Django/6.1.4",
+        "https://github.com/advisories/GHSA-hp5x-9rj6-742r"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/06768e69078df785496f2987effd3e902c07f53d",
+        "https://github.com/django/django/commit/51dcaaf51d1ccb9db8e5755b641d6dd34facb7f7",
+        "https://github.com/django/django/commit/7f7d6ca6999de67321f5c0a7d8aaf56e192426ef",
+        "https://github.com/django/django/commit/c2ccd78ec0a9fe6fe897815db941e09a845a6e91"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "5.2",
+          "lt": "5.2.20",
+          "id": "CVE-2026-132809",
+          "ghsaId": "GHSA-hp5x-9rj6-742r",
+          "cve": "CVE-2026-132809",
+          "cwe": "CWE-131",
+          "sev": "medium",
+          "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0",
+          "lt": "6.0.11",
+          "id": "CVE-2026-132809",
+          "ghsaId": "GHSA-hp5x-9rj6-742r",
+          "cve": "CVE-2026-132809",
+          "cwe": "CWE-131",
+          "sev": "medium",
+          "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1",
+          "lt": "6.1.4",
+          "id": "CVE-2026-132809",
+          "ghsaId": "GHSA-hp5x-9rj6-742r",
+          "cve": "CVE-2026-132809",
+          "cwe": "CWE-131",
+          "sev": "medium",
+          "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0244
+    },
+    {
       "id": "CVE-2026-123807",
       "ghsaId": "GHSA-4xm8-rg9h-jhq2",
       "cve": "CVE-2026-123807",
@@ -7170,6 +7242,78 @@
       ],
       "kev": false,
       "epss": 0.02
+    },
+    {
+      "id": "CVE-2026-132092",
+      "ghsaId": "GHSA-c7wh-8726-4mmj",
+      "cve": "CVE-2026-132092",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "summary": "Django vulnerable to SQL injection in range and in lookups involving percent signs",
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe `range` and `in` lookups are subject to SQL injection in a query involving aliases or key transforms containing percent signs.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Cristian Panaro for reporting this issue.",
+      "publishedAt": "2026-12-02T15:32:18Z",
+      "updatedAt": "2026-12-12T00:29:08Z",
+      "url": "https://github.com/advisories/GHSA-c7wh-8726-4mmj",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-132092",
+        "https://github.com/django/django/commit/1eb6104c5805d55fca4cd6cf9c715521934d45fc",
+        "https://github.com/django/django/commit/5a8963c9fcb45dba9825e19c19c4190ca4772768",
+        "https://github.com/django/django/commit/da230e17c9d77a2801419b911772aefe2cbed4b3",
+        "https://github.com/django/django/commit/e0e7876984f1b0b63700e2743d6f2a3edf01e0c6",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
+        "https://pypi.org/project/Django/5.2.20",
+        "https://pypi.org/project/Django/6.0.11",
+        "https://pypi.org/project/Django/6.1.4",
+        "https://github.com/advisories/GHSA-c7wh-8726-4mmj"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/1eb6104c5805d55fca4cd6cf9c715521934d45fc",
+        "https://github.com/django/django/commit/5a8963c9fcb45dba9825e19c19c4190ca4772768",
+        "https://github.com/django/django/commit/da230e17c9d77a2801419b911772aefe2cbed4b3",
+        "https://github.com/django/django/commit/e0e7876984f1b0b63700e2743d6f2a3edf01e0c6"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "5.2",
+          "lt": "5.2.20",
+          "id": "CVE-2026-132092",
+          "ghsaId": "GHSA-c7wh-8726-4mmj",
+          "cve": "CVE-2026-132092",
+          "cwe": "CWE-89",
+          "sev": "critical",
+          "note": "Django vulnerable to SQL injection in range and in lookups involving percent signs"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0",
+          "lt": "6.0.11",
+          "id": "CVE-2026-132092",
+          "ghsaId": "GHSA-c7wh-8726-4mmj",
+          "cve": "CVE-2026-132092",
+          "cwe": "CWE-89",
+          "sev": "critical",
+          "note": "Django vulnerable to SQL injection in range and in lookups involving percent signs"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1",
+          "lt": "6.1.4",
+          "id": "CVE-2026-132092",
+          "ghsaId": "GHSA-c7wh-8726-4mmj",
+          "cve": "CVE-2026-132092",
+          "cwe": "CWE-89",
+          "sev": "critical",
+          "note": "Django vulnerable to SQL injection in range and in lookups involving percent signs"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0194
     },
     {
       "id": "CVE-2016-7404",
@@ -7691,6 +7835,50 @@
       "epss": 0.0165
     },
     {
+      "id": "CVE-2026-140098",
+      "ghsaId": "GHSA-qppr-rxr4-jjq2",
+      "cve": "CVE-2026-140098",
+      "cwe": "CWE-200",
+      "sev": "medium",
+      "summary": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`",
+      "description": "> [!IMPORTANT]\n> **This advisory only affects beta versions.**\n\n### Summary\n\nWith 8.4.0-beta.1, the contents of files that are outside [`server.fs.allow`](https://vite.dev/config/server-options#server-fs-allow) and not included in [`server.fs.deny`](https://vite.dev/config/server-options#server-fs-deny) can be returned to the browser.\n\n### Impact\n\nOnly apps that match the following conditions are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n- the sensitive file exists is not specified by [server.fs.deny](https://vite.dev/config/server-options#server-fs-deny)\n- Uses v8.4.0-beta.1\n\n### Details\n\nIn 8.4.0-beta.1, a dev server can be made to serve any file outside `server.fs.allow` that is not matched by `server.fs.deny`, with two unauthenticated GET requests and no preconditions:\n\n1. `GET /@fs/<absolute-path>?worker&import`. The worker plugin generates a `WorkerWrapper` module whose body embeds the request-chosen path, and in doing so registers the absolute path in `config.environments.client.safeModulePaths`.\n2. `GET /@fs/<absolute-path>` 200 with the file content. The safeModulePaths check short-circuits before the `fs.allow` check.\n\nOnly `server.fs.deny` matches keep working after registration. `?sharedworker&import` triggers the same flow, and `?wasm` / `?init&import` / `?source&import` queries register `.wasm` files the same way.\n\nThis is new in 8.4. The poisoning write (`fileToDevUrl` → `safeModulePaths.addId`) was introduced by commit https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274 (https://github.com/vitejs/vite/pull/23168).\n\n### PoC\n\nMinimal reproduction (two requests):\n\n```\n# 1) Before registration — correctly denied\nGET /@fs/etc/passwd\n-> 403 Restricted (\"The request id /etc/passwd is outside...\")\n\n# 2) Register the path via the worker query\nGET /@fs/etc/passwd?worker&import\n-> 200\n-> body: export default function WorkerWrapper(options) {\n     return new Worker(\"/@fs/etc/passwd?worker_file&type=module\", ...)\n   }\n\n# 3) Read — now allowed\nGET /@fs/etc/passwd\n-> 200 (text/javascript)\n-> body: root:x:0:0:root:/root:/bin/bash daemon:x:1:1:daemon:...\n```",
+      "publishedAt": "2026-12-01T19:02:48Z",
+      "updatedAt": "2026-12-01T19:02:49Z",
+      "url": "https://github.com/advisories/GHSA-qppr-rxr4-jjq2",
+      "references": [
+        "https://github.com/vitejs/vite/security/advisories/GHSA-qppr-rxr4-jjq2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140098",
+        "https://github.com/vitejs/vite/pull/23168",
+        "https://github.com/vitejs/vite/pull/24206",
+        "https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa",
+        "https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274",
+        "https://github.com/vitejs/vite/releases/tag/v8.4.0-beta.2",
+        "https://github.com/advisories/GHSA-qppr-rxr4-jjq2"
+      ],
+      "patchUrls": [
+        "https://github.com/vitejs/vite/pull/23168",
+        "https://github.com/vitejs/vite/pull/24206",
+        "https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa",
+        "https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "vite",
+          "ge": "8.4.0-beta.1",
+          "lt": "8.4.0-beta.2",
+          "id": "CVE-2026-140098",
+          "ghsaId": "GHSA-qppr-rxr4-jjq2",
+          "cve": "CVE-2026-140098",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0165
+    },
+    {
       "id": "CVE-2024-49375",
       "ghsaId": "GHSA-cpv4-ggrr-7j9v",
       "cve": "CVE-2024-49375",
@@ -7954,76 +8142,6 @@
       "epss": 0.0162
     },
     {
-      "id": "CVE-2026-120704",
-      "ghsaId": "GHSA-wc3v-48j7-xf57",
-      "cve": "CVE-2026-120704",
-      "cwe": "CWE-94",
-      "sev": "high",
-      "summary": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration",
-      "description": "GeoServer's JDBC user/group service, role service and authentication provider accepted an administrator supplied JDBC connection URL and DML/DDL property file paths without validation. Choosing the SQLite driver with the `enable_load_extension=true` connection parameter, together with a DML file containing `SELECT load_extension(...)`, loads a native library of the attacker's choice into the GeoServer process.\n\n### Impact\n\nAn administrator, or anyone with access to an administrator session, can execute arbitrary code as the user running GeoServer.\n\n* On Windows both the DML file and the extension library can be loaded from an SMB share (UNC path), so no files need to be staged on the server.\n* On other platforms the attacker must first place the DML file and library on the server file system.\n\n### Details\n\n`AbstractJDBCService.initializeDSFromConfig()` passed the configured driver class and connection URL directly to the connection pool. `checkORCreateJDBCPropertyFile()` accepted absolute paths for the DML and DDL property files, including UNC paths. The DML statements run when the service is used, for example when listing users.\n\n### Mitigation\n\nRestrict access to the GeoServer administration console and REST API to trusted administrators, and do not install JDBC drivers that are not required (such as SQLite) on the GeoServer classpath.\n\n### Resolution\n\nJDBC security services now accept only known drivers and connection parameters for each driver, and reject absolute DML/DDL file paths. Additional parameters can be allowed with the `GEOSERVER_JDBC_EXTRA_PARAMETERS` property.\n\n* GeoServer 2.27.7, 2.28.6, 3.0.2",
-      "publishedAt": "2026-12-09T22:49:25Z",
-      "updatedAt": "2026-12-09T22:49:29Z",
-      "url": "https://github.com/advisories/GHSA-wc3v-48j7-xf57",
-      "references": [
-        "https://github.com/geoserver/geoserver/security/advisories/GHSA-wc3v-48j7-xf57",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-120704",
-        "https://github.com/geoserver/geoserver/commit/02ca48ccec0beae8a22affd28ba55b84f2dbc8b8",
-        "https://github.com/geoserver/geoserver/commit/88e95ca418db7324b9b752bf58820e20c743e995",
-        "https://github.com/geoserver/geoserver/commit/ba9fdd0fe8cf310dc3ee4721733b34b9cfcebc4c",
-        "https://github.com/geoserver/geoserver/commit/ebeaaa5e80d36dc161f7d1f9431345682a124200",
-        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
-        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
-        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
-        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12234",
-        "https://github.com/advisories/GHSA-wc3v-48j7-xf57"
-      ],
-      "patchUrls": [
-        "https://github.com/geoserver/geoserver/commit/02ca48ccec0beae8a22affd28ba55b84f2dbc8b8",
-        "https://github.com/geoserver/geoserver/commit/88e95ca418db7324b9b752bf58820e20c743e995",
-        "https://github.com/geoserver/geoserver/commit/ba9fdd0fe8cf310dc3ee4721733b34b9cfcebc4c",
-        "https://github.com/geoserver/geoserver/commit/ebeaaa5e80d36dc161f7d1f9431345682a124200"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.security:gs-sec-jdbc",
-          "lt": "2.27.7",
-          "id": "CVE-2026-120704",
-          "ghsaId": "GHSA-wc3v-48j7-xf57",
-          "cve": "CVE-2026-120704",
-          "cwe": "CWE-94",
-          "sev": "high",
-          "note": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.security:gs-sec-jdbc",
-          "ge": "2.28.0",
-          "lt": "2.28.6",
-          "id": "CVE-2026-120704",
-          "ghsaId": "GHSA-wc3v-48j7-xf57",
-          "cve": "CVE-2026-120704",
-          "cwe": "CWE-94",
-          "sev": "high",
-          "note": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.security:gs-sec-jdbc",
-          "ge": "3.0.0",
-          "lt": "3.0.2",
-          "id": "CVE-2026-120704",
-          "ghsaId": "GHSA-wc3v-48j7-xf57",
-          "cve": "CVE-2026-120704",
-          "cwe": "CWE-94",
-          "sev": "high",
-          "note": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration"
-        }
-      ],
-      "kev": false,
-      "epss": 0.016
-    },
-    {
       "id": "CVE-2026-81512",
       "ghsaId": "GHSA-82ww-mx23-fmq6",
       "cve": "CVE-2026-81512",
@@ -8236,6 +8354,76 @@
       ],
       "kev": false,
       "epss": 0.0153
+    },
+    {
+      "id": "CVE-2026-120704",
+      "ghsaId": "GHSA-wc3v-48j7-xf57",
+      "cve": "CVE-2026-120704",
+      "cwe": "CWE-94",
+      "sev": "high",
+      "summary": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration",
+      "description": "GeoServer's JDBC user/group service, role service and authentication provider accepted an administrator supplied JDBC connection URL and DML/DDL property file paths without validation. Choosing the SQLite driver with the `enable_load_extension=true` connection parameter, together with a DML file containing `SELECT load_extension(...)`, loads a native library of the attacker's choice into the GeoServer process.\n\n### Impact\n\nAn administrator, or anyone with access to an administrator session, can execute arbitrary code as the user running GeoServer.\n\n* On Windows both the DML file and the extension library can be loaded from an SMB share (UNC path), so no files need to be staged on the server.\n* On other platforms the attacker must first place the DML file and library on the server file system.\n\n### Details\n\n`AbstractJDBCService.initializeDSFromConfig()` passed the configured driver class and connection URL directly to the connection pool. `checkORCreateJDBCPropertyFile()` accepted absolute paths for the DML and DDL property files, including UNC paths. The DML statements run when the service is used, for example when listing users.\n\n### Mitigation\n\nRestrict access to the GeoServer administration console and REST API to trusted administrators, and do not install JDBC drivers that are not required (such as SQLite) on the GeoServer classpath.\n\n### Resolution\n\nJDBC security services now accept only known drivers and connection parameters for each driver, and reject absolute DML/DDL file paths. Additional parameters can be allowed with the `GEOSERVER_JDBC_EXTRA_PARAMETERS` property.\n\n* GeoServer 2.27.7, 2.28.6, 3.0.2",
+      "publishedAt": "2026-12-09T22:49:25Z",
+      "updatedAt": "2026-12-09T22:49:29Z",
+      "url": "https://github.com/advisories/GHSA-wc3v-48j7-xf57",
+      "references": [
+        "https://github.com/geoserver/geoserver/security/advisories/GHSA-wc3v-48j7-xf57",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-120704",
+        "https://github.com/geoserver/geoserver/commit/02ca48ccec0beae8a22affd28ba55b84f2dbc8b8",
+        "https://github.com/geoserver/geoserver/commit/88e95ca418db7324b9b752bf58820e20c743e995",
+        "https://github.com/geoserver/geoserver/commit/ba9fdd0fe8cf310dc3ee4721733b34b9cfcebc4c",
+        "https://github.com/geoserver/geoserver/commit/ebeaaa5e80d36dc161f7d1f9431345682a124200",
+        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
+        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
+        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
+        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12234",
+        "https://github.com/advisories/GHSA-wc3v-48j7-xf57"
+      ],
+      "patchUrls": [
+        "https://github.com/geoserver/geoserver/commit/02ca48ccec0beae8a22affd28ba55b84f2dbc8b8",
+        "https://github.com/geoserver/geoserver/commit/88e95ca418db7324b9b752bf58820e20c743e995",
+        "https://github.com/geoserver/geoserver/commit/ba9fdd0fe8cf310dc3ee4721733b34b9cfcebc4c",
+        "https://github.com/geoserver/geoserver/commit/ebeaaa5e80d36dc161f7d1f9431345682a124200"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.security:gs-sec-jdbc",
+          "lt": "2.27.7",
+          "id": "CVE-2026-120704",
+          "ghsaId": "GHSA-wc3v-48j7-xf57",
+          "cve": "CVE-2026-120704",
+          "cwe": "CWE-94",
+          "sev": "high",
+          "note": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.security:gs-sec-jdbc",
+          "ge": "2.28.0",
+          "lt": "2.28.6",
+          "id": "CVE-2026-120704",
+          "ghsaId": "GHSA-wc3v-48j7-xf57",
+          "cve": "CVE-2026-120704",
+          "cwe": "CWE-94",
+          "sev": "high",
+          "note": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.security:gs-sec-jdbc",
+          "ge": "3.0.0",
+          "lt": "3.0.2",
+          "id": "CVE-2026-120704",
+          "ghsaId": "GHSA-wc3v-48j7-xf57",
+          "cve": "CVE-2026-120704",
+          "cwe": "CWE-94",
+          "sev": "high",
+          "note": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0151
     },
     {
       "id": "CVE-2026-133643",
@@ -10165,6 +10353,78 @@
       "epss": 0.0113
     },
     {
+      "id": "CVE-2026-125673",
+      "ghsaId": "GHSA-6v66-qxmf-99r3",
+      "cve": "CVE-2026-125673",
+      "cwe": "CWE-41",
+      "sev": "medium",
+      "summary": "Django cache poisoning via incorrect normalization of dot-segment request paths",
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\n`django.middleware.cache.UpdateCacheMiddleware` and `django.views.decorators.cache.cache_page()` are affected by a bug in `django.http.HttpRequest.build_absolute_uri()`, which incorrectly\nnormalizes request paths containing `.` or `..` segments.  Under certain deployment and URL configurations, this allows an unauthenticated attacker to poison the cache, causing cached\nresponses to be served for unintended URLs.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank 4drez for reporting this issue.",
+      "publishedAt": "2026-12-02T15:32:19Z",
+      "updatedAt": "2026-12-12T00:30:16Z",
+      "url": "https://github.com/advisories/GHSA-6v66-qxmf-99r3",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-125673",
+        "https://github.com/django/django/commit/2fa6e4160c69bd71d14a1dc31a706f2c918be7fa",
+        "https://github.com/django/django/commit/7e797bf00d147b152859be0ca778e984728ab3b8",
+        "https://github.com/django/django/commit/9ad3bcba17cec28c021dd589368bed48a1263df6",
+        "https://github.com/django/django/commit/bc2ceaddafbedbb047c860805e63d855dc855051",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
+        "https://pypi.org/project/Django/5.2.20",
+        "https://pypi.org/project/Django/6.0.11",
+        "https://pypi.org/project/Django/6.1.4",
+        "https://github.com/advisories/GHSA-6v66-qxmf-99r3"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/2fa6e4160c69bd71d14a1dc31a706f2c918be7fa",
+        "https://github.com/django/django/commit/7e797bf00d147b152859be0ca778e984728ab3b8",
+        "https://github.com/django/django/commit/9ad3bcba17cec28c021dd589368bed48a1263df6",
+        "https://github.com/django/django/commit/bc2ceaddafbedbb047c860805e63d855dc855051"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "5.2",
+          "lt": "5.2.20",
+          "id": "CVE-2026-125673",
+          "ghsaId": "GHSA-6v66-qxmf-99r3",
+          "cve": "CVE-2026-125673",
+          "cwe": "CWE-41",
+          "sev": "medium",
+          "note": "Django cache poisoning via incorrect normalization of dot-segment request paths"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0",
+          "lt": "6.0.11",
+          "id": "CVE-2026-125673",
+          "ghsaId": "GHSA-6v66-qxmf-99r3",
+          "cve": "CVE-2026-125673",
+          "cwe": "CWE-41",
+          "sev": "medium",
+          "note": "Django cache poisoning via incorrect normalization of dot-segment request paths"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1",
+          "lt": "6.1.4",
+          "id": "CVE-2026-125673",
+          "ghsaId": "GHSA-6v66-qxmf-99r3",
+          "cve": "CVE-2026-125673",
+          "cwe": "CWE-41",
+          "sev": "medium",
+          "note": "Django cache poisoning via incorrect normalization of dot-segment request paths"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0112
+    },
+    {
       "id": "CVE-2026-133644",
       "ghsaId": "GHSA-c4ww-8wjx-7f4w",
       "cve": "CVE-2026-133644",
@@ -10367,6 +10627,78 @@
       ],
       "kev": false,
       "epss": 0.0112
+    },
+    {
+      "id": "CVE-2026-127929",
+      "ghsaId": "GHSA-863v-qwvv-xg3r",
+      "cve": "CVE-2026-127929",
+      "cwe": "CWE-200",
+      "sev": "medium",
+      "summary": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe admin changelist allows staff users with view permission on a registered model to enumerate model values via repeated lookup searches using crafted query strings that reference reverse relations. Exploitation requires knowledge of related model names or `ForeignKey.related_query_name` overrides.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.",
+      "publishedAt": "2026-12-02T15:32:18Z",
+      "updatedAt": "2026-12-12T00:28:13Z",
+      "url": "https://github.com/advisories/GHSA-863v-qwvv-xg3r",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-127929",
+        "https://github.com/django/django/commit/83f15ad66da658d121f4d3beefc5f30ffdfd328a",
+        "https://github.com/django/django/commit/8b6069a51832e96100d8ee8045babf436b956468",
+        "https://github.com/django/django/commit/8cff913e8205dc012eff87052a6fa42ab947ff9b",
+        "https://github.com/django/django/commit/b171e45ad9e3a16cf359aca128ca8a0c78eee2b5",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
+        "https://pypi.org/project/Django/5.2.20",
+        "https://pypi.org/project/Django/6.0.11",
+        "https://pypi.org/project/Django/6.1.4",
+        "https://github.com/advisories/GHSA-863v-qwvv-xg3r"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/83f15ad66da658d121f4d3beefc5f30ffdfd328a",
+        "https://github.com/django/django/commit/8b6069a51832e96100d8ee8045babf436b956468",
+        "https://github.com/django/django/commit/8cff913e8205dc012eff87052a6fa42ab947ff9b",
+        "https://github.com/django/django/commit/b171e45ad9e3a16cf359aca128ca8a0c78eee2b5"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "5.2",
+          "lt": "5.2.20",
+          "id": "CVE-2026-127929",
+          "ghsaId": "GHSA-863v-qwvv-xg3r",
+          "cve": "CVE-2026-127929",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0",
+          "lt": "6.0.11",
+          "id": "CVE-2026-127929",
+          "ghsaId": "GHSA-863v-qwvv-xg3r",
+          "cve": "CVE-2026-127929",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1",
+          "lt": "6.1.4",
+          "id": "CVE-2026-127929",
+          "ghsaId": "GHSA-863v-qwvv-xg3r",
+          "cve": "CVE-2026-127929",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0111
     },
     {
       "id": "CVE-2026-64858",
@@ -11378,6 +11710,78 @@
       "epss": 0.0104
     },
     {
+      "id": "CVE-2026-119642",
+      "ghsaId": "GHSA-q4vj-h54x-h77f",
+      "cve": "CVE-2026-119642",
+      "cwe": "CWE-200",
+      "sev": "medium",
+      "summary": "Django admin changelist allows related model data enumeration through pk alias lookups",
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe admin changelist allows staff users with view permission on a registered model with a custom `OneToOneField` primary key to enumerate related model data via repeated lookup searches using the \"pk\" alias in the query string.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.",
+      "publishedAt": "2026-12-02T15:32:18Z",
+      "updatedAt": "2026-12-12T00:26:27Z",
+      "url": "https://github.com/advisories/GHSA-q4vj-h54x-h77f",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-119642",
+        "https://github.com/django/django/commit/2690ef254abf5120f84d7c99c998f7344455eac2",
+        "https://github.com/django/django/commit/3a88a554a0f45792e91e9338bbd01346af654b57",
+        "https://github.com/django/django/commit/8171bbca0a7a22ead364c3f8b97b94fc06a62a1d",
+        "https://github.com/django/django/commit/99d9c8da0f4d2ff6e9ff0ecc9dd388f1089b1663",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
+        "https://pypi.org/project/Django/5.2.20",
+        "https://pypi.org/project/Django/6.0.11",
+        "https://pypi.org/project/Django/6.1.4",
+        "https://github.com/advisories/GHSA-q4vj-h54x-h77f"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/2690ef254abf5120f84d7c99c998f7344455eac2",
+        "https://github.com/django/django/commit/3a88a554a0f45792e91e9338bbd01346af654b57",
+        "https://github.com/django/django/commit/8171bbca0a7a22ead364c3f8b97b94fc06a62a1d",
+        "https://github.com/django/django/commit/99d9c8da0f4d2ff6e9ff0ecc9dd388f1089b1663"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "5.2",
+          "lt": "5.2.20",
+          "id": "CVE-2026-119642",
+          "ghsaId": "GHSA-q4vj-h54x-h77f",
+          "cve": "CVE-2026-119642",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Django admin changelist allows related model data enumeration through pk alias lookups"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0",
+          "lt": "6.0.11",
+          "id": "CVE-2026-119642",
+          "ghsaId": "GHSA-q4vj-h54x-h77f",
+          "cve": "CVE-2026-119642",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Django admin changelist allows related model data enumeration through pk alias lookups"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1",
+          "lt": "6.1.4",
+          "id": "CVE-2026-119642",
+          "ghsaId": "GHSA-q4vj-h54x-h77f",
+          "cve": "CVE-2026-119642",
+          "cwe": "CWE-200",
+          "sev": "medium",
+          "note": "Django admin changelist allows related model data enumeration through pk alias lookups"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0103
+    },
+    {
       "id": "CVE-2026-145240",
       "ghsaId": "GHSA-cxwg-46mx-q8hf",
       "cve": "CVE-2026-145240",
@@ -12197,6 +12601,47 @@
       ],
       "kev": false,
       "epss": 0.0097
+    },
+    {
+      "id": "CVE-2026-150442",
+      "ghsaId": "GHSA-2mw9-3rwf-qwcg",
+      "cve": "CVE-2026-150442",
+      "cwe": "CWE-1284",
+      "sev": "high",
+      "summary": "tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE",
+      "description": "### Summary\n\nThe client accepts a server-sent ENVCHANGE PACKET_SIZE value without validating it. `OutgoingMessageStream._write()` computes the payload length as `packetSize - 8`. With a packet size of 8 the length is 0, so `slice(0, 0)` and `consume(0)` never shrink the buffer and the `while` loop never ends; it runs synchronously, blocking the Node.js event loop while pushing packets and growing the heap. Negative values make the length negative, which also keeps the loop condition true.\n\n### Details\n\n- `src/token/env-change-token-parser.ts:85-86`: the server-sent PACKET_SIZE value is `parseInt`ed with no bounds check\n- `src/token/handler.ts:399` (`Login7TokenHandler`, during login) and `:461` (`RequestTokenHandler`): pass it to `messageIo.packetSize()`\n- `src/message-io.ts:58`: assigns it to `outgoingMessageStream.packetSize` unchecked\n- `src/outgoing-message-stream.ts:30-41`: `_write()` splits outgoing data into packets of `packetSize - HEADER_LENGTH` bytes\n\n### Proof of concept\n\n1. Run a fake TDS server over loopback that sends an ENVCHANGE PACKET_SIZE token with a value of 8 or less during login.\n2. Connect to it with the unmodified tedious 20.3.8 npm package and send a request.\n3. The client spins forever in OutgoingMessageStream or exhausts the heap, and the Node.js process stops serving.\n\n### Impact\n\nA malicious SQL Server, or an attacker who can impersonate one, can hang or crash any Node.js process that connects to it with tedious. The token is accepted during login, before authentication completes. Because the loop blocks the event loop, the whole process and every other connection and request it serves are affected, not only the malicious connection. Impersonation by a network attacker requires encryption to be off or certificate validation to be disabled (`trustServerCertificate`).\n\n\n### Patches\n\nFixed in **tedious 20.4.1**. tedious now rejects packet sizes outside the 512–32767 range allowed by the TDS protocol. An invalid value fails the login or the current request, closes the connection, and is never used.\n\n- Fix: https://github.com/tediousjs/tedious/pull/1852 (commit https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5)\n- Release: https://github.com/tediousjs/tedious/releases/tag/v20.4.1\n\n### Workarounds\n\nUpgrade to 20.4.1. If you can't upgrade right away, connect only to trusted servers with `encrypt: true` (or `strict`) and certificate validation on (`trustServerCertificate: false`), so a network attacker",
+      "publishedAt": "2026-12-14T22:07:23Z",
+      "updatedAt": "2026-12-14T22:07:27Z",
+      "url": "https://github.com/advisories/GHSA-2mw9-3rwf-qwcg",
+      "references": [
+        "https://github.com/tediousjs/tedious/security/advisories/GHSA-2mw9-3rwf-qwcg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-150442",
+        "https://github.com/tediousjs/tedious/pull/1852",
+        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5",
+        "https://github.com/tediousjs/tedious/blob/v20.4.0/src/outgoing-message-stream.ts#L29-L43",
+        "https://github.com/tediousjs/tedious/releases/tag/v20.4.1",
+        "https://www.vulncheck.com/advisories/tedious-from-0.0.5-before-20.4.1-infinite-loop-via-envchange-packet-size",
+        "https://github.com/advisories/GHSA-2mw9-3rwf-qwcg"
+      ],
+      "patchUrls": [
+        "https://github.com/tediousjs/tedious/pull/1852",
+        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "tedious",
+          "lt": "20.4.1",
+          "id": "CVE-2026-150442",
+          "ghsaId": "GHSA-2mw9-3rwf-qwcg",
+          "cve": "CVE-2026-150442",
+          "cwe": "CWE-1284",
+          "sev": "high",
+          "note": "tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0096
     },
     {
       "id": "CVE-2026-145371",
@@ -17126,78 +17571,6 @@
       "epss": 0.0076
     },
     {
-      "id": "CVE-2026-132809",
-      "ghsaId": "GHSA-hp5x-9rj6-742r",
-      "cve": "CVE-2026-132809",
-      "cwe": "CWE-131",
-      "sev": "medium",
-      "summary": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB",
-      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\n`django.contrib.gis.gdal.OGRGeometry.wkb` allocates an undersized buffer for geometries larger than 4GB on 64-bit platforms, which can cause service degradation when GDAL subsequently writes  to it.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Zhixi \"Jace\" Sun for reporting this issue.",
-      "publishedAt": "2026-12-02T15:32:19Z",
-      "updatedAt": "2026-12-12T00:31:09Z",
-      "url": "https://github.com/advisories/GHSA-hp5x-9rj6-742r",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-132809",
-        "https://github.com/django/django/commit/06768e69078df785496f2987effd3e902c07f53d",
-        "https://github.com/django/django/commit/51dcaaf51d1ccb9db8e5755b641d6dd34facb7f7",
-        "https://github.com/django/django/commit/7f7d6ca6999de67321f5c0a7d8aaf56e192426ef",
-        "https://github.com/django/django/commit/c2ccd78ec0a9fe6fe897815db941e09a845a6e91",
-        "https://docs.djangoproject.com/en/dev/releases/security",
-        "https://groups.google.com/g/django-announce",
-        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
-        "https://pypi.org/project/Django/5.2.20",
-        "https://pypi.org/project/Django/6.0.11",
-        "https://pypi.org/project/Django/6.1.4",
-        "https://github.com/advisories/GHSA-hp5x-9rj6-742r"
-      ],
-      "patchUrls": [
-        "https://github.com/django/django/commit/06768e69078df785496f2987effd3e902c07f53d",
-        "https://github.com/django/django/commit/51dcaaf51d1ccb9db8e5755b641d6dd34facb7f7",
-        "https://github.com/django/django/commit/7f7d6ca6999de67321f5c0a7d8aaf56e192426ef",
-        "https://github.com/django/django/commit/c2ccd78ec0a9fe6fe897815db941e09a845a6e91"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "5.2",
-          "lt": "5.2.20",
-          "id": "CVE-2026-132809",
-          "ghsaId": "GHSA-hp5x-9rj6-742r",
-          "cve": "CVE-2026-132809",
-          "cwe": "CWE-131",
-          "sev": "medium",
-          "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.0",
-          "lt": "6.0.11",
-          "id": "CVE-2026-132809",
-          "ghsaId": "GHSA-hp5x-9rj6-742r",
-          "cve": "CVE-2026-132809",
-          "cwe": "CWE-131",
-          "sev": "medium",
-          "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.1",
-          "lt": "6.1.4",
-          "id": "CVE-2026-132809",
-          "ghsaId": "GHSA-hp5x-9rj6-742r",
-          "cve": "CVE-2026-132809",
-          "cwe": "CWE-131",
-          "sev": "medium",
-          "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0075
-    },
-    {
       "id": "CVE-2026-68548",
       "ghsaId": "GHSA-vm84-8c4p-64hx",
       "cve": "CVE-2026-68548",
@@ -18004,78 +18377,6 @@
       "epss": 0.0074
     },
     {
-      "id": "CVE-2026-132092",
-      "ghsaId": "GHSA-c7wh-8726-4mmj",
-      "cve": "CVE-2026-132092",
-      "cwe": "CWE-89",
-      "sev": "critical",
-      "summary": "Django vulnerable to SQL injection in range and in lookups involving percent signs",
-      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe `range` and `in` lookups are subject to SQL injection in a query involving aliases or key transforms containing percent signs.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Cristian Panaro for reporting this issue.",
-      "publishedAt": "2026-12-02T15:32:18Z",
-      "updatedAt": "2026-12-12T00:29:08Z",
-      "url": "https://github.com/advisories/GHSA-c7wh-8726-4mmj",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-132092",
-        "https://github.com/django/django/commit/1eb6104c5805d55fca4cd6cf9c715521934d45fc",
-        "https://github.com/django/django/commit/5a8963c9fcb45dba9825e19c19c4190ca4772768",
-        "https://github.com/django/django/commit/da230e17c9d77a2801419b911772aefe2cbed4b3",
-        "https://github.com/django/django/commit/e0e7876984f1b0b63700e2743d6f2a3edf01e0c6",
-        "https://docs.djangoproject.com/en/dev/releases/security",
-        "https://groups.google.com/g/django-announce",
-        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
-        "https://pypi.org/project/Django/5.2.20",
-        "https://pypi.org/project/Django/6.0.11",
-        "https://pypi.org/project/Django/6.1.4",
-        "https://github.com/advisories/GHSA-c7wh-8726-4mmj"
-      ],
-      "patchUrls": [
-        "https://github.com/django/django/commit/1eb6104c5805d55fca4cd6cf9c715521934d45fc",
-        "https://github.com/django/django/commit/5a8963c9fcb45dba9825e19c19c4190ca4772768",
-        "https://github.com/django/django/commit/da230e17c9d77a2801419b911772aefe2cbed4b3",
-        "https://github.com/django/django/commit/e0e7876984f1b0b63700e2743d6f2a3edf01e0c6"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "5.2",
-          "lt": "5.2.20",
-          "id": "CVE-2026-132092",
-          "ghsaId": "GHSA-c7wh-8726-4mmj",
-          "cve": "CVE-2026-132092",
-          "cwe": "CWE-89",
-          "sev": "critical",
-          "note": "Django vulnerable to SQL injection in range and in lookups involving percent signs"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.0",
-          "lt": "6.0.11",
-          "id": "CVE-2026-132092",
-          "ghsaId": "GHSA-c7wh-8726-4mmj",
-          "cve": "CVE-2026-132092",
-          "cwe": "CWE-89",
-          "sev": "critical",
-          "note": "Django vulnerable to SQL injection in range and in lookups involving percent signs"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.1",
-          "lt": "6.1.4",
-          "id": "CVE-2026-132092",
-          "ghsaId": "GHSA-c7wh-8726-4mmj",
-          "cve": "CVE-2026-132092",
-          "cwe": "CWE-89",
-          "sev": "critical",
-          "note": "Django vulnerable to SQL injection in range and in lookups involving percent signs"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0073
-    },
-    {
       "id": "CVE-2025-30159",
       "ghsaId": "GHSA-fw82-87p8-v6hp",
       "cve": "CVE-2025-30159",
@@ -18857,47 +19158,6 @@
       ],
       "kev": false,
       "epss": 0.0071
-    },
-    {
-      "id": "CVE-2026-150442",
-      "ghsaId": "GHSA-2mw9-3rwf-qwcg",
-      "cve": "CVE-2026-150442",
-      "cwe": "CWE-1284",
-      "sev": "high",
-      "summary": "tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE",
-      "description": "### Summary\n\nThe client accepts a server-sent ENVCHANGE PACKET_SIZE value without validating it. `OutgoingMessageStream._write()` computes the payload length as `packetSize - 8`. With a packet size of 8 the length is 0, so `slice(0, 0)` and `consume(0)` never shrink the buffer and the `while` loop never ends; it runs synchronously, blocking the Node.js event loop while pushing packets and growing the heap. Negative values make the length negative, which also keeps the loop condition true.\n\n### Details\n\n- `src/token/env-change-token-parser.ts:85-86`: the server-sent PACKET_SIZE value is `parseInt`ed with no bounds check\n- `src/token/handler.ts:399` (`Login7TokenHandler`, during login) and `:461` (`RequestTokenHandler`): pass it to `messageIo.packetSize()`\n- `src/message-io.ts:58`: assigns it to `outgoingMessageStream.packetSize` unchecked\n- `src/outgoing-message-stream.ts:30-41`: `_write()` splits outgoing data into packets of `packetSize - HEADER_LENGTH` bytes\n\n### Proof of concept\n\n1. Run a fake TDS server over loopback that sends an ENVCHANGE PACKET_SIZE token with a value of 8 or less during login.\n2. Connect to it with the unmodified tedious 20.3.8 npm package and send a request.\n3. The client spins forever in OutgoingMessageStream or exhausts the heap, and the Node.js process stops serving.\n\n### Impact\n\nA malicious SQL Server, or an attacker who can impersonate one, can hang or crash any Node.js process that connects to it with tedious. The token is accepted during login, before authentication completes. Because the loop blocks the event loop, the whole process and every other connection and request it serves are affected, not only the malicious connection. Impersonation by a network attacker requires encryption to be off or certificate validation to be disabled (`trustServerCertificate`).\n\n\n### Patches\n\nFixed in **tedious 20.4.1**. tedious now rejects packet sizes outside the 512–32767 range allowed by the TDS protocol. An invalid value fails the login or the current request, closes the connection, and is never used.\n\n- Fix: https://github.com/tediousjs/tedious/pull/1852 (commit https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5)\n- Release: https://github.com/tediousjs/tedious/releases/tag/v20.4.1\n\n### Workarounds\n\nUpgrade to 20.4.1. If you can't upgrade right away, connect only to trusted servers with `encrypt: true` (or `strict`) and certificate validation on (`trustServerCertificate: false`), so a network attacker",
-      "publishedAt": "2026-12-14T22:07:23Z",
-      "updatedAt": "2026-12-14T22:07:27Z",
-      "url": "https://github.com/advisories/GHSA-2mw9-3rwf-qwcg",
-      "references": [
-        "https://github.com/tediousjs/tedious/security/advisories/GHSA-2mw9-3rwf-qwcg",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-150442",
-        "https://github.com/tediousjs/tedious/pull/1852",
-        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5",
-        "https://github.com/tediousjs/tedious/blob/v20.4.0/src/outgoing-message-stream.ts#L29-L43",
-        "https://github.com/tediousjs/tedious/releases/tag/v20.4.1",
-        "https://www.vulncheck.com/advisories/tedious-from-0.0.5-before-20.4.1-infinite-loop-via-envchange-packet-size",
-        "https://github.com/advisories/GHSA-2mw9-3rwf-qwcg"
-      ],
-      "patchUrls": [
-        "https://github.com/tediousjs/tedious/pull/1852",
-        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "tedious",
-          "lt": "20.4.1",
-          "id": "CVE-2026-150442",
-          "ghsaId": "GHSA-2mw9-3rwf-qwcg",
-          "cve": "CVE-2026-150442",
-          "cwe": "CWE-1284",
-          "sev": "high",
-          "note": "tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE"
-        }
-      ],
-      "kev": false,
-      "epss": 0.007
     },
     {
       "id": "CVE-2026-120701",
@@ -20059,6 +20319,45 @@
       "epss": 0.0068
     },
     {
+      "id": "CVE-2026-85280",
+      "ghsaId": "GHSA-hwp8-w8pv-xq8f",
+      "cve": "CVE-2026-85280",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (\"billion laughs\") (DoS)",
+      "description": "### Summary\n  `yamlutils.YAMLToJSON` resolves YAML anchor/alias references by re-walking and re-expanding\n  the aliased node tree on every reference (`yamlNode`, case `yaml.AliasNode`), rather than\n  memoizing already-resolved aliases. A YAML document with a short chain of anchors, each\n  does not benefit from the stdlib decoder's built-in max-nesting-depth guard (in place since\n  Go 1.15). The same payload that crashes swag is rejected cleanly by `encoding/json.Unmarshal`.\n\n\n\n### Impact\n  Denial of Service: an unauthenticated remote attacker who can get a YAML document parsed by\nYAMLToJSON `(directly, or via any go-openapi/go-swagger consumer that\n  validates or imports specs) can crash the serving process with a single request. Because the\n  crash is a runtime `fatal error`, it is not recoverable within the process and takes down all\n  in-flight requests being served by that process, not just the attacker's own request.",
+      "publishedAt": "2026-12-11T22:14:20Z",
+      "updatedAt": "2026-12-11T22:14:24Z",
+      "url": "https://github.com/advisories/GHSA-hwp8-w8pv-xq8f",
+      "references": [
+        "https://github.com/go-openapi/swag/security/advisories/GHSA-hwp8-w8pv-xq8f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-85280",
+        "https://github.com/go-openapi/swag/pull/220",
+        "https://github.com/go-openapi/swag/commit/bba3dcff9adadd0fcfc5a4c424828865baa95ba5",
+        "https://github.com/go-openapi/swag/releases/tag/v0.27.1",
+        "https://github.com/advisories/GHSA-hwp8-w8pv-xq8f"
+      ],
+      "patchUrls": [
+        "https://github.com/go-openapi/swag/pull/220",
+        "https://github.com/go-openapi/swag/commit/bba3dcff9adadd0fcfc5a4c424828865baa95ba5"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/go-openapi/swag/yamlutils",
+          "lt": "0.27.1",
+          "id": "CVE-2026-85280",
+          "ghsaId": "GHSA-hwp8-w8pv-xq8f",
+          "cve": "CVE-2026-85280",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (\"billion laughs\") (DoS)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0068
+    },
+    {
       "id": "CVE-2026-67532",
       "ghsaId": "GHSA-hvvp-67p3-j379",
       "cve": "CVE-2026-67532",
@@ -20942,50 +21241,6 @@
           "cwe": "CWE-287",
           "sev": "high",
           "note": "Open WebUI lacks authentication for the `api/v1/utils/pdf` endpoint"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0065
-    },
-    {
-      "id": "CVE-2026-140098",
-      "ghsaId": "GHSA-qppr-rxr4-jjq2",
-      "cve": "CVE-2026-140098",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "summary": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`",
-      "description": "> [!IMPORTANT]\n> **This advisory only affects beta versions.**\n\n### Summary\n\nWith 8.4.0-beta.1, the contents of files that are outside [`server.fs.allow`](https://vite.dev/config/server-options#server-fs-allow) and not included in [`server.fs.deny`](https://vite.dev/config/server-options#server-fs-deny) can be returned to the browser.\n\n### Impact\n\nOnly apps that match the following conditions are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n- the sensitive file exists is not specified by [server.fs.deny](https://vite.dev/config/server-options#server-fs-deny)\n- Uses v8.4.0-beta.1\n\n### Details\n\nIn 8.4.0-beta.1, a dev server can be made to serve any file outside `server.fs.allow` that is not matched by `server.fs.deny`, with two unauthenticated GET requests and no preconditions:\n\n1. `GET /@fs/<absolute-path>?worker&import`. The worker plugin generates a `WorkerWrapper` module whose body embeds the request-chosen path, and in doing so registers the absolute path in `config.environments.client.safeModulePaths`.\n2. `GET /@fs/<absolute-path>` 200 with the file content. The safeModulePaths check short-circuits before the `fs.allow` check.\n\nOnly `server.fs.deny` matches keep working after registration. `?sharedworker&import` triggers the same flow, and `?wasm` / `?init&import` / `?source&import` queries register `.wasm` files the same way.\n\nThis is new in 8.4. The poisoning write (`fileToDevUrl` → `safeModulePaths.addId`) was introduced by commit https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274 (https://github.com/vitejs/vite/pull/23168).\n\n### PoC\n\nMinimal reproduction (two requests):\n\n```\n# 1) Before registration — correctly denied\nGET /@fs/etc/passwd\n-> 403 Restricted (\"The request id /etc/passwd is outside...\")\n\n# 2) Register the path via the worker query\nGET /@fs/etc/passwd?worker&import\n-> 200\n-> body: export default function WorkerWrapper(options) {\n     return new Worker(\"/@fs/etc/passwd?worker_file&type=module\", ...)\n   }\n\n# 3) Read — now allowed\nGET /@fs/etc/passwd\n-> 200 (text/javascript)\n-> body: root:x:0:0:root:/root:/bin/bash daemon:x:1:1:daemon:...\n```",
-      "publishedAt": "2026-12-01T19:02:48Z",
-      "updatedAt": "2026-12-01T19:02:49Z",
-      "url": "https://github.com/advisories/GHSA-qppr-rxr4-jjq2",
-      "references": [
-        "https://github.com/vitejs/vite/security/advisories/GHSA-qppr-rxr4-jjq2",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-140098",
-        "https://github.com/vitejs/vite/pull/23168",
-        "https://github.com/vitejs/vite/pull/24206",
-        "https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa",
-        "https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274",
-        "https://github.com/vitejs/vite/releases/tag/v8.4.0-beta.2",
-        "https://github.com/advisories/GHSA-qppr-rxr4-jjq2"
-      ],
-      "patchUrls": [
-        "https://github.com/vitejs/vite/pull/23168",
-        "https://github.com/vitejs/vite/pull/24206",
-        "https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa",
-        "https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "vite",
-          "ge": "8.4.0-beta.1",
-          "lt": "8.4.0-beta.2",
-          "id": "CVE-2026-140098",
-          "ghsaId": "GHSA-qppr-rxr4-jjq2",
-          "cve": "CVE-2026-140098",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`"
         }
       ],
       "kev": false,
@@ -21900,78 +22155,6 @@
           "cwe": "CWE-208",
           "sev": "medium",
           "note": "open-telemetry has an Observable Timing Discrepancy"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0062
-    },
-    {
-      "id": "CVE-2026-125673",
-      "ghsaId": "GHSA-6v66-qxmf-99r3",
-      "cve": "CVE-2026-125673",
-      "cwe": "CWE-41",
-      "sev": "medium",
-      "summary": "Django cache poisoning via incorrect normalization of dot-segment request paths",
-      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\n`django.middleware.cache.UpdateCacheMiddleware` and `django.views.decorators.cache.cache_page()` are affected by a bug in `django.http.HttpRequest.build_absolute_uri()`, which incorrectly\nnormalizes request paths containing `.` or `..` segments.  Under certain deployment and URL configurations, this allows an unauthenticated attacker to poison the cache, causing cached\nresponses to be served for unintended URLs.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank 4drez for reporting this issue.",
-      "publishedAt": "2026-12-02T15:32:19Z",
-      "updatedAt": "2026-12-12T00:30:16Z",
-      "url": "https://github.com/advisories/GHSA-6v66-qxmf-99r3",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-125673",
-        "https://github.com/django/django/commit/2fa6e4160c69bd71d14a1dc31a706f2c918be7fa",
-        "https://github.com/django/django/commit/7e797bf00d147b152859be0ca778e984728ab3b8",
-        "https://github.com/django/django/commit/9ad3bcba17cec28c021dd589368bed48a1263df6",
-        "https://github.com/django/django/commit/bc2ceaddafbedbb047c860805e63d855dc855051",
-        "https://docs.djangoproject.com/en/dev/releases/security",
-        "https://groups.google.com/g/django-announce",
-        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
-        "https://pypi.org/project/Django/5.2.20",
-        "https://pypi.org/project/Django/6.0.11",
-        "https://pypi.org/project/Django/6.1.4",
-        "https://github.com/advisories/GHSA-6v66-qxmf-99r3"
-      ],
-      "patchUrls": [
-        "https://github.com/django/django/commit/2fa6e4160c69bd71d14a1dc31a706f2c918be7fa",
-        "https://github.com/django/django/commit/7e797bf00d147b152859be0ca778e984728ab3b8",
-        "https://github.com/django/django/commit/9ad3bcba17cec28c021dd589368bed48a1263df6",
-        "https://github.com/django/django/commit/bc2ceaddafbedbb047c860805e63d855dc855051"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "5.2",
-          "lt": "5.2.20",
-          "id": "CVE-2026-125673",
-          "ghsaId": "GHSA-6v66-qxmf-99r3",
-          "cve": "CVE-2026-125673",
-          "cwe": "CWE-41",
-          "sev": "medium",
-          "note": "Django cache poisoning via incorrect normalization of dot-segment request paths"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.0",
-          "lt": "6.0.11",
-          "id": "CVE-2026-125673",
-          "ghsaId": "GHSA-6v66-qxmf-99r3",
-          "cve": "CVE-2026-125673",
-          "cwe": "CWE-41",
-          "sev": "medium",
-          "note": "Django cache poisoning via incorrect normalization of dot-segment request paths"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.1",
-          "lt": "6.1.4",
-          "id": "CVE-2026-125673",
-          "ghsaId": "GHSA-6v66-qxmf-99r3",
-          "cve": "CVE-2026-125673",
-          "cwe": "CWE-41",
-          "sev": "medium",
-          "note": "Django cache poisoning via incorrect normalization of dot-segment request paths"
         }
       ],
       "kev": false,
@@ -23433,6 +23616,76 @@
       "epss": 0.006
     },
     {
+      "id": "CVE-2026-129294",
+      "ghsaId": "GHSA-65mr-5frw-93xf",
+      "cve": "CVE-2026-129294",
+      "cwe": "CWE-862",
+      "sev": "high",
+      "summary": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)",
+      "description": "The OGC API Styles community module provides create, update and delete operations for styles. These operations were\navailable without any authorization, so an unauthenticated user could add a new style, overwrite any global style,\nor remove any global style, including styles used by published layers. The equivalent REST API operations\n(`/rest/styles`) are restricted to administrators.\n\n### Impact\n\nWhen the OGC API Styles module is installed, an anonymous attacker can create, replace or delete styles, changing or\nbreaking the rendering of published layers.\n\nA planted style name could also be used to reach the stored XSS in the style editor, [GHSA-3xvw-cfcr-v3h7](https://github.com/geoserver/geoserver/security/advisories/GHSA-3xvw-cfcr-v3h7), without\nan account.\n\n### Details\n\nRequests to `/ogc/styles/v1` fall under the default security filter chain, which allows anonymous access, and the\ndefault `services.properties` has no `styles` rules. The `addStyle`, `updateStyle`, `deleteStyle`,\n`updateStyleMetadata` and `patchStyleMetadata` handlers wrote to the catalog without any further access check.\n\n### Mitigation\n\nRestrict OGC API Styles write operations to administrators by adding service security rules, in\n**Security > Services** or `security/services.properties` in the data directory:\n\n```\nstyles.addStyle=ROLE_ADMINISTRATOR\nstyles.updateStyle=ROLE_ADMINISTRATOR\nstyles.deleteStyle=ROLE_ADMINISTRATOR\nstyles.updateStyleMetadata=ROLE_ADMINISTRATOR\nstyles.patchStyleMetadata=ROLE_ADMINISTRATOR\n```\n\nAlternatively remove the OGC API Styles community module.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nOGC API Styles management (create, update, delete) is now disabled by default. To use it, enable the\n\"Manage styles\" conformance class (GeoServer 3.0.2: **Services > Styles** page; GeoServer 2.28.6 and 2.27.7:\nset `OGCAPI_STYLES_MANAGE=true`), and add the service security rules shown under Mitigation so only\nadministrators can manage styles.",
+      "publishedAt": "2026-12-09T23:01:48Z",
+      "updatedAt": "2026-12-09T23:01:52Z",
+      "url": "https://github.com/advisories/GHSA-65mr-5frw-93xf",
+      "references": [
+        "https://github.com/geoserver/geoserver/security/advisories/GHSA-65mr-5frw-93xf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-129294",
+        "https://github.com/geoserver/geoserver/commit/02fff3f5ed3a70beac9f5a00bb907c1a6f0e2ae7",
+        "https://github.com/geoserver/geoserver/commit/680c0bdfb6b1718f1e095a2b72cfb8fba66fd499",
+        "https://github.com/geoserver/geoserver/commit/a2501e44210b6a8939a1bd101288bb3859a63f77",
+        "https://github.com/geoserver/geoserver/commit/cdd4289ee07692806fce13362eb01dbdf061c08a",
+        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
+        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
+        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
+        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12236",
+        "https://github.com/advisories/GHSA-65mr-5frw-93xf"
+      ],
+      "patchUrls": [
+        "https://github.com/geoserver/geoserver/commit/02fff3f5ed3a70beac9f5a00bb907c1a6f0e2ae7",
+        "https://github.com/geoserver/geoserver/commit/680c0bdfb6b1718f1e095a2b72cfb8fba66fd499",
+        "https://github.com/geoserver/geoserver/commit/a2501e44210b6a8939a1bd101288bb3859a63f77",
+        "https://github.com/geoserver/geoserver/commit/cdd4289ee07692806fce13362eb01dbdf061c08a"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.community:gs-ogcapi-styles",
+          "ge": "3.0.0",
+          "lt": "3.0.2",
+          "id": "CVE-2026-129294",
+          "ghsaId": "GHSA-65mr-5frw-93xf",
+          "cve": "CVE-2026-129294",
+          "cwe": "CWE-862",
+          "sev": "high",
+          "note": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.community:gs-ogcapi-styles",
+          "ge": "2.28.0",
+          "lt": "2.28.6",
+          "id": "CVE-2026-129294",
+          "ghsaId": "GHSA-65mr-5frw-93xf",
+          "cve": "CVE-2026-129294",
+          "cwe": "CWE-862",
+          "sev": "high",
+          "note": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.community:gs-ogcapi-styles",
+          "lt": "2.27.7",
+          "id": "CVE-2026-129294",
+          "ghsaId": "GHSA-65mr-5frw-93xf",
+          "cve": "CVE-2026-129294",
+          "cwe": "CWE-862",
+          "sev": "high",
+          "note": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.006
+    },
+    {
       "id": "CVE-2026-120706",
       "ghsaId": "GHSA-5v3x-f56f-2xm8",
       "cve": "CVE-2026-120706",
@@ -24681,70 +24934,37 @@
       "epss": 0.0057
     },
     {
-      "id": "CVE-2026-129294",
-      "ghsaId": "GHSA-65mr-5frw-93xf",
-      "cve": "CVE-2026-129294",
-      "cwe": "CWE-862",
+      "id": "CVE-2026-116591",
+      "ghsaId": "GHSA-fpmh-frq8-7rj8",
+      "cve": "CVE-2026-116591",
+      "cwe": "CWE-190",
       "sev": "high",
-      "summary": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)",
-      "description": "The OGC API Styles community module provides create, update and delete operations for styles. These operations were\navailable without any authorization, so an unauthenticated user could add a new style, overwrite any global style,\nor remove any global style, including styles used by published layers. The equivalent REST API operations\n(`/rest/styles`) are restricted to administrators.\n\n### Impact\n\nWhen the OGC API Styles module is installed, an anonymous attacker can create, replace or delete styles, changing or\nbreaking the rendering of published layers.\n\nA planted style name could also be used to reach the stored XSS in the style editor, [GHSA-3xvw-cfcr-v3h7](https://github.com/geoserver/geoserver/security/advisories/GHSA-3xvw-cfcr-v3h7), without\nan account.\n\n### Details\n\nRequests to `/ogc/styles/v1` fall under the default security filter chain, which allows anonymous access, and the\ndefault `services.properties` has no `styles` rules. The `addStyle`, `updateStyle`, `deleteStyle`,\n`updateStyleMetadata` and `patchStyleMetadata` handlers wrote to the catalog without any further access check.\n\n### Mitigation\n\nRestrict OGC API Styles write operations to administrators by adding service security rules, in\n**Security > Services** or `security/services.properties` in the data directory:\n\n```\nstyles.addStyle=ROLE_ADMINISTRATOR\nstyles.updateStyle=ROLE_ADMINISTRATOR\nstyles.deleteStyle=ROLE_ADMINISTRATOR\nstyles.updateStyleMetadata=ROLE_ADMINISTRATOR\nstyles.patchStyleMetadata=ROLE_ADMINISTRATOR\n```\n\nAlternatively remove the OGC API Styles community module.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nOGC API Styles management (create, update, delete) is now disabled by default. To use it, enable the\n\"Manage styles\" conformance class (GeoServer 3.0.2: **Services > Styles** page; GeoServer 2.28.6 and 2.27.7:\nset `OGCAPI_STYLES_MANAGE=true`), and add the service security rules shown under Mitigation so only\nadministrators can manage styles.",
-      "publishedAt": "2026-12-09T23:01:48Z",
-      "updatedAt": "2026-12-09T23:01:52Z",
-      "url": "https://github.com/advisories/GHSA-65mr-5frw-93xf",
+      "summary": "compress zstd: Panic on two-block frames",
+      "description": "### Summary\n\nA crafted ~27 KB two-block zstd frame makes DecodeAll and the streaming decoder panic with an out-of-range slice index instead of returning a decode error. The same bytes decode fine with the reference zstd. Any program that decompresses untrusted zstd input can be crashed by it. Reproduced on v1.20.0 and v1.20.1.\n\nReleased in https://github.com/klauspost/compress/releases/tag/v1.20.2\n\n### Details\n\n The panic is in the FSE decoder that `huff0.ReadTable` uses to read a block's Huffman-weight table. Three conditions have to hold at once, and the crafted frame arranges all three.\n\n  **1. A count that doesn't fit is accepted.** `readNCount` permits a tableLog up to 15 ([`tablelogAbsoluteMax`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L9), checked at [`fse/decompress.go:54`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L54)), so a symbol's normalized count can reach 32768 (2^15). The count is stored in an `int16` at [`fse/decompress.go:126`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L126), where 32768 wraps to −32768. The validation only looks at the `int32` running totals (`remaining` and `gotTotal`), which still match, so the bad value passes. The crafted second block produces `norm = [0, -32768]`, `symbolLen = 2`.\n\n  **2. The decode table is built empty, with no error.** In `buildDtable`, −32768 isn't the −1 that flags a low-probability symbol, so it skips that branch, and the spread loop [`for i := 0; i < int(v); i++`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L221) runs zero times for a negative `v`. `position` never advances, so the [`position != 0`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L230) guard passes as well.\n\n  **3. Stale state from the previous block is reused.** `huff0` shares one `fse.Scratch` across both blocks, and [`allocDtable`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L173-L189) reuses `decTable` and `ct.stateTable` without clearing them. So the table is rebuilt on top of block 1's symbols and `symbolNext` values. Many cells end up with `nbBits == 0`, because the leftover `nextState` is ≥ 32768.\n\n  At decode time, every symbol's count is below `largeLimit`, so `zeroBits` stays false and `decompress` takes the [`nextFast`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L371) path. On a cell with `nbBits == 0`, [`getBitsFast(0)`](https://github.co",
+      "publishedAt": "2026-10-27T15:38:14Z",
+      "updatedAt": "2026-12-10T21:06:53Z",
+      "url": "https://github.com/advisories/GHSA-fpmh-frq8-7rj8",
       "references": [
-        "https://github.com/geoserver/geoserver/security/advisories/GHSA-65mr-5frw-93xf",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-129294",
-        "https://github.com/geoserver/geoserver/commit/02fff3f5ed3a70beac9f5a00bb907c1a6f0e2ae7",
-        "https://github.com/geoserver/geoserver/commit/680c0bdfb6b1718f1e095a2b72cfb8fba66fd499",
-        "https://github.com/geoserver/geoserver/commit/a2501e44210b6a8939a1bd101288bb3859a63f77",
-        "https://github.com/geoserver/geoserver/commit/cdd4289ee07692806fce13362eb01dbdf061c08a",
-        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
-        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
-        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
-        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12236",
-        "https://github.com/advisories/GHSA-65mr-5frw-93xf"
+        "https://github.com/klauspost/compress/security/advisories/GHSA-fpmh-frq8-7rj8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-116591",
+        "https://github.com/klauspost/compress/commit/7f5d8528720c895a6106f201719f87eb030a565d",
+        "https://github.com/klauspost/compress/releases/tag/v1.20.2",
+        "https://github.com/advisories/GHSA-fpmh-frq8-7rj8"
       ],
       "patchUrls": [
-        "https://github.com/geoserver/geoserver/commit/02fff3f5ed3a70beac9f5a00bb907c1a6f0e2ae7",
-        "https://github.com/geoserver/geoserver/commit/680c0bdfb6b1718f1e095a2b72cfb8fba66fd499",
-        "https://github.com/geoserver/geoserver/commit/a2501e44210b6a8939a1bd101288bb3859a63f77",
-        "https://github.com/geoserver/geoserver/commit/cdd4289ee07692806fce13362eb01dbdf061c08a"
+        "https://github.com/klauspost/compress/commit/7f5d8528720c895a6106f201719f87eb030a565d"
       ],
       "packages": [
         {
-          "ecosystem": "maven",
-          "name": "org.geoserver.community:gs-ogcapi-styles",
-          "ge": "3.0.0",
-          "lt": "3.0.2",
-          "id": "CVE-2026-129294",
-          "ghsaId": "GHSA-65mr-5frw-93xf",
-          "cve": "CVE-2026-129294",
-          "cwe": "CWE-862",
+          "ecosystem": "go",
+          "name": "github.com/klauspost/compress",
+          "lt": "1.20.2",
+          "id": "CVE-2026-116591",
+          "ghsaId": "GHSA-fpmh-frq8-7rj8",
+          "cve": "CVE-2026-116591",
+          "cwe": "CWE-190",
           "sev": "high",
-          "note": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.community:gs-ogcapi-styles",
-          "ge": "2.28.0",
-          "lt": "2.28.6",
-          "id": "CVE-2026-129294",
-          "ghsaId": "GHSA-65mr-5frw-93xf",
-          "cve": "CVE-2026-129294",
-          "cwe": "CWE-862",
-          "sev": "high",
-          "note": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.community:gs-ogcapi-styles",
-          "lt": "2.27.7",
-          "id": "CVE-2026-129294",
-          "ghsaId": "GHSA-65mr-5frw-93xf",
-          "cve": "CVE-2026-129294",
-          "cwe": "CWE-862",
-          "sev": "high",
-          "note": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)"
+          "note": "compress zstd: Panic on two-block frames"
         }
       ],
       "kev": false,
@@ -25477,45 +25697,6 @@
       ],
       "kev": false,
       "epss": 0.0057
-    },
-    {
-      "id": "CVE-2026-85280",
-      "ghsaId": "GHSA-hwp8-w8pv-xq8f",
-      "cve": "CVE-2026-85280",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (\"billion laughs\") (DoS)",
-      "description": "### Summary\n  `yamlutils.YAMLToJSON` resolves YAML anchor/alias references by re-walking and re-expanding\n  the aliased node tree on every reference (`yamlNode`, case `yaml.AliasNode`), rather than\n  memoizing already-resolved aliases. A YAML document with a short chain of anchors, each\n  does not benefit from the stdlib decoder's built-in max-nesting-depth guard (in place since\n  Go 1.15). The same payload that crashes swag is rejected cleanly by `encoding/json.Unmarshal`.\n\n\n\n### Impact\n  Denial of Service: an unauthenticated remote attacker who can get a YAML document parsed by\nYAMLToJSON `(directly, or via any go-openapi/go-swagger consumer that\n  validates or imports specs) can crash the serving process with a single request. Because the\n  crash is a runtime `fatal error`, it is not recoverable within the process and takes down all\n  in-flight requests being served by that process, not just the attacker's own request.",
-      "publishedAt": "2026-12-11T22:14:20Z",
-      "updatedAt": "2026-12-11T22:14:24Z",
-      "url": "https://github.com/advisories/GHSA-hwp8-w8pv-xq8f",
-      "references": [
-        "https://github.com/go-openapi/swag/security/advisories/GHSA-hwp8-w8pv-xq8f",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-85280",
-        "https://github.com/go-openapi/swag/pull/220",
-        "https://github.com/go-openapi/swag/commit/bba3dcff9adadd0fcfc5a4c424828865baa95ba5",
-        "https://github.com/go-openapi/swag/releases/tag/v0.27.1",
-        "https://github.com/advisories/GHSA-hwp8-w8pv-xq8f"
-      ],
-      "patchUrls": [
-        "https://github.com/go-openapi/swag/pull/220",
-        "https://github.com/go-openapi/swag/commit/bba3dcff9adadd0fcfc5a4c424828865baa95ba5"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/go-openapi/swag/yamlutils",
-          "lt": "0.27.1",
-          "id": "CVE-2026-85280",
-          "ghsaId": "GHSA-hwp8-w8pv-xq8f",
-          "cve": "CVE-2026-85280",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (\"billion laughs\") (DoS)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0056
     },
     {
       "id": "CVE-2026-133638",
@@ -26392,78 +26573,6 @@
       "epss": 0.0056
     },
     {
-      "id": "CVE-2026-127929",
-      "ghsaId": "GHSA-863v-qwvv-xg3r",
-      "cve": "CVE-2026-127929",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "summary": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
-      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe admin changelist allows staff users with view permission on a registered model to enumerate model values via repeated lookup searches using crafted query strings that reference reverse relations. Exploitation requires knowledge of related model names or `ForeignKey.related_query_name` overrides.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.",
-      "publishedAt": "2026-12-02T15:32:18Z",
-      "updatedAt": "2026-12-12T00:28:13Z",
-      "url": "https://github.com/advisories/GHSA-863v-qwvv-xg3r",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-127929",
-        "https://github.com/django/django/commit/83f15ad66da658d121f4d3beefc5f30ffdfd328a",
-        "https://github.com/django/django/commit/8b6069a51832e96100d8ee8045babf436b956468",
-        "https://github.com/django/django/commit/8cff913e8205dc012eff87052a6fa42ab947ff9b",
-        "https://github.com/django/django/commit/b171e45ad9e3a16cf359aca128ca8a0c78eee2b5",
-        "https://docs.djangoproject.com/en/dev/releases/security",
-        "https://groups.google.com/g/django-announce",
-        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
-        "https://pypi.org/project/Django/5.2.20",
-        "https://pypi.org/project/Django/6.0.11",
-        "https://pypi.org/project/Django/6.1.4",
-        "https://github.com/advisories/GHSA-863v-qwvv-xg3r"
-      ],
-      "patchUrls": [
-        "https://github.com/django/django/commit/83f15ad66da658d121f4d3beefc5f30ffdfd328a",
-        "https://github.com/django/django/commit/8b6069a51832e96100d8ee8045babf436b956468",
-        "https://github.com/django/django/commit/8cff913e8205dc012eff87052a6fa42ab947ff9b",
-        "https://github.com/django/django/commit/b171e45ad9e3a16cf359aca128ca8a0c78eee2b5"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "5.2",
-          "lt": "5.2.20",
-          "id": "CVE-2026-127929",
-          "ghsaId": "GHSA-863v-qwvv-xg3r",
-          "cve": "CVE-2026-127929",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.0",
-          "lt": "6.0.11",
-          "id": "CVE-2026-127929",
-          "ghsaId": "GHSA-863v-qwvv-xg3r",
-          "cve": "CVE-2026-127929",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.1",
-          "lt": "6.1.4",
-          "id": "CVE-2026-127929",
-          "ghsaId": "GHSA-863v-qwvv-xg3r",
-          "cve": "CVE-2026-127929",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0055
-    },
-    {
       "id": "CVE-2026-137188",
       "ghsaId": "GHSA-r32g-3hfv-h4jj",
       "cve": "CVE-2026-137188",
@@ -26749,78 +26858,6 @@
       ],
       "kev": false,
       "epss": 0.0055
-    },
-    {
-      "id": "CVE-2026-119642",
-      "ghsaId": "GHSA-q4vj-h54x-h77f",
-      "cve": "CVE-2026-119642",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "summary": "Django admin changelist allows related model data enumeration through pk alias lookups",
-      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe admin changelist allows staff users with view permission on a registered model with a custom `OneToOneField` primary key to enumerate related model data via repeated lookup searches using the \"pk\" alias in the query string.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.",
-      "publishedAt": "2026-12-02T15:32:18Z",
-      "updatedAt": "2026-12-12T00:26:27Z",
-      "url": "https://github.com/advisories/GHSA-q4vj-h54x-h77f",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-119642",
-        "https://github.com/django/django/commit/2690ef254abf5120f84d7c99c998f7344455eac2",
-        "https://github.com/django/django/commit/3a88a554a0f45792e91e9338bbd01346af654b57",
-        "https://github.com/django/django/commit/8171bbca0a7a22ead364c3f8b97b94fc06a62a1d",
-        "https://github.com/django/django/commit/99d9c8da0f4d2ff6e9ff0ecc9dd388f1089b1663",
-        "https://docs.djangoproject.com/en/dev/releases/security",
-        "https://groups.google.com/g/django-announce",
-        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases",
-        "https://pypi.org/project/Django/5.2.20",
-        "https://pypi.org/project/Django/6.0.11",
-        "https://pypi.org/project/Django/6.1.4",
-        "https://github.com/advisories/GHSA-q4vj-h54x-h77f"
-      ],
-      "patchUrls": [
-        "https://github.com/django/django/commit/2690ef254abf5120f84d7c99c998f7344455eac2",
-        "https://github.com/django/django/commit/3a88a554a0f45792e91e9338bbd01346af654b57",
-        "https://github.com/django/django/commit/8171bbca0a7a22ead364c3f8b97b94fc06a62a1d",
-        "https://github.com/django/django/commit/99d9c8da0f4d2ff6e9ff0ecc9dd388f1089b1663"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "5.2",
-          "lt": "5.2.20",
-          "id": "CVE-2026-119642",
-          "ghsaId": "GHSA-q4vj-h54x-h77f",
-          "cve": "CVE-2026-119642",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "Django admin changelist allows related model data enumeration through pk alias lookups"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.0",
-          "lt": "6.0.11",
-          "id": "CVE-2026-119642",
-          "ghsaId": "GHSA-q4vj-h54x-h77f",
-          "cve": "CVE-2026-119642",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "Django admin changelist allows related model data enumeration through pk alias lookups"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "Django",
-          "ge": "6.1",
-          "lt": "6.1.4",
-          "id": "CVE-2026-119642",
-          "ghsaId": "GHSA-q4vj-h54x-h77f",
-          "cve": "CVE-2026-119642",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "Django admin changelist allows related model data enumeration through pk alias lookups"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0054
     },
     {
       "id": "CVE-2026-115868",
@@ -27836,43 +27873,6 @@
           "cwe": "CWE-79",
           "sev": "medium",
           "note": "Laravel Forum: Stored XSS in Pending Approval queue (blade-tailwind preset)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0053
-    },
-    {
-      "id": "CVE-2026-116591",
-      "ghsaId": "GHSA-fpmh-frq8-7rj8",
-      "cve": "CVE-2026-116591",
-      "cwe": "CWE-190",
-      "sev": "high",
-      "summary": "compress zstd: Panic on two-block frames",
-      "description": "### Summary\n\nA crafted ~27 KB two-block zstd frame makes DecodeAll and the streaming decoder panic with an out-of-range slice index instead of returning a decode error. The same bytes decode fine with the reference zstd. Any program that decompresses untrusted zstd input can be crashed by it. Reproduced on v1.20.0 and v1.20.1.\n\nReleased in https://github.com/klauspost/compress/releases/tag/v1.20.2\n\n### Details\n\n The panic is in the FSE decoder that `huff0.ReadTable` uses to read a block's Huffman-weight table. Three conditions have to hold at once, and the crafted frame arranges all three.\n\n  **1. A count that doesn't fit is accepted.** `readNCount` permits a tableLog up to 15 ([`tablelogAbsoluteMax`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L9), checked at [`fse/decompress.go:54`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L54)), so a symbol's normalized count can reach 32768 (2^15). The count is stored in an `int16` at [`fse/decompress.go:126`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L126), where 32768 wraps to −32768. The validation only looks at the `int32` running totals (`remaining` and `gotTotal`), which still match, so the bad value passes. The crafted second block produces `norm = [0, -32768]`, `symbolLen = 2`.\n\n  **2. The decode table is built empty, with no error.** In `buildDtable`, −32768 isn't the −1 that flags a low-probability symbol, so it skips that branch, and the spread loop [`for i := 0; i < int(v); i++`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L221) runs zero times for a negative `v`. `position` never advances, so the [`position != 0`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L230) guard passes as well.\n\n  **3. Stale state from the previous block is reused.** `huff0` shares one `fse.Scratch` across both blocks, and [`allocDtable`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L173-L189) reuses `decTable` and `ct.stateTable` without clearing them. So the table is rebuilt on top of block 1's symbols and `symbolNext` values. Many cells end up with `nbBits == 0`, because the leftover `nextState` is ≥ 32768.\n\n  At decode time, every symbol's count is below `largeLimit`, so `zeroBits` stays false and `decompress` takes the [`nextFast`](https://github.com/klauspost/compress/blob/v1.20.0/fse/decompress.go#L371) path. On a cell with `nbBits == 0`, [`getBitsFast(0)`](https://github.co",
-      "publishedAt": "2026-10-27T15:38:14Z",
-      "updatedAt": "2026-12-10T21:06:53Z",
-      "url": "https://github.com/advisories/GHSA-fpmh-frq8-7rj8",
-      "references": [
-        "https://github.com/klauspost/compress/security/advisories/GHSA-fpmh-frq8-7rj8",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-116591",
-        "https://github.com/klauspost/compress/commit/7f5d8528720c895a6106f201719f87eb030a565d",
-        "https://github.com/klauspost/compress/releases/tag/v1.20.2",
-        "https://github.com/advisories/GHSA-fpmh-frq8-7rj8"
-      ],
-      "patchUrls": [
-        "https://github.com/klauspost/compress/commit/7f5d8528720c895a6106f201719f87eb030a565d"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/klauspost/compress",
-          "lt": "1.20.2",
-          "id": "CVE-2026-116591",
-          "ghsaId": "GHSA-fpmh-frq8-7rj8",
-          "cve": "CVE-2026-116591",
-          "cwe": "CWE-190",
-          "sev": "high",
-          "note": "compress zstd: Panic on two-block frames"
         }
       ],
       "kev": false,
@@ -35363,6 +35363,45 @@
       "epss": 0.0043
     },
     {
+      "id": "CVE-2026-55828",
+      "ghsaId": "GHSA-f9m7-vc86-p6jj",
+      "cve": "CVE-2026-55828",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "summary": "go.qbee.io/transport: Symlink-chain path traversal in tar extraction (one level outside destination)",
+      "description": "### Impact\n\nThe go.qbee.io/transport library is affected by a symlink-chain path traversal vulnerability in its extractTar routine. The library's path validation is strictly lexical and fails to account for on-disk symlinks created earlier in the extraction process. Consequently, a crafted tar archive can be used to write or overwrite files one directory level above the intended extraction path. In the case of qbee-agent, which runs with root privileges, this vulnerability permits a root-privileged file write outside the intended destination.\n\n### Patches\n\nThe issue has been addressed in version v1.26.25",
+      "publishedAt": "2026-06-19T21:15:31Z",
+      "updatedAt": "2026-12-15T23:33:28Z",
+      "url": "https://github.com/advisories/GHSA-f9m7-vc86-p6jj",
+      "references": [
+        "https://github.com/qbee-io/transport/security/advisories/GHSA-f9m7-vc86-p6jj",
+        "https://github.com/qbee-io/transport/security/advisories/GHSA-6jjj-57g2-ph6c",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-55828",
+        "https://github.com/qbee-io/transport/pull/19",
+        "https://github.com/qbee-io/transport/commit/43947671ba9be8fb08b105f3539a112ee7a57ddc",
+        "https://github.com/advisories/GHSA-f9m7-vc86-p6jj"
+      ],
+      "patchUrls": [
+        "https://github.com/qbee-io/transport/pull/19",
+        "https://github.com/qbee-io/transport/commit/43947671ba9be8fb08b105f3539a112ee7a57ddc"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "go.qbee.io/transport",
+          "lt": "1.26.25",
+          "id": "CVE-2026-55828",
+          "ghsaId": "GHSA-f9m7-vc86-p6jj",
+          "cve": "CVE-2026-55828",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "go.qbee.io/transport: Symlink-chain path traversal in tar extraction (one level outside destination)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0042
+    },
+    {
       "id": "CVE-2026-85998",
       "ghsaId": "GHSA-g5mh-6738-qgh9",
       "cve": "CVE-2026-85998",
@@ -36548,181 +36587,6 @@
           "cwe": "CWE-209",
           "sev": "medium",
           "note": "pgEdge RAG Server discloses part of the configured provider credential through API error messages"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0041
-    },
-    {
-      "id": "CVE-2026-120792",
-      "ghsaId": "GHSA-q6jf-24jf-m3cg",
-      "cve": "CVE-2026-120792",
-      "cwe": "CWE-532",
-      "sev": "high",
-      "summary": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "description": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in the Aspire CLI. This advisory provides guidance on updating affected applications and components.\n\nInsecure temporary files used by Aspire CLI can allow a local attacker to obtain sensitive configuration information.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/518\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** High\n- **Score:** 7.3\n- **Vector:** `CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:L`\n- **Weakness:** CWE-532 (Insertion of Sensitive Information into Log File)\n- **MSRC severity:** Important\n- **Impact:** Information Disclosure\n\n## Affected Platforms\n\n- **Platforms:** Linux, macOS\n- **Architectures:** x64, Arm64\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\n### Standalone Aspire CLI\n\nPackage | Affected version | Patched version\n--- | --- | ---\nAspire CLI ([Aspire.Cli](https://www.nuget.org/packages/Aspire.Cli)) | >= 13.2.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.linux-x64](https://www.nuget.org/packages/Aspire.Cli.linux-x64) | >= 13.3.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.linux-arm64](https://www.nuget.org/packages/Aspire.Cli.linux-arm64) | >= 13.3.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.linux-musl-x64](https://www.nuget.org/packages/Aspire.Cli.linux-musl-x64) | >= 13.3.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.osx-x64](https://www.nuget.org/packages/Aspire.Cli.osx-x64) | >= 13.3.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.osx-arm64](https://www.nuget.org/packages/Aspire.Cli.osx-arm64) | >= 13.3.0, < 13.6.5 | 13.6.5\n\n### Aspire CLI npm packages\n\nPackage | Affected version | Patched version\n--- | --- | ---\n[@microsoft/aspire-cli](https://www.npmjs.com/package/@microsoft/aspire-cli) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-linux-x64](https://www.npmjs.com/package/@microsoft/aspire-cli-linux-x64) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-linux-arm64](https://www.npmjs.com/package/@microsoft/aspire-cli-linux-arm64) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-linux-musl-x64](https://www.npmjs.com/package/@microsoft/aspire-cli-linux-musl-x64) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-osx-x64](https://www.npmjs.com/package/@microsoft/aspire-cli-osx-x64) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-osx-arm64](https://www.npmjs.com/package/@microsoft/aspire-cli-osx-arm64) | >= 13.4.2, < 13.6.5 | 13.6.5\n\nThe affected component is the Aspire CLI's deprecat",
-      "publishedAt": "2026-11-11T00:31:23Z",
-      "updatedAt": "2026-11-11T00:31:25Z",
-      "url": "https://github.com/advisories/GHSA-q6jf-24jf-m3cg",
-      "references": [
-        "https://github.com/microsoft/aspire/security/advisories/GHSA-q6jf-24jf-m3cg",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-120792",
-        "https://github.com/dotnet/announcements/issues/518",
-        "https://github.com/microsoft/aspire/issues/22100",
-        "https://github.com/microsoft/aspire/pull/22071",
-        "https://github.com/microsoft/aspire/commit/c408ec5bf44e43203c278990a43aea93145248f3",
-        "https://github.com/microsoft/aspire/releases/tag/v13.6.5",
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-120792",
-        "https://github.com/advisories/GHSA-q6jf-24jf-m3cg"
-      ],
-      "patchUrls": [
-        "https://github.com/microsoft/aspire/pull/22071",
-        "https://github.com/microsoft/aspire/commit/c408ec5bf44e43203c278990a43aea93145248f3"
-      ],
-      "packages": [
-        {
-          "ecosystem": "nuget",
-          "name": "Aspire.Cli",
-          "ge": "13.2.0",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "nuget",
-          "name": "Aspire.Cli.linux-x64",
-          "ge": "13.3.0",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "nuget",
-          "name": "Aspire.Cli.linux-arm64",
-          "ge": "13.3.0",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "nuget",
-          "name": "Aspire.Cli.linux-musl-x64",
-          "ge": "13.3.0",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "nuget",
-          "name": "Aspire.Cli.osx-x64",
-          "ge": "13.3.0",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "nuget",
-          "name": "Aspire.Cli.osx-arm64",
-          "ge": "13.3.0",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@microsoft/aspire-cli",
-          "ge": "13.4.2",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@microsoft/aspire-cli-linux-x64",
-          "ge": "13.4.2",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@microsoft/aspire-cli-linux-arm64",
-          "ge": "13.4.2",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@microsoft/aspire-cli-linux-musl-x64",
-          "ge": "13.4.2",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@microsoft/aspire-cli-osx-x64",
-          "ge": "13.4.2",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@microsoft/aspire-cli-osx-arm64",
-          "ge": "13.4.2",
-          "lt": "13.6.5",
-          "id": "CVE-2026-120792",
-          "ghsaId": "GHSA-q6jf-24jf-m3cg",
-          "cve": "CVE-2026-120792",
-          "cwe": "CWE-532",
-          "sev": "high",
-          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
         }
       ],
       "kev": false,
@@ -38319,6 +38183,181 @@
       "epss": 0.0039
     },
     {
+      "id": "CVE-2026-120792",
+      "ghsaId": "GHSA-q6jf-24jf-m3cg",
+      "cve": "CVE-2026-120792",
+      "cwe": "CWE-532",
+      "sev": "high",
+      "summary": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
+      "description": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in the Aspire CLI. This advisory provides guidance on updating affected applications and components.\n\nInsecure temporary files used by Aspire CLI can allow a local attacker to obtain sensitive configuration information.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/518\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** High\n- **Score:** 7.3\n- **Vector:** `CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:L`\n- **Weakness:** CWE-532 (Insertion of Sensitive Information into Log File)\n- **MSRC severity:** Important\n- **Impact:** Information Disclosure\n\n## Affected Platforms\n\n- **Platforms:** Linux, macOS\n- **Architectures:** x64, Arm64\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\n### Standalone Aspire CLI\n\nPackage | Affected version | Patched version\n--- | --- | ---\nAspire CLI ([Aspire.Cli](https://www.nuget.org/packages/Aspire.Cli)) | >= 13.2.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.linux-x64](https://www.nuget.org/packages/Aspire.Cli.linux-x64) | >= 13.3.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.linux-arm64](https://www.nuget.org/packages/Aspire.Cli.linux-arm64) | >= 13.3.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.linux-musl-x64](https://www.nuget.org/packages/Aspire.Cli.linux-musl-x64) | >= 13.3.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.osx-x64](https://www.nuget.org/packages/Aspire.Cli.osx-x64) | >= 13.3.0, < 13.6.5 | 13.6.5\n[Aspire.Cli.osx-arm64](https://www.nuget.org/packages/Aspire.Cli.osx-arm64) | >= 13.3.0, < 13.6.5 | 13.6.5\n\n### Aspire CLI npm packages\n\nPackage | Affected version | Patched version\n--- | --- | ---\n[@microsoft/aspire-cli](https://www.npmjs.com/package/@microsoft/aspire-cli) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-linux-x64](https://www.npmjs.com/package/@microsoft/aspire-cli-linux-x64) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-linux-arm64](https://www.npmjs.com/package/@microsoft/aspire-cli-linux-arm64) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-linux-musl-x64](https://www.npmjs.com/package/@microsoft/aspire-cli-linux-musl-x64) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-osx-x64](https://www.npmjs.com/package/@microsoft/aspire-cli-osx-x64) | >= 13.4.2, < 13.6.5 | 13.6.5\n[@microsoft/aspire-cli-osx-arm64](https://www.npmjs.com/package/@microsoft/aspire-cli-osx-arm64) | >= 13.4.2, < 13.6.5 | 13.6.5\n\nThe affected component is the Aspire CLI's deprecat",
+      "publishedAt": "2026-11-11T00:31:23Z",
+      "updatedAt": "2026-11-11T00:31:25Z",
+      "url": "https://github.com/advisories/GHSA-q6jf-24jf-m3cg",
+      "references": [
+        "https://github.com/microsoft/aspire/security/advisories/GHSA-q6jf-24jf-m3cg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-120792",
+        "https://github.com/dotnet/announcements/issues/518",
+        "https://github.com/microsoft/aspire/issues/22100",
+        "https://github.com/microsoft/aspire/pull/22071",
+        "https://github.com/microsoft/aspire/commit/c408ec5bf44e43203c278990a43aea93145248f3",
+        "https://github.com/microsoft/aspire/releases/tag/v13.6.5",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-120792",
+        "https://github.com/advisories/GHSA-q6jf-24jf-m3cg"
+      ],
+      "patchUrls": [
+        "https://github.com/microsoft/aspire/pull/22071",
+        "https://github.com/microsoft/aspire/commit/c408ec5bf44e43203c278990a43aea93145248f3"
+      ],
+      "packages": [
+        {
+          "ecosystem": "nuget",
+          "name": "Aspire.Cli",
+          "ge": "13.2.0",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Aspire.Cli.linux-x64",
+          "ge": "13.3.0",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Aspire.Cli.linux-arm64",
+          "ge": "13.3.0",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Aspire.Cli.linux-musl-x64",
+          "ge": "13.3.0",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Aspire.Cli.osx-x64",
+          "ge": "13.3.0",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "nuget",
+          "name": "Aspire.Cli.osx-arm64",
+          "ge": "13.3.0",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@microsoft/aspire-cli",
+          "ge": "13.4.2",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@microsoft/aspire-cli-linux-x64",
+          "ge": "13.4.2",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@microsoft/aspire-cli-linux-arm64",
+          "ge": "13.4.2",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@microsoft/aspire-cli-linux-musl-x64",
+          "ge": "13.4.2",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@microsoft/aspire-cli-osx-x64",
+          "ge": "13.4.2",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@microsoft/aspire-cli-osx-arm64",
+          "ge": "13.4.2",
+          "lt": "13.6.5",
+          "id": "CVE-2026-120792",
+          "ghsaId": "GHSA-q6jf-24jf-m3cg",
+          "cve": "CVE-2026-120792",
+          "cwe": "CWE-532",
+          "sev": "high",
+          "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0039
+    },
+    {
       "id": "CVE-2026-62300",
       "ghsaId": "GHSA-m5ph-mmg5-6w5h",
       "cve": "CVE-2026-62300",
@@ -38779,45 +38818,6 @@
       ],
       "kev": false,
       "epss": 0.0038
-    },
-    {
-      "id": "CVE-2026-55828",
-      "ghsaId": "GHSA-f9m7-vc86-p6jj",
-      "cve": "CVE-2026-55828",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "summary": "go.qbee.io/transport: Symlink-chain path traversal in tar extraction (one level outside destination)",
-      "description": "### Impact\n\nThe go.qbee.io/transport library is affected by a symlink-chain path traversal vulnerability in its extractTar routine. The library's path validation is strictly lexical and fails to account for on-disk symlinks created earlier in the extraction process. Consequently, a crafted tar archive can be used to write or overwrite files one directory level above the intended extraction path. In the case of qbee-agent, which runs with root privileges, this vulnerability permits a root-privileged file write outside the intended destination.\n\n### Patches\n\nThe issue has been addressed in version v1.26.25",
-      "publishedAt": "2026-06-19T21:15:31Z",
-      "updatedAt": "2026-12-15T23:33:28Z",
-      "url": "https://github.com/advisories/GHSA-f9m7-vc86-p6jj",
-      "references": [
-        "https://github.com/qbee-io/transport/security/advisories/GHSA-f9m7-vc86-p6jj",
-        "https://github.com/qbee-io/transport/security/advisories/GHSA-6jjj-57g2-ph6c",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-55828",
-        "https://github.com/qbee-io/transport/pull/19",
-        "https://github.com/qbee-io/transport/commit/43947671ba9be8fb08b105f3539a112ee7a57ddc",
-        "https://github.com/advisories/GHSA-f9m7-vc86-p6jj"
-      ],
-      "patchUrls": [
-        "https://github.com/qbee-io/transport/pull/19",
-        "https://github.com/qbee-io/transport/commit/43947671ba9be8fb08b105f3539a112ee7a57ddc"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "go.qbee.io/transport",
-          "lt": "1.26.25",
-          "id": "CVE-2026-55828",
-          "ghsaId": "GHSA-f9m7-vc86-p6jj",
-          "cve": "CVE-2026-55828",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "go.qbee.io/transport: Symlink-chain path traversal in tar extraction (one level outside destination)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0037
     },
     {
       "id": "CVE-2026-75515",
@@ -40487,6 +40487,146 @@
       "epss": 0.0034
     },
     {
+      "id": "CVE-2026-120708",
+      "ghsaId": "GHSA-9j5h-q8xc-hppq",
+      "cve": "CVE-2026-120708",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "summary": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
+      "description": "### Description\n\nThe ACL community module provides fine-grained access control for GeoServer, deciding whether a request\nis allowed based on users, roles, services, layers, source IP addresses, and other conditions.\n\nThe module supports source-IP rules, such as allowing only a specific internal address or subnet to access\na given layer. However, when determining the request source IP, the module prioritized the client-supplied\n`X-Forwarded-For` header instead of the actual connection source address observed by the server.\n\n### Details\n\nWhen a request contained `X-Forwarded-For`, the ACL module took the first IP address from that header as the\n`sourceAddress`. Only when the header was absent did it use the remote address provided by the servlet container.\nA client could therefore choose the source IP value used to match ACL `addressRange` rules.\n\n### Impact\n\nWhen GeoServer is directly exposed to external users, or a front-end proxy does not clean or overwrite user-supplied\n`X-Forwarded-For`, an attacker could impersonate an allowed internal source IP, bypass ACL rules, and read\nprotected maps or geospatial data.\n\nThis applied to installations where:\n\n- GeoServer has the ACL community module installed and enabled.\n- The administrator uses ACL `addressRange` / source-IP rules to protect layers or services.\n- GeoServer is directly exposed, or a front-end proxy does not sanitize or overwrite `X-Forwarded-For`.\n\nThe issue did not allow data writes, workspace management, or other administrative operations.\n\n### Mitigation\n\nConfigure the proxy in front of GeoServer to overwrite `X-Forwarded-For` with the client address,\nand do not allow direct access to GeoServer.\n\n### Resolution\n\nPatched for:\n\n* GeoServer 3.0.2\n* GeoServer 2.28.6 (GeoServer ACL 2.3.3)\n* GeoServer 2.27.7 (GeoServer ACL 2.3.3)\n\nGeoServer now resolves the client address in one place, reading `X-Forwarded-For` only from trusted proxies.\nIf your proxy runs on another host or container, list it in the `GEOSERVER_TRUSTED_PROXIES` application property,\notherwise IP rules match the proxy address. A customized `web.xml` needs the new `Remote IP Resolution` filter,\nsee the upgrade notes.",
+      "publishedAt": "2026-12-09T22:50:59Z",
+      "updatedAt": "2026-12-09T22:51:02Z",
+      "url": "https://github.com/advisories/GHSA-9j5h-q8xc-hppq",
+      "references": [
+        "https://github.com/geoserver/geoserver/security/advisories/GHSA-9j5h-q8xc-hppq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-120708",
+        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
+        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
+        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
+        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13",
+        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
+        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
+        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
+        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12235",
+        "https://github.com/advisories/GHSA-9j5h-q8xc-hppq"
+      ],
+      "patchUrls": [
+        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
+        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
+        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
+        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.community:gs-acl-plugin-accessmanager",
+          "ge": "3.0.0",
+          "lt": "3.0.2",
+          "id": "CVE-2026-120708",
+          "ghsaId": "GHSA-9j5h-q8xc-hppq",
+          "cve": "CVE-2026-120708",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
+          "lt": "2.3.3",
+          "id": "CVE-2026-120708",
+          "ghsaId": "GHSA-9j5h-q8xc-hppq",
+          "cve": "CVE-2026-120708",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
+          "ge": "2.4.0",
+          "lt": "2.4.1",
+          "id": "CVE-2026-120708",
+          "ghsaId": "GHSA-9j5h-q8xc-hppq",
+          "cve": "CVE-2026-120708",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0034
+    },
+    {
+      "id": "CVE-2026-120707",
+      "ghsaId": "GHSA-37mm-jp7f-64jp",
+      "cve": "CVE-2026-120707",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "summary": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
+      "description": "### Description\n\nGeoFence is an official GeoServer extension that provides fine-grained access control for layers, services, and\nworkspaces.\n\nGeoFence supports source-IP-based access control rules, such as allowing only a specific internal address to access a\ngiven layer. However, when processing requests, GeoFence trusted the user-supplied `X-Forwarded-For` header as the\nsource IP.\n\n### Impact\n\nAn unauthenticated attacker could spoof the source IP and bypass GeoFence source-address-based access control to read\nprotected map layer data.\n\nThis applies to installations where:\n- GeoServer has the GeoFence extension installed and enabled.\n- The administrator uses GeoFence `addressRange` / source-IP rules to protect layers or services.\n- GeoServer is directly exposed, or a front-end proxy does not sanitize or overwrite `X-Forwarded-For`.\n\nThe issue did not allow data writes, workspace management, or other administrative operations.\n\n### Details\n\nGeoFence uses the request source address as one of the conditions when evaluating access rules.\n\nWhen a request contained an `X-Forwarded-For` header, GeoFence used the first IP address in that header. Only when the\nheader was absent did it use the remote address provided by the servlet container. A client could therefore choose the\nsource address used to match GeoFence rules.\n\n### Mitigation\n\nConfigure the proxy in front of GeoServer to overwrite `X-Forwarded-For` with the client address,\nand do not allow direct access to GeoServer.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nGeoServer now resolves the client address in one place, reading `X-Forwarded-For` only from trusted proxies.\nIf your proxy runs on another host or container, list it in the `GEOSERVER_TRUSTED_PROXIES` application property,\notherwise IP rules match the proxy address. A customized `web.xml` needs the new `Remote IP Resolution` filter,\nsee the upgrade notes.",
+      "publishedAt": "2026-12-09T22:50:23Z",
+      "updatedAt": "2026-12-09T22:50:27Z",
+      "url": "https://github.com/advisories/GHSA-37mm-jp7f-64jp",
+      "references": [
+        "https://github.com/geoserver/geoserver/security/advisories/GHSA-37mm-jp7f-64jp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-120707",
+        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
+        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
+        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
+        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13",
+        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
+        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
+        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
+        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12235",
+        "https://github.com/advisories/GHSA-37mm-jp7f-64jp"
+      ],
+      "patchUrls": [
+        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
+        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
+        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
+        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.extension:gs-geofence",
+          "ge": "3.0.0",
+          "lt": "3.0.2",
+          "id": "CVE-2026-120707",
+          "ghsaId": "GHSA-37mm-jp7f-64jp",
+          "cve": "CVE-2026-120707",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.extension:gs-geofence",
+          "ge": "2.28.0",
+          "lt": "2.28.6",
+          "id": "CVE-2026-120707",
+          "ghsaId": "GHSA-37mm-jp7f-64jp",
+          "cve": "CVE-2026-120707",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.extension:gs-geofence",
+          "lt": "2.27.7",
+          "id": "CVE-2026-120707",
+          "ghsaId": "GHSA-37mm-jp7f-64jp",
+          "cve": "CVE-2026-120707",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0034
+    },
+    {
       "id": "CVE-2026-59819",
       "ghsaId": "GHSA-4g5m-c9r5-49xf",
       "cve": "CVE-2026-59819",
@@ -41096,146 +41236,6 @@
           "cwe": "CWE-22",
           "sev": "low",
           "note": "hermes-agent path traversal in `skill_view` can disclose files outside the skills directory"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-120708",
-      "ghsaId": "GHSA-9j5h-q8xc-hppq",
-      "cve": "CVE-2026-120708",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "summary": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
-      "description": "### Description\n\nThe ACL community module provides fine-grained access control for GeoServer, deciding whether a request\nis allowed based on users, roles, services, layers, source IP addresses, and other conditions.\n\nThe module supports source-IP rules, such as allowing only a specific internal address or subnet to access\na given layer. However, when determining the request source IP, the module prioritized the client-supplied\n`X-Forwarded-For` header instead of the actual connection source address observed by the server.\n\n### Details\n\nWhen a request contained `X-Forwarded-For`, the ACL module took the first IP address from that header as the\n`sourceAddress`. Only when the header was absent did it use the remote address provided by the servlet container.\nA client could therefore choose the source IP value used to match ACL `addressRange` rules.\n\n### Impact\n\nWhen GeoServer is directly exposed to external users, or a front-end proxy does not clean or overwrite user-supplied\n`X-Forwarded-For`, an attacker could impersonate an allowed internal source IP, bypass ACL rules, and read\nprotected maps or geospatial data.\n\nThis applied to installations where:\n\n- GeoServer has the ACL community module installed and enabled.\n- The administrator uses ACL `addressRange` / source-IP rules to protect layers or services.\n- GeoServer is directly exposed, or a front-end proxy does not sanitize or overwrite `X-Forwarded-For`.\n\nThe issue did not allow data writes, workspace management, or other administrative operations.\n\n### Mitigation\n\nConfigure the proxy in front of GeoServer to overwrite `X-Forwarded-For` with the client address,\nand do not allow direct access to GeoServer.\n\n### Resolution\n\nPatched for:\n\n* GeoServer 3.0.2\n* GeoServer 2.28.6 (GeoServer ACL 2.3.3)\n* GeoServer 2.27.7 (GeoServer ACL 2.3.3)\n\nGeoServer now resolves the client address in one place, reading `X-Forwarded-For` only from trusted proxies.\nIf your proxy runs on another host or container, list it in the `GEOSERVER_TRUSTED_PROXIES` application property,\notherwise IP rules match the proxy address. A customized `web.xml` needs the new `Remote IP Resolution` filter,\nsee the upgrade notes.",
-      "publishedAt": "2026-12-09T22:50:59Z",
-      "updatedAt": "2026-12-09T22:51:02Z",
-      "url": "https://github.com/advisories/GHSA-9j5h-q8xc-hppq",
-      "references": [
-        "https://github.com/geoserver/geoserver/security/advisories/GHSA-9j5h-q8xc-hppq",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-120708",
-        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
-        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
-        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
-        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13",
-        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
-        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
-        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
-        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12235",
-        "https://github.com/advisories/GHSA-9j5h-q8xc-hppq"
-      ],
-      "patchUrls": [
-        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
-        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
-        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
-        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.community:gs-acl-plugin-accessmanager",
-          "ge": "3.0.0",
-          "lt": "3.0.2",
-          "id": "CVE-2026-120708",
-          "ghsaId": "GHSA-9j5h-q8xc-hppq",
-          "cve": "CVE-2026-120708",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
-          "lt": "2.3.3",
-          "id": "CVE-2026-120708",
-          "ghsaId": "GHSA-9j5h-q8xc-hppq",
-          "cve": "CVE-2026-120708",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
-          "ge": "2.4.0",
-          "lt": "2.4.1",
-          "id": "CVE-2026-120708",
-          "ghsaId": "GHSA-9j5h-q8xc-hppq",
-          "cve": "CVE-2026-120708",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-120707",
-      "ghsaId": "GHSA-37mm-jp7f-64jp",
-      "cve": "CVE-2026-120707",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "summary": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
-      "description": "### Description\n\nGeoFence is an official GeoServer extension that provides fine-grained access control for layers, services, and\nworkspaces.\n\nGeoFence supports source-IP-based access control rules, such as allowing only a specific internal address to access a\ngiven layer. However, when processing requests, GeoFence trusted the user-supplied `X-Forwarded-For` header as the\nsource IP.\n\n### Impact\n\nAn unauthenticated attacker could spoof the source IP and bypass GeoFence source-address-based access control to read\nprotected map layer data.\n\nThis applies to installations where:\n- GeoServer has the GeoFence extension installed and enabled.\n- The administrator uses GeoFence `addressRange` / source-IP rules to protect layers or services.\n- GeoServer is directly exposed, or a front-end proxy does not sanitize or overwrite `X-Forwarded-For`.\n\nThe issue did not allow data writes, workspace management, or other administrative operations.\n\n### Details\n\nGeoFence uses the request source address as one of the conditions when evaluating access rules.\n\nWhen a request contained an `X-Forwarded-For` header, GeoFence used the first IP address in that header. Only when the\nheader was absent did it use the remote address provided by the servlet container. A client could therefore choose the\nsource address used to match GeoFence rules.\n\n### Mitigation\n\nConfigure the proxy in front of GeoServer to overwrite `X-Forwarded-For` with the client address,\nand do not allow direct access to GeoServer.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nGeoServer now resolves the client address in one place, reading `X-Forwarded-For` only from trusted proxies.\nIf your proxy runs on another host or container, list it in the `GEOSERVER_TRUSTED_PROXIES` application property,\notherwise IP rules match the proxy address. A customized `web.xml` needs the new `Remote IP Resolution` filter,\nsee the upgrade notes.",
-      "publishedAt": "2026-12-09T22:50:23Z",
-      "updatedAt": "2026-12-09T22:50:27Z",
-      "url": "https://github.com/advisories/GHSA-37mm-jp7f-64jp",
-      "references": [
-        "https://github.com/geoserver/geoserver/security/advisories/GHSA-37mm-jp7f-64jp",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-120707",
-        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
-        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
-        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
-        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13",
-        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
-        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
-        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
-        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12235",
-        "https://github.com/advisories/GHSA-37mm-jp7f-64jp"
-      ],
-      "patchUrls": [
-        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
-        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
-        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
-        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.extension:gs-geofence",
-          "ge": "3.0.0",
-          "lt": "3.0.2",
-          "id": "CVE-2026-120707",
-          "ghsaId": "GHSA-37mm-jp7f-64jp",
-          "cve": "CVE-2026-120707",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.extension:gs-geofence",
-          "ge": "2.28.0",
-          "lt": "2.28.6",
-          "id": "CVE-2026-120707",
-          "ghsaId": "GHSA-37mm-jp7f-64jp",
-          "cve": "CVE-2026-120707",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.extension:gs-geofence",
-          "lt": "2.27.7",
-          "id": "CVE-2026-120707",
-          "ghsaId": "GHSA-37mm-jp7f-64jp",
-          "cve": "CVE-2026-120707",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
         }
       ],
       "kev": false,
@@ -42135,6 +42135,104 @@
       "epss": 0.0032
     },
     {
+      "id": "CVE-2026-137201",
+      "ghsaId": "GHSA-rfgr-cjwv-66j6",
+      "cve": "CVE-2026-137201",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+      "description": "### Summary\n\nParsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process.\n\n### Impact\n\nThe impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process.\n\n### Who is affected?\n\nApplications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions.\n\nThe reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,000 characters. These measurements depend on the runtime and hardware; 16,000 characters is not a guaranteed safe cutoff.\n\nApplications that only process trusted ranges, or enforce a sufficiently small range-length limit before parsing, are not exposed to this attack.\n\n### Workaround\n\nReject untrusted range strings that exceed an application-appropriate length limit before calling any range-parsing API. For applications that only need short ranges, a limit of 256 characters is one option. Choose a limit that accommodates legitimate inputs; do not truncate ranges, because truncation can change their meaning.\n\n### Fixed versions\n\nUpgrade to a patched release in your major-version line:\n\n| Major version | Fixed version | Fix |\n| --- | --- | --- |\n| 7 | 7.8.6 | [#918](https://github.com/npm/node-semver/pull/918) |\n| 6 | 6.3.2 | [#925](https://github.com/npm/node-semver/pull/925) |\n| 5 | 5.7.3 | [#927](https://github.com/npm/node-semver/pull/927) |\n\nThe fixes replace the affected regex-based comparator whitespace normalization with a scanner. The existing exported regular expressions are unchanged.",
+      "publishedAt": "2026-12-15T21:16:58Z",
+      "updatedAt": "2026-12-15T21:17:04Z",
+      "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+      "references": [
+        "https://github.com/npm/node-semver/security/advisories/GHSA-rfgr-cjwv-66j6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137201",
+        "https://github.com/npm/node-semver/pull/918",
+        "https://github.com/npm/node-semver/pull/925",
+        "https://github.com/npm/node-semver/pull/927",
+        "https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b",
+        "https://github.com/npm/node-semver/commit/722700169ff904de775fb1b2b09dce700ff050b8",
+        "https://github.com/npm/node-semver/commit/f4ed953b48d187cf373b14541f4ced5710dc7fc6",
+        "https://github.com/npm/node-semver/releases/tag/v5.7.3",
+        "https://github.com/npm/node-semver/releases/tag/v6.3.2",
+        "https://github.com/npm/node-semver/releases/tag/v7.8.6",
+        "https://github.com/advisories/GHSA-rfgr-cjwv-66j6"
+      ],
+      "patchUrls": [
+        "https://github.com/npm/node-semver/pull/918",
+        "https://github.com/npm/node-semver/pull/925",
+        "https://github.com/npm/node-semver/pull/927",
+        "https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b",
+        "https://github.com/npm/node-semver/commit/722700169ff904de775fb1b2b09dce700ff050b8",
+        "https://github.com/npm/node-semver/commit/f4ed953b48d187cf373b14541f4ced5710dc7fc6"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "semver",
+          "lt": "5.7.3",
+          "id": "CVE-2026-137201",
+          "ghsaId": "GHSA-rfgr-cjwv-66j6",
+          "cve": "CVE-2026-137201",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "semver",
+          "ge": "6.0.0",
+          "lt": "6.3.2",
+          "id": "CVE-2026-137201",
+          "ghsaId": "GHSA-rfgr-cjwv-66j6",
+          "cve": "CVE-2026-137201",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "semver",
+          "ge": "7.0.0",
+          "lt": "7.8.6",
+          "id": "CVE-2026-137201",
+          "ghsaId": "GHSA-rfgr-cjwv-66j6",
+          "cve": "CVE-2026-137201",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0031
+    },
+    {
+      "id": "CVE-2026-27120",
+      "ghsaId": "GHSA-4hfh-fch3-5q7p",
+      "cve": "CVE-2026-27120",
+      "cwe": "CWE-75",
+      "sev": "medium",
+      "summary": "Leaf-kit html escaping does not work on characters that are part of extended grapheme cluster",
+      "description": "### Summary\n\n`htmlEscaped` in leaf-kit will only escape html  special characters if the extended grapheme clusters match, which allows bypassing escaping by using an extended grapheme cluster containing both the special html character and some additional characters. In the case of html attributes, this can lead to XSS if there is a leaf variable in the attribute that is user controlled.\n\n### Details\n\nRelevant code:\nhttps://github.com/vapor/leaf-kit/blob/main/Sources/LeafKit/String%2BHTMLEscape.swift#L14\n\nStrings in Swift are based on extended grapheme clusters. HTML on the other hand is based on unicode characters. \n\nFor example if you have the sequence \"́  (U+0022 Quotation mark followed by U+0301 Combining Acute Accent). To HTML this is just a quote mark followed by some other random character. To swift this is one extended grapheme cluster that does not equal a quotation mark by itself which is a different extended grapheme cluster.\n\nThus `\"\\\"́\".replacingOccurrences(of: \"\\\"\", with: \"&quot;\")` does not replace the quote mark. This allows you to break out of html attributes.\n\nI believe replacingOccurences takes an optional third parameter that allows you to specify options to make it work on UTF-8 characters instead of grapheme clusters, which would be a good fix for this issue.\n\nI see depending on version, leafkit might use `replacing` instead of `replacingOccurences`. I don't know swift that well and couldn't find docs on what replacing does, so I don't know if both versions of the function are affected. The version of swift i was testing on I believe was using replacingOccurences\n\nIt seems like replacingOccurences will skip past prefix characters of extended grapheme clusters, which is what would be needed in order to meaningfully bypass esaping of <. Thus i think this is mostly limited to attributes and not general text.\n\n### PoC\n\nAn example vapor application that is vulnerable might look like\n\nroutes.swift\n```swift\nimport Vapor\n\nstruct Hello: Content {\n    var msg: String?\n}\n\nfunc routes(_ app: Application) throws {\n    app.post { req throws in\n\tlet Hello = try req.content.decode(Hello.self)\n        return req.view.render(\"hello\", [\n            \"msg\": Hello.msg ?? \"Hello World!\"\n        ])\n    }\n}\n```\n\nWith a hello.leaf that looks like\n```\n<div title=\"#(msg)\">Hover to see message</div>\n```\n\nAnd then you POST something like `msg=%22%cc%81=1%20autofocus%20tabindex=0%20onfocus=alert(1)%20`\n\n### Impact\nIf a website uses leaf to escape an attribute value ",
+      "publishedAt": "2026-02-19T19:40:08Z",
+      "updatedAt": "2026-12-15T19:18:28Z",
+      "url": "https://github.com/advisories/GHSA-4hfh-fch3-5q7p",
+      "references": [
+        "https://github.com/vapor/leaf-kit/security/advisories/GHSA-4hfh-fch3-5q7p",
+        "https://github.com/vapor/leaf-kit/commit/8919e39476c3a4ba05c28b71546bb9195f87ef34",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-27120",
+        "https://github.com/vapor/leaf-kit/releases/tag/1.14.1",
+        "https://github.com/advisories/GHSA-4hfh-fch3-5q7p"
+      ],
+      "patchUrls": [
+        "https://github.com/vapor/leaf-kit/commit/8919e39476c3a4ba05c28b71546bb9195f87ef34"
+      ],
+      "packages": [],
+      "kev": false,
+      "epss": 0.0031
+    },
+    {
       "id": "CVE-2026-79913",
       "ghsaId": "GHSA-jvh5-97xg-v99f",
       "cve": "CVE-2026-79913",
@@ -42597,6 +42695,44 @@
       ],
       "kev": false,
       "epss": 0.003
+    },
+    {
+      "id": "CVE-2026-115355",
+      "ghsaId": "GHSA-h7ww-273w-6cm8",
+      "cve": "CVE-2026-115355",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "summary": "Mistune: Path Traversal and XSS in Include directive",
+      "description": "The Include directive in `src/mistune/directives/include.py` does not validate that the resolved file path stays within the source directory, allowing path traversal via `../` sequences to read arbitrary files.\n\nAdditionally, error messages and included file contents are rendered without HTML escaping, leading to XSS even when `escape=True`.\n\nAffected functions:\n- Path resolution (lines 27-31)\n- `block_error()` in html.py (line 140)\n- `render_html_include()` (line 72)\n\nThe Include plugin must be explicitly enabled via the plugins parameter.",
+      "publishedAt": "2026-10-23T20:46:47Z",
+      "updatedAt": "2026-12-16T14:54:45Z",
+      "url": "https://github.com/advisories/GHSA-h7ww-273w-6cm8",
+      "references": [
+        "https://github.com/lepture/mistune/security/advisories/GHSA-h7ww-273w-6cm8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-115355",
+        "https://github.com/lepture/mistune/commit/1bef343ade163fc3bb95572b15be720084cdb993",
+        "https://github.com/lepture/mistune/releases/tag/v3.3.0",
+        "https://www.vulncheck.com/advisories/mistune-before-3.3.0-path-traversal-and-xss-via-include-directive",
+        "https://github.com/advisories/GHSA-h7ww-273w-6cm8"
+      ],
+      "patchUrls": [
+        "https://github.com/lepture/mistune/commit/1bef343ade163fc3bb95572b15be720084cdb993"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "mistune",
+          "lt": "3.3.0",
+          "id": "CVE-2026-115355",
+          "ghsaId": "GHSA-h7ww-273w-6cm8",
+          "cve": "CVE-2026-115355",
+          "cwe": "CWE-22",
+          "sev": "high",
+          "note": "Mistune: Path Traversal and XSS in Include directive"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0029
     },
     {
       "id": "CVE-2026-142638",
@@ -44769,31 +44905,6 @@
       ],
       "kev": false,
       "epss": 0.0027
-    },
-    {
-      "id": "CVE-2026-27120",
-      "ghsaId": "GHSA-4hfh-fch3-5q7p",
-      "cve": "CVE-2026-27120",
-      "cwe": "CWE-75",
-      "sev": "medium",
-      "summary": "Leaf-kit html escaping does not work on characters that are part of extended grapheme cluster",
-      "description": "### Summary\n\n`htmlEscaped` in leaf-kit will only escape html  special characters if the extended grapheme clusters match, which allows bypassing escaping by using an extended grapheme cluster containing both the special html character and some additional characters. In the case of html attributes, this can lead to XSS if there is a leaf variable in the attribute that is user controlled.\n\n### Details\n\nRelevant code:\nhttps://github.com/vapor/leaf-kit/blob/main/Sources/LeafKit/String%2BHTMLEscape.swift#L14\n\nStrings in Swift are based on extended grapheme clusters. HTML on the other hand is based on unicode characters. \n\nFor example if you have the sequence \"́  (U+0022 Quotation mark followed by U+0301 Combining Acute Accent). To HTML this is just a quote mark followed by some other random character. To swift this is one extended grapheme cluster that does not equal a quotation mark by itself which is a different extended grapheme cluster.\n\nThus `\"\\\"́\".replacingOccurrences(of: \"\\\"\", with: \"&quot;\")` does not replace the quote mark. This allows you to break out of html attributes.\n\nI believe replacingOccurences takes an optional third parameter that allows you to specify options to make it work on UTF-8 characters instead of grapheme clusters, which would be a good fix for this issue.\n\nI see depending on version, leafkit might use `replacing` instead of `replacingOccurences`. I don't know swift that well and couldn't find docs on what replacing does, so I don't know if both versions of the function are affected. The version of swift i was testing on I believe was using replacingOccurences\n\nIt seems like replacingOccurences will skip past prefix characters of extended grapheme clusters, which is what would be needed in order to meaningfully bypass esaping of <. Thus i think this is mostly limited to attributes and not general text.\n\n### PoC\n\nAn example vapor application that is vulnerable might look like\n\nroutes.swift\n```swift\nimport Vapor\n\nstruct Hello: Content {\n    var msg: String?\n}\n\nfunc routes(_ app: Application) throws {\n    app.post { req throws in\n\tlet Hello = try req.content.decode(Hello.self)\n        return req.view.render(\"hello\", [\n            \"msg\": Hello.msg ?? \"Hello World!\"\n        ])\n    }\n}\n```\n\nWith a hello.leaf that looks like\n```\n<div title=\"#(msg)\">Hover to see message</div>\n```\n\nAnd then you POST something like `msg=%22%cc%81=1%20autofocus%20tabindex=0%20onfocus=alert(1)%20`\n\n### Impact\nIf a website uses leaf to escape an attribute value ",
-      "publishedAt": "2026-02-19T19:40:08Z",
-      "updatedAt": "2026-12-15T19:18:28Z",
-      "url": "https://github.com/advisories/GHSA-4hfh-fch3-5q7p",
-      "references": [
-        "https://github.com/vapor/leaf-kit/security/advisories/GHSA-4hfh-fch3-5q7p",
-        "https://github.com/vapor/leaf-kit/commit/8919e39476c3a4ba05c28b71546bb9195f87ef34",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-27120",
-        "https://github.com/vapor/leaf-kit/releases/tag/1.14.1",
-        "https://github.com/advisories/GHSA-4hfh-fch3-5q7p"
-      ],
-      "patchUrls": [
-        "https://github.com/vapor/leaf-kit/commit/8919e39476c3a4ba05c28b71546bb9195f87ef34"
-      ],
-      "packages": [],
-      "kev": false,
-      "epss": 0.0026
     },
     {
       "id": "CVE-2026-85740",
@@ -51842,6 +51953,43 @@
       "epss": 0.0007
     },
     {
+      "id": "GHSA-8cqv-vvq2-6p8c",
+      "ghsaId": "GHSA-8cqv-vvq2-6p8c",
+      "cve": null,
+      "cwe": "CWE-22",
+      "sev": "high",
+      "summary": "Duplicate Advisory: Mistune: Path Traversal and XSS in Include directive",
+      "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-h7ww-273w-6cm8. This link is maintained to preserve external references.\n\n## Original Description\nMistune before 3.3.0 contains a path traversal vulnerability in the Include directive that allows attackers to read arbitrary files by supplying ../ sequences in include paths. Attackers can also inject HTML through unescaped error messages and included file contents to perform cross-site scripting even when escape=True is set.",
+      "publishedAt": "2026-10-22T21:32:36Z",
+      "updatedAt": "2026-12-16T14:54:57Z",
+      "url": "https://github.com/advisories/GHSA-8cqv-vvq2-6p8c",
+      "references": [
+        "https://github.com/lepture/mistune/security/advisories/GHSA-h7ww-273w-6cm8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-115355",
+        "https://www.vulncheck.com/advisories/mistune-before-3.3.0-path-traversal-and-xss-via-include-directive",
+        "https://github.com/lepture/mistune/commit/1bef343ade163fc3bb95572b15be720084cdb993",
+        "https://github.com/lepture/mistune/releases/tag/v3.3.0",
+        "https://github.com/advisories/GHSA-8cqv-vvq2-6p8c"
+      ],
+      "patchUrls": [
+        "https://github.com/lepture/mistune/commit/1bef343ade163fc3bb95572b15be720084cdb993"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "mistune",
+          "lt": "3.3.0",
+          "id": "GHSA-8cqv-vvq2-6p8c",
+          "ghsaId": "GHSA-8cqv-vvq2-6p8c",
+          "cwe": "CWE-22",
+          "sev": "high",
+          "note": "Duplicate Advisory: Mistune: Path Traversal and XSS in Include directive"
+        }
+      ],
+      "kev": false,
+      "epss": 0
+    },
+    {
       "id": "GHSA-6jjj-57g2-ph6c",
       "ghsaId": "GHSA-6jjj-57g2-ph6c",
       "cve": null,
@@ -51872,79 +52020,6 @@
           "cwe": "CWE-22",
           "sev": "medium",
           "note": "go.qbee.io/transport: Symlink-chain path traversal in TAR extraction"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "CVE-2026-137201",
-      "ghsaId": "GHSA-rfgr-cjwv-66j6",
-      "cve": "CVE-2026-137201",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-      "description": "### Summary\n\nParsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process.\n\n### Impact\n\nThe impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process.\n\n### Who is affected?\n\nApplications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions.\n\nThe reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,000 characters. These measurements depend on the runtime and hardware; 16,000 characters is not a guaranteed safe cutoff.\n\nApplications that only process trusted ranges, or enforce a sufficiently small range-length limit before parsing, are not exposed to this attack.\n\n### Workaround\n\nReject untrusted range strings that exceed an application-appropriate length limit before calling any range-parsing API. For applications that only need short ranges, a limit of 256 characters is one option. Choose a limit that accommodates legitimate inputs; do not truncate ranges, because truncation can change their meaning.\n\n### Fixed versions\n\nUpgrade to a patched release in your major-version line:\n\n| Major version | Fixed version | Fix |\n| --- | --- | --- |\n| 7 | 7.8.6 | [#918](https://github.com/npm/node-semver/pull/918) |\n| 6 | 6.3.2 | [#925](https://github.com/npm/node-semver/pull/925) |\n| 5 | 5.7.3 | [#927](https://github.com/npm/node-semver/pull/927) |\n\nThe fixes replace the affected regex-based comparator whitespace normalization with a scanner. The existing exported regular expressions are unchanged.",
-      "publishedAt": "2026-12-15T21:16:58Z",
-      "updatedAt": "2026-12-15T21:17:04Z",
-      "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
-      "references": [
-        "https://github.com/npm/node-semver/security/advisories/GHSA-rfgr-cjwv-66j6",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-137201",
-        "https://github.com/npm/node-semver/pull/918",
-        "https://github.com/npm/node-semver/pull/925",
-        "https://github.com/npm/node-semver/pull/927",
-        "https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b",
-        "https://github.com/npm/node-semver/commit/722700169ff904de775fb1b2b09dce700ff050b8",
-        "https://github.com/npm/node-semver/commit/f4ed953b48d187cf373b14541f4ced5710dc7fc6",
-        "https://github.com/npm/node-semver/releases/tag/v5.7.3",
-        "https://github.com/npm/node-semver/releases/tag/v6.3.2",
-        "https://github.com/npm/node-semver/releases/tag/v7.8.6",
-        "https://github.com/advisories/GHSA-rfgr-cjwv-66j6"
-      ],
-      "patchUrls": [
-        "https://github.com/npm/node-semver/pull/918",
-        "https://github.com/npm/node-semver/pull/925",
-        "https://github.com/npm/node-semver/pull/927",
-        "https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b",
-        "https://github.com/npm/node-semver/commit/722700169ff904de775fb1b2b09dce700ff050b8",
-        "https://github.com/npm/node-semver/commit/f4ed953b48d187cf373b14541f4ced5710dc7fc6"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "semver",
-          "lt": "5.7.3",
-          "id": "CVE-2026-137201",
-          "ghsaId": "GHSA-rfgr-cjwv-66j6",
-          "cve": "CVE-2026-137201",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "semver",
-          "ge": "6.0.0",
-          "lt": "6.3.2",
-          "id": "CVE-2026-137201",
-          "ghsaId": "GHSA-rfgr-cjwv-66j6",
-          "cve": "CVE-2026-137201",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "semver",
-          "ge": "7.0.0",
-          "lt": "7.8.6",
-          "id": "CVE-2026-137201",
-          "ghsaId": "GHSA-rfgr-cjwv-66j6",
-          "cve": "CVE-2026-137201",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing"
         }
       ],
       "kev": false,
@@ -52198,80 +52273,6 @@
           "cwe": "CWE-407",
           "sev": "high",
           "note": "Duplicate Advisory: Unbounded array index in field names causes event loop DoS"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-v5f6-vr9p-5pr6",
-      "ghsaId": "GHSA-v5f6-vr9p-5pr6",
-      "cve": null,
-      "cwe": "CWE-287",
-      "sev": "critical",
-      "summary": "Convex Auth v1: Account takeover with phone sign-in",
-      "description": "### Summary\n\nIn `@convex-dev/auth` before 0.0.99, an unauthenticated attacker can take over existing user accounts in apps that use a phone (SMS) sign-in provider.\n\nConvex rolled out a temporary server-side fix to all Convex cloud deployments that applies the fix at runtime. Self-hosted and local deployments do not receive it.\n\n**Convex strongly recommends that all users of Convex Auth v1 update to `@convex-dev/auth@0.0.99` (or newer).**\n\n### Impact\n\nAn attacker without an account can sign in as another user of the app, and get full access to that user's account. Users who sign in with a phone number are at risk.\n\nThis happens when:\n- The Convex deployment uses a vulnerable (< 0.0.99) version of `@convex-dev/auth`\n- AND the app configures a phone sign-in provider (a provider with `type: \"phone\"`, for example an SMS one-time code provider built on Twilio)\n\nA variant of the bug also lets an attacker add any phone number to their own account as verified, without having access to that number.\n\nNot affected:\n- Apps that don't configure a phone sign-in provider\n- `@convex-dev/auth` 2.x, which does not support phone login methods yet\n\nImpact by deployment type:\n- **Convex cloud deployments** (managed by Convex): protected by a best-effort server-side fix since 2026-12-02 (see below). Updating is still strongly recommended.\n- **[Self-hosted deployments](https://docs.convex.dev/self-hosting)** and **[local deployments](https://docs.convex.dev/cli/local-deployments)**: not protected until you update.\n\n### Remediation and mitigation\n\n**Convex strongly recommends that all users of Convex Auth v1 update to `@convex-dev/auth@0.0.99` (or newer).** This update fixes the root issue and contains no breaking changes. It also fixes [GHSA-8294-qrgq-r2pw](https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw).\n\n```sh\nnpm install @convex-dev/auth@^0.0.99\n```\n\n#### Mitigation\nConvex rolled out a temporary server-side fix to all Convex cloud deployments: on 2026-12-01 for the Free, Starter and Professional plans, and on 2026-12-02 for the Business and Enterprise plans. It applies the same fix as `@convex-dev/auth@0.0.99` at runtime, without requiring a redeploy.\n\nThis mitigation is best-effort. It detects the vulnerable code by recognizing the patterns found in released versions of `@convex-dev/auth` as they are bundled by the Convex CLI. We have tested it against as many combinations of versions as we could, but we cannot guarantee it covers every one. In ",
-      "publishedAt": "2026-12-14T16:22:22Z",
-      "updatedAt": "2026-12-14T16:22:27Z",
-      "url": "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6",
-      "references": [
-        "https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6",
-        "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121",
-        "https://github.com/convex/convex-auth/commit/a0474d3b8fa2757fb2c24915603e65aaea94c88a",
-        "https://github.com/convex/convex-auth/releases/tag/v0.0.99",
-        "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6"
-      ],
-      "patchUrls": [
-        "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121",
-        "https://github.com/convex/convex-auth/commit/a0474d3b8fa2757fb2c24915603e65aaea94c88a"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@convex-dev/auth",
-          "lt": "0.0.99",
-          "id": "GHSA-v5f6-vr9p-5pr6",
-          "ghsaId": "GHSA-v5f6-vr9p-5pr6",
-          "cwe": "CWE-287",
-          "sev": "critical",
-          "note": "Convex Auth v1: Account takeover with phone sign-in"
-        }
-      ],
-      "kev": false,
-      "epss": 0
-    },
-    {
-      "id": "GHSA-8294-qrgq-r2pw",
-      "ghsaId": "GHSA-8294-qrgq-r2pw",
-      "cve": null,
-      "cwe": "CWE-307",
-      "sev": "critical",
-      "summary": "Convex Auth v1: Password brute force bypassing the sign-in rate limit",
-      "description": "### Summary\n\n**Convex  strongly recommends Convex Auth v1 users to update to `@convex-dev/auth@0.0.99` or later.**\n\n`@convex-dev/auth` up to 0.0.98 does not apply its failed sign-in rate limit to every path that checks a password. An unauthenticated attacker who knows the email of an account can guess its password without a limit, even when the account is locked after failed sign-ins. A correct guess signs the attacker in as that user.\n\nThis affects every application that uses a password-based provider. Accounts with weak or reused passwords are at most risk.\n\n### Impact\nAccount takeover of users of the application, through password guessing. The attacker can read and change everything that the user can.\n\nThis happens when:\n- The application uses `@convex-dev/auth` < 0.0.99.\n- AND it uses a password-based provider: the built-in `Password` provider, or a custom provider (built on `ConvexCredentials`) that checks passwords.\n- AND the attacker knows the email (or account ID) of the target account.\n\nNot affected:\n- Convex Auth v2 (`@convex-dev/auth` 2.0.0 and later)\n- Applications that only use OAuth, OIDC, `Anonymous`, or email/phone OTP sign-in.\n\nThe vulnerable code runs inside the application's own Convex deployment, so Convex cloud, self-hosted and local deployments are affected in the same way.\n\n### Remediation and mitigation\nUpgrade to `@convex-dev/auth@0.0.99` or later and redeploy. This update has no breaking changes.\n\nConvex is not aware of any exploitation of this issue in the wild. Exploiting it requires a large number of calls to the `auth:signIn` action. If your deployment's function call volume shows no unusual spike of `auth:signIn` calls, it is unlikely that it was exploited.",
-      "publishedAt": "2026-12-14T16:20:54Z",
-      "updatedAt": "2026-12-14T16:20:57Z",
-      "url": "https://github.com/advisories/GHSA-8294-qrgq-r2pw",
-      "references": [
-        "https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw",
-        "https://github.com/convex/convex-auth/commit/03d0d726b0176276b5ac77a67db979a959a3e095",
-        "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121",
-        "https://github.com/convex/convex-auth/releases/tag/v0.0.99",
-        "https://github.com/advisories/GHSA-8294-qrgq-r2pw"
-      ],
-      "patchUrls": [
-        "https://github.com/convex/convex-auth/commit/03d0d726b0176276b5ac77a67db979a959a3e095",
-        "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@convex-dev/auth",
-          "lt": "0.0.99",
-          "id": "GHSA-8294-qrgq-r2pw",
-          "ghsaId": "GHSA-8294-qrgq-r2pw",
-          "cwe": "CWE-307",
-          "sev": "critical",
-          "note": "Convex Auth v1: Password brute force bypassing the sign-in rate limit"
         }
       ],
       "kev": false,

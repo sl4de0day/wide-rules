@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T01:53:13.825Z",
+  "generatedAt": "2026-12-16T16:40:25.566Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -12,12 +12,12 @@
     "highEpssCount": 103,
     "byEcosystem": {
       "npm": 482,
-      "pip": 262,
+      "pip": 263,
       "maven": 288,
       "go": 166,
       "cargo": 55,
       "nuget": 500,
-      "composer": 203,
+      "composer": 202,
       "rubygems": 44
     }
   },
@@ -869,7 +869,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "@microsoft/aspire-cli-linux-arm64",
@@ -893,7 +893,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "@microsoft/aspire-cli-linux-musl-x64",
@@ -917,7 +917,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "@microsoft/aspire-cli-linux-x64",
@@ -941,7 +941,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "@microsoft/aspire-cli-osx-arm64",
@@ -965,7 +965,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "@microsoft/aspire-cli-osx-x64",
@@ -989,7 +989,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "@mobilenext/mobile-mcp",
@@ -5057,7 +5057,7 @@
       "cwe": "CWE-1284",
       "sev": "high",
       "note": "tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE",
-      "epss": 0.007
+      "epss": 0.0096
     },
     {
       "name": "tedious",
@@ -5157,7 +5157,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7494
+      "epss": 0.7528
     },
     {
       "name": "vite",
@@ -5170,7 +5170,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7494
+      "epss": 0.7528
     },
     {
       "name": "vite",
@@ -5183,7 +5183,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7494
+      "epss": 0.7528
     },
     {
       "name": "vite",
@@ -5196,7 +5196,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7494
+      "epss": 0.7528
     },
     {
       "name": "vite",
@@ -5209,7 +5209,7 @@
       "sev": "high",
       "note": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
       "kev": true,
-      "epss": 0.7494
+      "epss": 0.7528
     },
     {
       "name": "vite",
@@ -5221,7 +5221,7 @@
       "cwe": "CWE-200",
       "sev": "medium",
       "note": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`",
-      "epss": 0.0065
+      "epss": 0.0165
     },
     {
       "name": "vite-plus",
@@ -6052,7 +6052,7 @@
       "cwe": "CWE-200",
       "sev": "medium",
       "note": "Django admin changelist allows related model data enumeration through pk alias lookups",
-      "epss": 0.0054
+      "epss": 0.0103
     },
     {
       "name": "Django",
@@ -6064,7 +6064,7 @@
       "cwe": "CWE-200",
       "sev": "medium",
       "note": "Django admin changelist allows related model data enumeration through pk alias lookups",
-      "epss": 0.0054
+      "epss": 0.0103
     },
     {
       "name": "Django",
@@ -6076,7 +6076,7 @@
       "cwe": "CWE-200",
       "sev": "medium",
       "note": "Django admin changelist allows related model data enumeration through pk alias lookups",
-      "epss": 0.0054
+      "epss": 0.0103
     },
     {
       "name": "Django",
@@ -6124,7 +6124,7 @@
       "cwe": "CWE-41",
       "sev": "medium",
       "note": "Django cache poisoning via incorrect normalization of dot-segment request paths",
-      "epss": 0.0062
+      "epss": 0.0112
     },
     {
       "name": "Django",
@@ -6136,7 +6136,7 @@
       "cwe": "CWE-41",
       "sev": "medium",
       "note": "Django cache poisoning via incorrect normalization of dot-segment request paths",
-      "epss": 0.0062
+      "epss": 0.0112
     },
     {
       "name": "Django",
@@ -6148,7 +6148,7 @@
       "cwe": "CWE-41",
       "sev": "medium",
       "note": "Django cache poisoning via incorrect normalization of dot-segment request paths",
-      "epss": 0.0062
+      "epss": 0.0112
     },
     {
       "name": "Django",
@@ -6160,7 +6160,7 @@
       "cwe": "CWE-200",
       "sev": "medium",
       "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
-      "epss": 0.0055
+      "epss": 0.0111
     },
     {
       "name": "Django",
@@ -6172,7 +6172,7 @@
       "cwe": "CWE-200",
       "sev": "medium",
       "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
-      "epss": 0.0055
+      "epss": 0.0111
     },
     {
       "name": "Django",
@@ -6184,7 +6184,7 @@
       "cwe": "CWE-200",
       "sev": "medium",
       "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
-      "epss": 0.0055
+      "epss": 0.0111
     },
     {
       "name": "Django",
@@ -6196,7 +6196,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "Django vulnerable to SQL injection in range and in lookups involving percent signs",
-      "epss": 0.0073
+      "epss": 0.0194
     },
     {
       "name": "Django",
@@ -6208,7 +6208,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "Django vulnerable to SQL injection in range and in lookups involving percent signs",
-      "epss": 0.0073
+      "epss": 0.0194
     },
     {
       "name": "Django",
@@ -6220,7 +6220,7 @@
       "cwe": "CWE-89",
       "sev": "critical",
       "note": "Django vulnerable to SQL injection in range and in lookups involving percent signs",
-      "epss": 0.0073
+      "epss": 0.0194
     },
     {
       "name": "Django",
@@ -6232,7 +6232,7 @@
       "cwe": "CWE-131",
       "sev": "medium",
       "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB",
-      "epss": 0.0075
+      "epss": 0.0244
     },
     {
       "name": "Django",
@@ -6244,7 +6244,7 @@
       "cwe": "CWE-131",
       "sev": "medium",
       "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB",
-      "epss": 0.0075
+      "epss": 0.0244
     },
     {
       "name": "Django",
@@ -6256,7 +6256,7 @@
       "cwe": "CWE-131",
       "sev": "medium",
       "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB",
-      "epss": 0.0075
+      "epss": 0.0244
     },
     {
       "name": "Django",
@@ -7071,6 +7071,17 @@
     },
     {
       "name": "mistune",
+      "lt": "3.3.0",
+      "id": "CVE-2026-115355",
+      "ghsaId": "GHSA-h7ww-273w-6cm8",
+      "cve": "CVE-2026-115355",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "Mistune: Path Traversal and XSS in Include directive",
+      "epss": 0.0029
+    },
+    {
+      "name": "mistune",
       "lt": "3.3.4",
       "id": "CVE-2026-97698",
       "ghsaId": "GHSA-phmp-hrw4-r36r",
@@ -7090,6 +7101,15 @@
       "sev": "high",
       "note": "Mistune: Quadratic-time DoS in inline image parsing (precedence_scan) bypasses not-is-image guards",
       "epss": 0.0054
+    },
+    {
+      "name": "mistune",
+      "lt": "3.3.0",
+      "id": "GHSA-8cqv-vvq2-6p8c",
+      "ghsaId": "GHSA-8cqv-vvq2-6p8c",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "Duplicate Advisory: Mistune: Path Traversal and XSS in Include directive"
     },
     {
       "name": "mlflow",
@@ -8464,17 +8484,6 @@
       "sev": "high",
       "note": "Soup Sieve: Exponential ReDoS in selector compilation via \\9-run in CSS_ESCAPES/IDENTIFIER",
       "epss": 0.0043
-    },
-    {
-      "name": "soupsieve",
-      "lt": "2.10.0",
-      "id": "CVE-2026-126192",
-      "ghsaId": "GHSA-4j63-6c4x-wfg4",
-      "cve": "CVE-2026-126192",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Soup Sieve: General sibling combinator inside :has() matches untrusted HTML in quadratic time",
-      "epss": 0.0048
     },
     {
       "name": "soupsieve",
@@ -11016,7 +11025,7 @@
       "cwe": "CWE-209",
       "sev": "critical",
       "note": "GeoServer: Unauthenticated remote command execution via WFS stored query chain",
-      "epss": 0.2163
+      "epss": 0.2424
     },
     {
       "name": "org.geoserver:gs-main",
@@ -11028,7 +11037,7 @@
       "cwe": "CWE-209",
       "sev": "critical",
       "note": "GeoServer: Unauthenticated remote command execution via WFS stored query chain",
-      "epss": 0.2163
+      "epss": 0.2424
     },
     {
       "name": "org.geoserver:gs-main",
@@ -11040,7 +11049,7 @@
       "cwe": "CWE-209",
       "sev": "critical",
       "note": "GeoServer: Unauthenticated remote command execution via WFS stored query chain",
-      "epss": 0.2163
+      "epss": 0.2424
     },
     {
       "name": "org.geoserver:gs-restconfig",
@@ -11134,7 +11143,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
-      "epss": 0.0033
+      "epss": 0.0034
     },
     {
       "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
@@ -11146,7 +11155,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
-      "epss": 0.0033
+      "epss": 0.0034
     },
     {
       "name": "org.geoserver.community:gs-acl-plugin-accessmanager",
@@ -11158,7 +11167,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
-      "epss": 0.0033
+      "epss": 0.0034
     },
     {
       "name": "org.geoserver.community:gs-ogcapi-styles",
@@ -11169,7 +11178,7 @@
       "cwe": "CWE-862",
       "sev": "high",
       "note": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)",
-      "epss": 0.0057
+      "epss": 0.006
     },
     {
       "name": "org.geoserver.community:gs-ogcapi-styles",
@@ -11181,7 +11190,7 @@
       "cwe": "CWE-862",
       "sev": "high",
       "note": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)",
-      "epss": 0.0057
+      "epss": 0.006
     },
     {
       "name": "org.geoserver.community:gs-ogcapi-styles",
@@ -11193,7 +11202,7 @@
       "cwe": "CWE-862",
       "sev": "high",
       "note": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)",
-      "epss": 0.0057
+      "epss": 0.006
     },
     {
       "name": "org.geoserver.community.jwt-headers:gs-jwt-headers",
@@ -11274,7 +11283,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
-      "epss": 0.0033
+      "epss": 0.0034
     },
     {
       "name": "org.geoserver.extension:gs-geofence",
@@ -11286,7 +11295,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
-      "epss": 0.0033
+      "epss": 0.0034
     },
     {
       "name": "org.geoserver.extension:gs-geofence",
@@ -11298,7 +11307,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
-      "epss": 0.0033
+      "epss": 0.0034
     },
     {
       "name": "org.geoserver.extension:gs-printing",
@@ -11414,7 +11423,7 @@
       "cwe": "CWE-94",
       "sev": "high",
       "note": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration",
-      "epss": 0.016
+      "epss": 0.0151
     },
     {
       "name": "org.geoserver.security:gs-sec-jdbc",
@@ -11426,7 +11435,7 @@
       "cwe": "CWE-94",
       "sev": "high",
       "note": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration",
-      "epss": 0.016
+      "epss": 0.0151
     },
     {
       "name": "org.geoserver.security:gs-sec-jdbc",
@@ -11438,7 +11447,7 @@
       "cwe": "CWE-94",
       "sev": "high",
       "note": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration",
-      "epss": 0.016
+      "epss": 0.0151
     },
     {
       "name": "org.geoserver.security:gs-sec-jdbc",
@@ -12453,7 +12462,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (\"billion laughs\") (DoS)",
-      "epss": 0.0056
+      "epss": 0.0068
     },
     {
       "name": "github.com/google/go-eventlog",
@@ -12591,7 +12600,7 @@
       "cwe": "CWE-190",
       "sev": "high",
       "note": "compress zstd: Panic on two-block frames",
-      "epss": 0.0053
+      "epss": 0.0057
     },
     {
       "name": "github.com/klever-io/klever-go",
@@ -14585,7 +14594,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "Aspire.Cli.linux-arm64",
@@ -14609,7 +14618,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "Aspire.Cli.linux-musl-x64",
@@ -14633,7 +14642,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "Aspire.Cli.linux-x64",
@@ -14657,7 +14666,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "Aspire.Cli.osx-arm64",
@@ -14681,7 +14690,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "Aspire.Cli.osx-x64",
@@ -14705,7 +14714,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-120792 - Aspire Information Disclosure Vulnerability",
-      "epss": 0.0041
+      "epss": 0.0039
     },
     {
       "name": "AutoMapper",
@@ -21588,17 +21597,6 @@
       "sev": "high",
       "note": "Snipe-IT: FMCS tenant isolation bypass for company-less users — regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess()",
       "epss": 0.0088
-    },
-    {
-      "name": "snipe/snipe-it",
-      "lt": "8.6.2",
-      "id": "CVE-2026-55462",
-      "ghsaId": "GHSA-fc33-6w3q-538h",
-      "cve": "CVE-2026-55462",
-      "cwe": "CWE-863",
-      "sev": "medium",
-      "note": "Snipe-IT has an authorization bypass on print inventory page",
-      "epss": 0.0028
     },
     {
       "name": "spiral/framework",
