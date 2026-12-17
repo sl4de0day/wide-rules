@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T12:19:57.598Z",
+  "generatedAt": "2026-12-17T21:45:49.864Z",
   "count": 1000,
   "advisories": [
     {
@@ -554,7 +554,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.9922
+      "epss": 0.9921
     },
     {
       "id": "CVE-2026-34486",
@@ -1827,7 +1827,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.5638
+      "epss": 0.5948
     },
     {
       "id": "CVE-2026-61500",
@@ -1868,6 +1868,103 @@
       ],
       "kev": true,
       "epss": 0.5559
+    },
+    {
+      "id": "CVE-2026-136716",
+      "ghsaId": "GHSA-qqvx-wc6h-6prm",
+      "cve": "CVE-2026-136716",
+      "cwe": "CWE-306",
+      "sev": "high",
+      "summary": "Drupal core allows site takeover via the installer in unusual or incomplete install states",
+      "description": "Improper Check for Unusual or Exceptional Conditions vulnerability in Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to before 10.6.23, from 11.0.0 to before 11.3.23, from 11.4.0 to before 11.4.14. Additional vulnerable versions for 11.5.x and 12.0.x and corresponding patched versions are added.\n\nRefer to https://www.drupal.org/sa-core-2026-019 for more details.",
+      "publishedAt": "2026-11-26T03:30:27Z",
+      "updatedAt": "2026-12-17T15:38:06Z",
+      "url": "https://github.com/advisories/GHSA-qqvx-wc6h-6prm",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+        "https://www.drupal.org/sa-core-2026-019",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136716",
+        "https://github.com/drupal/drupal/commit/073d93313497f890d01a23afe21c42699ee047d6",
+        "https://github.com/drupal/drupal/commit/07f036cb6ac149b4eac74fa6d9282530ef75997f",
+        "https://github.com/drupal/drupal/commit/1196ce0d2ef2c48aa0a6b77d7433f74fa9a00833",
+        "https://github.com/drupal/drupal/commit/20762f056e1da71f977504e367cc35350c51bd76",
+        "https://github.com/drupal/drupal/commit/311bd83debca7de3309cfb4541994779a3e5e0bb",
+        "https://github.com/drupal/drupal/commit/cc92f32f4a8c49d6cf7de4c0d6aa5e45deef08e7",
+        "https://www.drupal.org/project/drupal/releases/10.6.23",
+        "https://www.drupal.org/project/drupal/releases/11.3.23",
+        "https://www.drupal.org/project/drupal/releases/11.4.14"
+      ],
+      "patchUrls": [
+        "https://github.com/drupal/drupal/commit/073d93313497f890d01a23afe21c42699ee047d6",
+        "https://github.com/drupal/drupal/commit/07f036cb6ac149b4eac74fa6d9282530ef75997f",
+        "https://github.com/drupal/drupal/commit/1196ce0d2ef2c48aa0a6b77d7433f74fa9a00833",
+        "https://github.com/drupal/drupal/commit/20762f056e1da71f977504e367cc35350c51bd76",
+        "https://github.com/drupal/drupal/commit/311bd83debca7de3309cfb4541994779a3e5e0bb",
+        "https://github.com/drupal/drupal/commit/cc92f32f4a8c49d6cf7de4c0d6aa5e45deef08e7"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "drupal/core",
+          "lt": "10.6.23",
+          "id": "CVE-2026-136716",
+          "ghsaId": "GHSA-qqvx-wc6h-6prm",
+          "cve": "CVE-2026-136716",
+          "cwe": "CWE-306",
+          "sev": "high",
+          "note": "Drupal core allows site takeover via the installer in unusual or incomplete install states"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "drupal/core",
+          "ge": "11.0.0-alpha1",
+          "lt": "11.3.23",
+          "id": "CVE-2026-136716",
+          "ghsaId": "GHSA-qqvx-wc6h-6prm",
+          "cve": "CVE-2026-136716",
+          "cwe": "CWE-306",
+          "sev": "high",
+          "note": "Drupal core allows site takeover via the installer in unusual or incomplete install states"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "drupal/core",
+          "ge": "11.4.0-beta1",
+          "lt": "11.4.14",
+          "id": "CVE-2026-136716",
+          "ghsaId": "GHSA-qqvx-wc6h-6prm",
+          "cve": "CVE-2026-136716",
+          "cwe": "CWE-306",
+          "sev": "high",
+          "note": "Drupal core allows site takeover via the installer in unusual or incomplete install states"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "drupal/core",
+          "ge": "11.5.0-beta1",
+          "lt": "11.5.0-rc1",
+          "id": "CVE-2026-136716",
+          "ghsaId": "GHSA-qqvx-wc6h-6prm",
+          "cve": "CVE-2026-136716",
+          "cwe": "CWE-306",
+          "sev": "high",
+          "note": "Drupal core allows site takeover via the installer in unusual or incomplete install states"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "drupal/core",
+          "ge": "12.0.0-alpha1",
+          "lt": "12.0.0-rc1",
+          "id": "CVE-2026-136716",
+          "ghsaId": "GHSA-qqvx-wc6h-6prm",
+          "cve": "CVE-2026-136716",
+          "cwe": "CWE-306",
+          "sev": "high",
+          "note": "Drupal core allows site takeover via the installer in unusual or incomplete install states"
+        }
+      ],
+      "kev": true,
+      "epss": 0.5534
     },
     {
       "id": "CVE-2026-64849",
@@ -1999,6 +2096,68 @@
       ],
       "kev": true,
       "epss": 0.2399
+    },
+    {
+      "id": "CVE-2024-37152",
+      "ghsaId": "GHSA-87p9-x75h-p4j2",
+      "cve": "CVE-2024-37152",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "summary": "Unauthenticated Access to sensitive settings in Argo CD",
+      "description": "# Summary\nThe CVE allows unauthorized access to the sensitive settings exposed by  /api/v1/settings endpoint without authentication. \n\n# Details\n## **Unauthenticated Access:**\n\n### Endpoint: /api/v1/settings\nDescription: This endpoint is accessible without any form of authentication as expected. All sensitive settings are hidden except `passwordPattern`. \n\nPatches\nA patch for this vulnerability has been released in the following Argo CD versions:\n\nv2.11.3\nv2.10.12\nv2.9.17\n\n\n# Impact\n## Unauthenticated Access:\n\n* Type: Unauthorized Information Disclosure.\n* Affected Parties: All users and administrators of the Argo CD instance.\n* Potential Risks: Exposure of sensitive configuration data, including but not limited to deployment settings, security configurations, and internal network information.",
+      "publishedAt": "2024-06-06T21:27:43Z",
+      "updatedAt": "2026-12-17T21:16:04Z",
+      "url": "https://github.com/advisories/GHSA-87p9-x75h-p4j2",
+      "references": [
+        "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-37152",
+        "https://github.com/argoproj/argo-cd/commit/256d90178b11b04bc8174d08d7b663a2a7b1771b",
+        "https://pkg.go.dev/vuln/GO-2024-2902",
+        "https://github.com/advisories/GHSA-87p9-x75h-p4j2"
+      ],
+      "patchUrls": [
+        "https://github.com/argoproj/argo-cd/commit/256d90178b11b04bc8174d08d7b663a2a7b1771b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/argoproj/argo-cd/v2",
+          "ge": "2.9.3",
+          "lt": "2.9.17",
+          "id": "CVE-2024-37152",
+          "ghsaId": "GHSA-87p9-x75h-p4j2",
+          "cve": "CVE-2024-37152",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "Unauthenticated Access to sensitive settings in Argo CD"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/argoproj/argo-cd/v2",
+          "ge": "2.10.0",
+          "lt": "2.10.12",
+          "id": "CVE-2024-37152",
+          "ghsaId": "GHSA-87p9-x75h-p4j2",
+          "cve": "CVE-2024-37152",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "Unauthenticated Access to sensitive settings in Argo CD"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/argoproj/argo-cd/v2",
+          "ge": "2.11.0",
+          "lt": "2.11.3",
+          "id": "CVE-2024-37152",
+          "ghsaId": "GHSA-87p9-x75h-p4j2",
+          "cve": "CVE-2024-37152",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "Unauthenticated Access to sensitive settings in Argo CD"
+        }
+      ],
+      "kev": true,
+      "epss": 0.1862
     },
     {
       "id": "CVE-2026-59822",
@@ -2431,68 +2590,6 @@
       "epss": 0.027
     },
     {
-      "id": "CVE-2024-37152",
-      "ghsaId": "GHSA-87p9-x75h-p4j2",
-      "cve": "CVE-2024-37152",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "summary": "Unauthenticated Access to sensitive settings in Argo CD",
-      "description": "# Summary\nThe CVE allows unauthorized access to the sensitive settings exposed by  /api/v1/settings endpoint without authentication. \n\n# Details\n## **Unauthenticated Access:**\n\n### Endpoint: /api/v1/settings\nDescription: This endpoint is accessible without any form of authentication as expected. All sensitive settings are hidden except `passwordPattern`. \n\nPatches\nA patch for this vulnerability has been released in the following Argo CD versions:\n\nv2.11.3\nv2.10.12\nv2.9.17\n\n\n# Impact\n## Unauthenticated Access:\n\n* Type: Unauthorized Information Disclosure.\n* Affected Parties: All users and administrators of the Argo CD instance.\n* Potential Risks: Exposure of sensitive configuration data, including but not limited to deployment settings, security configurations, and internal network information.\n\n",
-      "publishedAt": "2024-06-06T21:27:43Z",
-      "updatedAt": "2024-06-17T15:26:56Z",
-      "url": "https://github.com/advisories/GHSA-87p9-x75h-p4j2",
-      "references": [
-        "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-37152",
-        "https://github.com/argoproj/argo-cd/commit/256d90178b11b04bc8174d08d7b663a2a7b1771b",
-        "https://pkg.go.dev/vuln/GO-2024-2902",
-        "https://github.com/advisories/GHSA-87p9-x75h-p4j2"
-      ],
-      "patchUrls": [
-        "https://github.com/argoproj/argo-cd/commit/256d90178b11b04bc8174d08d7b663a2a7b1771b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/argoproj/argo-cd/v2/server",
-          "ge": "2.9.3",
-          "lt": "2.9.17",
-          "id": "CVE-2024-37152",
-          "ghsaId": "GHSA-87p9-x75h-p4j2",
-          "cve": "CVE-2024-37152",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "Unauthenticated Access to sensitive settings in Argo CD"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/argoproj/argo-cd/v2/server",
-          "ge": "2.10.0",
-          "lt": "2.10.12",
-          "id": "CVE-2024-37152",
-          "ghsaId": "GHSA-87p9-x75h-p4j2",
-          "cve": "CVE-2024-37152",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "Unauthenticated Access to sensitive settings in Argo CD"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/argoproj/argo-cd/v2/server",
-          "ge": "2.11.0",
-          "lt": "2.11.3",
-          "id": "CVE-2024-37152",
-          "ghsaId": "GHSA-87p9-x75h-p4j2",
-          "cve": "CVE-2024-37152",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "Unauthenticated Access to sensitive settings in Argo CD"
-        }
-      ],
-      "kev": true,
-      "epss": 0.0235
-    },
-    {
       "id": "CVE-2025-35939",
       "ghsaId": "GHSA-7vrx-9684-xrf2",
       "cve": "CVE-2025-35939",
@@ -2740,6 +2837,126 @@
       "epss": 0.9971
     },
     {
+      "id": "CVE-2026-75650",
+      "ghsaId": "GHSA-fj37-xm58-mf28",
+      "cve": "CVE-2026-75650",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "summary": "Magento Open Source has a template injection vulnerability that allows unauthenticated remote code execution",
+      "description": "Adobe Commerce is affected by an Improper Neutralization of Special Elements used in a Template Engine vulnerability where an attack is unauthenticated and the injected template code runs via email template rendering (failed-payment email) that could result in arbitrary code execution in the context of the current user. An attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction.",
+      "publishedAt": "2026-09-07T21:30:22Z",
+      "updatedAt": "2026-12-17T15:37:39Z",
+      "url": "https://github.com/advisories/GHSA-fj37-xm58-mf28",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-75650",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-75650",
+        "https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/announcements/commerce-apsb26-146",
+        "https://sansec.io/research/stylesmuggler-0day",
+        "https://www.adobe.com/trust/security/products/commerce/apsb26-146.html",
+        "https://github.com/advisories/GHSA-fj37-xm58-mf28"
+      ],
+      "patchUrls": [],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "le": "2.4.6-p15",
+          "id": "CVE-2026-75650",
+          "ghsaId": "GHSA-fj37-xm58-mf28",
+          "cve": "CVE-2026-75650",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Magento Open Source has a template injection vulnerability that allows unauthenticated remote code execution"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.6",
+          "le": "2.4.6",
+          "id": "CVE-2026-75650",
+          "ghsaId": "GHSA-fj37-xm58-mf28",
+          "cve": "CVE-2026-75650",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Magento Open Source has a template injection vulnerability that allows unauthenticated remote code execution"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.7-beta1",
+          "le": "2.4.7-p10",
+          "id": "CVE-2026-75650",
+          "ghsaId": "GHSA-fj37-xm58-mf28",
+          "cve": "CVE-2026-75650",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Magento Open Source has a template injection vulnerability that allows unauthenticated remote code execution"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.7",
+          "le": "2.4.7",
+          "id": "CVE-2026-75650",
+          "ghsaId": "GHSA-fj37-xm58-mf28",
+          "cve": "CVE-2026-75650",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Magento Open Source has a template injection vulnerability that allows unauthenticated remote code execution"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.8-beta1",
+          "le": "2.4.8-p5",
+          "id": "CVE-2026-75650",
+          "ghsaId": "GHSA-fj37-xm58-mf28",
+          "cve": "CVE-2026-75650",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Magento Open Source has a template injection vulnerability that allows unauthenticated remote code execution"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.8",
+          "le": "2.4.8",
+          "id": "CVE-2026-75650",
+          "ghsaId": "GHSA-fj37-xm58-mf28",
+          "cve": "CVE-2026-75650",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Magento Open Source has a template injection vulnerability that allows unauthenticated remote code execution"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.9-alpha1",
+          "le": "2.4.9-beta1",
+          "id": "CVE-2026-75650",
+          "ghsaId": "GHSA-fj37-xm58-mf28",
+          "cve": "CVE-2026-75650",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Magento Open Source has a template injection vulnerability that allows unauthenticated remote code execution"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "magento/community-edition",
+          "ge": "2.4.9",
+          "le": "2.4.9",
+          "id": "CVE-2026-75650",
+          "ghsaId": "GHSA-fj37-xm58-mf28",
+          "cve": "CVE-2026-75650",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Magento Open Source has a template injection vulnerability that allows unauthenticated remote code execution"
+        }
+      ],
+      "kev": true,
+      "epss": 0.9959
+    },
+    {
       "id": "CVE-2019-5418",
       "ghsaId": "GHSA-86g5-2wh3-gc9j",
       "cve": "CVE-2019-5418",
@@ -2956,6 +3173,77 @@
       "epss": 0.9692
     },
     {
+      "id": "CVE-2025-24016",
+      "ghsaId": "GHSA-hcrc-79hj-m3qh",
+      "cve": "CVE-2025-24016",
+      "cwe": "CWE-502",
+      "sev": "critical",
+      "summary": "Wazuh server vulnerable to remote code execution",
+      "description": "### Summary\nAn unsafe deserialization vulnerability allows for remote code execution on Wazuh servers.  \nThe vulnerability can be triggered by anybody with API access (compromised dashboard or Wazuh servers in the cluster) or, in certain configurations, even by a compromised agent.\n\n### Details\nDistributedAPI parameters are a serialized as JSON and deserialized using `as_wazuh_object` (in `framework/wazuh/core/cluster/common.py`). If an attacker manages to inject an unsanitized dictionary in DAPI request/response, they can forge an unhandled exception (`__unhandled_exc__`) to evaluate arbitrary python code.  \n\nUsing the server API, it quite easy to trigger. For example, using the `run_as` endpoint (implemented by `run_as_login` in `api/api/controllers/security_controller.py`): the `auth_context` argument is completely controlled by the attacker, and is forwarded to the master server to handle. By sending a malicious `run_as` request to a worker server, it is possible to execute code on the master server.\n\nIt is also possible to exploit the bug as a compromised agent, in certain configurations.  \nA compromised agent can respond to a `getconfig` request with a malicious JSON object (containing a serialized unhandled exception). If the `getconfig` request was caused because of a server API request to `/agents/{agent_id}/config/{component}/{configuration}` (`api.controllers.agent_controller.get_agent_config`), and the agent is managed by a server other than the one that received the server API request, the unsafe deserialization will occur on the server that received the original server API request.\n\n```\nuser          server A              server B         agent\n  |               |                     |             |\n  | -get-config-> |                     |             |\n  |               | --get-config-dapi-> |             |\n  |               |                     | --getconf-> |\n  |               |                     | <-payload-- |\n  |               X <-----payload------ |             |\n  |               |                     |             |\n```\n\nIt is likely that there are more ways to reach the unsafe deserialization function (`as_wazuh_object`), some of them might even be accessible from different contexts (without credentials, or initiated by a compromised agent). I suggest fixing the root cause instead of attempting to sanitize inputs that reach it. Note that there are multiple other ways to execute arbitrary code in `as_wazuh_object`, easier by usin",
+      "publishedAt": "2025-04-22T16:53:39Z",
+      "updatedAt": "2025-10-22T19:27:46Z",
+      "url": "https://github.com/advisories/GHSA-hcrc-79hj-m3qh",
+      "references": [
+        "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-24016",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-24016",
+        "https://github.com/advisories/GHSA-hcrc-79hj-m3qh"
+      ],
+      "patchUrls": [],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/wazuh/wazuh",
+          "ge": "4.4.0",
+          "lt": "4.9.1",
+          "id": "CVE-2025-24016",
+          "ghsaId": "GHSA-hcrc-79hj-m3qh",
+          "cve": "CVE-2025-24016",
+          "cwe": "CWE-502",
+          "sev": "critical",
+          "note": "Wazuh server vulnerable to remote code execution"
+        }
+      ],
+      "kev": true,
+      "epss": 0.9521
+    },
+    {
+      "id": "CVE-2026-42271",
+      "ghsaId": "GHSA-v4p8-mg3p-g94g",
+      "cve": "CVE-2026-42271",
+      "cwe": "CWE-77",
+      "sev": "high",
+      "summary": "LiteLLM: Authenticated command execution via MCP stdio test endpoints",
+      "description": "### Impact\n\nTwo endpoints used to preview an MCP server before saving it — `POST /mcp-rest/test/connection` and `POST /mcp-rest/test/tools/list` — accepted a full server configuration in the request body, including the `command`, `args`, and `env` fields used by the stdio transport. When called with a stdio configuration, the endpoints attempted to connect, which spawned the supplied command as a subprocess on the proxy host with the privileges of the proxy process.\n\nThe endpoints were gated only by a valid proxy API key, with no role check. Any authenticated user — including holders of low-privilege internal-user keys — could therefore run arbitrary commands on the host.\n\n### Patches\n\nFixed in **`1.83.7`**. Both test endpoints now require the `PROXY_ADMIN` role, bringing them into line with the save endpoint.\n\n### Workarounds\n\nIf upgrading is not immediately possible, developers should block `POST /mcp-rest/test/connection` and `POST /mcp-rest/test/tools/list` at their reverse proxy or API gateway.",
+      "publishedAt": "2026-04-25T23:27:54Z",
+      "updatedAt": "2026-06-09T13:07:08Z",
+      "url": "https://github.com/advisories/GHSA-v4p8-mg3p-g94g",
+      "references": [
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-v4p8-mg3p-g94g",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42271",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-42271",
+        "https://github.com/advisories/GHSA-v4p8-mg3p-g94g"
+      ],
+      "patchUrls": [],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "litellm",
+          "ge": "1.74.2",
+          "lt": "1.83.7",
+          "id": "CVE-2026-42271",
+          "ghsaId": "GHSA-v4p8-mg3p-g94g",
+          "cve": "CVE-2026-42271",
+          "cwe": "CWE-77",
+          "sev": "high",
+          "note": "LiteLLM: Authenticated command execution via MCP stdio test endpoints"
+        }
+      ],
+      "kev": true,
+      "epss": 0.945
+    },
+    {
       "id": "CVE-2025-54236",
       "ghsaId": "GHSA-wh92-6q6g-px7j",
       "cve": "CVE-2025-54236",
@@ -2964,7 +3252,7 @@
       "summary": "Magento Community Edition Improper Input Validation vulnerability",
       "description": "Adobe Commerce versions 2.4.9-alpha2, 2.4.8-p2, 2.4.7-p7, 2.4.6-p12, 2.4.5-p14, 2.4.4-p15 and earlier are affected by an Improper Input Validation vulnerability that could result in a Security feature bypass. A successful attacker can abuse this to achieve session takeover, increasing the confidentiality and integrity impact to high. Exploitation of this issue does not require user interaction.",
       "publishedAt": "2025-09-09T15:31:19Z",
-      "updatedAt": "2025-10-27T15:13:10Z",
+      "updatedAt": "2026-12-17T15:54:03Z",
       "url": "https://github.com/advisories/GHSA-wh92-6q6g-px7j",
       "references": [
         "https://nvd.nist.gov/vuln/detail/CVE-2025-54236",
@@ -3085,18 +3373,6 @@
         },
         {
           "ecosystem": "composer",
-          "name": "magento/community-edition",
-          "ge": "2.4.9",
-          "le": "2.4.9",
-          "id": "CVE-2025-54236",
-          "ghsaId": "GHSA-wh92-6q6g-px7j",
-          "cve": "CVE-2025-54236",
-          "cwe": "CWE-20",
-          "sev": "critical",
-          "note": "Magento Community Edition Improper Input Validation vulnerability"
-        },
-        {
-          "ecosystem": "composer",
           "name": "magento/project-community-edition",
           "le": "2.0.2",
           "id": "CVE-2025-54236",
@@ -3108,78 +3384,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.9553
-    },
-    {
-      "id": "CVE-2025-24016",
-      "ghsaId": "GHSA-hcrc-79hj-m3qh",
-      "cve": "CVE-2025-24016",
-      "cwe": "CWE-502",
-      "sev": "critical",
-      "summary": "Wazuh server vulnerable to remote code execution",
-      "description": "### Summary\nAn unsafe deserialization vulnerability allows for remote code execution on Wazuh servers.  \nThe vulnerability can be triggered by anybody with API access (compromised dashboard or Wazuh servers in the cluster) or, in certain configurations, even by a compromised agent.\n\n### Details\nDistributedAPI parameters are a serialized as JSON and deserialized using `as_wazuh_object` (in `framework/wazuh/core/cluster/common.py`). If an attacker manages to inject an unsanitized dictionary in DAPI request/response, they can forge an unhandled exception (`__unhandled_exc__`) to evaluate arbitrary python code.  \n\nUsing the server API, it quite easy to trigger. For example, using the `run_as` endpoint (implemented by `run_as_login` in `api/api/controllers/security_controller.py`): the `auth_context` argument is completely controlled by the attacker, and is forwarded to the master server to handle. By sending a malicious `run_as` request to a worker server, it is possible to execute code on the master server.\n\nIt is also possible to exploit the bug as a compromised agent, in certain configurations.  \nA compromised agent can respond to a `getconfig` request with a malicious JSON object (containing a serialized unhandled exception). If the `getconfig` request was caused because of a server API request to `/agents/{agent_id}/config/{component}/{configuration}` (`api.controllers.agent_controller.get_agent_config`), and the agent is managed by a server other than the one that received the server API request, the unsafe deserialization will occur on the server that received the original server API request.\n\n```\nuser          server A              server B         agent\n  |               |                     |             |\n  | -get-config-> |                     |             |\n  |               | --get-config-dapi-> |             |\n  |               |                     | --getconf-> |\n  |               |                     | <-payload-- |\n  |               X <-----payload------ |             |\n  |               |                     |             |\n```\n\nIt is likely that there are more ways to reach the unsafe deserialization function (`as_wazuh_object`), some of them might even be accessible from different contexts (without credentials, or initiated by a compromised agent). I suggest fixing the root cause instead of attempting to sanitize inputs that reach it. Note that there are multiple other ways to execute arbitrary code in `as_wazuh_object`, easier by usin",
-      "publishedAt": "2025-04-22T16:53:39Z",
-      "updatedAt": "2025-10-22T19:27:46Z",
-      "url": "https://github.com/advisories/GHSA-hcrc-79hj-m3qh",
-      "references": [
-        "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24016",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-24016",
-        "https://github.com/advisories/GHSA-hcrc-79hj-m3qh"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/wazuh/wazuh",
-          "ge": "4.4.0",
-          "lt": "4.9.1",
-          "id": "CVE-2025-24016",
-          "ghsaId": "GHSA-hcrc-79hj-m3qh",
-          "cve": "CVE-2025-24016",
-          "cwe": "CWE-502",
-          "sev": "critical",
-          "note": "Wazuh server vulnerable to remote code execution"
-        }
-      ],
-      "kev": true,
-      "epss": 0.9521
-    },
-    {
-      "id": "CVE-2026-42271",
-      "ghsaId": "GHSA-v4p8-mg3p-g94g",
-      "cve": "CVE-2026-42271",
-      "cwe": "CWE-77",
-      "sev": "high",
-      "summary": "LiteLLM: Authenticated command execution via MCP stdio test endpoints",
-      "description": "### Impact\n\nTwo endpoints used to preview an MCP server before saving it — `POST /mcp-rest/test/connection` and `POST /mcp-rest/test/tools/list` — accepted a full server configuration in the request body, including the `command`, `args`, and `env` fields used by the stdio transport. When called with a stdio configuration, the endpoints attempted to connect, which spawned the supplied command as a subprocess on the proxy host with the privileges of the proxy process.\n\nThe endpoints were gated only by a valid proxy API key, with no role check. Any authenticated user — including holders of low-privilege internal-user keys — could therefore run arbitrary commands on the host.\n\n### Patches\n\nFixed in **`1.83.7`**. Both test endpoints now require the `PROXY_ADMIN` role, bringing them into line with the save endpoint.\n\n### Workarounds\n\nIf upgrading is not immediately possible, developers should block `POST /mcp-rest/test/connection` and `POST /mcp-rest/test/tools/list` at their reverse proxy or API gateway.",
-      "publishedAt": "2026-04-25T23:27:54Z",
-      "updatedAt": "2026-06-09T13:07:08Z",
-      "url": "https://github.com/advisories/GHSA-v4p8-mg3p-g94g",
-      "references": [
-        "https://github.com/BerriAI/litellm/security/advisories/GHSA-v4p8-mg3p-g94g",
-        "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-42271",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-42271",
-        "https://github.com/advisories/GHSA-v4p8-mg3p-g94g"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "litellm",
-          "ge": "1.74.2",
-          "lt": "1.83.7",
-          "id": "CVE-2026-42271",
-          "ghsaId": "GHSA-v4p8-mg3p-g94g",
-          "cve": "CVE-2026-42271",
-          "cwe": "CWE-77",
-          "sev": "high",
-          "note": "LiteLLM: Authenticated command execution via MCP stdio test endpoints"
-        }
-      ],
-      "kev": true,
-      "epss": 0.945
+      "epss": 0.9164
     },
     {
       "id": "CVE-2026-42208",
@@ -3353,6 +3558,64 @@
       "epss": 0.8403
     },
     {
+      "id": "CVE-2026-132165",
+      "ghsaId": "GHSA-rxxp-22w8-2353",
+      "cve": "CVE-2026-132165",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "summary": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels",
+      "description": "Missing Authentication for Critical Function vulnerability in Drupal Drupal core allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Drupal core versions: from 0.0.0 to 10.6.22, from 11.0.0 to 11.3.22, from 11.4.0 to 11.4.13.",
+      "publishedAt": "2026-11-26T03:30:27Z",
+      "updatedAt": "2026-12-15T19:45:30Z",
+      "url": "https://github.com/advisories/GHSA-rxxp-22w8-2353",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-132165",
+        "https://www.drupal.org/sa-core-2026-017",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-132165",
+        "https://github.com/advisories/GHSA-rxxp-22w8-2353"
+      ],
+      "patchUrls": [],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "drupal/core",
+          "lt": "10.6.22",
+          "id": "CVE-2026-132165",
+          "ghsaId": "GHSA-rxxp-22w8-2353",
+          "cve": "CVE-2026-132165",
+          "cwe": "CWE-306",
+          "sev": "critical",
+          "note": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "drupal/core",
+          "ge": "11.0.0",
+          "lt": "11.3.22",
+          "id": "CVE-2026-132165",
+          "ghsaId": "GHSA-rxxp-22w8-2353",
+          "cve": "CVE-2026-132165",
+          "cwe": "CWE-306",
+          "sev": "critical",
+          "note": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "drupal/core",
+          "ge": "11.4.0",
+          "lt": "11.4.13",
+          "id": "CVE-2026-132165",
+          "ghsaId": "GHSA-rxxp-22w8-2353",
+          "cve": "CVE-2026-132165",
+          "cwe": "CWE-306",
+          "sev": "critical",
+          "note": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels"
+        }
+      ],
+      "kev": true,
+      "epss": 0.773
+    },
+    {
       "id": "CVE-2026-0770",
       "ghsaId": "GHSA-g22f-v6f7-2hrh",
       "cve": "CVE-2026-0770",
@@ -3498,64 +3761,6 @@
       ],
       "kev": true,
       "epss": 0.6117
-    },
-    {
-      "id": "CVE-2026-132165",
-      "ghsaId": "GHSA-rxxp-22w8-2353",
-      "cve": "CVE-2026-132165",
-      "cwe": "CWE-306",
-      "sev": "critical",
-      "summary": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels",
-      "description": "Missing Authentication for Critical Function vulnerability in Drupal Drupal core allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Drupal core versions: from 0.0.0 to 10.6.22, from 11.0.0 to 11.3.22, from 11.4.0 to 11.4.13.",
-      "publishedAt": "2026-11-26T03:30:27Z",
-      "updatedAt": "2026-12-15T19:45:30Z",
-      "url": "https://github.com/advisories/GHSA-rxxp-22w8-2353",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-132165",
-        "https://www.drupal.org/sa-core-2026-017",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-132165",
-        "https://github.com/advisories/GHSA-rxxp-22w8-2353"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "drupal/core",
-          "lt": "10.6.22",
-          "id": "CVE-2026-132165",
-          "ghsaId": "GHSA-rxxp-22w8-2353",
-          "cve": "CVE-2026-132165",
-          "cwe": "CWE-306",
-          "sev": "critical",
-          "note": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "drupal/core",
-          "ge": "11.0.0",
-          "lt": "11.3.22",
-          "id": "CVE-2026-132165",
-          "ghsaId": "GHSA-rxxp-22w8-2353",
-          "cve": "CVE-2026-132165",
-          "cwe": "CWE-306",
-          "sev": "critical",
-          "note": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "drupal/core",
-          "ge": "11.4.0",
-          "lt": "11.4.13",
-          "id": "CVE-2026-132165",
-          "ghsaId": "GHSA-rxxp-22w8-2353",
-          "cve": "CVE-2026-132165",
-          "cwe": "CWE-306",
-          "sev": "critical",
-          "note": "Drupal Core allows Exploiting Incorrectly Configured Access Control Security Levels"
-        }
-      ],
-      "kev": true,
-      "epss": 0.1685
     },
     {
       "id": "CVE-2023-22894",
@@ -15477,6 +15682,45 @@
       "epss": 0.0088
     },
     {
+      "id": "CVE-2026-145480",
+      "ghsaId": "GHSA-jfwg-rxf3-p7r9",
+      "cve": "CVE-2026-145480",
+      "cwe": "CWE-209",
+      "sev": "high",
+      "summary": "CQL Injection in Cassandra Backend via fmt.Sprintf String Interpolation",
+      "description": "## Vulnerability Details\n\n**CWE:** CWE-943 - Improper Neutralization of Special Elements in Data Query Logic\n\nAll 66+ CQL queries in `internal/storage/db/cassandradb/` use `fmt.Sprintf` to interpolate user-controlled values directly into CQL query strings without parameterization.\n\nUnauthenticated endpoints (`signup`, `login`, `forgot_password`, `magic_link_login`) pass user input directly into CQL query strings.\n\n**Note:** This advisory covers the Cassandra CQL injection only. The Couchbase N1QL injection is tracked in a separate advisory per CVE rule 4.2.11.\n\n## Affected Code Pattern\n\n```go\n// Before (VULNERABLE) - e.g. cassandradb/user.go\nquery := fmt.Sprintf(\"SELECT ... FROM %s WHERE email = '%s'\", table, email)\nerr := p.db.Query(query).Scan(...)\n```\n\n## Steps to Reproduce\n\n1. Deploy Authorizer <= 2.0.0 with Cassandra backend\n2. Send a signup request with a CQL injection payload in the email field:\n\n```bash\ncurl -X POST http://localhost:8080/graphql \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"query\":\"mutation { signup(params: { email: \\\"test'\\\" }) { message } }\"}'\n```\n\n3. The single quote breaks out of the CQL string literal, causing a CQL parse error that leaks internal schema information\n4. Crafted payloads can manipulate query logic to bypass authentication or extract data\n\n## Affected Files (10 Cassandra files)\n\n| Package | File | Queries Fixed |\n|---------|------|--------------|\n| cassandradb | user.go | 7 |\n| cassandradb | otp.go | 4 |\n| cassandradb | session_token.go | 19 |\n| cassandradb | verification_requests.go | 4 |\n| cassandradb | authenticator.go | 3 |\n| cassandradb | email_template.go | 5 |\n| cassandradb | webhook.go | 5 |\n| cassandradb | webhook_log.go | 2 |\n| cassandradb | session.go | 1 |\n| cassandradb | env.go | 2 |\n\n## Impact\n\nAn unauthenticated attacker can inject arbitrary CQL operators through the email, phone, or token parameters on public-facing endpoints (signup, login, forgot_password, magic_link_login). This enables authentication bypass and data exfiltration from the Cassandra keyspace.\n\n## Proposed Fix\n\nUse parameterized queries:\n\n```go\n// After (FIXED)\nquery := fmt.Sprintf(\"SELECT ... FROM %s WHERE email = ?\", table)\nerr := p.db.Query(query, email).Scan(...)\n```\n\nFixed in https://github.com/authorizerdev/authorizer/pull/500 (merged 2026-03-27).",
+      "publishedAt": "2026-04-06T17:56:31Z",
+      "updatedAt": "2026-12-17T15:22:57Z",
+      "url": "https://github.com/advisories/GHSA-jfwg-rxf3-p7r9",
+      "references": [
+        "https://github.com/authorizerdev/authorizer/security/advisories/GHSA-jfwg-rxf3-p7r9",
+        "https://github.com/authorizerdev/authorizer/pull/500",
+        "https://github.com/authorizerdev/authorizer/commit/73679faa53cd215c7524d651046e402c43809786",
+        "https://github.com/authorizerdev/authorizer/releases/tag/2.0.1",
+        "https://github.com/advisories/GHSA-jfwg-rxf3-p7r9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145480"
+      ],
+      "patchUrls": [
+        "https://github.com/authorizerdev/authorizer/pull/500",
+        "https://github.com/authorizerdev/authorizer/commit/73679faa53cd215c7524d651046e402c43809786"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/authorizerdev/authorizer",
+          "lt": "0.0.0-20260327055742-73679faa53cd",
+          "id": "CVE-2026-145480",
+          "ghsaId": "GHSA-jfwg-rxf3-p7r9",
+          "cve": "CVE-2026-145480",
+          "cwe": "CWE-209",
+          "sev": "high",
+          "note": "CQL Injection in Cassandra Backend via fmt.Sprintf String Interpolation"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0087
+    },
+    {
       "id": "CVE-2026-145236",
       "ghsaId": "GHSA-7m6f-j3gp-2r53",
       "cve": "CVE-2026-145236",
@@ -18895,44 +19139,6 @@
       "epss": 0.0075
     },
     {
-      "id": "CVE-2026-145480",
-      "ghsaId": "GHSA-jfwg-rxf3-p7r9",
-      "cve": "CVE-2026-145480",
-      "cwe": "CWE-209",
-      "sev": "high",
-      "summary": "Authorizer: CQL/N1QL Injection in Cassandra and Couchbase Backends via fmt.Sprintf String Interpolation",
-      "description": "## Vulnerability Details\n\n**CWE:** CWE-943 - Improper Neutralization of Special Elements in Data Query Logic\n\nAll 66+ CQL queries in `internal/storage/db/cassandradb/` use `fmt.Sprintf` to interpolate user-controlled values directly into CQL query strings without parameterization.\n\nUnauthenticated endpoints (`signup`, `login`, `forgot_password`, `magic_link_login`) pass user input directly into CQL query strings.\n\n**Note:** This advisory covers the Cassandra CQL injection only. The Couchbase N1QL injection is tracked in a separate advisory per CVE rule 4.2.11.\n\n## Affected Code Pattern\n\n```go\n// Before (VULNERABLE) - e.g. cassandradb/user.go\nquery := fmt.Sprintf(\"SELECT ... FROM %s WHERE email = '%s'\", table, email)\nerr := p.db.Query(query).Scan(...)\n```\n\n## Steps to Reproduce\n\n1. Deploy Authorizer <= 2.0.0 with Cassandra backend\n2. Send a signup request with a CQL injection payload in the email field:\n\n```bash\ncurl -X POST http://localhost:8080/graphql \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"query\":\"mutation { signup(params: { email: \\\"test'\\\" }) { message } }\"}'\n```\n\n3. The single quote breaks out of the CQL string literal, causing a CQL parse error that leaks internal schema information\n4. Crafted payloads can manipulate query logic to bypass authentication or extract data\n\n## Affected Files (10 Cassandra files)\n\n| Package | File | Queries Fixed |\n|---------|------|--------------|\n| cassandradb | user.go | 7 |\n| cassandradb | otp.go | 4 |\n| cassandradb | session_token.go | 19 |\n| cassandradb | verification_requests.go | 4 |\n| cassandradb | authenticator.go | 3 |\n| cassandradb | email_template.go | 5 |\n| cassandradb | webhook.go | 5 |\n| cassandradb | webhook_log.go | 2 |\n| cassandradb | session.go | 1 |\n| cassandradb | env.go | 2 |\n\n## Impact\n\nAn unauthenticated attacker can inject arbitrary CQL operators through the email, phone, or token parameters on public-facing endpoints (signup, login, forgot_password, magic_link_login). This enables authentication bypass and data exfiltration from the Cassandra keyspace.\n\n## Proposed Fix\n\nUse parameterized queries:\n\n```go\n// After (FIXED)\nquery := fmt.Sprintf(\"SELECT ... FROM %s WHERE email = ?\", table)\nerr := p.db.Query(query, email).Scan(...)\n```\n\nFixed in https://github.com/authorizerdev/authorizer/pull/500 (merged 2026-03-27).",
-      "publishedAt": "2026-04-06T17:56:31Z",
-      "updatedAt": "2026-12-09T18:27:04Z",
-      "url": "https://github.com/advisories/GHSA-jfwg-rxf3-p7r9",
-      "references": [
-        "https://github.com/authorizerdev/authorizer/security/advisories/GHSA-jfwg-rxf3-p7r9",
-        "https://github.com/authorizerdev/authorizer/pull/500",
-        "https://github.com/authorizerdev/authorizer/commit/73679faa53cd215c7524d651046e402c43809786",
-        "https://github.com/authorizerdev/authorizer/releases/tag/2.0.1",
-        "https://github.com/advisories/GHSA-jfwg-rxf3-p7r9"
-      ],
-      "patchUrls": [
-        "https://github.com/authorizerdev/authorizer/pull/500",
-        "https://github.com/authorizerdev/authorizer/commit/73679faa53cd215c7524d651046e402c43809786"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/authorizerdev/authorizer",
-          "lt": "0.0.0-20260327055742-73679faa53cd",
-          "id": "CVE-2026-145480",
-          "ghsaId": "GHSA-jfwg-rxf3-p7r9",
-          "cve": "CVE-2026-145480",
-          "cwe": "CWE-209",
-          "sev": "high",
-          "note": "Authorizer: CQL/N1QL Injection in Cassandra and Couchbase Backends via fmt.Sprintf String Interpolation"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0074
-    },
-    {
       "id": "CVE-2026-141528",
       "ghsaId": "GHSA-xj9m-f88p-5j38",
       "cve": "CVE-2026-141528",
@@ -22015,6 +22221,48 @@
       ],
       "kev": false,
       "epss": 0.0067
+    },
+    {
+      "id": "CVE-2026-68540",
+      "ghsaId": "GHSA-v8x5-rchq-jr47",
+      "cve": "CVE-2026-68540",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "fulgur denial of service via quadratic style processing",
+      "description": "`fulgur` converts untrusted HTML/CSS into PDF, commonly on a server that\nprocesses input supplied by many tenants. In versions from 0.6.0 up to (but\nnot including) the patched release, resolving the containing block for\nabsolutely-positioned `::before` / `::after` pseudo-elements walked\npositioned ancestors and, at each match plus the body fallback, invoked\nthe full visual-style extractor (`extract_block_style`) just to read four\nborder-width scalars. That extractor also clones and iterates the\nelement's `box-shadow` list, allocates one `BoxShadow` entry per shadow,\nand emits `log::warn!` per unsupported `inset` or blurred shadow.\n\nThe containing-block helper (`cb_padding_box`) is invoked from\n`resolve_cb_for_absolute` once per positioned ancestor walked, and again\nfrom the `::before` / `::after` pseudo-walker for each element whose\npseudo is absolutely positioned. An attacker who can inject untrusted CSS\ninto a rendered document can therefore force this amplification with two\nstandard CSS constructs:\n\n```html\n<style>\n  body { box-shadow: /* … N entries … */; }\n  *::before { content: \"\"; position: absolute; }\n</style>\n<div></div>  <!-- repeated M times -->\n```\n\nEach of the `M` matching elements resolves its containing block by\nwalking up to `body`, then invokes `cb_padding_box(body)`, which\nreprocesses the `N` `box-shadow` entries every time — turning\n`O(M + N)` conversion work into roughly `O(M × N)`, with an additional\n`log::warn!` written per blurred / inset shadow entry per pass. Both `M`\nand `N` are attacker-controlled and unbounded; a compact input can be\ncrafted to burn CPU and flood log sinks, denying service to the host and\nany co-tenants.\n\n## Patches\n\nFixed in **0.33.0**. `cb_padding_box` now reads border widths directly\nfrom `node.final_layout.border` (Taffy's already-computed layout metrics),\nso the containing-block walk never re-processes ancestor style. Behaviour\nis otherwise preserved.\n\n## Workarounds\n\nUpgrade to 0.33.0 or later. If upgrading is not immediately possible,\nvalidate or constrain untrusted CSS before passing HTML to fulgur — in\nparticular reject or sanitise long `box-shadow` lists on the `<body>` /\npositioned ancestors combined with rules that assign `position: absolute`\nto `::before` / `::after` on many elements.\n\n## Attack Vector rationale\n\n`fulgur` performs no network I/O of its own; it renders HTML/CSS handed\nto it by the embedding application. This advisory scores the crate\nindependent of any specific adopting program, so p",
+      "publishedAt": "2026-12-17T20:43:17Z",
+      "updatedAt": "2026-12-17T20:43:21Z",
+      "url": "https://github.com/advisories/GHSA-v8x5-rchq-jr47",
+      "references": [
+        "https://github.com/fulgur-rs/fulgur/security/advisories/GHSA-v8x5-rchq-jr47",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-68540",
+        "https://github.com/fulgur-rs/fulgur/pull/602",
+        "https://github.com/fulgur-rs/fulgur/commit/0b29bc50391e6911eb13710f41eef56f6aae43cb",
+        "https://github.com/fulgur-rs/fulgur/commit/8fabbca271313c56ef48f1d20d0040e1cf130de5",
+        "https://github.com/fulgur-rs/fulgur/releases/tag/v0.33.0",
+        "https://github.com/advisories/GHSA-v8x5-rchq-jr47"
+      ],
+      "patchUrls": [
+        "https://github.com/fulgur-rs/fulgur/pull/602",
+        "https://github.com/fulgur-rs/fulgur/commit/0b29bc50391e6911eb13710f41eef56f6aae43cb",
+        "https://github.com/fulgur-rs/fulgur/commit/8fabbca271313c56ef48f1d20d0040e1cf130de5"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "fulgur",
+          "ge": "0.6.0",
+          "lt": "0.33.0",
+          "id": "CVE-2026-68540",
+          "ghsaId": "GHSA-v8x5-rchq-jr47",
+          "cve": "CVE-2026-68540",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "fulgur denial of service via quadratic style processing"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0066
     },
     {
       "id": "CVE-2026-115582",
@@ -32096,6 +32344,147 @@
       "epss": 0.0049
     },
     {
+      "id": "CVE-2026-84429",
+      "ghsaId": "GHSA-76g2-x83x-73r7",
+      "cve": "CVE-2026-84429",
+      "cwe": "CWE-407",
+      "sev": "medium",
+      "summary": "Django is vulnerable to denial of service via quadratic-time parsing in parse_header_parameters()",
+      "description": "An issue was discovered in Django 6.1 before 6.1.2, 6.0 before 6.0.9, and 5.2 before 5.2.18.\n`django.utils.http.parse_header_parameters()` was subject to a potential denial-of-service attack due to quadratic time complexity when parsing a value with many separators inside a quoted parameter. An unauthenticated request could reach this parsing through headers such as `Accept` or `Content-Type`, for instance via the content negotiation performed by `HttpRequest.accepts()`. The per-call length limit does not bound the combined size of repeated headers.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Jisung Chae for reporting this issue.",
+      "publishedAt": "2026-10-06T15:32:00Z",
+      "updatedAt": "2026-12-17T20:45:04Z",
+      "url": "https://github.com/advisories/GHSA-76g2-x83x-73r7",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-84429",
+        "https://github.com/django/django/commit/3d8f121695c21234aff3071de0d38b6bd38c3f52",
+        "https://github.com/django/django/commit/6ecd66e09a383be004a78a3a738ea9727ff07b0e",
+        "https://github.com/django/django/commit/7ff7fcc0508864a4bc39693128ace38b1e95a890",
+        "https://github.com/django/django/commit/de56deeabd4c48dfb5193f0001469d80102fb367",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://www.djangoproject.com/weblog/2026/oct/06/security-releases",
+        "https://docs.djangoproject.com/en/dev/releases/5.2.18",
+        "https://docs.djangoproject.com/en/dev/releases/6.0.9",
+        "https://docs.djangoproject.com/en/dev/releases/6.1.2",
+        "https://github.com/advisories/GHSA-76g2-x83x-73r7"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/3d8f121695c21234aff3071de0d38b6bd38c3f52",
+        "https://github.com/django/django/commit/6ecd66e09a383be004a78a3a738ea9727ff07b0e",
+        "https://github.com/django/django/commit/7ff7fcc0508864a4bc39693128ace38b1e95a890",
+        "https://github.com/django/django/commit/de56deeabd4c48dfb5193f0001469d80102fb367"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "lt": "5.2.18",
+          "id": "CVE-2026-84429",
+          "ghsaId": "GHSA-76g2-x83x-73r7",
+          "cve": "CVE-2026-84429",
+          "cwe": "CWE-407",
+          "sev": "medium",
+          "note": "Django is vulnerable to denial of service via quadratic-time parsing in parse_header_parameters()"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0a1",
+          "lt": "6.0.9",
+          "id": "CVE-2026-84429",
+          "ghsaId": "GHSA-76g2-x83x-73r7",
+          "cve": "CVE-2026-84429",
+          "cwe": "CWE-407",
+          "sev": "medium",
+          "note": "Django is vulnerable to denial of service via quadratic-time parsing in parse_header_parameters()"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1a1",
+          "lt": "6.1.2",
+          "id": "CVE-2026-84429",
+          "ghsaId": "GHSA-76g2-x83x-73r7",
+          "cve": "CVE-2026-84429",
+          "cwe": "CWE-407",
+          "sev": "medium",
+          "note": "Django is vulnerable to denial of service via quadratic-time parsing in parse_header_parameters()"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0048
+    },
+    {
+      "id": "CVE-2026-77050",
+      "ghsaId": "GHSA-mxcg-2f2x-4q92",
+      "cve": "CVE-2026-77050",
+      "cwe": "CWE-789",
+      "sev": "medium",
+      "summary": "Django is vulnerable to denial of service via memory exhaustion in get_supported_language_variant()",
+      "description": "An issue was discovered in Django 6.1 before 6.1.2, 6.0 before 6.0.9, and 5.2 before 5.2.18.\n`django.utils.translation.get_supported_language_variant()` is subject to\na potential denial-of-service attack when processing many distinct, very long\nlanguage codes, which are retained as keys in an in-memory cache and\nconsume process memory.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Gleb Lizunov for reporting this issue.",
+      "publishedAt": "2026-10-06T15:32:00Z",
+      "updatedAt": "2026-12-17T19:49:03Z",
+      "url": "https://github.com/advisories/GHSA-mxcg-2f2x-4q92",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-77050",
+        "https://github.com/django/django/commit/02a69e3791e3df23d45ea4ea7e7fc489f0eef2be",
+        "https://github.com/django/django/commit/3d32ee80ae52745d686bf94d3555000ddf073267",
+        "https://github.com/django/django/commit/7e878b0f8bd42260903e6a0d38996a93b0474a0b",
+        "https://github.com/django/django/commit/c88b304cc2d90fc37d3bd1f5f3829706fa6c13bc",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/oct/06/security-releases",
+        "https://docs.djangoproject.com/en/dev/releases/5.2.18",
+        "https://docs.djangoproject.com/en/dev/releases/6.0.9",
+        "https://docs.djangoproject.com/en/dev/releases/6.1.2",
+        "https://github.com/advisories/GHSA-mxcg-2f2x-4q92"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/02a69e3791e3df23d45ea4ea7e7fc489f0eef2be",
+        "https://github.com/django/django/commit/3d32ee80ae52745d686bf94d3555000ddf073267",
+        "https://github.com/django/django/commit/7e878b0f8bd42260903e6a0d38996a93b0474a0b",
+        "https://github.com/django/django/commit/c88b304cc2d90fc37d3bd1f5f3829706fa6c13bc"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "lt": "5.2.18",
+          "id": "CVE-2026-77050",
+          "ghsaId": "GHSA-mxcg-2f2x-4q92",
+          "cve": "CVE-2026-77050",
+          "cwe": "CWE-789",
+          "sev": "medium",
+          "note": "Django is vulnerable to denial of service via memory exhaustion in get_supported_language_variant()"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0a1",
+          "lt": "6.0.9",
+          "id": "CVE-2026-77050",
+          "ghsaId": "GHSA-mxcg-2f2x-4q92",
+          "cve": "CVE-2026-77050",
+          "cwe": "CWE-789",
+          "sev": "medium",
+          "note": "Django is vulnerable to denial of service via memory exhaustion in get_supported_language_variant()"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1a1",
+          "lt": "6.1.2",
+          "id": "CVE-2026-77050",
+          "ghsaId": "GHSA-mxcg-2f2x-4q92",
+          "cve": "CVE-2026-77050",
+          "cwe": "CWE-789",
+          "sev": "medium",
+          "note": "Django is vulnerable to denial of service via memory exhaustion in get_supported_language_variant()"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0048
+    },
+    {
       "id": "CVE-2023-51701",
       "ghsaId": "GHSA-v2v2-hph8-q5xp",
       "cve": "CVE-2023-51701",
@@ -34778,6 +35167,76 @@
       ],
       "kev": false,
       "epss": 0.0045
+    },
+    {
+      "id": "CVE-2026-113593",
+      "ghsaId": "GHSA-rpcg-ffqj-qpjw",
+      "cve": "CVE-2026-113593",
+      "cwe": "CWE-524",
+      "sev": "low",
+      "summary": "Django cache middleware may expose private data due to identical cache keys for empty and missing Vary headers",
+      "description": "An issue was discovered in Django 6.1 before 6.1.3, 6.0 before 6.0.10, and 5.2 before 5.2.19.\nThe `django.middleware.cache.UpdateCacheMiddleware` and the `django.views.decorators.cache.cache_page()` decorator generate identical cache keys for requests that omit a header listed in the response’s `Vary` header and requests that include that header with an empty value, potentially allowing remote attackers to access private data cached for another request.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Andrew Gonzalez for reporting this issue.",
+      "publishedAt": "2026-11-03T18:31:00Z",
+      "updatedAt": "2026-12-17T20:50:11Z",
+      "url": "https://github.com/advisories/GHSA-rpcg-ffqj-qpjw",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-113593",
+        "https://github.com/django/django/commit/2006a2b068766bf332f1afcc32b7614d8e5759a2",
+        "https://github.com/django/django/commit/55e2e009b4f3996e5c55af7b22a8c41eb826e892",
+        "https://github.com/django/django/commit/9007fecd3633cfd90b093ebe106af564347c8aee",
+        "https://github.com/django/django/commit/c0b7e5e4e4546e8ddc58262f1945938bb9d9ac2d",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://www.djangoproject.com/weblog/2026/nov/03/security-releases",
+        "https://docs.djangoproject.com/en/dev/releases/5.2.19",
+        "https://docs.djangoproject.com/en/dev/releases/6.0.10",
+        "https://docs.djangoproject.com/en/dev/releases/6.1.3",
+        "https://github.com/advisories/GHSA-rpcg-ffqj-qpjw"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/2006a2b068766bf332f1afcc32b7614d8e5759a2",
+        "https://github.com/django/django/commit/55e2e009b4f3996e5c55af7b22a8c41eb826e892",
+        "https://github.com/django/django/commit/9007fecd3633cfd90b093ebe106af564347c8aee",
+        "https://github.com/django/django/commit/c0b7e5e4e4546e8ddc58262f1945938bb9d9ac2d"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "lt": "5.2.19",
+          "id": "CVE-2026-113593",
+          "ghsaId": "GHSA-rpcg-ffqj-qpjw",
+          "cve": "CVE-2026-113593",
+          "cwe": "CWE-524",
+          "sev": "low",
+          "note": "Django cache middleware may expose private data due to identical cache keys for empty and missing Vary headers"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0a1",
+          "lt": "6.0.10",
+          "id": "CVE-2026-113593",
+          "ghsaId": "GHSA-rpcg-ffqj-qpjw",
+          "cve": "CVE-2026-113593",
+          "cwe": "CWE-524",
+          "sev": "low",
+          "note": "Django cache middleware may expose private data due to identical cache keys for empty and missing Vary headers"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1a1",
+          "lt": "6.1.3",
+          "id": "CVE-2026-113593",
+          "ghsaId": "GHSA-rpcg-ffqj-qpjw",
+          "cve": "CVE-2026-113593",
+          "cwe": "CWE-524",
+          "sev": "low",
+          "note": "Django cache middleware may expose private data due to identical cache keys for empty and missing Vary headers"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0044
     },
     {
       "id": "CVE-2026-2742",
@@ -37733,6 +38192,76 @@
       "epss": 0.0042
     },
     {
+      "id": "CVE-2026-114582",
+      "ghsaId": "GHSA-c37w-4pqp-2hm7",
+      "cve": "CVE-2026-114582",
+      "cwe": "CWE-918",
+      "sev": "medium",
+      "summary": "Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input",
+      "description": "An issue was discovered in Django 6.1 before 6.1.3, 6.0 before 6.0.10, and 5.2 before 5.2.19. `django.contrib.gis.gdal.SpatialReference` (and related `transform()` methods and `srs`/`srid` setters) do not restrict GDAL’s file and network access when parsing string input, which allows attackers to trigger server-side requests or local file reads via crafted spatial reference strings. Earlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected. Django would like to thank Adraca for reporting this issue.",
+      "publishedAt": "2026-11-03T18:31:00Z",
+      "updatedAt": "2026-12-17T20:52:57Z",
+      "url": "https://github.com/advisories/GHSA-c37w-4pqp-2hm7",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-114582",
+        "https://github.com/django/django/commit/1c980729e53ef119d43a01d32ead30116c46cd36",
+        "https://github.com/django/django/commit/3a2ec4378b53c7b8ff5283ad7eba624ffa6f2b2f",
+        "https://github.com/django/django/commit/8bda4d0db15f28828d8db000287562efae5ce063",
+        "https://github.com/django/django/commit/a658355eb51feccbe90b5ca2e3b7f3543cd99e01",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://www.djangoproject.com/weblog/2026/nov/03/security-releases",
+        "https://docs.djangoproject.com/en/dev/releases/5.2.19",
+        "https://docs.djangoproject.com/en/dev/releases/6.0.10",
+        "https://docs.djangoproject.com/en/dev/releases/6.1.3",
+        "https://github.com/advisories/GHSA-c37w-4pqp-2hm7"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/1c980729e53ef119d43a01d32ead30116c46cd36",
+        "https://github.com/django/django/commit/3a2ec4378b53c7b8ff5283ad7eba624ffa6f2b2f",
+        "https://github.com/django/django/commit/8bda4d0db15f28828d8db000287562efae5ce063",
+        "https://github.com/django/django/commit/a658355eb51feccbe90b5ca2e3b7f3543cd99e01"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "lt": "5.2.19",
+          "id": "CVE-2026-114582",
+          "ghsaId": "GHSA-c37w-4pqp-2hm7",
+          "cve": "CVE-2026-114582",
+          "cwe": "CWE-918",
+          "sev": "medium",
+          "note": "Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0a1",
+          "lt": "6.0.10",
+          "id": "CVE-2026-114582",
+          "ghsaId": "GHSA-c37w-4pqp-2hm7",
+          "cve": "CVE-2026-114582",
+          "cwe": "CWE-918",
+          "sev": "medium",
+          "note": "Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1a1",
+          "lt": "6.1.3",
+          "id": "CVE-2026-114582",
+          "ghsaId": "GHSA-c37w-4pqp-2hm7",
+          "cve": "CVE-2026-114582",
+          "cwe": "CWE-918",
+          "sev": "medium",
+          "note": "Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0041
+    },
+    {
       "id": "CVE-2026-62359",
       "ghsaId": "GHSA-qfq7-8jgh-2272",
       "cve": "CVE-2026-62359",
@@ -38375,6 +38904,188 @@
       ],
       "kev": false,
       "epss": 0.0041
+    },
+    {
+      "id": "CVE-2026-2741",
+      "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+      "cve": "CVE-2026-2741",
+      "cwe": "CWE-22",
+      "sev": "low",
+      "summary": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory",
+      "description": "Specially crafted ZIP archives can escape the intended extraction directory during Node.js download and extraction in Vaadin 14.2.0 through 14.14.0, 15.0.0 through 23.6.6, 24.0.0 through 24.4.27, 24.5.0 through 24.7.18, 24.8.0 through 24.9.8, and 25.0.0 through 25.0.2. \n\nVaadin’s build process can automatically download and extract Node.js if it is not installed locally. If an attacker can intercept or control this download via DNS hijacking, a MITM attack, a compromised mirror, or a supply chain attack, they can serve a malicious archive containing path traversal sequences that write files outside the intended extraction directory. \n\n\nUsers of affected versions should use a globally preinstalled Node.js version compatible with their Vaadin version, or upgrade as follows: 14.2.0-14.14.0 to 14.14.1, 15.0.0-23.6.6 to 23.6.7, 24.0.0-24.4.27 to 24.4.28, 24.5.0-24.7.18 to 24.7.19, 24.8.0-24.9.8 to 24.9.9, and 25.0.0-25.0.2 to 25.0.3 or newer. \n\nPlease note that Vaadin versions 10-13 and 15-22 are no longer supported and you should update either to the latest 14, 23, 24, 25 version.",
+      "publishedAt": "2026-03-10T18:31:22Z",
+      "updatedAt": "2026-12-17T13:38:08Z",
+      "url": "https://github.com/advisories/GHSA-8jrh-7jg8-fvmv",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-2741",
+        "https://github.com/vaadin/flow/pull/23125",
+        "https://github.com/vaadin/flow/pull/23130",
+        "https://github.com/vaadin/flow/pull/23131",
+        "https://github.com/vaadin/flow/pull/23133",
+        "https://github.com/vaadin/flow/pull/23135",
+        "https://vaadin.com/security/cve-2026-2741",
+        "https://github.com/vaadin/flow/commit/562f26895003e63d9f12ad5f833a7713098a7788",
+        "https://github.com/vaadin/flow/commit/fcd333436248a52870b761ea22c7a81a10b1ab7b",
+        "https://github.com/vaadin/platform/commit/26b3f3c98bb9485981488866de8c4cf5a3b9d0e7#diff-2b39d33506bc7a34cef4b9ebf4cf8b1e3a5532f2131ceb37011b94261cec5f8cL125",
+        "https://github.com/vaadin/platform/commit/795a5dfd9712f949f265a631171a169d70ede9f5#diff-2b39d33506bc7a34cef4b9ebf4cf8b1e3a5532f2131ceb37011b94261cec5f8cR131",
+        "https://github.com/advisories/GHSA-8jrh-7jg8-fvmv"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/flow/pull/23125",
+        "https://github.com/vaadin/flow/pull/23130",
+        "https://github.com/vaadin/flow/pull/23131",
+        "https://github.com/vaadin/flow/pull/23133",
+        "https://github.com/vaadin/flow/pull/23135",
+        "https://github.com/vaadin/flow/commit/562f26895003e63d9f12ad5f833a7713098a7788"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-build-tools",
+          "ge": "25.0.0",
+          "lt": "25.0.4",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "2.2.0",
+          "lt": "2.13.1",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "3.0.0",
+          "lt": "23.6.8",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.0.0",
+          "lt": "24.4.22",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.5.0",
+          "lt": "24.7.19",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.8.0",
+          "lt": "24.9.10",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "14.2.0",
+          "lt": "14.14.1",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "15.0.0",
+          "lt": "23.6.7",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.0.0",
+          "lt": "24.4.28",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.5.0",
+          "lt": "24.7.19",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.8.0",
+          "lt": "24.9.9",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.0.0",
+          "lt": "25.0.3",
+          "id": "CVE-2026-2741",
+          "ghsaId": "GHSA-8jrh-7jg8-fvmv",
+          "cve": "CVE-2026-2741",
+          "cwe": "CWE-22",
+          "sev": "low",
+          "note": "Vaadin: Specially crafted ZIP archives can escape the intended extraction directory"
+        }
+      ],
+      "kev": false,
+      "epss": 0.004
     },
     {
       "id": "CVE-2026-85276",
@@ -45848,6 +46559,76 @@
       "epss": 0.0028
     },
     {
+      "id": "CVE-2026-87890",
+      "ghsaId": "GHSA-7cqx-w4gp-37v7",
+      "cve": "CVE-2026-87890",
+      "cwe": "CWE-918",
+      "sev": "medium",
+      "summary": "Django is vulnerable to server-side request forgery via bytes values in GeoDjango spatial lookups",
+      "description": "An issue was discovered in Django 6.1 before 6.1.2, 6.0 before 6.0.9, and 5.2 before 5.2.18.\nAn incomplete fix for CVE-2026-15307 in Django spatial lookups allows an attacker who can supply `bytes` values to cause the Django process to make network requests via a crafted VRT document referencing an external raster source.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank sicksec for reporting this issue.",
+      "publishedAt": "2026-10-06T15:32:00Z",
+      "updatedAt": "2026-12-17T20:46:39Z",
+      "url": "https://github.com/advisories/GHSA-7cqx-w4gp-37v7",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-87890",
+        "https://github.com/django/django/commit/4e77ef1e69c94780006b82795aa7db101996c3af",
+        "https://github.com/django/django/commit/a2347fe8234a1831d56c875acc0ea51e0742957c",
+        "https://github.com/django/django/commit/dd0558d1617619e0d66163675ef02135d0f54e5f",
+        "https://github.com/django/django/commit/ebcb13b327301f28cbc6cd5e4988a719f00575aa",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://www.djangoproject.com/weblog/2026/oct/06/security-releases",
+        "https://docs.djangoproject.com/en/dev/releases/5.2.18",
+        "https://docs.djangoproject.com/en/dev/releases/6.0.9",
+        "https://docs.djangoproject.com/en/dev/releases/6.1.2",
+        "https://github.com/advisories/GHSA-7cqx-w4gp-37v7"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/4e77ef1e69c94780006b82795aa7db101996c3af",
+        "https://github.com/django/django/commit/a2347fe8234a1831d56c875acc0ea51e0742957c",
+        "https://github.com/django/django/commit/dd0558d1617619e0d66163675ef02135d0f54e5f",
+        "https://github.com/django/django/commit/ebcb13b327301f28cbc6cd5e4988a719f00575aa"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "lt": "5.2.18",
+          "id": "CVE-2026-87890",
+          "ghsaId": "GHSA-7cqx-w4gp-37v7",
+          "cve": "CVE-2026-87890",
+          "cwe": "CWE-918",
+          "sev": "medium",
+          "note": "Django is vulnerable to server-side request forgery via bytes values in GeoDjango spatial lookups"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0a1",
+          "lt": "6.0.9",
+          "id": "CVE-2026-87890",
+          "ghsaId": "GHSA-7cqx-w4gp-37v7",
+          "cve": "CVE-2026-87890",
+          "cwe": "CWE-918",
+          "sev": "medium",
+          "note": "Django is vulnerable to server-side request forgery via bytes values in GeoDjango spatial lookups"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1a1",
+          "lt": "6.1.2",
+          "id": "CVE-2026-87890",
+          "ghsaId": "GHSA-7cqx-w4gp-37v7",
+          "cve": "CVE-2026-87890",
+          "cwe": "CWE-918",
+          "sev": "medium",
+          "note": "Django is vulnerable to server-side request forgery via bytes values in GeoDjango spatial lookups"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0027
+    },
+    {
       "id": "CVE-2026-65838",
       "ghsaId": "GHSA-8qqm-fp2q-v734",
       "cve": "CVE-2026-65838",
@@ -48525,6 +49306,76 @@
       "epss": 0.0024
     },
     {
+      "id": "CVE-2026-87975",
+      "ghsaId": "GHSA-x869-hccf-fv7r",
+      "cve": "CVE-2026-87975",
+      "cwe": "CWE-639",
+      "sev": "medium",
+      "summary": "Django model formsets with editable primary keys allow forged deletion of objects outside the limiting queryset",
+      "description": "An issue was discovered in Django 6.1 before 6.1.2, 6.0 before 6.0.9, and 5.2 before 5.2.18.\n`django.forms.models.BaseModelFormSet.save_existing_objects()` used the presence of a primary key on a submitted form's instance as evidence that the instance belonged to the formset's limiting queryset. An object outside that queryset is represented by a newly constructed instance whose primary key can still be populated from submitted data when the model's primary key is a field accepted by the form, such as a `OneToOneField` or parent link used as the primary key of an inline formset's model, or a natural or UUID primary key included in the form's fields. This allows an authenticated user permitted to submit such a formset to delete rows outside the limiting queryset, without any permission on the targeted object, via forged management-form data marking an out-of-queryset object for deletion. Models using the default AutoField primary key are not affected.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Seonggwon Yoon for reporting this issue.",
+      "publishedAt": "2026-10-06T15:32:01Z",
+      "updatedAt": "2026-12-17T20:49:04Z",
+      "url": "https://github.com/advisories/GHSA-x869-hccf-fv7r",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-87975",
+        "https://github.com/django/django/commit/83cbd21be57483e6b3eb6e4688a561c841aff75e",
+        "https://github.com/django/django/commit/b83ab92bc5474558b083a840ea4628b3261b2cfe",
+        "https://github.com/django/django/commit/cce6c57ed30ea83725f9d6abb2fe5ee932bab107",
+        "https://github.com/django/django/commit/ff27883ca055aa9ab23015b50674a5b10dfe5a41",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://www.djangoproject.com/weblog/2026/oct/06/security-releases",
+        "https://docs.djangoproject.com/en/dev/releases/5.2.18",
+        "https://docs.djangoproject.com/en/dev/releases/6.0.9",
+        "https://docs.djangoproject.com/en/dev/releases/6.1.2",
+        "https://github.com/advisories/GHSA-x869-hccf-fv7r"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/83cbd21be57483e6b3eb6e4688a561c841aff75e",
+        "https://github.com/django/django/commit/b83ab92bc5474558b083a840ea4628b3261b2cfe",
+        "https://github.com/django/django/commit/cce6c57ed30ea83725f9d6abb2fe5ee932bab107",
+        "https://github.com/django/django/commit/ff27883ca055aa9ab23015b50674a5b10dfe5a41"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "lt": "5.2.18",
+          "id": "CVE-2026-87975",
+          "ghsaId": "GHSA-x869-hccf-fv7r",
+          "cve": "CVE-2026-87975",
+          "cwe": "CWE-639",
+          "sev": "medium",
+          "note": "Django model formsets with editable primary keys allow forged deletion of objects outside the limiting queryset"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0a1",
+          "lt": "6.0.9",
+          "id": "CVE-2026-87975",
+          "ghsaId": "GHSA-x869-hccf-fv7r",
+          "cve": "CVE-2026-87975",
+          "cwe": "CWE-639",
+          "sev": "medium",
+          "note": "Django model formsets with editable primary keys allow forged deletion of objects outside the limiting queryset"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1a1",
+          "lt": "6.1.2",
+          "id": "CVE-2026-87975",
+          "ghsaId": "GHSA-x869-hccf-fv7r",
+          "cve": "CVE-2026-87975",
+          "cwe": "CWE-639",
+          "sev": "medium",
+          "note": "Django model formsets with editable primary keys allow forged deletion of objects outside the limiting queryset"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0023
+    },
+    {
       "id": "CVE-2026-55651",
       "ghsaId": "GHSA-4vmm-5qvc-w5p7",
       "cve": "CVE-2026-55651",
@@ -50767,6 +51618,43 @@
       "epss": 0.0021
     },
     {
+      "id": "CVE-2026-76894",
+      "ghsaId": "GHSA-vqff-r82h-9crc",
+      "cve": "CVE-2026-76894",
+      "cwe": "CWE-345",
+      "sev": "low",
+      "summary": "ckan-mcp-server: DataStore Table UI resource does not validate postMessage origin (in) and posts to targetOrigin \"*\" (out)",
+      "description": "## Summary\n\nThe MCP Apps UI resource (an interactive DataStore table rendered in the host's webview/iframe) communicates with its parent via `postMessage`. Its inbound `message` listener performs no `event.origin` validation, and its outbound messages are sent with target origin `'*'`. Any window/frame able to reach the document can inject data into the table and interfere with the MCP UI handshake, and the UI's own JSON-RPC messages are broadcast without an origin restriction.\n\n## Affected code\n\n`src/resources/datastore-table-ui.ts` (inline HTML):\n\n```js\nwindow.addEventListener('message', function (event) {\n  var msg = event.data;                    // no check of event.origin\n  if (!msg || typeof msg !== 'object') return;\n  if (msg.id !== undefined && _pending[msg.id]) { ... resolve/reject pending MCP request ... }\n  ...\n  if (data && (data.fields || data.records)) initTable(data);   // renders attacker-supplied data\n});\n\n// outbound:\nwindow.parent.postMessage({ jsonrpc: '2.0', id: id, method: method, params: params || {} }, '*');\nmcpNot: window.parent.postMessage({ jsonrpc:'2.0', method:method, params:params||{} }, '*');\n```\n\nThere is no allowlist of accepted origins for inbound messages and no fixed target origin for outbound messages.\n\n## Impact\n\n- **Content spoofing.** A frame that can `postMessage` to the UI can supply\n  arbitrary `fields`/`records`, causing the table to render fabricated rows and\n  links (e.g. a phishing `__link_url`) that appear to come from the queried\n  portal. (Values are HTML-escaped, so this is display spoofing, not script\n  injection — no XSS.)\n- **Handshake/UX interference.** Because inbound messages matching a pending `id`\n  resolve/reject the UI's MCP requests, an attacker frame can spoof responses to\n  the `ui/initialize` handshake or otherwise disrupt the panel.\n- **Outbound leakage.** Posting to `'*'` means the UI's JSON-RPC messages are\n  delivered to whatever the parent origin is; if the resource is ever embedded by\n  a context other than the trusted host, those messages leak to it.\n\nExploitability depends on the host embedding model (in a correct MCP Apps host the\nparent is the trusted host, which limits who can message the frame), so this is a\nhardening / defense-in-depth issue rather than a directly remotely-triggerable\none — hence Low.\n\n## Proof of concept\n\n- `poc/verify-no-origin-check.mjs` — static confirmation that the listener has no\n  origin check and outbound uses `'*'`:\n\n  ```\n  [x] validates event.origin ",
+      "publishedAt": "2026-10-16T19:23:48Z",
+      "updatedAt": "2026-12-17T20:42:00Z",
+      "url": "https://github.com/advisories/GHSA-vqff-r82h-9crc",
+      "references": [
+        "https://github.com/ondata/ckan-mcp-server/security/advisories/GHSA-vqff-r82h-9crc",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-76894",
+        "https://github.com/ondata/ckan-mcp-server/commit/3b827af72b228d42aa7b0d7dac5347d16af3f4e5",
+        "https://github.com/ondata/ckan-mcp-server/releases/tag/v0.4.112",
+        "https://github.com/advisories/GHSA-vqff-r82h-9crc"
+      ],
+      "patchUrls": [
+        "https://github.com/ondata/ckan-mcp-server/commit/3b827af72b228d42aa7b0d7dac5347d16af3f4e5"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@aborruso/ckan-mcp-server",
+          "lt": "0.4.112",
+          "id": "CVE-2026-76894",
+          "ghsaId": "GHSA-vqff-r82h-9crc",
+          "cve": "CVE-2026-76894",
+          "cwe": "CWE-345",
+          "sev": "low",
+          "note": "ckan-mcp-server: DataStore Table UI resource does not validate postMessage origin (in) and posts to targetOrigin \"*\" (out)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.002
+    },
+    {
       "id": "CVE-2024-3250",
       "ghsaId": "GHSA-4685-2x5r-65pj",
       "cve": "CVE-2024-3250",
@@ -52524,6 +53412,43 @@
       "epss": 0.0017
     },
     {
+      "id": "CVE-2025-6224",
+      "ghsaId": "GHSA-h34r-jxqm-qgpr",
+      "cve": "CVE-2025-6224",
+      "cwe": "CWE-312",
+      "sev": "medium",
+      "summary": "juju/utils leaks private key in certs",
+      "description": "### Summary\n\nCerts generated by v4 contain their private key.\n\n## Details\n\n### Background\n\nRecently, I encountered an API in Go that’s easy to misuse: sha512.Sum384 and sha512.New384().Sum look very similar and behave very differently. https://go.dev/play/p/kDCqqoYk84k demonstrates this. I want to discuss extending static analysis to detect this case with the go community, but before I do that, I want to make a best-effort pass at open-source projects to fix the existing bugs. I figured that if there were any vulnerabilities out there, they would be easy to find once that discussion begins, so it’s better to address them early. \n\nThis work is a hobby project and has no affiliation with my employer, so I may be slow to respond due to existing commitments. \n\n### PoC\n\nhttps://go.dev/play/p/vSW0U3Hq4qk\n\n### Impact\n\n[This code](https://github.com/juju/utils/blob/0141ef0ee74a0cac603c5c9e4aff194008722f41/cert/cert.go#L120) (cert.NewLeaf) generates certs with the SubjectKeyId set to `sha512.New384().Sum(/* private */ key)`.\n\nIf a cert which was generated by cert.NewLeaf is transferred over the network in plaintext, as is often the case in TLS handshakes, an attacker listening on that network may sniff the cert and trivially extract the private key from it. This applies to client and server TLS certs generated by vulnerable versions of this library.\n\nGetting the server cert and its key would only require performing a TLS handshake (with a matching SNI) with the server. At that point, the attacker could impersonate the server.\n\nSimilarly, getting the client cert and its key would require getting the client to perform a TLS handshake against an attacker-controlled server. At that point, an attacker could impersonate the client.",
+      "publishedAt": "2025-07-01T17:35:16Z",
+      "updatedAt": "2026-12-17T20:47:54Z",
+      "url": "https://github.com/advisories/GHSA-h34r-jxqm-qgpr",
+      "references": [
+        "https://github.com/juju/utils/security/advisories/GHSA-h34r-jxqm-qgpr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-6224",
+        "https://github.com/juju/utils/commit/766f27d7bcd10433453a9764509a864c17a46a76",
+        "https://github.com/juju/utils/releases/tag/v4.0.4",
+        "https://github.com/advisories/GHSA-h34r-jxqm-qgpr"
+      ],
+      "patchUrls": [
+        "https://github.com/juju/utils/commit/766f27d7bcd10433453a9764509a864c17a46a76"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/juju/utils/v4",
+          "lt": "4.0.4",
+          "id": "CVE-2025-6224",
+          "ghsaId": "GHSA-h34r-jxqm-qgpr",
+          "cve": "CVE-2025-6224",
+          "cwe": "CWE-312",
+          "sev": "medium",
+          "note": "juju/utils leaks private key in certs"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0016
+    },
+    {
       "id": "CVE-2026-144386",
       "ghsaId": "GHSA-x3f4-g3q6-f985",
       "cve": "CVE-2026-144386",
@@ -52600,560 +53525,6 @@
       ],
       "kev": false,
       "epss": 0.0016
-    },
-    {
-      "id": "CVE-2026-4740",
-      "ghsaId": "GHSA-q4gv-pjmh-c735",
-      "cve": "CVE-2026-4740",
-      "cwe": "CWE-295",
-      "sev": "high",
-      "summary": "Open Cluster Management (OCM): Cross-cluster privilege escalation via improper Kubernetes client certificate renewal validation",
-      "description": "A flaw was found in Open Cluster Management (OCM), the technology underlying Red Hat Advanced Cluster Management (ACM). Improper validation of Kubernetes client certificate renewal allows a managed cluster administrator to forge a client certificate that can be approved by the OCM controller. This enables cross-cluster privilege escalation and may allow an attacker to gain control over other managed clusters, including the hub cluster.",
-      "publishedAt": "2026-04-07T15:30:52Z",
-      "updatedAt": "2026-12-03T15:58:52Z",
-      "url": "https://github.com/advisories/GHSA-q4gv-pjmh-c735",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-4740",
-        "https://access.redhat.com/security/cve/CVE-2026-4740",
-        "https://blog.arfevrier.fr/open-cluster-management-cross-cluster-escape",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2450590",
-        "https://github.com/open-cluster-management-io/ocm/commit/9e70cc1e21a15239c81111062c0b37df4b5a8026",
-        "https://github.com/open-cluster-management-io/ocm/commit/3ff36c41eeaf84132673ddf67b0628d32a323d85",
-        "https://github.com/open-cluster-management-io/ocm/commit/863fcfcbb331095a402a9cd2117938ca75d047c7",
-        "https://access.redhat.com/errata/RHSA-2026:11414",
-        "https://access.redhat.com/errata/RHSA-2026:13542",
-        "https://access.redhat.com/errata/RHSA-2026:13853",
-        "https://access.redhat.com/errata/RHSA-2026:8218",
-        "https://access.redhat.com/errata/RHSA-2026:9848"
-      ],
-      "patchUrls": [
-        "https://github.com/open-cluster-management-io/ocm/commit/9e70cc1e21a15239c81111062c0b37df4b5a8026",
-        "https://github.com/open-cluster-management-io/ocm/commit/3ff36c41eeaf84132673ddf67b0628d32a323d85",
-        "https://github.com/open-cluster-management-io/ocm/commit/863fcfcbb331095a402a9cd2117938ca75d047c7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "open-cluster-management.io/ocm",
-          "lt": "1.1.3",
-          "id": "CVE-2026-4740",
-          "ghsaId": "GHSA-q4gv-pjmh-c735",
-          "cve": "CVE-2026-4740",
-          "cwe": "CWE-295",
-          "sev": "high",
-          "note": "Open Cluster Management (OCM): Cross-cluster privilege escalation via improper Kubernetes client certificate renewal validation"
-        },
-        {
-          "ecosystem": "go",
-          "name": "open-cluster-management.io/ocm",
-          "ge": "1.2.0",
-          "lt": "1.2.1",
-          "id": "CVE-2026-4740",
-          "ghsaId": "GHSA-q4gv-pjmh-c735",
-          "cve": "CVE-2026-4740",
-          "cwe": "CWE-295",
-          "sev": "high",
-          "note": "Open Cluster Management (OCM): Cross-cluster privilege escalation via improper Kubernetes client certificate renewal validation"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0016
-    },
-    {
-      "id": "CVE-2026-58262",
-      "ghsaId": "GHSA-f9h7-4mmq-vgcq",
-      "cve": "CVE-2026-58262",
-      "cwe": "CWE-345",
-      "sev": "high",
-      "summary": "Klever Go counts bitmap padding bits toward BLS quorum, allowing blocks with insufficient signatures",
-      "description": "## Summary\n\nWhen validating an incoming block header, `HeaderSigVerifier.verifyConsensusSize` counts *every* set bit in `PubKeysBitmap` — including bits that correspond to no validator (the padding bits of the final byte, which exist whenever the consensus group size is not a multiple of 8). The subsequent BLS aggregate-signature verification (`blsMultiSigner.Verify`) only checks signature validity for real validator indices and silently ignores those padding bits. As a result, a malicious or compromised block producer can set the padding bits to make the on-bits reach the PBFT quorum while only gathering a smaller number of real validator signature shares, causing a block to be accepted as correctly signed without a genuine two-thirds validator quorum.\n\n## Details\n\nQuorum counter counts padding bits — `core/process/headerCheck/headerSignatureVerify.go:145-183`:\n\n```go\nfunc (hsv *HeaderSigVerifier) verifyConsensusSize(consensusPubKeys []string, header data.HeaderHandler) error {\n\tconsensusSize := len(consensusPubKeys)\n\tbitmap := header.GetPubKeysBitmap()\n\n\texpectedBitmapSize := consensusSize / 8\n\tif consensusSize%8 != 0 {\n\t\texpectedBitmapSize++\n\t}\n\tif len(bitmap) != expectedBitmapSize {\n\t\t...\n\t\treturn ErrWrongSizeBitmap\n\t}\n\n\tnumOfOnesInBitmap := 0\n\tfor index := range bitmap {\n\t\tnumOfOnesInBitmap += bits.OnesCount8(bitmap[index])   // <-- counts ALL bits incl. padding\n\t}\n\n\tminNumRequiredSignatures := consensus.GetPBFTThreshold(consensusSize)\n\t...\n\tif numOfOnesInBitmap >= minNumRequiredSignatures {\n\t\treturn nil\n\t}\n\t...\n\treturn ErrNotEnoughSignatures\n}\n```\n\nThe bitmap-byte-length check above only ensures the byte array is the right *size*; it never requires the padding bits (bits `[consensusSize … expectedBitmapSize*8)`) to be zero. So any combination of padding bits is accepted toward the quorum.\n\n`VerifySignature` (`:92-143`) then builds the verifier from the *real* public keys, sets the aggregate signature, and calls `verifier.Verify(hash, bitmap)`.\n\nThe BLS verifier ignores padding bits — `crypto/signing/multisig/blsMultisig.go:272-297`:\n\n```go\nfunc (bms *blsMultiSigner) Verify(message []byte, bitmap []byte) error {\n\t...\n\tmaxFlags := len(bitmap) * 8\n\tflagsMismatch := maxFlags < len(bms.data.pubKeys)   // only rejects *too few* bytes\n\tif flagsMismatch {\n\t\treturn crypto.ErrBitmapMismatch\n\t}\n\n\tpubKeys := make([]crypto.PublicKey, 0)\n\tfor i := range bms.data.pubKeys {                    // <-- only real validator indices\n\t\terr := bms.isIndexInBitmap(uint16(i),",
-      "publishedAt": "2026-11-23T20:55:35Z",
-      "updatedAt": "2026-11-23T20:55:36Z",
-      "url": "https://github.com/advisories/GHSA-f9h7-4mmq-vgcq",
-      "references": [
-        "https://github.com/klever-io/klever-go/security/advisories/GHSA-f9h7-4mmq-vgcq",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-58262",
-        "https://github.com/klever-io/klever-go/commit/a11cb28e495e608d8034dbe83a91e89d0c68e0f7",
-        "https://github.com/advisories/GHSA-f9h7-4mmq-vgcq"
-      ],
-      "patchUrls": [
-        "https://github.com/klever-io/klever-go/commit/a11cb28e495e608d8034dbe83a91e89d0c68e0f7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/klever-io/klever-go",
-          "lt": "1.7.20",
-          "id": "CVE-2026-58262",
-          "ghsaId": "GHSA-f9h7-4mmq-vgcq",
-          "cve": "CVE-2026-58262",
-          "cwe": "CWE-345",
-          "sev": "high",
-          "note": "Klever Go counts bitmap padding bits toward BLS quorum, allowing blocks with insufficient signatures"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0016
-    },
-    {
-      "id": "CVE-2026-62268",
-      "ghsaId": "GHSA-gfp8-w835-v44j",
-      "cve": "CVE-2026-62268",
-      "cwe": "CWE-59",
-      "sev": "medium",
-      "summary": "borg extract might modify out-of-tree files when extracting maliciously crafted archives",
-      "description": "### Impact\n\nA maliciously crafted archive could contain a symlink (e.g. \"evil\" -> \"/etc\") followed by an item below it (\"evil/passwd\"), or an item whose path embeds \"..\" (e.g. \"a/../../etc/passwd\").\n\nWhen extracting such items, borg followed the symlink / resolved the \"..\", so it could delete or overwrite files outside the extraction directory.\n\nIn a quite similar scenario, a crafted archive could contain a slave hardlink item with the hardlink source pointing outside the extraction directory.\n\nWhen extracting such an item, borg would hard-link the outside and the inside item.\n    \nNote: that sounds bad, but it is no big issue in practice: to create such a malicious archive, the attacker would need repository access and (for encrypted or authenticated repos) also the borg key and passphrase.\n\nAffected: likely all borg releases before 1.4.5 (and also all borg 2.0.0 betas before b22).\n\n### Patches\n- 1.4.x release series: fix released with 1.4.5. commits 3e9ed6d1ad6d3531b39c07b8ef3ecf41fce4437f and 141888f2fabcd57a300547c2aa63212cb213924d.\n- 1.2.x release series: no new releases any more, fix commits available on 1.2-maint branch: 0ac568e290518c3bbe781459978720dde7fab224 and d907f2cb57337041c4fa55ca4682895535e5076b\n- 2.0.0 betas: fix will be in 2.0.0b22, fix commits on master branch: 2d632531028b09da8ab5d1450f89bebcc205d640 and 4f37fdfed10b50559a0dd333b0d5581c642af329\n\n### Workarounds\nFor encrypted or authenticated repositories, do not share borg key and passphrase with potential attackers.\n\nFor all kinds of repositories, do not share repository access with potential attackers. Usually, the repository access is protected by means outside of borg; e.g. a ssh key for remote repositories or physical access to local storage media.\n\n### References\nThis issue was first discovered by AI in a private code security review initiated by @ThomasWaldmann.\n\nA few days later, it was also independently reported to @ThomasWaldmann by:\n- Michael Head (machin0r)\n- Chinnapak Charoensiri [Github: Ziim-eiei].",
-      "publishedAt": "2026-10-15T20:09:23Z",
-      "updatedAt": "2026-11-23T10:10:08Z",
-      "url": "https://github.com/advisories/GHSA-gfp8-w835-v44j",
-      "references": [
-        "https://github.com/borgbackup/borg/security/advisories/GHSA-gfp8-w835-v44j",
-        "https://github.com/borgbackup/borg/commit/0ac568e290518c3bbe781459978720dde7fab224",
-        "https://github.com/borgbackup/borg/commit/141888f2fabcd57a300547c2aa63212cb213924d",
-        "https://github.com/borgbackup/borg/commit/2d632531028b09da8ab5d1450f89bebcc205d640",
-        "https://github.com/borgbackup/borg/commit/3e9ed6d1ad6d3531b39c07b8ef3ecf41fce4437f",
-        "https://github.com/borgbackup/borg/commit/4f37fdfed10b50559a0dd333b0d5581c642af329",
-        "https://github.com/borgbackup/borg/commit/d907f2cb57337041c4fa55ca4682895535e5076b",
-        "https://github.com/borgbackup/borg/releases/tag/1.4.5",
-        "https://github.com/borgbackup/borg/releases/tag/2.0.0b22",
-        "https://github.com/advisories/GHSA-gfp8-w835-v44j"
-      ],
-      "patchUrls": [
-        "https://github.com/borgbackup/borg/commit/0ac568e290518c3bbe781459978720dde7fab224",
-        "https://github.com/borgbackup/borg/commit/141888f2fabcd57a300547c2aa63212cb213924d",
-        "https://github.com/borgbackup/borg/commit/2d632531028b09da8ab5d1450f89bebcc205d640",
-        "https://github.com/borgbackup/borg/commit/3e9ed6d1ad6d3531b39c07b8ef3ecf41fce4437f",
-        "https://github.com/borgbackup/borg/commit/4f37fdfed10b50559a0dd333b0d5581c642af329",
-        "https://github.com/borgbackup/borg/commit/d907f2cb57337041c4fa55ca4682895535e5076b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "borgbackup",
-          "lt": "1.4.5",
-          "id": "CVE-2026-62268",
-          "ghsaId": "GHSA-gfp8-w835-v44j",
-          "cve": "CVE-2026-62268",
-          "cwe": "CWE-59",
-          "sev": "medium",
-          "note": "borg extract might modify out-of-tree files when extracting maliciously crafted archives"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "borgbackup",
-          "ge": "2.0.0b1",
-          "lt": "2.0.0b22",
-          "id": "CVE-2026-62268",
-          "ghsaId": "GHSA-gfp8-w835-v44j",
-          "cve": "CVE-2026-62268",
-          "cwe": "CWE-59",
-          "sev": "medium",
-          "note": "borg extract might modify out-of-tree files when extracting maliciously crafted archives"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0016
-    },
-    {
-      "id": "CVE-2026-128088",
-      "ghsaId": "GHSA-736f-c93q-9fwx",
-      "cve": "CVE-2026-128088",
-      "cwe": "CWE-367",
-      "sev": "low",
-      "summary": "russh try_sign: asynchronous confirmation can sign after agent lock",
-      "description": "### Summary\n\nIn russh `0.65.0`, a sign request for a confirmation-constrained key can retain\nand use the private key after another connection locks the agent. `try_sign()`\nsnapshots an `Arc<PrivateKey>` before awaiting `Agent::confirm()` and does not\nrevalidate the shared lock state after the await. An agent-forwarding peer can\ntherefore obtain a signature while the agent is locked and every new request is\nbeing rejected.\n\n### Details\n\nThe agent's lock and key stores are shared by all connections. `respond()` reads\nthe lock state once, then dispatches a sign request:\n\n```rust\nlet is_locked = {\n    // ... read the shared lock ...\n};\n\n// ...\nSome((&13, mut r))\n    if !is_locked && agentref.confirm_request(MessageType::Sign).await =>\n{\n    let agent = self.agent.take().ok_or(Error::AgentFailure)?;\n    let (agent, signed) = self.try_sign(agent, &mut r, writebuf).await?;\n```\n\nIn `try_sign()`, russh clones the private key from the shared store and drops the\nstore lock before awaiting the asynchronous confirmation callback:\n\n```rust\nlet key = {\n    let blob = Bytes::decode(r)?;\n    let k = self.keys.0.read().or(Err(Error::AgentFailure))?;\n    if let Some((key, _, constraints)) = k.get(&blob.to_vec()) {\n        if constraints.contains(&Constraint::Confirm) {\n            needs_confirm = true;\n        }\n        key.clone()\n    } else {\n        return Ok((agent, false));\n    }\n};\n\nlet agent = if needs_confirm {\n    let (agent, ok) = agent.confirm(key.clone()).await;\n    if !ok {\n        return Ok((agent, false));\n    }\n    agent\n} else {\n    agent\n};\n\n// No lock/key-state revalidation occurs here.\nsign_with_hash_alg(&PrivateKeyWithHashAlg::new(key, hash_alg), &data)?\n    .encode(writebuf)?;\n```\n\nWhile `confirm()` is pending, a second agent connection can successfully lock\nthe shared agent. When confirmation later returns `true`, the original\nconnection signs with its captured `Arc<PrivateKey>`.\n\nThe affected code is in\n[`russh/src/keys/agent/server.rs`](https://github.com/Eugeny/russh/blob/183a22e8f8f490fa09b6eb7bd044ef99d8c4414f/russh/src/keys/agent/server.rs#L128-L162)\nand\n[`try_sign()`](https://github.com/Eugeny/russh/blob/183a22e8f8f490fa09b6eb7bd044ef99d8c4414f/russh/src/keys/agent/server.rs#L330-L375).\n\nRFC 9987 section 5.7 requires a locked agent to suspend private-key signature\noperations until it is unlocked. A fresh request is correctly rejected while\nlocked; only the request suspended across the await bypasses the lock.\n\nThe vulnerable asynchronous call wa",
-      "publishedAt": "2026-11-13T19:10:46Z",
-      "updatedAt": "2026-11-13T19:10:47Z",
-      "url": "https://github.com/advisories/GHSA-736f-c93q-9fwx",
-      "references": [
-        "https://github.com/Eugeny/russh/security/advisories/GHSA-736f-c93q-9fwx",
-        "https://github.com/Eugeny/russh/pull/808",
-        "https://github.com/Eugeny/russh/commit/43a46d67a80a7355fcd2fb25e7e00d79aec8184c",
-        "https://github.com/Eugeny/russh/releases/tag/v0.65.1",
-        "https://github.com/advisories/GHSA-736f-c93q-9fwx"
-      ],
-      "patchUrls": [
-        "https://github.com/Eugeny/russh/pull/808",
-        "https://github.com/Eugeny/russh/commit/43a46d67a80a7355fcd2fb25e7e00d79aec8184c"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "russh",
-          "ge": "0.65.0",
-          "lt": "0.65.1",
-          "id": "CVE-2026-128088",
-          "ghsaId": "GHSA-736f-c93q-9fwx",
-          "cve": "CVE-2026-128088",
-          "cwe": "CWE-367",
-          "sev": "low",
-          "note": "russh try_sign: asynchronous confirmation can sign after agent lock"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0016
-    },
-    {
-      "id": "CVE-2026-116794",
-      "ghsaId": "GHSA-vp5q-ff62-jwqv",
-      "cve": "CVE-2026-116794",
-      "cwe": "CWE-862",
-      "sev": "high",
-      "summary": "russh: Agent server never calls `Agent::confirm`, so keys added with the confirm constraint (`ssh-add -c`) sign without confirmation",
-      "description": "### Summary\n\nThe agent server in `russh::keys::agent::server` never calls `Agent::confirm` before signing with a key that was added with the confirm constraint. That constraint is `SSH_AGENT_CONSTRAIN_CONFIRM` (RFC 9987 §5.2.7.2), which is what `ssh-add -c` sends.\n\nThe call was replaced by a hard-coded `true` in 3e04597 (\"Native async traits encore\", #455), first released in 0.50.0-beta.12. Every release since, up to and including 0.64.1, signs requests for confirm-constrained keys without asking the `Agent` implementation. A user who added a key with `-c` is therefore never asked to confirm.\n\n### Details\n\n`Connection::try_sign` notes that the key needs confirmation, then awaits a ready future instead of the agent ([server.rs L348-L360 at v0.64.1](https://github.com/Eugeny/russh/blob/e5d80a07dc554480b6ea3b2e14adfc190407b627/russh/src/keys/agent/server.rs#L348-L360)):\n\n```rust\nlet agent = if needs_confirm {\n    let (agent, ok) = {\n        let _pk = key.clone();\n        Box::new(futures::future::ready((agent, true)))\n    }\n    .await;\n    if !ok {\n        return Ok((agent, false));\n    }\n    agent\n} else {\n    agent\n};\n```\n\nBefore [3e04597](https://github.com/Eugeny/russh/commit/3e04597dc54e36bfc85c21996f7d8d9d224e9826) the first statement was `let (agent, ok) = agent.confirm(key.clone()).await;`.\n\n`try_sign` was checked in the published crates on crates.io:\n- Every russh release from 0.50.0-beta.12 to 0.64.1 (52 versions) has the hard-coded `true`.\n- russh 0.50.0-beta.8 to beta.11 call `agent.confirm`.\n- Earlier russh releases have no agent server. It lived in russh-keys, and no russh-keys release is affected.\n\nNot affected:\n- `Agent` implementations that keep the default `confirm`, which returns `true` anyway.\n- Checks made in `Agent::confirm_request`, which is still called with `MessageType::Sign` for every sign request ([L158-L159](https://github.com/Eugeny/russh/blob/e5d80a07dc554480b6ea3b2e14adfc190407b627/russh/src/keys/agent/server.rs#L158-L159)).\n- The agent client, and the SSH client and server.\n\n### PoC\n\n1. Add this test to `mod test` in `russh/src/keys/mod.rs`. It uses the module's existing `Incoming` helper and `ED25519_KEY`.\n2. Run `cargo test -p russh --lib keys::test::test_agent_confirms_keys_added_with_the_confirm_constraint`.\n\n```rust\n#[tokio::test]\n#[cfg(unix)]\nasync fn test_agent_confirms_keys_added_with_the_confirm_constraint() {\n    use std::sync::atomic::{AtomicUsize, Ordering};\n\n    // An agent whose user refuses every confirmation pr",
-      "publishedAt": "2026-10-30T22:59:08Z",
-      "updatedAt": "2026-10-30T22:59:09Z",
-      "url": "https://github.com/advisories/GHSA-vp5q-ff62-jwqv",
-      "references": [
-        "https://github.com/Eugeny/russh/security/advisories/GHSA-vp5q-ff62-jwqv",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-116794",
-        "https://github.com/Eugeny/russh/commit/3e04597dc54e36bfc85c21996f7d8d9d224e9826",
-        "https://github.com/Eugeny/russh/commit/62db6e7defd6d244159da962ccccb029e785ce0f",
-        "https://github.com/Eugeny/russh/releases/tag/v0.65.0",
-        "https://github.com/advisories/GHSA-vp5q-ff62-jwqv"
-      ],
-      "patchUrls": [
-        "https://github.com/Eugeny/russh/commit/3e04597dc54e36bfc85c21996f7d8d9d224e9826",
-        "https://github.com/Eugeny/russh/commit/62db6e7defd6d244159da962ccccb029e785ce0f"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "russh",
-          "lt": "0.65",
-          "id": "CVE-2026-116794",
-          "ghsaId": "GHSA-vp5q-ff62-jwqv",
-          "cve": "CVE-2026-116794",
-          "cwe": "CWE-862",
-          "sev": "high",
-          "note": "russh: Agent server never calls `Agent::confirm`, so keys added with the confirm constraint (`ssh-add -c`) sign without confirmation"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0016
-    },
-    {
-      "id": "CVE-2026-144350",
-      "ghsaId": "GHSA-gvhc-qmqx-22pq",
-      "cve": "CVE-2026-144350",
-      "cwe": "CWE-345",
-      "sev": "low",
-      "summary": "filelock: SoftFileLock recovery can admit two holders through a live break name",
-      "description": "## Impact\n\nOn POSIX filesystems with atomic name exchange, `SoftFileLock` can misidentify an active recovery record as abandoned. If another local account can create markers in the shared sticky lock directory, racing recoveries can let two holders enter the same critical section.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Recovery leaves a break record in place while the process identified by its name is running. PID reuse can therefore delay cleanup. [PR #974](https://github.com/tox-dev/filelock/pull/974)\n\n## Workaround\n\nKeep the lock in a directory writable only by trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-01PM0HYF).",
-      "publishedAt": "2026-12-04T22:42:12Z",
-      "updatedAt": "2026-12-04T22:42:12Z",
-      "url": "https://github.com/advisories/GHSA-gvhc-qmqx-22pq",
-      "references": [
-        "https://github.com/tox-dev/filelock/security/advisories/GHSA-gvhc-qmqx-22pq",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144350",
-        "https://github.com/tox-dev/filelock/pull/974",
-        "https://github.com/tox-dev/filelock/commit/13dae4c0aa28c09681864addc9e0cda322fa1e13",
-        "https://github.com/tox-dev/filelock/releases/tag/4.3.0",
-        "https://github.com/advisories/GHSA-gvhc-qmqx-22pq"
-      ],
-      "patchUrls": [
-        "https://github.com/tox-dev/filelock/pull/974",
-        "https://github.com/tox-dev/filelock/commit/13dae4c0aa28c09681864addc9e0cda322fa1e13"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "filelock",
-          "ge": "4.2.1",
-          "lt": "4.3.0",
-          "id": "CVE-2026-144350",
-          "ghsaId": "GHSA-gvhc-qmqx-22pq",
-          "cve": "CVE-2026-144350",
-          "cwe": "CWE-345",
-          "sev": "low",
-          "note": "filelock: SoftFileLock recovery can admit two holders through a live break name"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0015
-    },
-    {
-      "id": "CVE-2026-13318",
-      "ghsaId": "GHSA-cgm6-wvp9-4g5h",
-      "cve": "CVE-2026-13318",
-      "cwe": "CWE-918",
-      "sev": "medium",
-      "summary": "KubeVirt virt-api port-forward handler vulnerable to SSRF via guest-controlled VMI IP address",
-      "description": "A server-side request forgery (SSRF) flaw was found in KubeVirt's virt-api port-forward handler. When processing a port-forward request to a VirtualMachineInstance (VMI), virt-api reads the target IP from vmi.Status.Interfaces[0].IP and passes it directly to net.Dial() without validation. For VMIs using non-masquerade network bindings (bridge or secondary-only), this IP is reported by the QEMU guest agent running inside the VM and is fully controllable by the VM owner. An attacker with kubevirt.io:edit permissions can create a VM with a modified guest agent that reports an arbitrary IP address, then request port-forward to establish a bidirectional TCP tunnel from virt-api's cluster-internal network position to any routable destination, bypassing NetworkPolicy isolation.",
-      "publishedAt": "2026-06-26T00:32:07Z",
-      "updatedAt": "2026-11-20T05:13:38Z",
-      "url": "https://github.com/advisories/GHSA-cgm6-wvp9-4g5h",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-13318",
-        "https://access.redhat.com/security/cve/CVE-2026-13318",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2492659",
-        "https://github.com/kubevirt/kubevirt/pull/18753",
-        "https://github.com/kubevirt/kubevirt/commit/0f5fef3309417f454565412f56f571f48358853f",
-        "https://github.com/kubevirt/kubevirt/commit/df419a0f20aa7ddc9f4512431c3aed9a642ad1e1",
-        "https://github.com/kubevirt/kubevirt/releases/tag/v1.10.0-rc.0",
-        "https://github.com/advisories/GHSA-cgm6-wvp9-4g5h"
-      ],
-      "patchUrls": [
-        "https://github.com/kubevirt/kubevirt/pull/18753",
-        "https://github.com/kubevirt/kubevirt/commit/0f5fef3309417f454565412f56f571f48358853f",
-        "https://github.com/kubevirt/kubevirt/commit/df419a0f20aa7ddc9f4512431c3aed9a642ad1e1"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "kubevirt.io/kubevirt",
-          "lt": "1.10.0-rc.0",
-          "id": "CVE-2026-13318",
-          "ghsaId": "GHSA-cgm6-wvp9-4g5h",
-          "cve": "CVE-2026-13318",
-          "cwe": "CWE-918",
-          "sev": "medium",
-          "note": "KubeVirt virt-api port-forward handler vulnerable to SSRF via guest-controlled VMI IP address"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0015
-    },
-    {
-      "id": "CVE-2026-88982",
-      "ghsaId": "GHSA-2xwh-426q-42c5",
-      "cve": "CVE-2026-88982",
-      "cwe": "CWE-345",
-      "sev": "medium",
-      "summary": "Kubeflow Pipelines: Cross-tenant execution-cache poisoning / output substitution via a namespace-blind cache key in the cache webhook (multi-user)",
-      "description": "## Summary\n\nThe legacy Kubeflow Pipelines V1/raw-Argo execution cache does not separate cached results by Kubernetes namespace. In multi-user deployments where tenants share the cache service, a tenant can receive another tenant's cached outputs or seed outputs that are subsequently substituted into another tenant's step.\n\nThis affects the Argo-template cache mutating webhook and its cache-server storage path. Standard KFP V2 component pods bypass this webhook cache; the separate V2 cache implementation is outside this advisory's scope.\n\n## Affected deployments and impact\n\nThe issue requires multiple tenant namespaces sharing the legacy cache service, cache-enabled V1/raw-Argo steps, and cache entries that satisfy the configured staleness policy. The standard multi-user configuration watches pods across namespaces.\n\nA tenant able to submit a step with the same cache-relevant template fields as another tenant's step can:\n\n- Read cached step outputs originally produced in another namespace.\n- Populate the shared cache before another tenant's matching step runs, causing that step to report the cached outputs instead of executing its intended containers.\n\nMatching refers to the selected template fields used by the cache key, not merely an identical container image. This is an application-level cache-key collision caused by missing tenant scope, not a cryptographic SHA-256 collision. The finding establishes cross-namespace confidentiality and integrity impact; it does not establish arbitrary code execution.\n\n## CVSS rationale\n\n**Medium — CVSS 3.1: 5.4**\n\n`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N`\n\n- **AV:N / PR:L / UI:N:** a tenant with ordinary workload-submission privileges can exercise the shared cache through network-accessible APIs. Reading an existing cached result or poisoning a subsequent automated execution requires no additional victim interaction.\n- **AC:L:** known or shared templates can produce the same cache key deterministically. Cache-enabled execution and matching template fields describe the affected configuration; they do not establish an unavoidable narrow race or secret prerequisite.\n- **S:U:** the established impact is disclosure or substitution of output data managed by the same cache service. Crossing tenant namespaces alone does not establish a change in security authority; execution under a separate victim authority has not been established here.\n- **C:L / I:L / A:N:** the confirmed impact is selective cached-output disclosure and ",
-      "publishedAt": "2026-11-09T22:43:33Z",
-      "updatedAt": "2026-11-09T22:43:35Z",
-      "url": "https://github.com/advisories/GHSA-2xwh-426q-42c5",
-      "references": [
-        "https://github.com/kubeflow/pipelines/security/advisories/GHSA-2xwh-426q-42c5",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-88982",
-        "https://github.com/kubeflow/pipelines/pull/14359",
-        "https://github.com/kubeflow/pipelines/commit/620d0cc89ae0d042a484a003f8ffe6e9a55d347e",
-        "https://github.com/kubeflow/pipelines/releases/tag/2.18.0",
-        "https://github.com/advisories/GHSA-2xwh-426q-42c5"
-      ],
-      "patchUrls": [
-        "https://github.com/kubeflow/pipelines/pull/14359",
-        "https://github.com/kubeflow/pipelines/commit/620d0cc89ae0d042a484a003f8ffe6e9a55d347e"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/kubeflow/pipelines",
-          "lt": "0.0.0-20260910172610-620d0cc89ae0",
-          "id": "CVE-2026-88982",
-          "ghsaId": "GHSA-2xwh-426q-42c5",
-          "cve": "CVE-2026-88982",
-          "cwe": "CWE-345",
-          "sev": "medium",
-          "note": "Kubeflow Pipelines: Cross-tenant execution-cache poisoning / output substitution via a namespace-blind cache key in the cache webhook (multi-user)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0015
-    },
-    {
-      "id": "CVE-2026-115906",
-      "ghsaId": "GHSA-8hxf-qr8p-62x4",
-      "cve": "CVE-2026-115906",
-      "cwe": "CWE-354",
-      "sev": "medium",
-      "summary": "zip: AES Entry HMAC Authentication Bypass on Premature EOF",
-      "description": "### Summary\n\nAn AES-encrypted (AE-x) entry's authentication code is verified only when the reader's byte counter lands exactly on zero. If the bounded entry reader reaches the archive's actual EOF before the attacker-controlled, header-declared `compressed_size`, the counter remains positive, the HMAC is never read or compared, and the truncated, unauthenticated plaintext is returned as a clean end of stream. A zero-payload entry also returns before authentication. An attacker who does not know the password can modify an archive so chosen or modified plaintext is accepted with no error.\n\n### Details\n\n[`src/aes.rs:246-292`](https://github.com/zip-rs/zip2/blob/6f09b3064ec87c3a69ea9f3413f9f9638b4aa446/src/aes.rs#L246-L292):\n\n```rust\nfn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {\n    if self.data_remaining == 0 { // @audit insufficient check\n        return Ok(0);\n    }\n\n    // get the number of bytes to read, compare as u64 to make sure we can read more than\n    // 2^32 bytes even on 32 bit systems.\n    let bytes_to_read = self.data_remaining.min(buf.len() as u64) as usize;\n    let read = self.reader.read(&mut buf[0..bytes_to_read])?;\n    self.data_remaining -= read as u64;\n\n    // Update the hmac with the encrypted data\n    self.hmac.update(&buf[0..read]);\n\n    // decrypt the data\n    self.cipher.crypt_in_place(&mut buf[0..read]);\n\n    // if there is no data left to read, check the integrity of the data\n    if self.data_remaining == 0 {\n        debug_assert!(\n            !self.finalized,\n            \"Tried to use an already finalized HMAC. This is a bug!\"\n        );\n        if self.finalized {\n            return Err(Error::new(\n                ErrorKind::InvalidData,\n                \"Tried to use an already finalized HMAC\",\n            ));\n        }\n        self.finalized = true;\n\n        // Zip uses HMAC-Sha1-80, which only uses the first half of the hash\n        // see https://www.winzip.com/win/en/aes_info.html#auth-faq\n        let mut read_auth_code = [0; AUTH_CODE_LENGTH];\n        self.reader.read_exact(&mut read_auth_code)?;\n        let computed_auth_code = &self.hmac.finalize_reset().into_bytes()[0..AUTH_CODE_LENGTH];\n\n        // use constant time comparison to mitigate timing attacks\n        if !constant_time_eq(computed_auth_code, &read_auth_code) {\n            return Err(Error::new(\n                ErrorKind::InvalidData,\n                \"Invalid authentication code, this could be due to an invalid password or errors in the data\",\n       ",
-      "publishedAt": "2026-10-29T16:40:07Z",
-      "updatedAt": "2026-10-29T16:40:09Z",
-      "url": "https://github.com/advisories/GHSA-8hxf-qr8p-62x4",
-      "references": [
-        "https://github.com/zip-rs/zip2/security/advisories/GHSA-8hxf-qr8p-62x4",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-115906",
-        "https://github.com/zip-rs/zip2/commit/ec265db0b0602f8ffb9479327397bddefb7e2216",
-        "https://github.com/zip-rs/zip2/releases/tag/v9.0.0",
-        "https://github.com/advisories/GHSA-8hxf-qr8p-62x4"
-      ],
-      "patchUrls": [
-        "https://github.com/zip-rs/zip2/commit/ec265db0b0602f8ffb9479327397bddefb7e2216"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "zip",
-          "ge": "0.6.0",
-          "lt": "9.0.0",
-          "id": "CVE-2026-115906",
-          "ghsaId": "GHSA-8hxf-qr8p-62x4",
-          "cve": "CVE-2026-115906",
-          "cwe": "CWE-354",
-          "sev": "medium",
-          "note": "zip: AES Entry HMAC Authentication Bypass on Premature EOF"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0015
-    },
-    {
-      "id": "CVE-2026-59948",
-      "ghsaId": "GHSA-499r-g7pc-vmp9",
-      "cve": "CVE-2026-59948",
-      "cwe": "CWE-22",
-      "sev": "high",
-      "summary": "Composer: Arbitrary file write outside vendor via malicious transitive package name",
-      "description": "## Summary\n\nA maliciously crafted package, published on an untrusted third party repository other than Packagist.org or Private Packagist, can cause Composer to write files outside the `vendor/` directory and outside your project, with attacker-controlled content, during a normal `install` or `update` through using an invalid package name, which was not correctly validated by Composer.\n\nThis is an arbitrary file write that can be used to execute code outside the Composer project's context in which you expected the package code to execute (for example by writing shell startup files, SSH `authorized_keys`, or a cron entry). It is a supply-chain issue: it requires a malicious or compromised package to be present in the dependency graph, it is not otherwise remotely exploitable against a machine.\n\nThe fix makes Composer validate every package produced by dependency resolution before anything is written to `composer.lock` or installed, and abort with a security error if a package name is not a valid `vendor/package` name.\n\n## Am I affected?\n\nYou may be affected if you install packages from an untrusted third party repository, which does not sufficiently validate package names. Packagist.org and Private Packagist are safe, as they validate package names correctly.\n\n## Patched versions\n\nFixed in **2.2.29** and **2.10.2**. Composer 1.x is also affected and you should move to a safe 2.x release.\n\n## Workarounds\n\nDo not use untrusted package repositories. If you have to, mirror them through an internal repository like Private Packagist.",
-      "publishedAt": "2026-07-20T19:15:29Z",
-      "updatedAt": "2026-12-01T16:19:34Z",
-      "url": "https://github.com/advisories/GHSA-499r-g7pc-vmp9",
-      "references": [
-        "https://github.com/composer/composer/security/advisories/GHSA-499r-g7pc-vmp9",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-59948",
-        "https://github.com/composer/composer/commit/502c6c4f699802d9cf464728b3e8a95674f919a0",
-        "https://github.com/composer/composer/commit/c50b1efd13ebd73f6dca19b31424c5a02bf93cc1",
-        "https://github.com/composer/composer/releases/tag/2.10.2",
-        "https://github.com/composer/composer/releases/tag/2.2.29",
-        "https://github.com/advisories/GHSA-499r-g7pc-vmp9"
-      ],
-      "patchUrls": [
-        "https://github.com/composer/composer/commit/502c6c4f699802d9cf464728b3e8a95674f919a0",
-        "https://github.com/composer/composer/commit/c50b1efd13ebd73f6dca19b31424c5a02bf93cc1"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "composer/composer",
-          "ge": "2.3.0",
-          "lt": "2.10.2",
-          "id": "CVE-2026-59948",
-          "ghsaId": "GHSA-499r-g7pc-vmp9",
-          "cve": "CVE-2026-59948",
-          "cwe": "CWE-22",
-          "sev": "high",
-          "note": "Composer: Arbitrary file write outside vendor via malicious transitive package name"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "composer/composer",
-          "ge": "1.0.0",
-          "lt": "2.2.29",
-          "id": "CVE-2026-59948",
-          "ghsaId": "GHSA-499r-g7pc-vmp9",
-          "cve": "CVE-2026-59948",
-          "cwe": "CWE-22",
-          "sev": "high",
-          "note": "Composer: Arbitrary file write outside vendor via malicious transitive package name"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0014
-    },
-    {
-      "id": "CVE-2026-75518",
-      "ghsaId": "GHSA-vg83-hcp4-5qcc",
-      "cve": "CVE-2026-75518",
-      "cwe": "CWE-266",
-      "sev": "medium",
-      "summary": "DOMShell: domshell_eval classified as read-tier can execute side-effecting JavaScript without --allow-write",
-      "description": "### Summary\n\nThe `domshell_eval` MCP tool (and the `eval` command inside `domshell_execute`) was classified as **read-tier**, allowing it to run without the `--allow-write` server flag. However, `eval` and the write-tier `js` command dispatch to the same handler in the extension and call CDP `Runtime.evaluate` with the raw expression string and no side-effect gate. Any JavaScript expression could therefore mutate DOM, window, or global state through `domshell_eval` without the operator's `--allow-write` authorization.\n\nThe tool description explicitly promised \"(read-only) ... always available in read-only mode\" — the misclassification contradicted the documented contract, not just an implicit one.\n\n### Impact\n\nNo new capability was exposed — the same write access was already available via `domshell_js` with `--allow-write` — but the tier misclassification meant:\n\n- MCP hosts (Claude Desktop, Cursor, etc.) rendered the wrong approval UI (`readOnlyHint: true`)\n- Server-side tier flags (`--allow-write`) misrepresented what an AI agent was actually authorized to do\n- Audit logs and deny messages labeled write-tier activity as read-tier\n- Downstream tools and analysis relying on the tier separation could over-trust an `eval` call\n\nFraming: OWASP LLM Top 10 LLM06 (Excessive Agency), NIST AI RMF (tool permission boundary + human-approval fidelity), CWE-863 (Incorrect Authorization).\n\nThe reporter's main framing: **the MCP approval UI and server-side permission model can misrepresent the actual agency being granted to an AI agent.**\n\n### Affected code paths\n\n- `mcp-server/index.ts:113` — `WRITE_COMMANDS` excluded `eval`\n- `mcp-server/index.ts:879-887` — `domshell_eval` registered with `ANNO_READ` and description asserting read-only\n- `src/background/index.ts:1849-1854` — `js` and `eval` both dispatch to `handleJs(rawCode)`\n- `src/background/index.ts:3282` — `handleJs` calls `cdp.evaluateJs(code)`\n- `src/background/cdp_client.ts:660-667` — `evaluateJs` sends `Runtime.evaluate` with `expression: code, returnByValue: true, awaitPromise: true` and no `throwOnSideEffect` gate\n\n### Fix\n\nShipped in `@apireno/domshell@2.0.8` (2026-07-08):\n\n- `eval` added to `WRITE_COMMANDS`, aligning tier with actual capability\n- `domshell_eval` MCP annotation changed from `ANNO_READ` to `ANNO_WRITE`\n- Tool description and `MCP_INSTRUCTIONS` updated to remove read-only language; read-only DOM inspection needs pointed at `domshell_cat` / `domshell_text` / `domshell_find`\n- Server-only patc",
-      "publishedAt": "2026-11-19T16:10:53Z",
-      "updatedAt": "2026-11-19T16:10:54Z",
-      "url": "https://github.com/advisories/GHSA-vg83-hcp4-5qcc",
-      "references": [
-        "https://github.com/apireno/DOMShell/security/advisories/GHSA-vg83-hcp4-5qcc",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-75518",
-        "https://github.com/apireno/DOMShell/commit/03c1d7625e220297aff0dde37613d65cfe6f9a36",
-        "https://github.com/apireno/DOMShell/releases/tag/mcp-v2.0.8",
-        "https://github.com/advisories/GHSA-vg83-hcp4-5qcc"
-      ],
-      "patchUrls": [
-        "https://github.com/apireno/DOMShell/commit/03c1d7625e220297aff0dde37613d65cfe6f9a36"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@apireno/domshell",
-          "lt": "2.0.8",
-          "id": "CVE-2026-75518",
-          "ghsaId": "GHSA-vg83-hcp4-5qcc",
-          "cve": "CVE-2026-75518",
-          "cwe": "CWE-266",
-          "sev": "medium",
-          "note": "DOMShell: domshell_eval classified as read-tier can execute side-effecting JavaScript without --allow-write"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0014
-    },
-    {
-      "id": "CVE-2026-128076",
-      "ghsaId": "GHSA-hf59-9xwc-2g4p",
-      "cve": "CVE-2026-128076",
-      "cwe": "CWE-116",
-      "sev": "low",
-      "summary": "Nuxt: Colliding island props can share one `/__nuxt_island` path (incomplete fix for CVE-2026-46342)",
-      "description": "### Summary\n\nThe fix for CVE-2026-46342 (GHSA-g8wj-3cr3-6w7v) binds each `/__nuxt_island/<Name>_<hash>.json` path to its props by hashing the `(name, props, context, source)` tuple. That hash was computed over `ohash`'s serialization, which does not escape quotes inside strings or delimiters inside keys, so two different prop objects can produce the same hash. A request with crafted props can therefore pass validation for another island's path and render different content at that path.\n\n### Impact\n\nFor example, these two prop objects serialize identically and share one island path:\n\n```js\n{ html: '', note: '<img src=x onerror=\"alert(1)\">' }\n{ html: '\\',note:\\'<img src=x onerror=\"alert(1)\">' }\n```\n\nThis reopens the scenarios described in GHSA-g8wj-3cr3-6w7v:\n\n- **`nuxt generate` / prerendering.** Nuxt caches prerendered island responses by path. If the crawler reaches a link to the colliding URL (for example in user-submitted content included in the build) before it renders the page that uses the legitimate props, the colliding response is written into the generated page.\n- **Path-keyed shared caches.** A CDN or reverse proxy that caches `/__nuxt_island/*` by path only, ignoring the query, can be primed with the colliding response.\n\nAn attacker has to construct props that collide with a specific legitimate tuple, which in practice means at least part of that tuple is a string they control (for example a stored comment or profile field passed as a prop). Where a prop reaches an unsafe HTML sink in the island (`v-html`, `innerHTML`, a renderer treating a prop as HTML), the substituted response can execute script in the site's origin. Without such a sink, the impact is content substitution.\n\nApplications are not affected if they do not use server components or `<NuxtIsland>`, or if no island receives attacker-influenced string props. Server-rendered responses that are not cached by path alone are also unaffected.\n\n### Patches\n\nFixed in `nuxt@4.6.4` and `@nuxt/nitro-server@4.6.4`. The island hash is now computed over a canonical JSON encoding of the tuple, in which strings and keys are escaped, so different props can no longer produce the same hash.\n\nIsland hashes change as a result. Clients that build island URLs themselves should use the exported `getIslandHash` rather than hashing with `ohash` directly.\n\nNuxt 3 has reached end of life and will not receive a fix. Upgrade to Nuxt 4.\n\n### Workarounds\n\n- Ensure any intermediary cache keys `/__nuxt_island/*` on t",
-      "publishedAt": "2026-11-16T15:02:22Z",
-      "updatedAt": "2026-11-16T15:02:23Z",
-      "url": "https://github.com/advisories/GHSA-hf59-9xwc-2g4p",
-      "references": [
-        "https://github.com/nuxt/nuxt/security/advisories/GHSA-hf59-9xwc-2g4p",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-128076",
-        "https://github.com/nuxt/nuxt/commit/6f1b93c643355688bc9e2d7434723f7fd3f25092",
-        "https://github.com/nuxt/nuxt/releases/tag/v4.6.4",
-        "https://github.com/advisories/GHSA-hf59-9xwc-2g4p"
-      ],
-      "patchUrls": [
-        "https://github.com/nuxt/nuxt/commit/6f1b93c643355688bc9e2d7434723f7fd3f25092"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "nuxt",
-          "ge": "4.4.6",
-          "lt": "4.6.4",
-          "id": "CVE-2026-128076",
-          "ghsaId": "GHSA-hf59-9xwc-2g4p",
-          "cve": "CVE-2026-128076",
-          "cwe": "CWE-116",
-          "sev": "low",
-          "note": "Nuxt: Colliding island props can share one `/__nuxt_island` path (incomplete fix for CVE-2026-46342)"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "nuxt",
-          "ge": "3.21.6",
-          "lt": "4.0.0",
-          "id": "CVE-2026-128076",
-          "ghsaId": "GHSA-hf59-9xwc-2g4p",
-          "cve": "CVE-2026-128076",
-          "cwe": "CWE-116",
-          "sev": "low",
-          "note": "Nuxt: Colliding island props can share one `/__nuxt_island` path (incomplete fix for CVE-2026-46342)"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@nuxt/nitro-server",
-          "ge": "4.4.6",
-          "lt": "4.6.4",
-          "id": "CVE-2026-128076",
-          "ghsaId": "GHSA-hf59-9xwc-2g4p",
-          "cve": "CVE-2026-128076",
-          "cwe": "CWE-116",
-          "sev": "low",
-          "note": "Nuxt: Colliding island props can share one `/__nuxt_island` path (incomplete fix for CVE-2026-46342)"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@nuxt/nitro-server",
-          "ge": "3.21.6",
-          "lt": "4.0.0",
-          "id": "CVE-2026-128076",
-          "ghsaId": "GHSA-hf59-9xwc-2g4p",
-          "cve": "CVE-2026-128076",
-          "cwe": "CWE-116",
-          "sev": "low",
-          "note": "Nuxt: Colliding island props can share one `/__nuxt_island` path (incomplete fix for CVE-2026-46342)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0014
     }
   ]
 }
