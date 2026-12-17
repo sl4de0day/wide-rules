@@ -1,6 +1,6 @@
 {
   "version": "0.7241126",
-  "generatedAt": "2026-12-14T18:22:55.103Z",
+  "generatedAt": "2026-12-17T09:10:35.804Z",
   "totalRules": 761,
   "categories": {
     "AI_SECURITY": 13,
@@ -16288,11 +16288,12 @@
       ],
       "metadata": {
         "source": "wide-rules-auto-learn",
-        "status": "experimental",
+        "status": "verified",
         "quarantineUntil": "2026-12-16T15:52:03.479Z",
         "epss": 0.0108,
         "learnedAt": "2026-12-09T15:52:03.479Z",
-        "advisoryUrl": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp"
+        "advisoryUrl": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp",
+        "promotedAt": "2026-12-17T09:10:20.553Z"
       },
       "tests": {
         "positive": [
