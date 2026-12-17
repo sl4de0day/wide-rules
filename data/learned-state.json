@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T18:22:54.569Z",
+  "updatedAt": "2026-12-17T09:10:35.175Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -364,6 +364,31 @@
       "status": "skipped",
       "reason": "internal vendor implementation detail handled by OSV SCA",
       "at": "2026-12-14T18:22:54.569Z"
+    },
+    "CVE-2025-29927": {
+      "status": "skipped",
+      "reason": "internal vendor framework implementation detail handled by OSV SCA",
+      "at": "2026-12-17T09:10:21.512Z"
+    },
+    "CVE-2026-133968": {
+      "status": "skipped",
+      "reason": "Internal framework implementation detail for path confinement in local datastore methods handled by SCA.",
+      "at": "2026-12-17T09:10:24.874Z"
+    },
+    "CVE-2026-48356": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-17T09:10:28.413Z"
+    },
+    "CVE-2026-90436": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-17T09:10:31.722Z"
+    },
+    "CVE-2026-140097": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2026-12-17T09:10:35.175Z"
     }
   }
 }
