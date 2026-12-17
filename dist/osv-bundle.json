@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T09:10:20.393Z",
+  "generatedAt": "2026-12-17T12:19:57.598Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -14,10 +14,10 @@
       "npm": 466,
       "pip": 266,
       "maven": 333,
-      "go": 169,
-      "cargo": 47,
+      "go": 171,
+      "cargo": 46,
       "nuget": 500,
-      "composer": 180,
+      "composer": 179,
       "rubygems": 39
     }
   },
@@ -12774,6 +12774,29 @@
       "epss": 0.005
     },
     {
+      "name": "github.com/drakkan/sftpgo",
+      "le": "1.2.2",
+      "id": "CVE-2025-24366",
+      "ghsaId": "GHSA-vj7w-3m8c-6vpx",
+      "cve": "CVE-2025-24366",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "SFTPGo has insufficient sanitization of user provided rsync command",
+      "epss": 0.0073
+    },
+    {
+      "name": "github.com/drakkan/sftpgo/v2",
+      "ge": "0.9.5",
+      "lt": "2.6.5",
+      "id": "CVE-2025-24366",
+      "ghsaId": "GHSA-vj7w-3m8c-6vpx",
+      "cve": "CVE-2025-24366",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "SFTPGo has insufficient sanitization of user provided rsync command",
+      "epss": 0.0073
+    },
+    {
       "name": "github.com/esm-dev/esm.sh/web",
       "lt": "0.2.0",
       "id": "CVE-2026-102657",
@@ -14385,18 +14408,6 @@
       "sev": "high",
       "note": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes",
       "epss": 0.0045
-    },
-    {
-      "name": "apollo-router",
-      "ge": "2.12.0",
-      "lt": "2.16.1",
-      "id": "CVE-2026-102286",
-      "ghsaId": "GHSA-8j6q-96xg-96rr",
-      "cve": "CVE-2026-102286",
-      "cwe": "CWE-209",
-      "sev": "medium",
-      "note": "Apollo Router leaks composed schema SDL in input-object variable validation errors",
-      "epss": 0.0059
     },
     {
       "name": "apollo-router",
@@ -20741,18 +20752,6 @@
       "cwe": "CWE-184",
       "sev": "high",
       "note": "AdminNeo: RCE via SQLite VACUUM INTO (ATTACH Blocklist Bypass)"
-    },
-    {
-      "name": "adminneo-org/adminneo",
-      "ge": "4.6.0",
-      "lt": "5.5.1",
-      "id": "CVE-2026-96635",
-      "ghsaId": "GHSA-r2r4-v3vq-qv2g",
-      "cve": "CVE-2026-96635",
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "note": "AdminNeo: X-Forwarded-Prefix open redirect",
-      "epss": 0.0057
     },
     {
       "name": "adodb/adodb-php",
