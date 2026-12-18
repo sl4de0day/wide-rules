@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T17:29:08.244Z",
+  "generatedAt": "2026-12-18T21:34:07.726Z",
   "count": 1000,
   "advisories": [
     {
@@ -10645,6 +10645,49 @@
       "epss": 0.0123
     },
     {
+      "id": "CVE-2026-143945",
+      "ghsaId": "GHSA-x786-6gw9-p85p",
+      "cve": "CVE-2026-143945",
+      "cwe": "CWE-416",
+      "sev": "critical",
+      "summary": "Node.js: V8's JSON parser has a use-after-free",
+      "description": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
+      "publishedAt": "2026-12-17T21:34:47Z",
+      "updatedAt": "2026-12-18T19:42:53Z",
+      "url": "https://github.com/advisories/GHSA-x786-6gw9-p85p",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-143945",
+        "https://cna.openjsf.org/security-advisories.html",
+        "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "http://www.openwall.com/lists/oss-security/2026/12/17/12",
+        "https://github.com/v8/v8/commit/c00d450dc6098c50b94569ec8ae8a5c0ca77cb7f",
+        "https://github.com/badrelhouari/cve-2026-143945",
+        "https://issues.chromium.org/issues/567483993",
+        "https://news.ycombinator.com/item?id=50940790",
+        "http://www.openwall.com/lists/oss-security/2026/12/17/13",
+        "https://github.com/advisories/GHSA-x786-6gw9-p85p"
+      ],
+      "patchUrls": [
+        "https://github.com/v8/v8/commit/c00d450dc6098c50b94569ec8ae8a5c0ca77cb7f"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node",
+          "ge": "26.0.0",
+          "lt": "26.15.1",
+          "id": "CVE-2026-143945",
+          "ghsaId": "GHSA-x786-6gw9-p85p",
+          "cve": "CVE-2026-143945",
+          "cwe": "CWE-416",
+          "sev": "critical",
+          "note": "Node.js: V8's JSON parser has a use-after-free"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0122
+    },
+    {
       "id": "CVE-2026-62981",
       "ghsaId": "GHSA-q3p5-v4g2-85hm",
       "cve": "CVE-2026-62981",
@@ -17108,6 +17151,44 @@
       ],
       "kev": false,
       "epss": 0.0083
+    },
+    {
+      "id": "CVE-2026-61657",
+      "ghsaId": "GHSA-m257-f4fp-gr9f",
+      "cve": "CVE-2026-61657",
+      "cwe": "CWE-789",
+      "sev": "high",
+      "summary": "zserio-runtime: Denial of service via unchecked variable-size array preallocation",
+      "description": "## Summary\n\nThe fix for GHSA-cwq5-8pvq-j65j shipped in zserio-runtime 2.18.1 is incomplete. The new bounds check in `Array.read()` is gated on `arrayTraits.isBitSizeOfConstant()`, which returns `false` for variable-size element types including strings and complex structs. For those types the check is never reached, `rawArray.reset(readSize)` executes unconditionally with an attacker-controlled value, and a 5-byte payload declaring `Integer.MAX_VALUE` elements causes an attempted ~16 GB heap allocation that crashes any process parsing untrusted zserio data — with no authentication required.\n\n## Details\n\n**File:** `compiler/extensions/java/runtime/src/zserio/runtime/array/Array.java`\n\nThe partial fix added a bounds check inside an `if (arrayTraits.isBitSizeOfConstant())` block:\n\n```java\nif (arrayType == ArrayType.AUTO) {\n    readSize = reader.readVarSize();   // attacker-controlled\n}\n\nif (arrayTraits.isBitSizeOfConstant()) {\n    // bounds check — only executed for fixed-size primitive types\n    final int elementSize = arrayTraits.bitSizeOf(reader.getBitPosition(), ArrayElement.Dummy);\n    if (reader.getBitPosition() + (long)readSize * elementSize > reader.getBufferBitSize()) {\n        throw new IOException(\"Array: Array size exceeds buffer length!\");\n    }\n}\n\nrawArray.reset(readSize);   // ← always executes; no guard for variable-size types\n```\n\nTwo widely-used trait classes return `false` for `isBitSizeOfConstant()`, bypassing the guard:\n\n- **`StringArrayTraits`** — `compiler/extensions/java/runtime/src/zserio/runtime/array/ArrayTraits.java` — used for every string field in a schema\n- **`ObjectArrayTraits`** — same file — used for every array of generated struct or union types\n\nFor these types, `rawArray.reset(Integer.MAX_VALUE)` calls `new String[2_147_483_647]` (or equivalent object array), attempting to allocate ~16 GB of heap references, which raises an unrecoverable `OutOfMemoryError`.\n\nThe 5-byte varSize encoding for `Integer.MAX_VALUE` is `0x83 0xFF 0xFF 0xFF 0xFF`.\n\n**Suggested fix:** Move the bounds check outside the `isBitSizeOfConstant()` block so it applies unconditionally before `rawArray.reset()`. For variable-size elements, one bit per element is a sound lower bound:\n\n```java\nif (reader.getBitPosition() + readSize > reader.getBufferBitSize()) {\n    throw new IOException(\"Array: Array size exceeds buffer length!\");\n}\nrawArray.reset(readSize);\n```\n\n## PoC\n\n**Requirements:** zserio-runtime source from HEAD (`compiler/extensions/java/runtime/src/",
+      "publishedAt": "2026-12-18T19:21:17Z",
+      "updatedAt": "2026-12-18T19:21:20Z",
+      "url": "https://github.com/advisories/GHSA-m257-f4fp-gr9f",
+      "references": [
+        "https://github.com/ndsev/zserio/security/advisories/GHSA-cwq5-8pvq-j65j",
+        "https://github.com/ndsev/zserio/security/advisories/GHSA-m257-f4fp-gr9f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-61657",
+        "https://github.com/ndsev/zserio/commit/89ad53b1341a2736b6a21d228e5ba4b00c23e4b5",
+        "https://github.com/ndsev/zserio/releases/tag/v2.18.2",
+        "https://github.com/advisories/GHSA-m257-f4fp-gr9f"
+      ],
+      "patchUrls": [
+        "https://github.com/ndsev/zserio/commit/89ad53b1341a2736b6a21d228e5ba4b00c23e4b5"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "io.github.ndsev:zserio-runtime",
+          "lt": "2.18.2",
+          "id": "CVE-2026-61657",
+          "ghsaId": "GHSA-m257-f4fp-gr9f",
+          "cve": "CVE-2026-61657",
+          "cwe": "CWE-789",
+          "sev": "high",
+          "note": "zserio-runtime: Denial of service via unchecked variable-size array preallocation"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0082
     },
     {
       "id": "CVE-2026-85281",
@@ -41811,6 +41892,163 @@
       "epss": 0.0037
     },
     {
+      "id": "CVE-2026-93547",
+      "ghsaId": "GHSA-7574-87vg-px7c",
+      "cve": "CVE-2026-93547",
+      "cwe": "CWE-285",
+      "sev": "medium",
+      "summary": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets",
+      "description": "A missing authorization check in the Vaadin Spreadsheet component allows an authenticated user of an application that renders a spreadsheet to add or replace cell comments on a sheet that has protection enabled, including on cells that are locked. Writing a comment to a cell that does not exist yet also creates the row and the cell.\n\nSee https://vaadin.com/security/cve-2026-93547 for the full advisory, the affected version table and the fixed releases.",
+      "publishedAt": "2026-12-18T20:51:46Z",
+      "updatedAt": "2026-12-18T20:51:52Z",
+      "url": "https://github.com/advisories/GHSA-7574-87vg-px7c",
+      "references": [
+        "https://github.com/vaadin/flow-components/security/advisories/GHSA-7574-87vg-px7c",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-93547",
+        "https://github.com/vaadin/flow-components/pull/9905",
+        "https://github.com/vaadin/flow-components/pull/9907",
+        "https://github.com/vaadin/flow-components/pull/9908",
+        "https://github.com/vaadin/flow-components/pull/9909",
+        "https://github.com/vaadin/flow-components/pull/9910",
+        "https://github.com/vaadin/flow-components/pull/9956",
+        "https://github.com/vaadin/spreadsheet/pull/866",
+        "https://vaadin.com/security/cve-2026-93547",
+        "https://github.com/advisories/GHSA-7574-87vg-px7c"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/flow-components/pull/9905",
+        "https://github.com/vaadin/flow-components/pull/9907",
+        "https://github.com/vaadin/flow-components/pull/9908",
+        "https://github.com/vaadin/flow-components/pull/9909",
+        "https://github.com/vaadin/flow-components/pull/9910",
+        "https://github.com/vaadin/flow-components/pull/9956"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "23.1.0",
+          "lt": "23.6.14",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.0.0",
+          "lt": "24.9.22",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.10.0",
+          "lt": "24.10.10",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.0.0",
+          "lt": "25.1.12",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.2.0",
+          "lt": "25.2.7",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-spreadsheet-flow",
+          "ge": "23.1.0",
+          "lt": "23.6.14",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-spreadsheet-flow",
+          "ge": "24.0.0",
+          "lt": "24.9.22",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-spreadsheet-flow",
+          "ge": "24.10.0",
+          "lt": "24.10.10",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-spreadsheet-flow",
+          "ge": "25.0.0",
+          "lt": "25.1.12",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-spreadsheet-flow",
+          "ge": "25.2.0",
+          "lt": "25.2.7",
+          "id": "CVE-2026-93547",
+          "ghsaId": "GHSA-7574-87vg-px7c",
+          "cve": "CVE-2026-93547",
+          "cwe": "CWE-285",
+          "sev": "medium",
+          "note": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0036
+    },
+    {
       "id": "CVE-2026-54526",
       "ghsaId": "GHSA-48p8-g2fx-3wwm",
       "cve": "CVE-2026-54526",
@@ -51862,6 +52100,45 @@
       "epss": 0.0021
     },
     {
+      "id": "CVE-2026-58468",
+      "ghsaId": "GHSA-mcxg-3vgg-9774",
+      "cve": "CVE-2026-58468",
+      "cwe": "CWE-918",
+      "sev": "medium",
+      "summary": "NocoBase serverRequest wrapper allows server-side request forgery",
+      "description": "NocoBase through 2.1.20 contains a server-side request forgery vulnerability in the serverRequest wrapper that allows authenticated administrators to issue arbitrary outbound HTTP requests by supplying malicious URLs to workflow request nodes, custom request action buttons, or the AI plugin. Attackers can target loopback addresses, RFC-1918 private ranges, and cloud instance metadata endpoints to perform internal network port enumeration, host discovery, and retrieval of IAM role credentials from the instance metadata service. v2.1.18 added a warning message for when SERVER_REQUEST_WHITELIST is not configured.",
+      "publishedAt": "2026-07-07T21:31:36Z",
+      "updatedAt": "2026-12-18T17:29:33Z",
+      "url": "https://github.com/advisories/GHSA-mcxg-3vgg-9774",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-58468",
+        "https://github.com/nocobase/nocobase/issues/9962",
+        "https://github.com/nocobase/nocobase/pull/9966",
+        "https://github.com/nocobase/nocobase/commit/5706fb48d9bbe190f9e0044c6d5c87fc5b68c7f1",
+        "https://www.vulncheck.com/advisories/nocobase-server-side-request-forgery-via-serverrequest-wrapper",
+        "https://github.com/advisories/GHSA-mcxg-3vgg-9774"
+      ],
+      "patchUrls": [
+        "https://github.com/nocobase/nocobase/pull/9966",
+        "https://github.com/nocobase/nocobase/commit/5706fb48d9bbe190f9e0044c6d5c87fc5b68c7f1"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "nocobase",
+          "le": "0.1.5",
+          "id": "CVE-2026-58468",
+          "ghsaId": "GHSA-mcxg-3vgg-9774",
+          "cve": "CVE-2026-58468",
+          "cwe": "CWE-918",
+          "sev": "medium",
+          "note": "NocoBase serverRequest wrapper allows server-side request forgery"
+        }
+      ],
+      "kev": false,
+      "epss": 0.002
+    },
+    {
       "id": "CVE-2026-76894",
       "ghsaId": "GHSA-vqff-r82h-9crc",
       "cve": "CVE-2026-76894",
@@ -53410,167 +53687,6 @@
           "cwe": "CWE-346",
           "sev": "low",
           "note": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-126355",
-      "ghsaId": "GHSA-46wx-v44x-9hh2",
-      "cve": "CVE-2026-126355",
-      "cwe": "CWE-352",
-      "sev": "medium",
-      "summary": "Hono: `csrf()` does not check requests sent by hyperlink auditing (`text/ping`)",
-      "description": "### Summary\n\n`csrf()` validates a request only when its `Content-Type` is one of the three types an HTML form can send. Chromium's hyperlink auditing (`<a ping>`) sends a cross-origin POST with the user's cookies and the content type `text/ping`, which is not in that list. The middleware does not look at `Origin` or `Sec-Fetch-Site` for such a request, so it is passed to the handler.\n\n### Details\n\nThe middleware skips the origin check when the content type is not one that a form submission produces. The assumption was that any other content type requires a CORS preflight and therefore cannot be sent cross-origin with credentials. Hyperlink auditing is an exception: Chrome and Edge send the ping as a credentialed POST without a preflight, with a fixed body and `Content-Type: text/ping`.\n\nA page on another origin can therefore trigger a POST to any URL of the application. The `csrf()` options for `origin` and `secFetchSite` do not change the outcome, because neither header is evaluated for the request.\n\nThe request body is fixed, so only actions whose effect does not depend on the body can be triggered. Firefox does not send pings by default. As with any CSRF, the user's cookie must be sent with the request, which with the default `SameSite=Lax` means a same-site origin or a cookie set with `SameSite=None`.\n\n### Impact\n\nA user who visits a malicious page in Chrome or Edge while logged in to an application protected by `csrf()` can be made to send a state-changing request to that application, such as logging out, deleting a resource, or toggling a setting that is selected by the path or query string.\n\nThis issue affects applications that rely on `csrf()` as their CSRF protection and expose state-changing endpoints whose effect does not depend on the request body.\n\n### Workarounds\n\nReject requests with a `Content-Type` of `text/ping` in a middleware registered before `csrf()`, or set session cookies with `SameSite=Strict`.",
-      "publishedAt": "2026-11-12T23:31:25Z",
-      "updatedAt": "2026-11-12T23:31:26Z",
-      "url": "https://github.com/advisories/GHSA-46wx-v44x-9hh2",
-      "references": [
-        "https://github.com/honojs/hono/security/advisories/GHSA-46wx-v44x-9hh2",
-        "https://github.com/honojs/hono/commit/bf16471913b5199212dac33f5d170f94745dd26a",
-        "https://github.com/honojs/hono/releases/tag/v4.13.16",
-        "https://github.com/advisories/GHSA-46wx-v44x-9hh2"
-      ],
-      "patchUrls": [
-        "https://github.com/honojs/hono/commit/bf16471913b5199212dac33f5d170f94745dd26a"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "hono",
-          "lt": "4.13.16",
-          "id": "CVE-2026-126355",
-          "ghsaId": "GHSA-46wx-v44x-9hh2",
-          "cve": "CVE-2026-126355",
-          "cwe": "CWE-352",
-          "sev": "medium",
-          "note": "Hono: `csrf()` does not check requests sent by hyperlink auditing (`text/ping`)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-64672",
-      "ghsaId": "GHSA-wv6g-x823-wx9m",
-      "cve": "CVE-2026-64672",
-      "cwe": "CWE-59",
-      "sev": "medium",
-      "summary": "Terragrunt catalog predictable temp symlink clobber",
-      "description": "### Summary\n\nTerragrunt's `terragrunt catalog` command clones each repository referenced in your catalog configuration into a temporary working directory. In affected versions, the clone path it derived was deterministic and sat under the shared system temporary directory, in the form `<tmp>/catalog-<base64 sha1 of the repo URL>`. Because that path was predictable and Terragrunt followed a symlink already present there instead of rejecting it, a local attacker could plant a symlink at that path and cause Terragrunt to delete a directory and re-clone into it outside the intended temporary root.\n\n### Impact\n\nThis affected users who ran `terragrunt catalog` on a host they shared with other local users or processes they did not fully trust, such as a multi-user server or a shared CI runner. The attack required a local attacker: a separate local user or process able to write to the shared system temporary directory. It was not remotely exploitable, and the victim had to run `terragrunt catalog` while the attacker's symlink was already in place.\n\nBecause the predictable path depended only on the repository URL being cataloged and the location of the system temporary directory, the attacker could compute it in advance and plant a symlink there before the victim ran the command. When the victim ran `terragrunt catalog`, Terragrunt followed the symlink out of the intended temporary root, deleted an existing `<repoName>` directory under the attacker-chosen parent, and repopulated that path with the cloned repository contents. All of this happened in the security context of the user running Terragrunt.\n\nThe attacker controlled the parent directory the symlink pointed to, but not the leaf name: the leaf was fixed to `<repoName>`, derived from the repository URL the victim cataloged. The primitive was deletion of an existing `<repoName>` directory outside the temporary root, followed by a re-clone into that same path. On a single-user machine with no hostile local processes, exposure was minimal.\n\n### Affected Versions\n\n- Terragrunt `< v1.1.1`\n\n### Patches\n\nThis vulnerability has been resolved in Terragrunt version `v1.1.1`.\n\nAll users are strongly advised to upgrade.\n\n### Workarounds\n\nIf you cannot upgrade immediately, ensure that you do not allow untrusted parties to control the values of `TMPDIR`, `TMP`, and `TEMP` in environments where you run `terragrunt catalog`.\n\n### Technical Details\n\nWhen you run `terragrunt catalog`, the catalog service iterates over the repo",
-      "publishedAt": "2026-10-15T18:21:35Z",
-      "updatedAt": "2026-11-12T06:38:41Z",
-      "url": "https://github.com/advisories/GHSA-wv6g-x823-wx9m",
-      "references": [
-        "https://github.com/gruntwork-io/terragrunt/security/advisories/GHSA-wv6g-x823-wx9m",
-        "https://github.com/gruntwork-io/terragrunt/pull/6438",
-        "https://github.com/gruntwork-io/terragrunt/commit/668891c5a2ad2996f134bb8b00098754674ea94a",
-        "https://github.com/advisories/GHSA-wv6g-x823-wx9m"
-      ],
-      "patchUrls": [
-        "https://github.com/gruntwork-io/terragrunt/pull/6438",
-        "https://github.com/gruntwork-io/terragrunt/commit/668891c5a2ad2996f134bb8b00098754674ea94a"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/gruntwork-io/terragrunt",
-          "lt": "1.1.1",
-          "id": "CVE-2026-64672",
-          "ghsaId": "GHSA-wv6g-x823-wx9m",
-          "cve": "CVE-2026-64672",
-          "cwe": "CWE-59",
-          "sev": "medium",
-          "note": "Terragrunt catalog predictable temp symlink clobber"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-119192",
-      "ghsaId": "GHSA-6qrw-m8cv-hcxf",
-      "cve": "CVE-2026-119192",
-      "cwe": "CWE-347",
-      "sev": "high",
-      "summary": "Forge: RSA PKCS#1 v1.5 signature forgery via non-canonical DigestInfo encoding",
-      "description": "### Summary\nRSASSA-PKCS1-v1_5 signature verification (`publicKey.verify()` with the default scheme, also used by X.509 certificate and PKCS#7 verification) accepted non-canonical BER encodings of the DigestInfo, such as NULL parameters with content and non-minimal lengths. These leave attacker-controlled bytes inside an accepted DigestInfo, which allows signatures to be forged without the private key for RSA keys with a low public exponent (e=3). Fixed in node-forge 1.4.1.\n\n### Details\nIn `lib/rsa.js`, `key.verify()` with the default `RSASSA-PKCS1-V1_5` scheme removes the padding, parses the recovered DigestInfo with the lenient BER parser `asn1.fromDer()` and checks its structure with `asn1.validate()` against `digestInfoValidator`. Neither requires a canonical DER encoding, so verification accepted, among others:\n- NULL parameters with content bytes (e.g. `05 40 <64 bytes>`)\n- non-NULL or constructed values in the parameters position\n- non-minimal (long form) and indefinite lengths\n- non-canonical OID encodings (padded subidentifiers, trailing bytes)\n\nThese leave attacker-controlled bytes inside an accepted DigestInfo. For RSA keys with a low public exponent (e=3) this allows signatures to be forged without the private key (BERserk / Bleichenbacher-style forgery, see CVE-2014-1568).\n\nRFC 8017 section 8.2.2 verifies a signature by encoding the expected EMSA-PKCS1-v1_5 message and comparing it with the recovered one; section 9.2 defines the DigestInfo encoding.\n\nThe fix adds `_encodeDigestInfo()`, which DER-encodes the expected DigestInfo from the digest algorithm OID and the digest (with and without NULL parameters). Verification now requires the recovered DigestInfo to match one of these encodings byte for byte. The same change fixes GHSA-2g46-22mc-6gwp (CVE-2026-85393).\n\n#### Patches\nFixed in node-forge 1.4.1. Verification now re-encodes the expected DigestInfo and requires a byte-for-byte match (RFC 8017 section 8.2.2).\n\n#### Workarounds\nDo not use RSA keys with a low public exponent (e=3) for signature verification.\n\n#### References\n- https://www.rfc-editor.org/rfc/rfc8017#section-8.2.2\n- https://www.rfc-editor.org/rfc/rfc8017#section-9.2\n- CVE-2026-85393 / GHSA-2g46-22mc-6gwp (related, same fix)\n- CVE-2026-33894 / https://github.com/digitalbazaar/forge/security/advisories/GHSA-ppp5-5v6c-4jwp\n- https://www.cve.org/CVERecord?id=CVE-2014-1568 (BERserk)\n\n#### Severity\nCVSS 3.1: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N (7.5, High)\nCVSS 4.0 (informatio",
-      "publishedAt": "2026-11-10T15:57:34Z",
-      "updatedAt": "2026-11-10T15:57:35Z",
-      "url": "https://github.com/advisories/GHSA-6qrw-m8cv-hcxf",
-      "references": [
-        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-2g46-22mc-6gwp",
-        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-6qrw-m8cv-hcxf",
-        "https://github.com/digitalbazaar/forge/commit/2bce9d477a2ff436e86ff9694ae999f1552aa2bb",
-        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.1",
-        "https://github.com/advisories/GHSA-6qrw-m8cv-hcxf"
-      ],
-      "patchUrls": [
-        "https://github.com/digitalbazaar/forge/commit/2bce9d477a2ff436e86ff9694ae999f1552aa2bb"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "lt": "1.4.1",
-          "id": "CVE-2026-119192",
-          "ghsaId": "GHSA-6qrw-m8cv-hcxf",
-          "cve": "CVE-2026-119192",
-          "cwe": "CWE-347",
-          "sev": "high",
-          "note": "Forge: RSA PKCS#1 v1.5 signature forgery via non-canonical DigestInfo encoding"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-93363",
-      "ghsaId": "GHSA-mc8m-rr6c-r5qr",
-      "cve": "CVE-2026-93363",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "summary": "@payloadcms/storage-vercel-blob has access control bypass of uploads in Vercel Storage adapter",
-      "description": "### Impact\nIn affected configurations, client upload access does not consistently align with the associated collection’s access configuration.\n\nYou are affected if:\n- You use client uploads with `@payloadcms/storage-vercel-blob`.\n- Authenticated users can access the client-upload route.\n\nApplications that do not enable client uploads are not affected.\n\n### Patches\nClient uploads now require authentication and the appropriate collection-level access before upload access is granted.\n\nUsers should upgrade Payload packages to `>= 3.90.0` or `>= 4.0.0-canary.34`.\n\n### Workarounds\nUpgrading to a patched version is recommended. Until you can upgrade, disable client uploads or configure the upload route’s access control to enforce the associated collection’s permissions.",
-      "publishedAt": "2026-11-04T17:00:39Z",
-      "updatedAt": "2026-11-04T17:00:40Z",
-      "url": "https://github.com/advisories/GHSA-mc8m-rr6c-r5qr",
-      "references": [
-        "https://github.com/payloadcms/payload/security/advisories/GHSA-mc8m-rr6c-r5qr",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-93363",
-        "https://github.com/payloadcms/payload/commit/47abe9bb5c444330dbfaa9a5bc2033337932270b",
-        "https://github.com/payloadcms/payload/releases/tag/v3.90.0",
-        "https://www.vulncheck.com/advisories/payload-cms-storage-vercel-blob-adapter-improper-access-control-on-upload-route",
-        "https://github.com/advisories/GHSA-mc8m-rr6c-r5qr"
-      ],
-      "patchUrls": [
-        "https://github.com/payloadcms/payload/commit/47abe9bb5c444330dbfaa9a5bc2033337932270b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@payloadcms/storage-vercel-blob",
-          "ge": "3.25.0",
-          "lt": "3.90.0",
-          "id": "CVE-2026-93363",
-          "ghsaId": "GHSA-mc8m-rr6c-r5qr",
-          "cve": "CVE-2026-93363",
-          "cwe": "CWE-862",
-          "sev": "medium",
-          "note": "@payloadcms/storage-vercel-blob has access control bypass of uploads in Vercel Storage adapter"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@payloadcms/storage-vercel-blob",
-          "ge": "4.0.0-canary.0",
-          "lt": "4.0.0-canary.34",
-          "id": "CVE-2026-93363",
-          "ghsaId": "GHSA-mc8m-rr6c-r5qr",
-          "cve": "CVE-2026-93363",
-          "cwe": "CWE-862",
-          "sev": "medium",
-          "note": "@payloadcms/storage-vercel-blob has access control bypass of uploads in Vercel Storage adapter"
         }
       ],
       "kev": false,
