@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T11:57:40.593Z",
+  "generatedAt": "2026-12-18T17:29:08.244Z",
   "count": 1000,
   "advisories": [
     {
@@ -554,7 +554,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.9921
+      "epss": 0.9948
     },
     {
       "id": "CVE-2026-34486",
@@ -2157,7 +2157,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.1862
+      "epss": 0.1999
     },
     {
       "id": "CVE-2026-59822",
@@ -9558,6 +9558,42 @@
       "epss": 0.0151
     },
     {
+      "id": "CVE-2026-137189",
+      "ghsaId": "GHSA-f8rf-rcrx-h6r9",
+      "cve": "CVE-2026-137189",
+      "cwe": "CWE-346",
+      "sev": "critical",
+      "summary": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
+      "description": "## Summary\n\nThe fix for CVE-2026-77359/CVE-2026-77318 (GHSA-9x8x-crjq-g64h) added a middleware that checks whether `request.url.hostname` is `localhost`/`127.0.0.1`/`::1` before allowing access to the `/api/connect`, `/api/stop`, and `/api/healthz` management routes. That check reads Starlette's parsed URL, which is built from the client-supplied `Host` header whenever one is present - not from the actual TCP peer address. A single request with a forged `Host: localhost` header, regardless of where it actually originates, passes the check.\n\n## Details\n\n- `jupyter_mcp_server/server.py:105-169` - `ManagementRouteSecurityMiddleware.dispatch` and `_is_local_hostname` (lines 110-111) do a pure string comparison against the parsed Host header, never referencing `request.client` or `scope[\"client\"]` (confirmed via grep - neither appears anywhere in this file).\n- Confirmed against the actual pinned dependency: `starlette==1.6.0`'s `datastructures.py` builds `URL.netloc` from `scope[\"headers\"]`'s host entry (validated only against a syntax regex) whenever present, falling back to `scope[\"server\"]` (the real bind address) only if the header is absent or malformed.\n- `utils.py:429` - the server still binds `0.0.0.0` by default, so this is reachable from the network, not just localhost.\n\n## Proof of Concept\n\nStarted the real server (`--insecure-mcp-noauth --transport streamable-http`).\n\n`curl -X PUT /api/connect -H \"Host: evil.com\"` correctly returns 421 Misdirected Request.\n\nThe same request with `-H \"Host: localhost\"` and a full attacker-controlled payload (`code_sandbox_url`, `document_url`, tokens) is accepted - server logs confirm the `connect()` handler ran, `DocumentCodeSandbox(**data)` validated, and `set_config()` overwrote the live server's `code_sandbox_url` with the attacker's URL, followed by the server actually attempting to connect a kernel to attacker infrastructure.\n\n## Scoping\n\nIn `--mcp-token` (secure) mode, `/api/connect` and `/api/stop` still correctly require a valid bearer token after the Host check passes, so the spoof alone doesn't achieve full config hijack there - only `/api/healthz` is reachable via the spoof in that mode, which is a lower-severity status/info-disclosure gap, not a full takeover. The full critical-severity impact (unauthenticated backend hijack) is specific to `--insecure-mcp-noauth` mode, which your own CLI already labels \"NOT recommended for production\" - but that mode's entire security guarantee currently rests on this o",
+      "publishedAt": "2026-11-30T20:39:44Z",
+      "updatedAt": "2026-11-30T20:39:44Z",
+      "url": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9",
+      "references": [
+        "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-f8rf-rcrx-h6r9",
+        "https://github.com/datalayer/jupyter-mcp-server/commit/5db55d551f929a19b2acb6248385fc87383b419b",
+        "https://github.com/datalayer/jupyter-mcp-server/releases/tag/v2.1.3",
+        "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9"
+      ],
+      "patchUrls": [
+        "https://github.com/datalayer/jupyter-mcp-server/commit/5db55d551f929a19b2acb6248385fc87383b419b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "jupyter-mcp-server",
+          "lt": "2.1.3",
+          "id": "CVE-2026-137189",
+          "ghsaId": "GHSA-f8rf-rcrx-h6r9",
+          "cve": "CVE-2026-137189",
+          "cwe": "CWE-346",
+          "sev": "critical",
+          "note": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0145
+    },
+    {
       "id": "CVE-2026-133643",
       "ghsaId": "GHSA-5jqp-rc23-6528",
       "cve": "CVE-2026-133643",
@@ -11759,6 +11795,63 @@
       ],
       "kev": false,
       "epss": 0.0112
+    },
+    {
+      "id": "CVE-2025-26625",
+      "ghsaId": "GHSA-6pvw-g552-53c5",
+      "cve": "CVE-2025-26625",
+      "cwe": "CWE-59",
+      "sev": "high",
+      "summary": "Git LFS may write to arbitrary files via crafted symlinks",
+      "description": "### Impact\n\nWhen populating a Git repository's working tree with the contents of Git LFS objects, certain Git LFS commands may write to files visible outside the current Git working tree if symbolic or hard links exist which collide with the paths of files tracked by Git LFS.\n\nGit LFS has resolved this problem by revising the `git lfs checkout` and `git lfs pull` commands so that they check for symbolic links in the same manner as performed by Git before writing to files in the working tree.  These commands now also remove existing files in the working tree before writing new files in their place.\n\nAs well, Git LFS has resolved a problem whereby the `git lfs checkout` and `git lfs pull` commands, when run in a bare repository, could write to files visible outside the repository.  While a specific and relatively unlikely set of conditions were required for this to occur, it is no longer possible under any circumstances.\n\n### Patches\n\nThis problem exists in all versions since 0.5.2 and is patched in v3.7.1.  All users should upgrade to v3.7.1.\n\n### Workarounds\n\nSupport for symlinks in Git may be disabled by setting the `core.symlinks` configuration option to `false`, after which further clones and fetches will not create symbolic links.  However, any symbolic or hard links in existing repositories will still provide the opportunity for Git LFS to write to their targets.\n\n### References\n\n- https://github.com/git-lfs/git-lfs/security/advisories/GHSA-6pvw-g552-53c5\n- https://nvd.nist.gov/vuln/detail/CVE-2025-26625\n- https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-26625\n- https://github.com/git-lfs/git-lfs/releases/tag/v3.7.1\n- [git-lfs/git-lfs@5c11ffce9a](https://github.com/git-lfs/git-lfs/commit/5c11ffce9a4f095ff356bc781e2a031abb46c1a8)\n- [git-lfs/git-lfs@0cffe93176](https://github.com/git-lfs/git-lfs/commit/0cffe93176b870055c9dadbb3cc9a4a440e98396)\n- [git-lfs/git-lfs@d02bd13f02](https://github.com/git-lfs/git-lfs/commit/d02bd13f02ef76f6807581cd6b34709069cb3615)\n\n### For more information\n\nIf you have any questions or comments about this advisory:\n* For general questions, start a discussion in the Git LFS [discussion forum](https://github.com/git-lfs/git-lfs/discussions).\n* For reports of additional vulnerabilities, please follow the Git LFS [security reporting policy](https://github.com/git-lfs/git-lfs/blob/main/SECURITY.md).",
+      "publishedAt": "2025-10-17T17:05:03Z",
+      "updatedAt": "2026-12-18T16:45:08Z",
+      "url": "https://github.com/advisories/GHSA-6pvw-g552-53c5",
+      "references": [
+        "https://github.com/git-lfs/git-lfs/security/advisories/GHSA-6pvw-g552-53c5",
+        "https://github.com/git-lfs/git-lfs/commit/0cffe93176b870055c9dadbb3cc9a4a440e98396",
+        "https://github.com/git-lfs/git-lfs/commit/5c11ffce9a4f095ff356bc781e2a031abb46c1a8",
+        "https://github.com/git-lfs/git-lfs/commit/d02bd13f02ef76f6807581cd6b34709069cb3615",
+        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-26625",
+        "https://github.com/git-lfs/git-lfs/releases/tag/v3.7.1",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-26625",
+        "https://lists.debian.org/debian-lts-announce/2026/05/msg00055.html",
+        "https://lists.debian.org/debian-lts-announce/2026/10/msg00040.html",
+        "https://github.com/advisories/GHSA-6pvw-g552-53c5"
+      ],
+      "patchUrls": [
+        "https://github.com/git-lfs/git-lfs/commit/0cffe93176b870055c9dadbb3cc9a4a440e98396",
+        "https://github.com/git-lfs/git-lfs/commit/5c11ffce9a4f095ff356bc781e2a031abb46c1a8",
+        "https://github.com/git-lfs/git-lfs/commit/d02bd13f02ef76f6807581cd6b34709069cb3615"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/git-lfs/git-lfs",
+          "ge": "0.5.2",
+          "le": "2.13.3",
+          "id": "CVE-2025-26625",
+          "ghsaId": "GHSA-6pvw-g552-53c5",
+          "cve": "CVE-2025-26625",
+          "cwe": "CWE-59",
+          "sev": "high",
+          "note": "Git LFS may write to arbitrary files via crafted symlinks"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/git-lfs/git-lfs/v3",
+          "ge": "3.0.0",
+          "lt": "3.7.1",
+          "id": "CVE-2025-26625",
+          "ghsaId": "GHSA-6pvw-g552-53c5",
+          "cve": "CVE-2025-26625",
+          "cwe": "CWE-59",
+          "sev": "high",
+          "note": "Git LFS may write to arbitrary files via crafted symlinks"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0111
     },
     {
       "id": "CVE-2026-127929",
@@ -31142,6 +31235,54 @@
       "epss": 0.0052
     },
     {
+      "id": "CVE-2026-75602",
+      "ghsaId": "GHSA-h6cj-26g5-67fv",
+      "cve": "CVE-2026-75602",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "summary": "OpenList: Authenticated arbitrary file write via Content-Disposition path traversal in SimpleHttp offline-download tool",
+      "description": "### Summary\n\nAlist's offline-download feature (`POST /api/fs/add_offline_download` with `tool: \"SimpleHttp\"`) accepts an attacker-supplied URL, fetches it, and saves the bytes under a per-task temp directory before transferring to the user's destination storage. The temp filename is taken from the response's `Content-Disposition` header (attacker-controlled when the URL points to an attacker HTTP server), passed verbatim to `filepath.Join(tempDir, filename)`, and written via `os.Create` with no containment check. Go's `filepath.Join` calls `Clean` on the result, which collapses `..` segments and lets the attacker traverse out of `tempDir` to write any file the alist process can write.\n\nA non-admin user with `PermAddOfflineDownload` permission on any path is sufficient.\n\n### Affected code\n\n`internal/offline_download/http/util.go` — filename returned verbatim from header:\n\n```go\nfunc parseFilenameFromContentDisposition(contentDisposition string) (string, error) {\n    if contentDisposition == \"\" {\n        return \"\", fmt.Errorf(\"Content-Disposition is empty\")\n    }\n    _, params, err := mime.ParseMediaType(contentDisposition)\n    if err != nil {\n        return \"\", err\n    }\n    filename := params[\"filename\"]\n    if filename == \"\" {\n        return \"\", fmt.Errorf(\"filename not found in Content-Disposition: [%s]\", contentDisposition)\n    }\n    return filename, nil   // ← no traversal stripping\n}\n```\n\n`internal/offline_download/http/client.go` (`SimpleHttp.Run`):\n\n```go\nfilename := path.Base(urlPath)                                         // safe\nif n, err := parseFilenameFromContentDisposition(resp.Header.Get(\"Content-Disposition\")); err == nil {\n    filename = n                                                       // UNSAFE — no sanitization\n}\n_ = os.MkdirAll(task.TempDir, os.ModePerm)\nfilePath := filepath.Join(task.TempDir, filename)                      // filepath.Join calls Clean; \"../\" escapes tempDir\nfile, err := os.Create(filePath)                                       // arbitrary file create+truncate\n_, _ = utils.CopyWithCtx(task.Ctx(), file, resp.Body, fileSize, task.SetProgress)\n```\n\n`server/handles/offline_download.go` (`AddOfflineDownload`) is mounted under normal user auth (not `AuthAdmin`). The only permission check is `common.HasPermission(perm, common.PermAddOfflineDownload)`.\n\nNote: `tryPutUrl` in `internal/offline_download/tool/add.go` is a partial bypass for cloud-storage destinations whose driver implements `PutURL` (e.g., 115 Cloud, PikPa",
+      "publishedAt": "2026-09-03T17:37:20Z",
+      "updatedAt": "2026-12-18T15:42:00Z",
+      "url": "https://github.com/advisories/GHSA-h6cj-26g5-67fv",
+      "references": [
+        "https://github.com/OpenListTeam/OpenList/security/advisories/GHSA-h6cj-26g5-67fv",
+        "https://github.com/OpenListTeam/OpenList/commit/9cc5dd969b9833c8cb4e14c338c3571dfdbe2108",
+        "https://github.com/OpenListTeam/OpenList/releases/tag/v4.2.3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-75602",
+        "https://github.com/advisories/GHSA-h6cj-26g5-67fv"
+      ],
+      "patchUrls": [
+        "https://github.com/OpenListTeam/OpenList/commit/9cc5dd969b9833c8cb4e14c338c3571dfdbe2108"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/OpenListTeam/OpenList",
+          "le": "1.0.6",
+          "id": "CVE-2026-75602",
+          "ghsaId": "GHSA-h6cj-26g5-67fv",
+          "cve": "CVE-2026-75602",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "OpenList: Authenticated arbitrary file write via Content-Disposition path traversal in SimpleHttp offline-download tool"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/OpenListTeam/OpenList/v4",
+          "lt": "4.2.3",
+          "id": "CVE-2026-75602",
+          "ghsaId": "GHSA-h6cj-26g5-67fv",
+          "cve": "CVE-2026-75602",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "OpenList: Authenticated arbitrary file write via Content-Disposition path traversal in SimpleHttp offline-download tool"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0051
+    },
+    {
       "id": "CVE-2026-111211",
       "ghsaId": "GHSA-cc89-hg86-h2hx",
       "cve": "CVE-2026-111211",
@@ -35543,42 +35684,6 @@
           "cwe": "CWE-20",
           "sev": "high",
           "note": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0044
-    },
-    {
-      "id": "CVE-2026-137189",
-      "ghsaId": "GHSA-f8rf-rcrx-h6r9",
-      "cve": "CVE-2026-137189",
-      "cwe": "CWE-346",
-      "sev": "critical",
-      "summary": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
-      "description": "## Summary\n\nThe fix for CVE-2026-77359/CVE-2026-77318 (GHSA-9x8x-crjq-g64h) added a middleware that checks whether `request.url.hostname` is `localhost`/`127.0.0.1`/`::1` before allowing access to the `/api/connect`, `/api/stop`, and `/api/healthz` management routes. That check reads Starlette's parsed URL, which is built from the client-supplied `Host` header whenever one is present - not from the actual TCP peer address. A single request with a forged `Host: localhost` header, regardless of where it actually originates, passes the check.\n\n## Details\n\n- `jupyter_mcp_server/server.py:105-169` - `ManagementRouteSecurityMiddleware.dispatch` and `_is_local_hostname` (lines 110-111) do a pure string comparison against the parsed Host header, never referencing `request.client` or `scope[\"client\"]` (confirmed via grep - neither appears anywhere in this file).\n- Confirmed against the actual pinned dependency: `starlette==1.6.0`'s `datastructures.py` builds `URL.netloc` from `scope[\"headers\"]`'s host entry (validated only against a syntax regex) whenever present, falling back to `scope[\"server\"]` (the real bind address) only if the header is absent or malformed.\n- `utils.py:429` - the server still binds `0.0.0.0` by default, so this is reachable from the network, not just localhost.\n\n## Proof of Concept\n\nStarted the real server (`--insecure-mcp-noauth --transport streamable-http`).\n\n`curl -X PUT /api/connect -H \"Host: evil.com\"` correctly returns 421 Misdirected Request.\n\nThe same request with `-H \"Host: localhost\"` and a full attacker-controlled payload (`code_sandbox_url`, `document_url`, tokens) is accepted - server logs confirm the `connect()` handler ran, `DocumentCodeSandbox(**data)` validated, and `set_config()` overwrote the live server's `code_sandbox_url` with the attacker's URL, followed by the server actually attempting to connect a kernel to attacker infrastructure.\n\n## Scoping\n\nIn `--mcp-token` (secure) mode, `/api/connect` and `/api/stop` still correctly require a valid bearer token after the Host check passes, so the spoof alone doesn't achieve full config hijack there - only `/api/healthz` is reachable via the spoof in that mode, which is a lower-severity status/info-disclosure gap, not a full takeover. The full critical-severity impact (unauthenticated backend hijack) is specific to `--insecure-mcp-noauth` mode, which your own CLI already labels \"NOT recommended for production\" - but that mode's entire security guarantee currently rests on this o",
-      "publishedAt": "2026-11-30T20:39:44Z",
-      "updatedAt": "2026-11-30T20:39:44Z",
-      "url": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9",
-      "references": [
-        "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-f8rf-rcrx-h6r9",
-        "https://github.com/datalayer/jupyter-mcp-server/commit/5db55d551f929a19b2acb6248385fc87383b419b",
-        "https://github.com/datalayer/jupyter-mcp-server/releases/tag/v2.1.3",
-        "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9"
-      ],
-      "patchUrls": [
-        "https://github.com/datalayer/jupyter-mcp-server/commit/5db55d551f929a19b2acb6248385fc87383b419b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "jupyter-mcp-server",
-          "lt": "2.1.3",
-          "id": "CVE-2026-137189",
-          "ghsaId": "GHSA-f8rf-rcrx-h6r9",
-          "cve": "CVE-2026-137189",
-          "cwe": "CWE-346",
-          "sev": "critical",
-          "note": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix"
         }
       ],
       "kev": false,
@@ -41706,6 +41811,69 @@
       "epss": 0.0037
     },
     {
+      "id": "CVE-2026-54526",
+      "ghsaId": "GHSA-48p8-g2fx-3wwm",
+      "cve": "CVE-2026-54526",
+      "cwe": "CWE-284",
+      "sev": "high",
+      "summary": "Argo Workflows: ArtifactGC.PodSpecPatch bypasses Strict/Secure template reference allow-list (Incomplete fix for CVE-2026-31892)",
+      "description": "### Summary\n\nThe allow-list fix for CVE-2026-31892 (GHSA-3wf5-g532-rcrr), and its follow-up coverage of `hostNetwork`/`securityContext`/`serviceAccountName` in GHSA-3775-99mw-8rp4, is incomplete. `workflow/util/merge.go` `ValidateUserOverrides` / `SanitizeUserWorkflowSpec` walk only the top-level fields of `WorkflowSpec` via reflection. `WorkflowSpec.ArtifactGC` is allow-listed because admins want users to configure artifact garbage collection. The struct behind that field, `WorkflowLevelArtifactGC`, has a `PodSpecPatch` sub-field whose contents flow unmodified into `util.ApplyPodSpecPatch` on the artifact-GC pod - the same sink the original fix closed for `WorkflowSpec.PodSpecPatch`. A user submitting a Workflow under `templateReferencing: Strict` or `Secure` can therefore still inject an arbitrary strategic merge patch into the artifact-GC pod (hostPath volumes, `privileged: true`, arbitrary image and command, `hostNetwork: true`), defeating the stated purpose of Strict/Secure reference mode.\n\n### Details\n\nLocations in `main` at `4d9f021` (HEAD 2026-04-23):\n\nAllow-list and reflection scope - `workflow/util/merge.go:19-60`:\n\n```go\nvar allowedUserOverrideFields = map[string]bool{\n    \"Arguments\":             true,\n    \"Entrypoint\":            true,\n    ...\n    \"ArtifactGC\":            true,   // <-- allow-listed wholesale\n}\n\nfunc ValidateUserOverrides(userSpec *wfv1.WorkflowSpec) error {\n    v := reflect.ValueOf(userSpec).Elem()\n    t := v.Type()\n    zero := reflect.New(t).Elem()\n    for i := 0; i < t.NumField(); i++ {\n        fieldName := t.Field(i).Name\n        if allowedUserOverrideFields[fieldName] {\n            continue                  // <-- sub-fields are not walked\n        }\n        if !reflect.DeepEqual(v.Field(i).Interface(), zero.Field(i).Interface()) {\n            violations = append(violations, fieldName)\n        }\n    }\n    ...\n}\n```\n\nThe allow-listed type - `pkg/apis/workflow/v1alpha1/workflow_types.go:1207-1217`:\n\n```go\ntype WorkflowLevelArtifactGC struct {\n    ArtifactGC            `json:\",inline\"`\n    ForceFinalizerRemoval bool   `json:\"forceFinalizerRemoval,omitempty\"`\n    PodSpecPatch          string `json:\"podSpecPatch,omitempty\"`   // <-- sink input\n}\n```\n\nThe sink - `workflow/controller/artifact_gc.go:731-740` reads the user-controlled value:\n\n```go\nfunc (woc *wfOperationCtx) getArtifactGCPodInfo(artifact *wfv1.Artifact) podInfo {\n    info := podInfo{}\n    if woc.execWf.Spec.ArtifactGC != nil {\n        woc.updateArtifactGCPodInfo(&w",
+      "publishedAt": "2026-08-13T14:16:09Z",
+      "updatedAt": "2026-12-18T16:20:06Z",
+      "url": "https://github.com/advisories/GHSA-48p8-g2fx-3wwm",
+      "references": [
+        "https://github.com/argoproj/argo-workflows/security/advisories/GHSA-48p8-g2fx-3wwm",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-54526",
+        "https://github.com/argoproj/argo-workflows/commit/277e9cef0ad16d7eaaab253573d0695951a65dbd",
+        "https://github.com/argoproj/argo-workflows/commit/358cc3968c8f06f1be0967e41df191088db0b662",
+        "https://github.com/argoproj/argo-workflows/releases/tag/v3.7.15",
+        "https://github.com/argoproj/argo-workflows/releases/tag/v4.0.6",
+        "https://github.com/advisories/GHSA-48p8-g2fx-3wwm"
+      ],
+      "patchUrls": [
+        "https://github.com/argoproj/argo-workflows/commit/277e9cef0ad16d7eaaab253573d0695951a65dbd",
+        "https://github.com/argoproj/argo-workflows/commit/358cc3968c8f06f1be0967e41df191088db0b662"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/argoproj/argo-workflows/v4",
+          "ge": "4.0.0",
+          "lt": "4.0.6",
+          "id": "CVE-2026-54526",
+          "ghsaId": "GHSA-48p8-g2fx-3wwm",
+          "cve": "CVE-2026-54526",
+          "cwe": "CWE-284",
+          "sev": "high",
+          "note": "Argo Workflows: ArtifactGC.PodSpecPatch bypasses Strict/Secure template reference allow-list (Incomplete fix for CVE-2026-31892)"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/argoproj/argo-workflows/v3",
+          "lt": "3.7.15",
+          "id": "CVE-2026-54526",
+          "ghsaId": "GHSA-48p8-g2fx-3wwm",
+          "cve": "CVE-2026-54526",
+          "cwe": "CWE-284",
+          "sev": "high",
+          "note": "Argo Workflows: ArtifactGC.PodSpecPatch bypasses Strict/Secure template reference allow-list (Incomplete fix for CVE-2026-31892)"
+        },
+        {
+          "ecosystem": "go",
+          "name": "github.com/argoproj/argo-workflows",
+          "le": "2.5.3-rc4",
+          "id": "CVE-2026-54526",
+          "ghsaId": "GHSA-48p8-g2fx-3wwm",
+          "cve": "CVE-2026-54526",
+          "cwe": "CWE-284",
+          "sev": "high",
+          "note": "Argo Workflows: ArtifactGC.PodSpecPatch bypasses Strict/Secure template reference allow-list (Incomplete fix for CVE-2026-31892)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0036
+    },
+    {
       "id": "CVE-2026-102821",
       "ghsaId": "GHSA-35g8-35p8-c8fw",
       "cve": "CVE-2026-102821",
@@ -45905,6 +46073,45 @@
       ],
       "kev": false,
       "epss": 0.0029
+    },
+    {
+      "id": "CVE-2026-69148",
+      "ghsaId": "GHSA-gqch-g4w5-7qcw",
+      "cve": "CVE-2026-69148",
+      "cwe": "CWE-862",
+      "sev": "high",
+      "summary": "MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id",
+      "description": "### Affected / Patched\nAffected: MLflow deployments using the built-in basic-auth plugin, before 3.15.0. Fixed in **3.15.0** — `CreateModelVersion` now requires READ permission on the source `run_id`/`model_id` (https://github.com/mlflow/mlflow/pull/24293).\n\n\n### Summary\n\nThe `_validate_source_run` and `_validate_source_model` functions in `mlflow/server/handlers.py` verify that a model version source path is within the artifact directory of a specified run or logged model, but do not check whether the caller has READ permission on that run or model. An authenticated MLflow user can therefore reference another user's run_id in `CreateModelVersion`, creating a model version whose artifact URI points at the victim's artifact directory. If the calling user has MANAGE permission on the registered model (which they do after creation), they can then read arbitrary files from the victim's artifact directory via `GET /model-versions/get-artifact`, bypassing the experiment-level READ permission gate on `GET /get-artifact`.\n\n### Details\n\n`POST /api/2.0/mlflow/model-versions/create` is protected: the caller must have UPDATE permission on the registered model. However, the source/run_id validation performed inside `_validate_source_run` only verifies path containment, not caller authorization:\n\n```python\n# mlflow/server/handlers.py  _validate_source_run()\ndef _validate_source_run(source: str, run_id: str) -> None:\n    if is_local_uri(source):\n        if run_id:\n            store = _get_tracking_store()\n            run = store.get_run(run_id)          # <-- no permission check on run_id\n            source = pathlib.Path(local_file_uri_to_path(source)).resolve()\n            if is_local_uri(run.info.artifact_uri):\n                run_artifact_dir = pathlib.Path(...).resolve()\n                if run_artifact_dir in [source, *source.parents]:\n                    return                       # validation passes\n        raise MlflowException(...)\n```\n\nAfter creation, the model version's `source` and `run_id` point at the victim's artifact directory. The caller can read files from that directory via the model version artifact handler, which derives the artifact path from the stored `source`:\n\n```\nGET /model-versions/get-artifact?name=<model>&version=<v>&path=<file>\n```\n\nThis bypass matters in deployments where experiment-level permissions are explicitly restricted -- i.e., where the default_permission is NO_PERMISSIONS or the target experiment has no grant for the attacker. W",
+      "publishedAt": "2026-08-17T21:59:09Z",
+      "updatedAt": "2026-12-18T16:48:07Z",
+      "url": "https://github.com/advisories/GHSA-gqch-g4w5-7qcw",
+      "references": [
+        "https://github.com/mlflow/mlflow/security/advisories/GHSA-gqch-g4w5-7qcw",
+        "https://github.com/mlflow/mlflow/pull/24293",
+        "https://github.com/mlflow/mlflow/commit/4bb7474771c3be808cd9e129defef9305f2869be",
+        "https://github.com/mlflow/mlflow/releases/tag/v3.15.0",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-69148",
+        "https://github.com/advisories/GHSA-gqch-g4w5-7qcw"
+      ],
+      "patchUrls": [
+        "https://github.com/mlflow/mlflow/pull/24293",
+        "https://github.com/mlflow/mlflow/commit/4bb7474771c3be808cd9e129defef9305f2869be"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "mlflow",
+          "lt": "3.15.0",
+          "id": "CVE-2026-69148",
+          "ghsaId": "GHSA-gqch-g4w5-7qcw",
+          "cve": "CVE-2026-69148",
+          "cwe": "CWE-862",
+          "sev": "high",
+          "note": "MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0028
     },
     {
       "id": "CVE-2026-144338",
@@ -52978,6 +53185,80 @@
       "epss": 0.0018
     },
     {
+      "id": "CVE-2026-35376",
+      "ghsaId": "GHSA-9rv8-9hvg-92mq",
+      "cve": "CVE-2026-35376",
+      "cwe": "CWE-59",
+      "sev": "medium",
+      "summary": "chcon: recursive relabel not anchored to traversal dirfd (TOCTOU)",
+      "description": "`chcon` resolved recursive targets from `fts_accpath` with a fresh path lookup, so traversal and the SELinux get/set were not bound to traversal directory state. A privileged recursive relabel can be redirected to unintended objects under rename/symlink races. Fix opens targets with `openat` against the traversal cwd fd before the SELinux operation.\n\n**Fixed in 0.10.0** (PR #12566, commit 7cfc74e47ffab452663be6842d788a5164d9688b): recursive relabel resolution is anchored to the traversal dirfd.\n\n---\n_Zellic private finding (zellic-ext/coreutils-private PR #120). Reported in the Zellic *uutils coreutils Program Security Assessment* (for Canonical, Jan 2026), audited commit `3a07ffc5a9bd4c283e75afa548ba1f1957bad242`._",
+      "publishedAt": "2026-11-20T16:39:34Z",
+      "updatedAt": "2026-11-20T16:39:35Z",
+      "url": "https://github.com/advisories/GHSA-9rv8-9hvg-92mq",
+      "references": [
+        "https://github.com/uutils/coreutils/security/advisories/GHSA-9rv8-9hvg-92mq",
+        "https://github.com/uutils/coreutils/pull/11402",
+        "https://github.com/uutils/coreutils/commit/7cfc74e47ffab452663be6842d788a5164d9688b",
+        "https://github.com/advisories/GHSA-9rv8-9hvg-92mq"
+      ],
+      "patchUrls": [
+        "https://github.com/uutils/coreutils/pull/11402",
+        "https://github.com/uutils/coreutils/commit/7cfc74e47ffab452663be6842d788a5164d9688b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "uu_chcon",
+          "lt": "0.10.0",
+          "id": "CVE-2026-35376",
+          "ghsaId": "GHSA-9rv8-9hvg-92mq",
+          "cve": "CVE-2026-35376",
+          "cwe": "CWE-59",
+          "sev": "medium",
+          "note": "chcon: recursive relabel not anchored to traversal dirfd (TOCTOU)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0018
+    },
+    {
+      "id": "CVE-2026-35377",
+      "ghsaId": "GHSA-xhrc-7f76-vh96",
+      "cve": "CVE-2026-35377",
+      "cwe": "CWE-20",
+      "sev": "low",
+      "summary": "uu_env incorrectly rejects backslashes within single-quoted strings accepted by GNU env",
+      "description": "In `env -S`, GNU keeps backslashes literal inside single quotes (except `\\\\` and `\\'`); uutils errors on sequences like `\\a`. This is the backslash-handling issue of the broader `-S`/`--split-string` parsing divergence.\n```\nenv -S\"printf %s '\\''\\\\x'\\''\"   # GNU prints \\x ; uutils: invalid sequence '\\x' in -S (125)\n```\n\n---\n_Zellic private finding (zellic-ext/coreutils-private PR #117). Reported in the Zellic *uutils coreutils Program Security Assessment* (for Canonical, Jan 2026), audited commit `3a07ffc5a9bd4c283e75afa548ba1f1957bad242`._",
+      "publishedAt": "2026-11-20T16:36:31Z",
+      "updatedAt": "2026-11-20T16:36:32Z",
+      "url": "https://github.com/advisories/GHSA-xhrc-7f76-vh96",
+      "references": [
+        "https://github.com/uutils/coreutils/security/advisories/GHSA-xhrc-7f76-vh96",
+        "https://github.com/uutils/coreutils/pull/11512",
+        "https://github.com/uutils/coreutils/commit/9d7a0e849109c82262ac2d65324739aac690200f",
+        "https://github.com/advisories/GHSA-xhrc-7f76-vh96"
+      ],
+      "patchUrls": [
+        "https://github.com/uutils/coreutils/pull/11512",
+        "https://github.com/uutils/coreutils/commit/9d7a0e849109c82262ac2d65324739aac690200f"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "uu_env",
+          "lt": "0.10.0",
+          "id": "CVE-2026-35377",
+          "ghsaId": "GHSA-xhrc-7f76-vh96",
+          "cve": "CVE-2026-35377",
+          "cwe": "CWE-20",
+          "sev": "low",
+          "note": "uu_env incorrectly rejects backslashes within single-quoted strings accepted by GNU env"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0018
+    },
+    {
       "id": "CVE-2026-76090",
       "ghsaId": "GHSA-gpcc-36pq-8qxr",
       "cve": "CVE-2026-76090",
@@ -53294,233 +53575,6 @@
       ],
       "kev": false,
       "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-144405",
-      "ghsaId": "GHSA-386w-3w6q-9c53",
-      "cve": "CVE-2026-144405",
-      "cwe": "CWE-667",
-      "sev": "low",
-      "summary": "FileLock on Unix lets two processes hold one lock after another user removes the lock file",
-      "description": "## Summary\n\nOn Unix, `FileLock` locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as `/tmp` that account owns the file and may remove it while a process holds the lock. The next process to acquire the lock creates and locks a new file at the same path, so two processes hold the same exclusive lock.\n\n[oss-security-shopify](https://github.com/oss-security-shopify) reported this through private vulnerability reporting as `GHSA-386w-3w6q-9c53`, received on 17 November 2026.\n\n## Affected area\n\nAcquisition of the native Unix lock, `UnixFileLock`, which `FileLock` names where `fcntl` is available.\n\n## Attacker-controlled input\n\nAnother local account must be able to create the lock file before the victim does, in a sticky directory both can write, and must know or guess the lock path. It does not need access to the resource the lock protects, and it does not need to win a race: it removes the file at any time during a hold.\n\n## Affected code\n\nIn 4.2.11, [`_open_lock_file`](https://github.com/tox-dev/filelock/blob/554c37b565dba0e0a5a92e4064cefc057a309da4/src/filelock/_unix.py#L127-L152) opens an existing file when the exclusive create fails, and [`_finalize_locked_fd`](https://github.com/tox-dev/filelock/blob/554c37b565dba0e0a5a92e4064cefc057a309da4/src/filelock/_unix.py#L178-L185) records the hold after checking only that the file still has a link.\n\n## Mechanism\n\n1. The attacker creates the lock file with mode `0666` in a sticky directory.\n2. The victim's exclusive create fails with `EEXIST`, or with `EACCES` where the kernel protects files in sticky directories ([`fs.protected_regular`](https://www.kernel.org/doc/html/latest/admin-guide/sysctl/fs.html#protected-regular)). Both paths reach `_open_existing_lock_file`, which opens the attacker's file without `O_CREAT`. [#317](https://github.com/tox-dev/filelock/pull/317) added the `EACCES` path in 3.13.2.\n3. The victim takes [`flock`](https://man7.org/linux/man-pages/man2/flock.2.html) on that file. `_finalize_locked_fd` sees `st_nlink == 1` and records the hold. Nothing compares `st_uid` with the caller's user ID.\n4. The attacker unlinks the file. The sticky bit lets a file's owner remove it ([`unlink(2)`](https://man7.org/linux/man-pages/man2/unlink.2.html), `EPERM`). The victim's `flock` stays on the unlinked inode.\n5. A second process creates a new file at the path with `O_CREAT | O_EXCL`, takes `flock` on the new inode and enter",
-      "publishedAt": "2026-12-04T22:16:18Z",
-      "updatedAt": "2026-12-04T22:16:18Z",
-      "url": "https://github.com/advisories/GHSA-386w-3w6q-9c53",
-      "references": [
-        "https://github.com/tox-dev/filelock/security/advisories/GHSA-386w-3w6q-9c53",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144405",
-        "https://github.com/tox-dev/filelock/pull/968",
-        "https://github.com/tox-dev/filelock/commit/571eb998ea65c1cdd54157c70e4c592e6ac3cd04",
-        "https://github.com/tox-dev/filelock/releases/tag/4.2.12",
-        "https://github.com/advisories/GHSA-386w-3w6q-9c53"
-      ],
-      "patchUrls": [
-        "https://github.com/tox-dev/filelock/pull/968",
-        "https://github.com/tox-dev/filelock/commit/571eb998ea65c1cdd54157c70e4c592e6ac3cd04"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "filelock",
-          "ge": "3.13.2",
-          "lt": "4.2.12",
-          "id": "CVE-2026-144405",
-          "ghsaId": "GHSA-386w-3w6q-9c53",
-          "cve": "CVE-2026-144405",
-          "cwe": "CWE-667",
-          "sev": "low",
-          "note": "FileLock on Unix lets two processes hold one lock after another user removes the lock file"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0017
-    },
-    {
-      "id": "CVE-2026-35376",
-      "ghsaId": "GHSA-9rv8-9hvg-92mq",
-      "cve": "CVE-2026-35376",
-      "cwe": "CWE-59",
-      "sev": "medium",
-      "summary": "chcon: recursive relabel not anchored to traversal dirfd (TOCTOU)",
-      "description": "`chcon` resolved recursive targets from `fts_accpath` with a fresh path lookup, so traversal and the SELinux get/set were not bound to traversal directory state. A privileged recursive relabel can be redirected to unintended objects under rename/symlink races. Fix opens targets with `openat` against the traversal cwd fd before the SELinux operation.\n\n**Fixed in 0.10.0** (PR #12566, commit 7cfc74e47ffab452663be6842d788a5164d9688b): recursive relabel resolution is anchored to the traversal dirfd.\n\n---\n_Zellic private finding (zellic-ext/coreutils-private PR #120). Reported in the Zellic *uutils coreutils Program Security Assessment* (for Canonical, Jan 2026), audited commit `3a07ffc5a9bd4c283e75afa548ba1f1957bad242`._",
-      "publishedAt": "2026-11-20T16:39:34Z",
-      "updatedAt": "2026-11-20T16:39:35Z",
-      "url": "https://github.com/advisories/GHSA-9rv8-9hvg-92mq",
-      "references": [
-        "https://github.com/uutils/coreutils/security/advisories/GHSA-9rv8-9hvg-92mq",
-        "https://github.com/uutils/coreutils/pull/11402",
-        "https://github.com/uutils/coreutils/commit/7cfc74e47ffab452663be6842d788a5164d9688b",
-        "https://github.com/advisories/GHSA-9rv8-9hvg-92mq"
-      ],
-      "patchUrls": [
-        "https://github.com/uutils/coreutils/pull/11402",
-        "https://github.com/uutils/coreutils/commit/7cfc74e47ffab452663be6842d788a5164d9688b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "uu_chcon",
-          "lt": "0.10.0",
-          "id": "CVE-2026-35376",
-          "ghsaId": "GHSA-9rv8-9hvg-92mq",
-          "cve": "CVE-2026-35376",
-          "cwe": "CWE-59",
-          "sev": "medium",
-          "note": "chcon: recursive relabel not anchored to traversal dirfd (TOCTOU)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0017
-    },
-    {
-      "id": "CVE-2026-35377",
-      "ghsaId": "GHSA-xhrc-7f76-vh96",
-      "cve": "CVE-2026-35377",
-      "cwe": "CWE-20",
-      "sev": "low",
-      "summary": "uu_env incorrectly rejects backslashes within single-quoted strings accepted by GNU env",
-      "description": "In `env -S`, GNU keeps backslashes literal inside single quotes (except `\\\\` and `\\'`); uutils errors on sequences like `\\a`. This is the backslash-handling issue of the broader `-S`/`--split-string` parsing divergence.\n```\nenv -S\"printf %s '\\''\\\\x'\\''\"   # GNU prints \\x ; uutils: invalid sequence '\\x' in -S (125)\n```\n\n---\n_Zellic private finding (zellic-ext/coreutils-private PR #117). Reported in the Zellic *uutils coreutils Program Security Assessment* (for Canonical, Jan 2026), audited commit `3a07ffc5a9bd4c283e75afa548ba1f1957bad242`._",
-      "publishedAt": "2026-11-20T16:36:31Z",
-      "updatedAt": "2026-11-20T16:36:32Z",
-      "url": "https://github.com/advisories/GHSA-xhrc-7f76-vh96",
-      "references": [
-        "https://github.com/uutils/coreutils/security/advisories/GHSA-xhrc-7f76-vh96",
-        "https://github.com/uutils/coreutils/pull/11512",
-        "https://github.com/uutils/coreutils/commit/9d7a0e849109c82262ac2d65324739aac690200f",
-        "https://github.com/advisories/GHSA-xhrc-7f76-vh96"
-      ],
-      "patchUrls": [
-        "https://github.com/uutils/coreutils/pull/11512",
-        "https://github.com/uutils/coreutils/commit/9d7a0e849109c82262ac2d65324739aac690200f"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "uu_env",
-          "lt": "0.10.0",
-          "id": "CVE-2026-35377",
-          "ghsaId": "GHSA-xhrc-7f76-vh96",
-          "cve": "CVE-2026-35377",
-          "cwe": "CWE-20",
-          "sev": "low",
-          "note": "uu_env incorrectly rejects backslashes within single-quoted strings accepted by GNU env"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0017
-    },
-    {
-      "id": "CVE-2026-118776",
-      "ghsaId": "GHSA-2vgq-wchc-25w7",
-      "cve": "CVE-2026-118776",
-      "cwe": "CWE-20",
-      "sev": "low",
-      "summary": "Forge: Incomplete PKCS#7 padding validation in AES/DES CBC and ECB decryption",
-      "description": "### Summary\n`decipher.finish()` in CBC and ECB mode accepted malformed PKCS#7 padding: only the last byte was checked, against a limit of four blocks, so mismatched padding bytes, a zero count and oversized counts were accepted and up to four blocks of plaintext could be silently removed. Fixed in node-forge 1.4.1.\n\n### Details\n`modes.cbc.prototype.unpad()` and `modes.ecb.prototype.unpad()` in `lib/cipherModes.js` read the last decrypted byte as the PKCS#7 padding count, rejected it only if it was larger than `blockSize << 2` (64 for AES, 32 for DES), and then removed that many bytes. They did not reject a count of 0 or a count larger than one block, and did not check that every padding byte equals the count, as PKCS#7 (RFC 5652 section 6.3) requires. On the Wycheproof AES-CBC-PKCS5 test vectors, 69 of 144 invalid vectors decrypted successfully.\n\nCBC and ECB without a MAC do not provide integrity: an attacker who can modify ciphertext can already make the final block decrypt to any padding. The effect of this bug is that malformed ciphertext is accepted as valid and that oversized counts silently truncate up to four blocks of plaintext. The fix does not protect against padding oracle attacks; applications that decrypt untrusted CBC data need to authenticate it (for example with an HMAC) or use AES-GCM.\n\nThe fix requires a count from 1 to the block size and checks every padding byte. Data with other padding schemes that only use the last byte as the count (ANSI X.923, ISO 10126, XML Encryption) now fails to decrypt with default unpadding; set `decipher.mode.unpad = false` before `finish()` and remove such padding in application code.\n\n#### Patches\nFixed in node-forge 1.4.1. CBC and ECB decryption requires valid PKCS#7 padding.\n\n#### Workarounds\nAuthenticate CBC/ECB ciphertext before decrypting it, or use AES-GCM. To check padding on 1.4.0, set `decipher.mode.unpad = false` and validate the padding in application code.\n\n#### References\n- https://www.rfc-editor.org/rfc/rfc5652#section-6.3 (PKCS#7 content-encryption padding)\n- https://github.com/C2SP/wycheproof/blob/master/testvectors_v1/aes_cbc_pkcs5_test.json\n- https://cwe.mitre.org/data/definitions/354.html (CWE-354: Improper Validation of Integrity Check Value)\n\n#### Severity\nCVSS 3.1: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N (3.7, Low)\nCVSS 4.0 (informational): CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N (6.3)\nCVSS 4.0 rates this Moderate because its integrity weighting is higher; ",
-      "publishedAt": "2026-11-10T15:57:46Z",
-      "updatedAt": "2026-11-10T15:57:48Z",
-      "url": "https://github.com/advisories/GHSA-2vgq-wchc-25w7",
-      "references": [
-        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-2vgq-wchc-25w7",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-118776",
-        "https://github.com/digitalbazaar/forge/commit/81774ff99e2da64aec9a43591df45a360040c136",
-        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.1",
-        "https://github.com/advisories/GHSA-2vgq-wchc-25w7"
-      ],
-      "patchUrls": [
-        "https://github.com/digitalbazaar/forge/commit/81774ff99e2da64aec9a43591df45a360040c136"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "lt": "1.4.1",
-          "id": "CVE-2026-118776",
-          "ghsaId": "GHSA-2vgq-wchc-25w7",
-          "cve": "CVE-2026-118776",
-          "cwe": "CWE-20",
-          "sev": "low",
-          "note": "Forge: Incomplete PKCS#7 padding validation in AES/DES CBC and ECB decryption"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0017
-    },
-    {
-      "id": "CVE-2026-115770",
-      "ghsaId": "GHSA-rm8c-2cv8-jwf6",
-      "cve": "CVE-2026-115770",
-      "cwe": "CWE-345",
-      "sev": "critical",
-      "summary": "Pocket ID: Email verification token remains valid after address change, enabling arbitrary verified-email spoofing",
-      "description": "## Summary\n\nAn authenticated Pocket ID user can request an email-verification token while their account uses an address they control, change the account email address, and then redeem the previously issued token. The token is bound only to the user ID, not to the address to which it was sent, and changing the address does not revoke outstanding tokens.\n\nAs a result, Pocket ID marks the newly supplied address as verified even though the user never proved control of it. Pocket ID subsequently returns that address with `email_verified: true` in OIDC claims. A relying party that trusts this claim for email-based account linking or provisioning can therefore link the attacker's Pocket ID identity to a victim's existing account, leading to cross-application account takeover.\n\nThis was verified against commit `9f559788a44cfea790de360da0a74d4bdf8ca5d5`.\n\n## Preconditions\n\n- The attacker has an ordinary Pocket ID user account.\n- Email verification is in use (`emailsVerified=false`, which is the default).\n- The user can edit their own account (`allowOwnAccountEdit=true`, which is the default).\n- The target address is not already assigned to another Pocket ID user.\n- For downstream account takeover, a relying party links or provisions users based on a trusted, verified email address. Applications that rely exclusively on the stable OIDC `sub` claim are not affected by that downstream consequence.\n\nNo administrator privilege, victim interaction, or access to the victim's mailbox is required.\n\n## Reproduction through the API\n\n1. Sign in as an ordinary user whose current email address is controlled by the attacker, for example `attacker@example.test`.\n2. Call `POST /api/users/me/send-email-verification`.\n3. Obtain the token from the message delivered to `attacker@example.test`, but do not redeem it yet.\n4. Call `PUT /api/users/me` and change the account email to an address the attacker does not control, for example `victim@example.test`.\n5. Observe that the new address is initially stored with `emailVerified: false`.\n6. Call `POST /api/users/me/verify-email` with the token delivered to `attacker@example.test`.\n7. Call `GET /api/users/me`. The current address is now `victim@example.test` and `emailVerified` is `true`.\n8. Complete an OIDC flow with the `email` scope. Pocket ID emits:\n\n```json\n{\n  \"email\": \"victim@example.test\",\n  \"email_verified\": true\n}\n```\n\nThe old token has therefore verified a different address from the one to which it was delivered.\n\n## Executable re",
-      "publishedAt": "2026-11-09T22:12:21Z",
-      "updatedAt": "2026-11-09T22:12:22Z",
-      "url": "https://github.com/advisories/GHSA-rm8c-2cv8-jwf6",
-      "references": [
-        "https://github.com/pocket-id/pocket-id/security/advisories/GHSA-rm8c-2cv8-jwf6",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-115770",
-        "https://github.com/pocket-id/pocket-id/pull/1625",
-        "https://github.com/pocket-id/pocket-id/commit/43aaccd5bfacb76283b11ce039fb3f0716196fcb",
-        "https://github.com/pocket-id/pocket-id/releases/tag/v2.12.0",
-        "https://github.com/advisories/GHSA-rm8c-2cv8-jwf6"
-      ],
-      "patchUrls": [
-        "https://github.com/pocket-id/pocket-id/pull/1625",
-        "https://github.com/pocket-id/pocket-id/commit/43aaccd5bfacb76283b11ce039fb3f0716196fcb"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/pocket-id/pocket-id/backend",
-          "lt": "0.0.0-20260727180059-43aaccd5bfac",
-          "id": "CVE-2026-115770",
-          "ghsaId": "GHSA-rm8c-2cv8-jwf6",
-          "cve": "CVE-2026-115770",
-          "cwe": "CWE-345",
-          "sev": "critical",
-          "note": "Pocket ID: Email verification token remains valid after address change, enabling arbitrary verified-email spoofing"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0017
-    },
-    {
-      "id": "CVE-2025-6224",
-      "ghsaId": "GHSA-h34r-jxqm-qgpr",
-      "cve": "CVE-2025-6224",
-      "cwe": "CWE-312",
-      "sev": "medium",
-      "summary": "juju/utils leaks private key in certs",
-      "description": "### Summary\n\nCerts generated by v4 contain their private key.\n\n## Details\n\n### Background\n\nRecently, I encountered an API in Go that’s easy to misuse: sha512.Sum384 and sha512.New384().Sum look very similar and behave very differently. https://go.dev/play/p/kDCqqoYk84k demonstrates this. I want to discuss extending static analysis to detect this case with the go community, but before I do that, I want to make a best-effort pass at open-source projects to fix the existing bugs. I figured that if there were any vulnerabilities out there, they would be easy to find once that discussion begins, so it’s better to address them early. \n\nThis work is a hobby project and has no affiliation with my employer, so I may be slow to respond due to existing commitments. \n\n### PoC\n\nhttps://go.dev/play/p/vSW0U3Hq4qk\n\n### Impact\n\n[This code](https://github.com/juju/utils/blob/0141ef0ee74a0cac603c5c9e4aff194008722f41/cert/cert.go#L120) (cert.NewLeaf) generates certs with the SubjectKeyId set to `sha512.New384().Sum(/* private */ key)`.\n\nIf a cert which was generated by cert.NewLeaf is transferred over the network in plaintext, as is often the case in TLS handshakes, an attacker listening on that network may sniff the cert and trivially extract the private key from it. This applies to client and server TLS certs generated by vulnerable versions of this library.\n\nGetting the server cert and its key would only require performing a TLS handshake (with a matching SNI) with the server. At that point, the attacker could impersonate the server.\n\nSimilarly, getting the client cert and its key would require getting the client to perform a TLS handshake against an attacker-controlled server. At that point, an attacker could impersonate the client.",
-      "publishedAt": "2025-07-01T17:35:16Z",
-      "updatedAt": "2026-12-17T20:47:54Z",
-      "url": "https://github.com/advisories/GHSA-h34r-jxqm-qgpr",
-      "references": [
-        "https://github.com/juju/utils/security/advisories/GHSA-h34r-jxqm-qgpr",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-6224",
-        "https://github.com/juju/utils/commit/766f27d7bcd10433453a9764509a864c17a46a76",
-        "https://github.com/juju/utils/releases/tag/v4.0.4",
-        "https://github.com/advisories/GHSA-h34r-jxqm-qgpr"
-      ],
-      "patchUrls": [
-        "https://github.com/juju/utils/commit/766f27d7bcd10433453a9764509a864c17a46a76"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/juju/utils/v4",
-          "lt": "4.0.4",
-          "id": "CVE-2025-6224",
-          "ghsaId": "GHSA-h34r-jxqm-qgpr",
-          "cve": "CVE-2025-6224",
-          "cwe": "CWE-312",
-          "sev": "medium",
-          "note": "juju/utils leaks private key in certs"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0016
     }
   ]
 }
