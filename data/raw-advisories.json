@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T03:52:14.301Z",
+  "generatedAt": "2026-12-18T11:57:40.593Z",
   "count": 1000,
   "advisories": [
     {
@@ -34583,6 +34583,44 @@
       "epss": 0.0046
     },
     {
+      "id": "CVE-2026-128068",
+      "ghsaId": "GHSA-cpgf-5mjf-73p7",
+      "cve": "CVE-2026-128068",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "summary": "rails-html-sanitizer: Possible regular expression denial of service with certain configurations",
+      "description": "## Summary\n\n`Rails::HTML::PermitScrubber` restricts the `href` and `xlink:href` attributes of SVG reference elements to local references. That check matched the attribute value against `/^\\s*[^#\\s].*/m`. In Ruby `^` anchors to every line start and `\\s` matches newlines, so an all-whitespace value made the engine rescan the value from each of its line starts, taking time quadratic in its length.\n\n- Versions affected: `>= 1.0.3, < 1.7.2`\n- Not affected: `< 1.0.3`\n- Fixed versions: `1.7.2`\n\nOnly Ruby 3.1 and earlier are affected. Ruby 3.2 added linear-time regexp matching, which makes the pattern linear.\n\n## Impact\n\nAn attacker who supplies HTML to be sanitized can consume CPU out of proportion to the input size, by sending an SVG reference element whose `href` or `xlink:href` is a long run of whitespace.\n\nApplications are affected only when the allowed tags are overridden to include an SVG reference element such as `use`, along with `href` or `xlink:href` in the allowed attributes. The default allowed tags include no SVG elements, so the default configuration is not affected. Applications that use Loofah directly are exposed through its own copy of the check, fixed in Loofah 2.25.3.\n\n## Workarounds\n\nRun Ruby 3.2 or later, which matches the pattern in linear time, or remove the SVG reference elements from the overridden allowed tags.\n\n## Credit\n\nReported by scyoon through the Rails HackerOne program.",
+      "publishedAt": "2026-11-13T17:54:38Z",
+      "updatedAt": "2026-12-18T04:23:22Z",
+      "url": "https://github.com/advisories/GHSA-cpgf-5mjf-73p7",
+      "references": [
+        "https://github.com/rails/rails-html-sanitizer/security/advisories/GHSA-cpgf-5mjf-73p7",
+        "https://github.com/rails/rails-html-sanitizer/commit/f776f963b9d9346271aade9cb903e793fd38e865",
+        "https://github.com/rails/rails-html-sanitizer/releases/tag/v1.7.2",
+        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/rails-html-sanitizer/GHSA-cpgf-5mjf-73p7.yml",
+        "https://github.com/advisories/GHSA-cpgf-5mjf-73p7"
+      ],
+      "patchUrls": [
+        "https://github.com/rails/rails-html-sanitizer/commit/f776f963b9d9346271aade9cb903e793fd38e865"
+      ],
+      "packages": [
+        {
+          "ecosystem": "rubygems",
+          "name": "rails-html-sanitizer",
+          "ge": "1.0.3",
+          "lt": "1.7.2",
+          "id": "CVE-2026-128068",
+          "ghsaId": "GHSA-cpgf-5mjf-73p7",
+          "cve": "CVE-2026-128068",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "rails-html-sanitizer: Possible regular expression denial of service with certain configurations"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0045
+    },
+    {
       "id": "CVE-2026-73635",
       "ghsaId": "GHSA-prrh-5r25-ch75",
       "cve": "CVE-2026-73635",
@@ -35049,44 +35087,6 @@
           "cwe": "CWE-20",
           "sev": "medium",
           "note": "snark-verifier accepts non-canonical KZG accumulator limb encodings"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0045
-    },
-    {
-      "id": "CVE-2026-128068",
-      "ghsaId": "GHSA-cpgf-5mjf-73p7",
-      "cve": "CVE-2026-128068",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "summary": "rails-html-sanitizer: Possible regular expression denial of service with certain configurations",
-      "description": "## Summary\n\n`Rails::HTML::PermitScrubber` restricts the `href` and `xlink:href` attributes of SVG reference elements to local references. That check matched the attribute value against `/^\\s*[^#\\s].*/m`. In Ruby `^` anchors to every line start and `\\s` matches newlines, so an all-whitespace value made the engine rescan the value from each of its line starts, taking time quadratic in its length.\n\n- Versions affected: `>= 1.0.3, < 1.7.2`\n- Not affected: `< 1.0.3`\n- Fixed versions: `1.7.2`\n\nOnly Ruby 3.1 and earlier are affected. Ruby 3.2 added linear-time regexp matching, which makes the pattern linear.\n\n## Impact\n\nAn attacker who supplies HTML to be sanitized can consume CPU out of proportion to the input size, by sending an SVG reference element whose `href` or `xlink:href` is a long run of whitespace.\n\nApplications are affected only when the allowed tags are overridden to include an SVG reference element such as `use`, along with `href` or `xlink:href` in the allowed attributes. The default allowed tags include no SVG elements, so the default configuration is not affected. Applications that use Loofah directly are exposed through its own copy of the check, fixed in Loofah 2.25.3.\n\n## Workarounds\n\nRun Ruby 3.2 or later, which matches the pattern in linear time, or remove the SVG reference elements from the overridden allowed tags.\n\n## Credit\n\nReported by scyoon through the Rails HackerOne program.",
-      "publishedAt": "2026-11-13T17:54:38Z",
-      "updatedAt": "2026-11-13T17:54:38Z",
-      "url": "https://github.com/advisories/GHSA-cpgf-5mjf-73p7",
-      "references": [
-        "https://github.com/rails/rails-html-sanitizer/security/advisories/GHSA-cpgf-5mjf-73p7",
-        "https://github.com/rails/rails-html-sanitizer/commit/f776f963b9d9346271aade9cb903e793fd38e865",
-        "https://github.com/rails/rails-html-sanitizer/releases/tag/v1.7.2",
-        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/rails-html-sanitizer/GHSA-cpgf-5mjf-73p7.yml",
-        "https://github.com/advisories/GHSA-cpgf-5mjf-73p7"
-      ],
-      "patchUrls": [
-        "https://github.com/rails/rails-html-sanitizer/commit/f776f963b9d9346271aade9cb903e793fd38e865"
-      ],
-      "packages": [
-        {
-          "ecosystem": "rubygems",
-          "name": "rails-html-sanitizer",
-          "ge": "1.0.3",
-          "lt": "1.7.2",
-          "id": "CVE-2026-128068",
-          "ghsaId": "GHSA-cpgf-5mjf-73p7",
-          "cve": "CVE-2026-128068",
-          "cwe": "CWE-400",
-          "sev": "medium",
-          "note": "rails-html-sanitizer: Possible regular expression denial of service with certain configurations"
         }
       ],
       "kev": false,
@@ -41704,6 +41704,43 @@
       ],
       "kev": false,
       "epss": 0.0037
+    },
+    {
+      "id": "CVE-2026-102821",
+      "ghsaId": "GHSA-35g8-35p8-c8fw",
+      "cve": "CVE-2026-102821",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "summary": "Russh: Unbounded memory exhaustion via CHANNEL_OPEN flood during a client-stalled rekey",
+      "description": "## Summary\n\nA russh **server** can be driven to unbounded heap growth (process OOM / kill) by\na peer that speaks only standard SSH messages, in the **default configuration**.\n\nThe peer starts a key re-exchange (sends `SSH_MSG_KEXINIT`) but never sends the\nfollow-up `SSH_MSG_KEX_ECDH_INIT`, leaving the server's kex state machine in\n`SessionKexState::InProgress` **indefinitely**. While a rekey is in progress the\nserver's three message-drain paths are all gated off (`if !self.kex.active()`),\nbut the network-read path stays active, so every `SSH_MSG_CHANNEL_OPEN` the peer\nsends is processed inline and appends one reply to an **unbounded** internal\nqueue (`priority_receiver`, an `UnboundedReceiver`) that is not dequeued until\nthe rekey completes. Because the peer decides whether the rekey ever completes,\nthe queue — and the server's memory — grows without bound.\n\nThis is reproducible end-to-end against a real russh server over a real\nencrypted transport; see \"Proof of concept\". A one-line negative control (same\nflood, no rekey) keeps memory flat, isolating the rekey window as the sole\ntrigger.\n\n## Impact\n\n- **Availability / DoS.** Server RSS climbs at roughly 3.3 KB per\n  `CHANNEL_OPEN`, driven entirely by the peer, until the process is OOM-killed.\n  In the reproduction one connection pushed the server from ~4 MB to **2.57 GB**\n  (and past **4.8 GB** against the stock `echoserver` example) and it was still\n  climbing when the flood was stopped.\n- **Reached with standard messages, no special configuration.** Any handler is\n  affected, including one that rejects every channel (the reply enqueued on\n  rejection is exactly what accumulates). There is no per-connection cap on\n  in-flight channel opens or on the queue, and the queue's sender has no\n  backpressure.\n- The peer keeps the connection alive simply by continuing to send, so the\n  inactivity timer never fires.\n\n## Affected component\n\n- `russh/src/server/session.rs` — `Session::run` `tokio::select!` loop. The\n  network-read arm is ungated; the three drain paths are gated on\n  `!self.kex.active()`.\n- `russh/src/server/mod.rs` — `reply()` routes a non-kex message received during\n  a rekey straight to `server_read_encrypted` (inline processing).\n- `russh/src/lib_inner.rs` — `ChannelOpenHandleInner`'s `accept`/`reject`/`Drop`\n  all `send` a reply on an `UnboundedSender`.\n\nVerified on **v0.63.1** (commit `d3ae702`), which is the latest release. The\ngating logic predates it.\n\n## Details\n\n`Session::run` (`russh/src/",
+      "publishedAt": "2026-09-30T23:40:43Z",
+      "updatedAt": "2026-12-18T10:41:01Z",
+      "url": "https://github.com/advisories/GHSA-35g8-35p8-c8fw",
+      "references": [
+        "https://github.com/Eugeny/russh/security/advisories/GHSA-35g8-35p8-c8fw",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-102821",
+        "https://github.com/Eugeny/russh/commit/a282af361ac99bc76b80876d1aae128e89dbf66b",
+        "https://github.com/Eugeny/russh/releases/tag/v0.63.2",
+        "https://github.com/advisories/GHSA-35g8-35p8-c8fw"
+      ],
+      "patchUrls": [
+        "https://github.com/Eugeny/russh/commit/a282af361ac99bc76b80876d1aae128e89dbf66b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "russh",
+          "lt": "0.63.2",
+          "id": "CVE-2026-102821",
+          "ghsaId": "GHSA-35g8-35p8-c8fw",
+          "cve": "CVE-2026-102821",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "Russh: Unbounded memory exhaustion via CHANNEL_OPEN flood during a client-stalled rekey"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0036
     },
     {
       "id": "CVE-2026-69180",
@@ -52079,6 +52116,43 @@
       "epss": 0.002
     },
     {
+      "id": "CVE-2026-102820",
+      "ghsaId": "GHSA-g4mp-vgx3-xrvm",
+      "cve": "CVE-2026-102820",
+      "cwe": "CWE-125",
+      "sev": "medium",
+      "summary": "pageant: Out-of-bounds read / oversized allocation in `pageant` MemoryMap::read via a malicious Pageant agent (Windows)",
+      "description": "## Summary\n\n`MemoryMap::read` in the `pageant` crate (part of the russh workspace, used by\nrussh's SSH-agent client on Windows via `AgentClient::connect_pageant`) copies a\n**peer-controlled** number of bytes out of an 8192-byte shared-memory view with\n**no bounds check** — unlike the sibling `MemoryMap::write`, which correctly\nrejects oversize access with `Error::Overflow`. The byte count comes straight\nfrom a `u32` length prefix that the responding \"Pageant\" process writes into the\nshared mapping. A malicious local process that answers as the Pageant agent can\ntherefore cause:\n\n- an **out-of-bounds read** past the 8 KiB view (access violation → process\n  crash; or disclosure of adjacent process memory if the following page is\n  committed)\n- an allocation of up to **~4 GiB** from a single `u32` (`vec![0; n]`).\n\nThis was reproduced **end-to-end against the real, unmodified `pageant` crate**\n(not a model) on `x86_64-pc-windows-gnu` under Wine; see \"Proof of concept\".\n\n## Impact\n\n- **Availability / DoS (reliable).** `MemoryMap::read(size)` walks off the end of\n  the 8192-byte view and faults on the next, unmapped page — an\n  `EXCEPTION_ACCESS_VIOLATION` that crashes the russh SSH client. Independently,\n  a `size` near `u32::MAX` drives a ~4 GiB `vec![0; n]` before any copy.\n- **Confidentiality (conditional).** If memory immediately after the mapped view\n  happens to be committed, `read` returns those adjacent bytes to russh as the\n  \"agent response\", which russh then parses as agent identities/signatures. This\n  arm depends on process memory layout, so it is opportunistic; the crash/alloc\n  is the deterministic outcome.\n- **Trust boundary.** russh locates the agent with\n  `FindWindowW(\"Pageant\", \"Pageant\")` and passes the shared-mapping name inside\n  the `WM_COPYDATA` `COPYDATASTRUCT`. **Any** local process can register a window\n  of class + title `\"Pageant\"`, receive that name, open the same mapping, and\n  write a hostile `size`. So an unprivileged local process impersonating Pageant\n  can attack every russh-based SSH client that uses the Pageant agent.\n\n## Affected component\n\n- `pageant/src/wmmessage.rs`\n  - `MemoryMap::read` (`:160-171`) — no bound (contrast `MemoryMap::write`\n    `:139-158`, which returns `Error::Overflow` when `pos + len > length`).\n  - `query_pageant_direct` (`:199-237`) — reads a 4-byte `u32` size from the\n    shared mapping (`:233`) and calls `map.read(size)` (`:234`) with no check\n    against `_AGENT_MAX_MSGLEN` (8192).\n- Reached fro",
+      "publishedAt": "2026-09-30T23:41:02Z",
+      "updatedAt": "2026-12-18T10:41:27Z",
+      "url": "https://github.com/advisories/GHSA-g4mp-vgx3-xrvm",
+      "references": [
+        "https://github.com/Eugeny/russh/security/advisories/GHSA-g4mp-vgx3-xrvm",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-102820",
+        "https://github.com/Eugeny/russh/commit/5d566989ebabfdebfe6b33243d31765a0812260b",
+        "https://github.com/Eugeny/russh/releases/tag/v0.63.2",
+        "https://github.com/advisories/GHSA-g4mp-vgx3-xrvm"
+      ],
+      "patchUrls": [
+        "https://github.com/Eugeny/russh/commit/5d566989ebabfdebfe6b33243d31765a0812260b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "cargo",
+          "name": "pageant",
+          "lt": "0.2.3",
+          "id": "CVE-2026-102820",
+          "ghsaId": "GHSA-g4mp-vgx3-xrvm",
+          "cve": "CVE-2026-102820",
+          "cwe": "CWE-125",
+          "sev": "medium",
+          "note": "pageant: Out-of-bounds read / oversized allocation in `pageant` MemoryMap::read via a malicious Pageant agent (Windows)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0019
+    },
+    {
       "id": "CVE-2026-69154",
       "ghsaId": "GHSA-9q2g-22gh-hmgg",
       "cve": "CVE-2026-69154",
@@ -53443,84 +53517,6 @@
           "cwe": "CWE-312",
           "sev": "medium",
           "note": "juju/utils leaks private key in certs"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0016
-    },
-    {
-      "id": "CVE-2026-144386",
-      "ghsaId": "GHSA-x3f4-g3q6-f985",
-      "cve": "CVE-2026-144386",
-      "cwe": "CWE-367",
-      "sev": "low",
-      "summary": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
-      "description": "## Impact\n\nA `SoftReadWriteLock` heartbeat can overwrite the beginning of an unrelated file with holder-record data. This requires a shared directory where another account can rename entries and a filesystem that reuses inode numbers. The overwrite was confirmed on ext4.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The heartbeat verifies the holder token on the open descriptor before writing. A mismatch marks the hold as lost. The fix does not protect a lock directory that another account can replace. [PR #982](https://github.com/tox-dev/filelock/pull/982)\n\n## Workaround\n\nKeep the lock and its records in a directory where only trusted accounts can rename entries.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-CC0VMGLC).",
-      "publishedAt": "2026-12-04T22:43:14Z",
-      "updatedAt": "2026-12-04T22:43:15Z",
-      "url": "https://github.com/advisories/GHSA-x3f4-g3q6-f985",
-      "references": [
-        "https://github.com/tox-dev/filelock/security/advisories/GHSA-x3f4-g3q6-f985",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144386",
-        "https://github.com/tox-dev/filelock/pull/982",
-        "https://github.com/tox-dev/filelock/commit/184931a64dd221e68f41586bcab91a2f9e59b419",
-        "https://github.com/tox-dev/filelock/releases/tag/4.3.0",
-        "https://github.com/advisories/GHSA-x3f4-g3q6-f985"
-      ],
-      "patchUrls": [
-        "https://github.com/tox-dev/filelock/pull/982",
-        "https://github.com/tox-dev/filelock/commit/184931a64dd221e68f41586bcab91a2f9e59b419"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "filelock",
-          "lt": "4.3.0",
-          "id": "CVE-2026-144386",
-          "ghsaId": "GHSA-x3f4-g3q6-f985",
-          "cve": "CVE-2026-144386",
-          "cwe": "CWE-367",
-          "sev": "low",
-          "note": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0016
-    },
-    {
-      "id": "CVE-2026-144392",
-      "ghsaId": "GHSA-f37p-fqrx-f498",
-      "cve": "CVE-2026-144392",
-      "cwe": "CWE-412",
-      "sev": "low",
-      "summary": "filelock: Read-only oplock can hold strict lock acquisition past its timeout",
-      "description": "## Impact\n\nOn Windows, a local account with read access to an idle `StrictSoftFileLock` sentinel can delay acquisition beyond the requested timeout. A Windows opportunistic lock (oplock) on the sentinel can keep the caller’s thread waiting inside the operating system, including during a nonblocking acquisition.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now opens the sentinel without waiting for an outstanding oplock break, letting the caller handle contention, cancellation and timeouts. Restrict sentinel read access to participating accounts. This fix covers opening the sentinel during acquisition. [Fix in PR #987](https://github.com/tox-dev/filelock/pull/987).\n\n## Credits\n\nReported in the filelock scan as ANT-2026-9GI58YA1.",
-      "publishedAt": "2026-12-04T22:22:02Z",
-      "updatedAt": "2026-12-04T22:22:04Z",
-      "url": "https://github.com/advisories/GHSA-f37p-fqrx-f498",
-      "references": [
-        "https://github.com/tox-dev/filelock/security/advisories/GHSA-f37p-fqrx-f498",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144392",
-        "https://github.com/tox-dev/filelock/pull/987",
-        "https://github.com/tox-dev/filelock/commit/5aa061c429efcaec93df35f453a7e7c8299e0449",
-        "https://github.com/tox-dev/filelock/releases/tag/4.3.0",
-        "https://github.com/advisories/GHSA-f37p-fqrx-f498"
-      ],
-      "patchUrls": [
-        "https://github.com/tox-dev/filelock/pull/987",
-        "https://github.com/tox-dev/filelock/commit/5aa061c429efcaec93df35f453a7e7c8299e0449"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "filelock",
-          "lt": "4.3.0",
-          "id": "CVE-2026-144392",
-          "ghsaId": "GHSA-f37p-fqrx-f498",
-          "cve": "CVE-2026-144392",
-          "cwe": "CWE-412",
-          "sev": "low",
-          "note": "filelock: Read-only oplock can hold strict lock acquisition past its timeout"
         }
       ],
       "kev": false,
