@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T17:29:08.244Z",
+  "generatedAt": "2026-12-18T21:34:07.726Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -11,10 +11,10 @@
     "kevCount": 222,
     "highEpssCount": 143,
     "byEcosystem": {
-      "npm": 463,
-      "pip": 264,
+      "npm": 461,
+      "pip": 265,
       "maven": 312,
-      "go": 187,
+      "go": 188,
       "cargo": 47,
       "nuget": 500,
       "composer": 188,
@@ -2188,42 +2188,6 @@
       "epss": 0.0109
     },
     {
-      "name": "css-what",
-      "ge": "3.0.0",
-      "lt": "8.1.0",
-      "id": "CVE-2026-141399",
-      "ghsaId": "GHSA-9j36-46c5-8qff",
-      "cve": "CVE-2026-141399",
-      "cwe": "CWE-674",
-      "sev": "medium",
-      "note": "css-what: Serializing deeply nested selector ASTs exhausts the call stack",
-      "epss": 0.0053
-    },
-    {
-      "name": "css-what",
-      "ge": "2.0.0",
-      "lt": "8.1.0",
-      "id": "CVE-2026-141400",
-      "ghsaId": "GHSA-2xp8-p559-r942",
-      "cve": "CVE-2026-141400",
-      "cwe": "CWE-674",
-      "sev": "medium",
-      "note": "css-what: Deeply nested selectors overflow the parser call stack",
-      "epss": 0.008
-    },
-    {
-      "name": "css-what",
-      "ge": "3.0.0",
-      "lt": "8.1.0",
-      "id": "CVE-2026-141401",
-      "ghsaId": "GHSA-4x64-245j-54h4",
-      "cve": "CVE-2026-141401",
-      "cwe": "CWE-116",
-      "sev": "medium",
-      "note": "css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS injection in consumers)",
-      "epss": 0.006
-    },
-    {
       "name": "directus",
       "lt": "11.17.0",
       "id": "CVE-2026-35442",
@@ -3627,6 +3591,18 @@
       "sev": "high",
       "note": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up",
       "epss": 0.0089
+    },
+    {
+      "name": "node",
+      "ge": "26.0.0",
+      "lt": "26.15.1",
+      "id": "CVE-2026-143945",
+      "ghsaId": "GHSA-x786-6gw9-p85p",
+      "cve": "CVE-2026-143945",
+      "cwe": "CWE-416",
+      "sev": "critical",
+      "note": "Node.js: V8's JSON parser has a use-after-free",
+      "epss": 0.0122
     },
     {
       "name": "node-forge",
@@ -6941,7 +6917,8 @@
       "cve": "CVE-2026-77284",
       "cwe": "CWE-22",
       "sev": "high",
-      "note": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index"
+      "note": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
+      "epss": 0.0091
     },
     {
       "name": "mrbios",
@@ -7737,6 +7714,15 @@
       "sev": "critical",
       "note": "PraisonAI Browser Server allows unauthenticated WebSocket clients to hijack connected extension sessions",
       "epss": 0.0054
+    },
+    {
+      "name": "pretalx",
+      "lt": "2026.2.0",
+      "id": "GHSA-5948-5q78-cvg6",
+      "ghsaId": "GHSA-5948-5q78-cvg6",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "pretalx: Stored Cross-Site Scripting in Organiser Backend"
     },
     {
       "name": "Products.SQLAlchemyDA",
@@ -8578,18 +8564,6 @@
       "epss": 0.0018
     },
     {
-      "name": "com.vaadin:vaadin-grid-flow",
-      "ge": "23.1.0.alpha1",
-      "lt": "23.1.0.beta1",
-      "id": "CVE-2022-29567",
-      "ghsaId": "GHSA-qfr3-323w-qv27",
-      "cve": "CVE-2022-29567",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider",
-      "epss": 0.01
-    },
-    {
       "name": "de.tk.opensource:secon-tool",
       "lt": "1.2.2",
       "id": "CVE-2026-62358",
@@ -8702,6 +8676,17 @@
       "sev": "high",
       "note": "ContractCase: Unauthenticated Local gRPC Plugin Load RCE via Unsanitized dynamic import()",
       "epss": 0.0052
+    },
+    {
+      "name": "io.github.ndsev:zserio-runtime",
+      "lt": "2.18.2",
+      "id": "CVE-2026-61657",
+      "ghsaId": "GHSA-m257-f4fp-gr9f",
+      "cve": "CVE-2026-61657",
+      "cwe": "CWE-789",
+      "sev": "high",
+      "note": "zserio-runtime: Denial of service via unchecked variable-size array preallocation",
+      "epss": 0.0082
     },
     {
       "name": "io.kestra:kestra",
@@ -12592,6 +12577,15 @@
       "sev": "critical",
       "note": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
       "epss": 0.0039
+    },
+    {
+      "name": "github.com/getplumber/plumber",
+      "lt": "0.3.87",
+      "id": "GHSA-w2xj-4v44-6rqr",
+      "ghsaId": "GHSA-w2xj-4v44-6rqr",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "plumber: Remote Code Execution and Arbitrary File Read from Untrusted Repositories"
     },
     {
       "name": "github.com/git-lfs/git-lfs",
