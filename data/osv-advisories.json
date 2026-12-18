@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T11:57:40.593Z",
+  "generatedAt": "2026-12-18T17:29:08.244Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -12,9 +12,9 @@
     "highEpssCount": 143,
     "byEcosystem": {
       "npm": 463,
-      "pip": 263,
-      "maven": 320,
-      "go": 180,
+      "pip": 264,
+      "maven": 312,
+      "go": 187,
       "cargo": 47,
       "nuget": 500,
       "composer": 188,
@@ -3563,7 +3563,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.9921
+      "epss": 0.9948
     },
     {
       "name": "next",
@@ -3576,7 +3576,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.9921
+      "epss": 0.9948
     },
     {
       "name": "next",
@@ -3589,7 +3589,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.9921
+      "epss": 0.9948
     },
     {
       "name": "next",
@@ -3602,7 +3602,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.9921
+      "epss": 0.9948
     },
     {
       "name": "next",
@@ -6447,7 +6447,7 @@
       "cwe": "CWE-346",
       "sev": "critical",
       "note": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
-      "epss": 0.0044
+      "epss": 0.0145
     },
     {
       "name": "jupyter-mcp-server",
@@ -6898,6 +6898,17 @@
       "note": "MLflow: Unauthenticated full-read SSRF in webhook delivery: _validate_webhook_url bypassed via unvalidated HTTP redirects (and DNS rebinding)",
       "kev": true,
       "epss": 0.4737
+    },
+    {
+      "name": "mlflow",
+      "lt": "3.15.0",
+      "id": "CVE-2026-69148",
+      "ghsaId": "GHSA-gqch-g4w5-7qcw",
+      "cve": "CVE-2026-69148",
+      "cwe": "CWE-862",
+      "sev": "high",
+      "note": "MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id",
+      "epss": 0.0028
     },
     {
       "name": "mobsf",
@@ -8565,102 +8576,6 @@
       "sev": "high",
       "note": "Tapir: Construction/decode RCE via property name -> raw case-class field (tapir-openapi-codegen)",
       "epss": 0.0018
-    },
-    {
-      "name": "com.vaadin:vaadin",
-      "ge": "11.0.0",
-      "lt": "14.10.1",
-      "id": "CVE-2023-25499",
-      "ghsaId": "GHSA-5f9v-mv5g-jh5q",
-      "cve": "CVE-2023-25499",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin vulnerable to possible information disclosure in non visible components.",
-      "epss": 0.0059
-    },
-    {
-      "name": "com.vaadin:vaadin",
-      "ge": "15.0.0",
-      "lt": "22.1.0",
-      "id": "CVE-2023-25499",
-      "ghsaId": "GHSA-5f9v-mv5g-jh5q",
-      "cve": "CVE-2023-25499",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin vulnerable to possible information disclosure in non visible components.",
-      "epss": 0.0059
-    },
-    {
-      "name": "com.vaadin:vaadin",
-      "ge": "23.0.0",
-      "lt": "23.3.13",
-      "id": "CVE-2023-25499",
-      "ghsaId": "GHSA-5f9v-mv5g-jh5q",
-      "cve": "CVE-2023-25499",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin vulnerable to possible information disclosure in non visible components.",
-      "epss": 0.0059
-    },
-    {
-      "name": "com.vaadin:vaadin",
-      "ge": "24.0.0",
-      "lt": "24.0.6",
-      "id": "CVE-2023-25499",
-      "ghsaId": "GHSA-5f9v-mv5g-jh5q",
-      "cve": "CVE-2023-25499",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin vulnerable to possible information disclosure in non visible components.",
-      "epss": 0.0059
-    },
-    {
-      "name": "com.vaadin:vaadin",
-      "ge": "24.1.0.alpha1",
-      "lt": "24.1.0",
-      "id": "CVE-2023-25499",
-      "ghsaId": "GHSA-5f9v-mv5g-jh5q",
-      "cve": "CVE-2023-25499",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin vulnerable to possible information disclosure in non visible components.",
-      "epss": 0.0059
-    },
-    {
-      "name": "com.vaadin:vaadin-grid-flow",
-      "ge": "14.8.5",
-      "lt": "14.8.10",
-      "id": "CVE-2022-29567",
-      "ghsaId": "GHSA-qfr3-323w-qv27",
-      "cve": "CVE-2022-29567",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider",
-      "epss": 0.01
-    },
-    {
-      "name": "com.vaadin:vaadin-grid-flow",
-      "ge": "22.0.6",
-      "lt": "22.0.15",
-      "id": "CVE-2022-29567",
-      "ghsaId": "GHSA-qfr3-323w-qv27",
-      "cve": "CVE-2022-29567",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider",
-      "epss": 0.01
-    },
-    {
-      "name": "com.vaadin:vaadin-grid-flow",
-      "ge": "23.0.0.beta2",
-      "lt": "23.0.9",
-      "id": "CVE-2022-29567",
-      "ghsaId": "GHSA-qfr3-323w-qv27",
-      "cve": "CVE-2022-29567",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin: Possible information disclosure inside TreeGrid component with default data provider",
-      "epss": 0.01
     },
     {
       "name": "com.vaadin:vaadin-grid-flow",
@@ -12375,7 +12290,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1862
+      "epss": 0.1999
     },
     {
       "name": "github.com/argoproj/argo-cd/v2",
@@ -12388,7 +12303,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1862
+      "epss": 0.1999
     },
     {
       "name": "github.com/argoproj/argo-cd/v2",
@@ -12401,7 +12316,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1862
+      "epss": 0.1999
     },
     {
       "name": "github.com/argoproj/argo-cd/v2/server",
@@ -12414,7 +12329,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1862
+      "epss": 0.1999
     },
     {
       "name": "github.com/argoproj/argo-cd/v2/server",
@@ -12427,7 +12342,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1862
+      "epss": 0.1999
     },
     {
       "name": "github.com/argoproj/argo-cd/v2/server",
@@ -12440,7 +12355,41 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1862
+      "epss": 0.1999
+    },
+    {
+      "name": "github.com/argoproj/argo-workflows",
+      "le": "2.5.3-rc4",
+      "id": "CVE-2026-54526",
+      "ghsaId": "GHSA-48p8-g2fx-3wwm",
+      "cve": "CVE-2026-54526",
+      "cwe": "CWE-284",
+      "sev": "high",
+      "note": "Argo Workflows: ArtifactGC.PodSpecPatch bypasses Strict/Secure template reference allow-list (Incomplete fix for CVE-2026-31892)",
+      "epss": 0.0036
+    },
+    {
+      "name": "github.com/argoproj/argo-workflows/v3",
+      "lt": "3.7.15",
+      "id": "CVE-2026-54526",
+      "ghsaId": "GHSA-48p8-g2fx-3wwm",
+      "cve": "CVE-2026-54526",
+      "cwe": "CWE-284",
+      "sev": "high",
+      "note": "Argo Workflows: ArtifactGC.PodSpecPatch bypasses Strict/Secure template reference allow-list (Incomplete fix for CVE-2026-31892)",
+      "epss": 0.0036
+    },
+    {
+      "name": "github.com/argoproj/argo-workflows/v4",
+      "ge": "4.0.0",
+      "lt": "4.0.6",
+      "id": "CVE-2026-54526",
+      "ghsaId": "GHSA-48p8-g2fx-3wwm",
+      "cve": "CVE-2026-54526",
+      "cwe": "CWE-284",
+      "sev": "high",
+      "note": "Argo Workflows: ArtifactGC.PodSpecPatch bypasses Strict/Secure template reference allow-list (Incomplete fix for CVE-2026-31892)",
+      "epss": 0.0036
     },
     {
       "name": "github.com/authorizerdev/authorizer",
@@ -12646,6 +12595,18 @@
     },
     {
       "name": "github.com/git-lfs/git-lfs",
+      "ge": "0.5.2",
+      "le": "2.13.3",
+      "id": "CVE-2025-26625",
+      "ghsaId": "GHSA-6pvw-g552-53c5",
+      "cve": "CVE-2025-26625",
+      "cwe": "CWE-59",
+      "sev": "high",
+      "note": "Git LFS may write to arbitrary files via crafted symlinks",
+      "epss": 0.0111
+    },
+    {
+      "name": "github.com/git-lfs/git-lfs",
       "ge": "0.6.0",
       "le": "2.13.3",
       "id": "CVE-2026-105802",
@@ -12691,6 +12652,18 @@
       "sev": "high",
       "note": "Git LFS may leak HTTP headers after redirections",
       "epss": 0.0045
+    },
+    {
+      "name": "github.com/git-lfs/git-lfs/v3",
+      "ge": "3.0.0",
+      "lt": "3.7.1",
+      "id": "CVE-2025-26625",
+      "ghsaId": "GHSA-6pvw-g552-53c5",
+      "cve": "CVE-2025-26625",
+      "cwe": "CWE-59",
+      "sev": "high",
+      "note": "Git LFS may write to arbitrary files via crafted symlinks",
+      "epss": 0.0111
     },
     {
       "name": "github.com/git-lfs/git-lfs/v3",
@@ -13296,6 +13269,28 @@
       "sev": "high",
       "note": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
       "epss": 0.0056
+    },
+    {
+      "name": "github.com/OpenListTeam/OpenList",
+      "le": "1.0.6",
+      "id": "CVE-2026-75602",
+      "ghsaId": "GHSA-h6cj-26g5-67fv",
+      "cve": "CVE-2026-75602",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "note": "OpenList: Authenticated arbitrary file write via Content-Disposition path traversal in SimpleHttp offline-download tool",
+      "epss": 0.0051
+    },
+    {
+      "name": "github.com/OpenListTeam/OpenList/v4",
+      "lt": "4.2.3",
+      "id": "CVE-2026-75602",
+      "ghsaId": "GHSA-h6cj-26g5-67fv",
+      "cve": "CVE-2026-75602",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "note": "OpenList: Authenticated arbitrary file write via Content-Disposition path traversal in SimpleHttp offline-download tool",
+      "epss": 0.0051
     },
     {
       "name": "github.com/patrickhener/goshs",
