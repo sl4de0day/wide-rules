@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T21:45:49.864Z",
+  "generatedAt": "2026-12-18T03:52:14.301Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -13,11 +13,11 @@
     "byEcosystem": {
       "npm": 463,
       "pip": 263,
-      "maven": 321,
+      "maven": 320,
       "go": 180,
       "cargo": 47,
       "nuget": 500,
-      "composer": 187,
+      "composer": 188,
       "rubygems": 39
     }
   },
@@ -8565,18 +8565,6 @@
       "sev": "high",
       "note": "Tapir: Construction/decode RCE via property name -> raw case-class field (tapir-openapi-codegen)",
       "epss": 0.0018
-    },
-    {
-      "name": "com.vaadin:vaadin",
-      "ge": "10.0.0",
-      "lt": "10.0.23",
-      "id": "CVE-2023-25499",
-      "ghsaId": "GHSA-5f9v-mv5g-jh5q",
-      "cve": "CVE-2023-25499",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Vaadin vulnerable to possible information disclosure in non visible components.",
-      "epss": 0.0059
     },
     {
       "name": "com.vaadin:vaadin",
@@ -20682,6 +20670,17 @@
       "sev": "high",
       "note": "baserCMS: Path Traversal Bypass via realpath() in BcThemeFileService (CVE-2026-30940 Patch Bypass)",
       "epss": 0.0107
+    },
+    {
+      "name": "baserproject/basercms",
+      "ge": "5.0.0",
+      "lt": "5.2.10",
+      "id": "CVE-2026-59872",
+      "ghsaId": "GHSA-w8m6-r35w-9xrq",
+      "cve": "CVE-2026-59872",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "baserCMS Admin API SQL injection via unvalidated query conditions"
     },
     {
       "name": "composer/composer",
