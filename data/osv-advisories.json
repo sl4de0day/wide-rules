@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T21:34:07.726Z",
+  "generatedAt": "2026-12-19T03:47:40.263Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -11,14 +11,14 @@
     "kevCount": 222,
     "highEpssCount": 143,
     "byEcosystem": {
-      "npm": 461,
-      "pip": 265,
+      "npm": 467,
+      "pip": 262,
       "maven": 312,
       "go": 188,
       "cargo": 47,
       "nuget": 500,
-      "composer": 188,
-      "rubygems": 39
+      "composer": 186,
+      "rubygems": 38
     }
   },
   "npm": [
@@ -2223,17 +2223,6 @@
     },
     {
       "name": "dompurify",
-      "lt": "3.4.18",
-      "id": "CVE-2026-140391",
-      "ghsaId": "GHSA-qm7q-q8h9-jg8q",
-      "cve": "CVE-2026-140391",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
-      "epss": 0.005
-    },
-    {
-      "name": "dompurify",
       "lt": "3.5.0",
       "id": "CVE-2026-144292",
       "ghsaId": "GHSA-hrxw-jjj6-2g2j",
@@ -2242,18 +2231,6 @@
       "sev": "high",
       "note": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
       "epss": 0.0117
-    },
-    {
-      "name": "effect",
-      "ge": "4.0.0-beta.0",
-      "lt": "4.0.0-beta.103",
-      "id": "CVE-2026-115779",
-      "ghsaId": "GHSA-chp3-j5qr-2vfr",
-      "cve": "CVE-2026-115779",
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "note": "Effect: Cookie attribute injection via domain, path, and name fields in @effect/platform makeCookie()",
-      "epss": 0.0063
     },
     {
       "name": "effect",
@@ -2384,17 +2361,6 @@
       "sev": "high",
       "note": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
       "epss": 0.0082
-    },
-    {
-      "name": "fast-xml-parser",
-      "lt": "5.12.1",
-      "id": "CVE-2026-141469",
-      "ghsaId": "GHSA-7cfw-w2rf-f3jc",
-      "cve": "CVE-2026-141469",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "fast-xml-parser: Quadratic-time (ReDoS-class) denial of service in XMLValidator attribute scanner, default options",
-      "epss": 0.0091
     },
     {
       "name": "flowise",
@@ -3937,6 +3903,102 @@
       "epss": 0.0028
     },
     {
+      "name": "praisonai",
+      "ge": "1.5.1",
+      "lt": "1.7.2",
+      "id": "CVE-2026-57133",
+      "ghsaId": "GHSA-5jv7-2mjm-h6qj",
+      "cve": "CVE-2026-57133",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "npm PraisonAI utility shell safe-command wrapper allowlist bypass via shell chaining",
+      "epss": 0.0054
+    },
+    {
+      "name": "praisonai",
+      "ge": "1.5.1",
+      "lt": "1.7.2",
+      "id": "CVE-2026-57134",
+      "ghsaId": "GHSA-4qq2-2j2x-x62c",
+      "cve": "CVE-2026-57134",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "note": "npm PraisonAI MCPSecurity Basic/OAuth authentication policies accept invalid credentials without validation",
+      "epss": 0.0025
+    },
+    {
+      "name": "praisonai",
+      "ge": "1.2.3",
+      "lt": "1.7.2",
+      "id": "CVE-2026-57135",
+      "ghsaId": "GHSA-gqmf-56h7-rrpf",
+      "cve": "CVE-2026-57135",
+      "cwe": "CWE-653",
+      "sev": "high",
+      "note": "npm PraisonAI SandboxExecutor network-isolated mode does not block non-proxy-aware network clients",
+      "epss": 0.0031
+    },
+    {
+      "name": "praisonai",
+      "ge": "1.2.3",
+      "lt": "1.7.2",
+      "id": "CVE-2026-57136",
+      "ghsaId": "GHSA-vjv9-7m7j-h833",
+      "cve": "CVE-2026-57136",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "npm PraisonAI SandboxExecutor allowedCommands bypass via shell chaining",
+      "epss": 0.0039
+    },
+    {
+      "name": "praisonai",
+      "ge": "1.4.0",
+      "lt": "1.7.2",
+      "id": "CVE-2026-57137",
+      "ghsaId": "GHSA-h2w2-v7j6-xqm4",
+      "cve": "CVE-2026-57137",
+      "cwe": "CWE-693",
+      "sev": "high",
+      "note": "npm PraisonAI AgentLoop onToolCall approval runs after tool execution",
+      "epss": 0.0029
+    },
+    {
+      "name": "praisonai",
+      "ge": "1.4.0",
+      "lt": "1.7.2",
+      "id": "CVE-2026-57138",
+      "ghsaId": "GHSA-vmmj-pfw7-fjwp",
+      "cve": "CVE-2026-57138",
+      "cwe": "CWE-184",
+      "sev": "critical",
+      "note": "npm PraisonAI codeMode sandbox escape via Function constructor",
+      "epss": 0.0049
+    },
+    {
+      "name": "praisonai",
+      "ge": "1.5.0",
+      "lt": "1.7.2",
+      "id": "CVE-2026-57139",
+      "ghsaId": "GHSA-j4f3-55x4-r6q2",
+      "cve": "CVE-2026-57139",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "note": "npm PraisonAI MCPServer exposes unauthenticated HTTP tools/call",
+      "epss": 0.0052
+    },
+    {
+      "name": "praisonai",
+      "ge": "1.6.0",
+      "lt": "1.7.2",
+      "id": "CVE-2026-57140",
+      "ghsaId": "GHSA-9752-mhqh-h34f",
+      "cve": "CVE-2026-57140",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "note": "npm PraisonAI AgentOS exposes unauthenticated agent listing and invocation",
+      "epss": 0.0037
+    },
+    {
       "name": "probe-image-size",
       "lt": "7.4.0",
       "id": "CVE-2026-104861",
@@ -4752,6 +4814,16 @@
       "cwe": "CWE-835",
       "sev": "high",
       "note": "Duplicate Advisory: tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE"
+    },
+    {
+      "name": "terriajs-server",
+      "lt": "5.0.0-alpha.2",
+      "id": "CVE-2026-34583",
+      "ghsaId": "GHSA-r86g-382c-jjp2",
+      "cve": "CVE-2026-34583",
+      "cwe": "CWE-284",
+      "sev": "high",
+      "note": "TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering"
     },
     {
       "name": "thrift",
@@ -5665,150 +5737,6 @@
     {
       "name": "Django",
       "ge": "5.2",
-      "lt": "5.2.19",
-      "id": "CVE-2026-111211",
-      "ghsaId": "GHSA-cc89-hg86-h2hx",
-      "cve": "CVE-2026-111211",
-      "cwe": "CWE-117",
-      "sev": "medium",
-      "note": "Django’s BaseGeometryWidget allows log injection via crafted geometry values",
-      "epss": 0.0051
-    },
-    {
-      "name": "Django",
-      "ge": "6.0",
-      "lt": "6.0.10",
-      "id": "CVE-2026-111211",
-      "ghsaId": "GHSA-cc89-hg86-h2hx",
-      "cve": "CVE-2026-111211",
-      "cwe": "CWE-117",
-      "sev": "medium",
-      "note": "Django’s BaseGeometryWidget allows log injection via crafted geometry values",
-      "epss": 0.0051
-    },
-    {
-      "name": "Django",
-      "ge": "6.1.0",
-      "lt": "6.1.3",
-      "id": "CVE-2026-111211",
-      "ghsaId": "GHSA-cc89-hg86-h2hx",
-      "cve": "CVE-2026-111211",
-      "cwe": "CWE-117",
-      "sev": "medium",
-      "note": "Django’s BaseGeometryWidget allows log injection via crafted geometry values",
-      "epss": 0.0051
-    },
-    {
-      "name": "Django",
-      "ge": "5.2",
-      "lt": "5.2.19",
-      "id": "CVE-2026-111362",
-      "ghsaId": "GHSA-gmp6-3w93-2w6x",
-      "cve": "CVE-2026-111362",
-      "cwe": "CWE-918",
-      "sev": "medium",
-      "note": "Django OGRGeometry allows server-side requests to attacker-selected destinations via crafted GeoJSON CRS members",
-      "epss": 0.0051
-    },
-    {
-      "name": "Django",
-      "ge": "6.0",
-      "lt": "6.0.10",
-      "id": "CVE-2026-111362",
-      "ghsaId": "GHSA-gmp6-3w93-2w6x",
-      "cve": "CVE-2026-111362",
-      "cwe": "CWE-918",
-      "sev": "medium",
-      "note": "Django OGRGeometry allows server-side requests to attacker-selected destinations via crafted GeoJSON CRS members",
-      "epss": 0.0051
-    },
-    {
-      "name": "Django",
-      "ge": "6.1",
-      "lt": "6.1.3",
-      "id": "CVE-2026-111362",
-      "ghsaId": "GHSA-gmp6-3w93-2w6x",
-      "cve": "CVE-2026-111362",
-      "cwe": "CWE-918",
-      "sev": "medium",
-      "note": "Django OGRGeometry allows server-side requests to attacker-selected destinations via crafted GeoJSON CRS members",
-      "epss": 0.0051
-    },
-    {
-      "name": "Django",
-      "ge": "5.2",
-      "lt": "5.2.20",
-      "id": "CVE-2026-115868",
-      "ghsaId": "GHSA-2q44-jvmf-fqjp",
-      "cve": "CVE-2026-115868",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "Django’s truncatechars_html and Truncator.chars() are vulnerable to cross-site scripting in HTML attributes",
-      "epss": 0.0054
-    },
-    {
-      "name": "Django",
-      "ge": "6.0",
-      "lt": "6.0.11",
-      "id": "CVE-2026-115868",
-      "ghsaId": "GHSA-2q44-jvmf-fqjp",
-      "cve": "CVE-2026-115868",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "Django’s truncatechars_html and Truncator.chars() are vulnerable to cross-site scripting in HTML attributes",
-      "epss": 0.0054
-    },
-    {
-      "name": "Django",
-      "ge": "6.1",
-      "lt": "6.1.4",
-      "id": "CVE-2026-115868",
-      "ghsaId": "GHSA-2q44-jvmf-fqjp",
-      "cve": "CVE-2026-115868",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "Django’s truncatechars_html and Truncator.chars() are vulnerable to cross-site scripting in HTML attributes",
-      "epss": 0.0054
-    },
-    {
-      "name": "Django",
-      "ge": "5.2",
-      "lt": "5.2.20",
-      "id": "CVE-2026-119642",
-      "ghsaId": "GHSA-q4vj-h54x-h77f",
-      "cve": "CVE-2026-119642",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Django admin changelist allows related model data enumeration through pk alias lookups",
-      "epss": 0.0103
-    },
-    {
-      "name": "Django",
-      "ge": "6.0",
-      "lt": "6.0.11",
-      "id": "CVE-2026-119642",
-      "ghsaId": "GHSA-q4vj-h54x-h77f",
-      "cve": "CVE-2026-119642",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Django admin changelist allows related model data enumeration through pk alias lookups",
-      "epss": 0.0103
-    },
-    {
-      "name": "Django",
-      "ge": "6.1",
-      "lt": "6.1.4",
-      "id": "CVE-2026-119642",
-      "ghsaId": "GHSA-q4vj-h54x-h77f",
-      "cve": "CVE-2026-119642",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Django admin changelist allows related model data enumeration through pk alias lookups",
-      "epss": 0.0103
-    },
-    {
-      "name": "Django",
-      "ge": "5.2",
       "lt": "5.2.20",
       "id": "CVE-2026-124827",
       "ghsaId": "GHSA-fh3p-824r-m74q",
@@ -5841,78 +5769,6 @@
       "sev": "high",
       "note": "Django GIS RasterField allows arbitrary file creation at attacker-controlled locations",
       "epss": 0.0335
-    },
-    {
-      "name": "Django",
-      "ge": "5.2",
-      "lt": "5.2.20",
-      "id": "CVE-2026-125673",
-      "ghsaId": "GHSA-6v66-qxmf-99r3",
-      "cve": "CVE-2026-125673",
-      "cwe": "CWE-41",
-      "sev": "medium",
-      "note": "Django cache poisoning via incorrect normalization of dot-segment request paths",
-      "epss": 0.0112
-    },
-    {
-      "name": "Django",
-      "ge": "6.0",
-      "lt": "6.0.11",
-      "id": "CVE-2026-125673",
-      "ghsaId": "GHSA-6v66-qxmf-99r3",
-      "cve": "CVE-2026-125673",
-      "cwe": "CWE-41",
-      "sev": "medium",
-      "note": "Django cache poisoning via incorrect normalization of dot-segment request paths",
-      "epss": 0.0112
-    },
-    {
-      "name": "Django",
-      "ge": "6.1",
-      "lt": "6.1.4",
-      "id": "CVE-2026-125673",
-      "ghsaId": "GHSA-6v66-qxmf-99r3",
-      "cve": "CVE-2026-125673",
-      "cwe": "CWE-41",
-      "sev": "medium",
-      "note": "Django cache poisoning via incorrect normalization of dot-segment request paths",
-      "epss": 0.0112
-    },
-    {
-      "name": "Django",
-      "ge": "5.2",
-      "lt": "5.2.20",
-      "id": "CVE-2026-127929",
-      "ghsaId": "GHSA-863v-qwvv-xg3r",
-      "cve": "CVE-2026-127929",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
-      "epss": 0.0111
-    },
-    {
-      "name": "Django",
-      "ge": "6.0",
-      "lt": "6.0.11",
-      "id": "CVE-2026-127929",
-      "ghsaId": "GHSA-863v-qwvv-xg3r",
-      "cve": "CVE-2026-127929",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
-      "epss": 0.0111
-    },
-    {
-      "name": "Django",
-      "ge": "6.1",
-      "lt": "6.1.4",
-      "id": "CVE-2026-127929",
-      "ghsaId": "GHSA-863v-qwvv-xg3r",
-      "cve": "CVE-2026-127929",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Django admin changelist allows staff users to enumerate model values via reverse-relation lookups",
-      "epss": 0.0111
     },
     {
       "name": "Django",
@@ -5985,42 +5841,6 @@
       "sev": "medium",
       "note": "Django’s OGRGeometry.wkb allocates an undersized buffer for geometries larger than 4 GB",
       "epss": 0.0244
-    },
-    {
-      "name": "Django",
-      "ge": "5.2",
-      "lt": "5.2.17",
-      "id": "CVE-2026-15337",
-      "ghsaId": "GHSA-2f9m-qhxg-w5v5",
-      "cve": "CVE-2026-15337",
-      "cwe": "CWE-789",
-      "sev": "medium",
-      "note": "Django: Potential denial of service in check_for_language()",
-      "epss": 0.0123
-    },
-    {
-      "name": "Django",
-      "ge": "6.0",
-      "lt": "6.0.8",
-      "id": "CVE-2026-15337",
-      "ghsaId": "GHSA-2f9m-qhxg-w5v5",
-      "cve": "CVE-2026-15337",
-      "cwe": "CWE-789",
-      "sev": "medium",
-      "note": "Django: Potential denial of service in check_for_language()",
-      "epss": 0.0123
-    },
-    {
-      "name": "Django",
-      "ge": "6.1a1",
-      "lt": "6.1",
-      "id": "CVE-2026-15337",
-      "ghsaId": "GHSA-2f9m-qhxg-w5v5",
-      "cve": "CVE-2026-15337",
-      "cwe": "CWE-789",
-      "sev": "medium",
-      "note": "Django: Potential denial of service in check_for_language()",
-      "epss": 0.0123
     },
     {
       "name": "django-cms",
@@ -7583,6 +7403,66 @@
     },
     {
       "name": "praisonai",
+      "ge": "4.5.2",
+      "lt": "4.6.59",
+      "id": "CVE-2026-56832",
+      "ghsaId": "GHSA-8579-rgg5-ph2m",
+      "cve": "CVE-2026-56832",
+      "cwe": "CWE-345",
+      "sev": "high",
+      "note": "PraisonAI DiscordApproval accepts unrelated channel messages as dangerous-tool approvals",
+      "epss": 0.0021
+    },
+    {
+      "name": "praisonai",
+      "ge": "3.8.1",
+      "lt": "4.6.59",
+      "id": "CVE-2026-56833",
+      "ghsaId": "GHSA-22cj-m4wf-fv2c",
+      "cve": "CVE-2026-56833",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "PraisonAI Dynamic Context history and terminal tools read files outside configured storage via path traversal",
+      "epss": 0.0046
+    },
+    {
+      "name": "praisonai",
+      "ge": "3.8.1",
+      "lt": "4.6.59",
+      "id": "CVE-2026-56834",
+      "ghsaId": "GHSA-j7qx-p75m-wp7g",
+      "cve": "CVE-2026-56834",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "PraisonAI dynamic-context artifact tools read arbitrary host files outside artifact storage",
+      "epss": 0.0046
+    },
+    {
+      "name": "praisonai",
+      "ge": "3.11.0",
+      "lt": "4.6.59",
+      "id": "CVE-2026-56835",
+      "ghsaId": "GHSA-qvpf-j64c-jmhr",
+      "cve": "CVE-2026-56835",
+      "cwe": "CWE-862",
+      "sev": "high",
+      "note": "PraisonAI Slack app_mention bypasses configured user/channel authorization",
+      "epss": 0.0028
+    },
+    {
+      "name": "praisonai",
+      "ge": "4.5.112",
+      "lt": "4.6.59",
+      "id": "CVE-2026-56836",
+      "ghsaId": "GHSA-5qw8-f2g9-ff29",
+      "cve": "CVE-2026-56836",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "note": "PraisonAI recipe serve Typer command bypasses the non-localhost authentication guard",
+      "epss": 0.0033
+    },
+    {
+      "name": "praisonai",
       "ge": "4.6.56",
       "lt": "4.6.59",
       "id": "CVE-2026-56837",
@@ -7592,6 +7472,137 @@
       "sev": "high",
       "note": "PraisonAI LinearBot processes unsigned webhooks when LINEAR_WEBHOOK_SECRET is missing",
       "epss": 0.0019
+    },
+    {
+      "name": "praisonai",
+      "ge": "4.5.87",
+      "lt": "4.6.59",
+      "id": "CVE-2026-56838",
+      "ghsaId": "GHSA-v847-hxxw-3pxg",
+      "cve": "CVE-2026-56838",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "PraisonAI recipe.run_stream skips dangerous-tool policy enforcement",
+      "epss": 0.0019
+    },
+    {
+      "name": "praisonai",
+      "lt": "4.6.59",
+      "id": "CVE-2026-56839",
+      "ghsaId": "GHSA-gcq3-mfvh-3x25",
+      "cve": "CVE-2026-56839",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "PraisonAI Code agent tools fail open without a workspace boundary",
+      "epss": 0.003
+    },
+    {
+      "name": "praisonai",
+      "ge": "4.5.2",
+      "lt": "4.6.59",
+      "id": "CVE-2026-56840",
+      "ghsaId": "GHSA-63v4-w882-g4x2",
+      "cve": "CVE-2026-56840",
+      "cwe": "CWE-79",
+      "sev": "high",
+      "note": "PraisonAI: HTTPApproval dashboard renders tool arguments as raw HTML, allowing approval-page XSS to approve dangerous tools",
+      "epss": 0.0037
+    },
+    {
+      "name": "praisonai",
+      "ge": "3.10.0",
+      "lt": "4.6.59",
+      "id": "CVE-2026-57112",
+      "ghsaId": "GHSA-vmf9-xx9w-86wx",
+      "cve": "CVE-2026-57112",
+      "cwe": "CWE-306",
+      "sev": "high",
+      "note": "PraisonAI ToolsMCPServer legacy SSE transport accepts attacker Host/Origin and exposes registered tools",
+      "epss": 0.0023
+    },
+    {
+      "name": "praisonai",
+      "ge": "2.6.0",
+      "lt": "4.6.59",
+      "id": "CVE-2026-57113",
+      "ghsaId": "GHSA-f44v-7qgw-9gh9",
+      "cve": "CVE-2026-57113",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "PraisonAI GitHub template cache path traversal allows outside-cache file write and directory deletion",
+      "epss": 0.004
+    },
+    {
+      "name": "praisonai",
+      "ge": "4.5.126",
+      "lt": "4.6.59",
+      "id": "CVE-2026-57114",
+      "ghsaId": "GHSA-rjvw-7vvw-549v",
+      "cve": "CVE-2026-57114",
+      "cwe": "CWE-367",
+      "sev": "high",
+      "note": "PraisonAI: Jobs webhook SSRF protection bypass via DNS rebinding",
+      "epss": 0.0026
+    },
+    {
+      "name": "praisonai",
+      "ge": "4.2.1",
+      "lt": "4.6.59",
+      "id": "CVE-2026-57116",
+      "ghsaId": "GHSA-892r-p3jq-jp24",
+      "cve": "CVE-2026-57116",
+      "cwe": "CWE-200",
+      "sev": "critical",
+      "note": "PraisonAI: AgentOS remains unauthenticated after incomplete fix version and allows remote agent invocation",
+      "epss": 0.0042
+    },
+    {
+      "name": "praisonai",
+      "ge": "4.6.10",
+      "lt": "4.6.59",
+      "id": "CVE-2026-57117",
+      "ghsaId": "GHSA-w6h2-fr4q-xvxv",
+      "cve": "CVE-2026-57117",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "PraisonAI: Compute-bridged file tools allow shell command injection",
+      "epss": 0.0058
+    },
+    {
+      "name": "praisonai",
+      "ge": "4.5.87",
+      "lt": "4.6.61",
+      "id": "CVE-2026-57142",
+      "ghsaId": "GHSA-7qw2-w5rc-37x2",
+      "cve": "CVE-2026-57142",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "note": "PraisonAI recipe workflow policy can be bypassed by declaring and YAML-approving dangerous tools outside TEMPLATE.yaml",
+      "epss": 0.0024
+    },
+    {
+      "name": "praisonai",
+      "ge": "4.5.110",
+      "lt": "4.6.61",
+      "id": "CVE-2026-57144",
+      "ghsaId": "GHSA-6jcq-6546-qrrw",
+      "cve": "CVE-2026-57144",
+      "cwe": "CWE-266",
+      "sev": "high",
+      "note": "PraisonAI SandlockSandbox falls back to unrestricted subprocess execution when Landlock is unavailable",
+      "epss": 0.0021
+    },
+    {
+      "name": "praisonai",
+      "ge": "4.5.115",
+      "lt": "4.6.61",
+      "id": "CVE-2026-57146",
+      "ghsaId": "GHSA-jxcw-qp4h-6jfq",
+      "cve": "CVE-2026-57146",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "PraisonAI A2U incomplete authentication fix leaves current serve command unauthenticated by default",
+      "epss": 0.0049
     },
     {
       "name": "PraisonAI",
@@ -7714,6 +7725,29 @@
       "sev": "critical",
       "note": "PraisonAI Browser Server allows unauthenticated WebSocket clients to hijack connected extension sessions",
       "epss": 0.0054
+    },
+    {
+      "name": "praisonaiagents",
+      "ge": "0.6.0",
+      "lt": "1.6.59",
+      "id": "CVE-2026-57112",
+      "ghsaId": "GHSA-vmf9-xx9w-86wx",
+      "cve": "CVE-2026-57112",
+      "cwe": "CWE-306",
+      "sev": "high",
+      "note": "PraisonAI ToolsMCPServer legacy SSE transport accepts attacker Host/Origin and exposes registered tools",
+      "epss": 0.0023
+    },
+    {
+      "name": "praisonaiagents",
+      "lt": "1.6.59",
+      "id": "CVE-2026-57118",
+      "ghsaId": "GHSA-x8cv-xmq7-p8xp",
+      "cve": "CVE-2026-57118",
+      "cwe": "CWE-306",
+      "sev": "critical",
+      "note": "PraisonAI AgentTeam.launch exposes unauthenticated remote agent listing and invocation endpoints",
+      "epss": 0.0041
     },
     {
       "name": "pretalx",
@@ -21002,29 +21036,6 @@
     },
     {
       "name": "getkirby/cms",
-      "ge": "3.10.0",
-      "lt": "3.10.1.2",
-      "id": "CVE-2025-30159",
-      "ghsaId": "GHSA-fw82-87p8-v6hp",
-      "cve": "CVE-2025-30159",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "note": "Kirby vulnerable to path traversal of snippet names in the `snippet()` helper",
-      "epss": 0.0073
-    },
-    {
-      "name": "getkirby/cms",
-      "lt": "3.9.8.3",
-      "id": "CVE-2025-30159",
-      "ghsaId": "GHSA-fw82-87p8-v6hp",
-      "cve": "CVE-2025-30159",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "note": "Kirby vulnerable to path traversal of snippet names in the `snippet()` helper",
-      "epss": 0.0073
-    },
-    {
-      "name": "getkirby/cms",
       "ge": "4.0.0",
       "lt": "4.7.1",
       "id": "CVE-2025-30159",
@@ -22939,17 +22950,6 @@
       "cwe": "CWE-1188",
       "sev": "critical",
       "note": "Duplicate Advisory: Active Storage: Possible arbitrary file write and read in Active Storage image analysis"
-    },
-    {
-      "name": "dragonfly",
-      "lt": "1.4.2",
-      "id": "CVE-2026-97379",
-      "ghsaId": "GHSA-m823-94r5-rmmj",
-      "cve": "CVE-2026-97379",
-      "cwe": "CWE-113",
-      "sev": "medium",
-      "note": "Dragonfly: Content-Disposition CRLF Header Injection",
-      "epss": 0.0059
     },
     {
       "name": "erb",
