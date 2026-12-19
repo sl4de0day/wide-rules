@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T11:28:16.380Z",
+  "generatedAt": "2026-12-19T16:29:38.144Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -3568,7 +3568,7 @@
       "cwe": "CWE-416",
       "sev": "critical",
       "note": "Node.js: V8's JSON parser has a use-after-free",
-      "epss": 0.0122
+      "epss": 0.0479
     },
     {
       "name": "node-forge",
@@ -3726,7 +3726,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "parse-nested-form-data vulnerable to denial of service via large array indices",
-      "epss": 0.0105
+      "epss": 0.0148
     },
     {
       "name": "parse-nested-form-data",
@@ -8720,7 +8720,7 @@
       "cwe": "CWE-789",
       "sev": "high",
       "note": "zserio-runtime: Denial of service via unchecked variable-size array preallocation",
-      "epss": 0.0082
+      "epss": 0.0092
     },
     {
       "name": "io.kestra:kestra",
@@ -12309,7 +12309,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1999
+      "epss": 0.2001
     },
     {
       "name": "github.com/argoproj/argo-cd/v2",
@@ -12322,7 +12322,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1999
+      "epss": 0.2001
     },
     {
       "name": "github.com/argoproj/argo-cd/v2",
@@ -12335,7 +12335,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1999
+      "epss": 0.2001
     },
     {
       "name": "github.com/argoproj/argo-cd/v2/server",
@@ -12348,7 +12348,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1999
+      "epss": 0.2001
     },
     {
       "name": "github.com/argoproj/argo-cd/v2/server",
@@ -12361,7 +12361,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1999
+      "epss": 0.2001
     },
     {
       "name": "github.com/argoproj/argo-cd/v2/server",
@@ -12374,7 +12374,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.1999
+      "epss": 0.2001
     },
     {
       "name": "github.com/argoproj/argo-workflows",
@@ -14475,7 +14475,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "fulgur denial of service via quadratic style processing",
-      "epss": 0.0066
+      "epss": 0.0073
     },
     {
       "name": "gotatun",
@@ -21311,7 +21311,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21323,7 +21323,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21336,7 +21336,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21349,7 +21349,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21362,7 +21362,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21375,7 +21375,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21388,7 +21388,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21401,7 +21401,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21414,7 +21414,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21427,7 +21427,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/community-edition",
@@ -21645,7 +21645,7 @@
       "sev": "critical",
       "note": "Magento Community Edition Improper Input Validation vulnerability",
       "kev": true,
-      "epss": 0.9164
+      "epss": 0.9506
     },
     {
       "name": "magento/project-community-edition",
