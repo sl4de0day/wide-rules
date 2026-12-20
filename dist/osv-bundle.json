@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T11:36:41.659Z",
+  "generatedAt": "2026-12-20T16:47:49.484Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -3503,7 +3503,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.9948
+      "epss": 0.997
     },
     {
       "name": "next",
@@ -3516,7 +3516,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.9948
+      "epss": 0.997
     },
     {
       "name": "next",
@@ -3529,7 +3529,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.9948
+      "epss": 0.997
     },
     {
       "name": "next",
@@ -3542,7 +3542,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.9948
+      "epss": 0.997
     },
     {
       "name": "next",
@@ -3713,7 +3713,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "OpenClaw is vulnerable to Path Traversal through path validation bypass",
-      "epss": 0.0073
+      "epss": 0.0072
     },
     {
       "name": "openlearnx",
@@ -4195,7 +4195,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
-      "epss": 0.0075
+      "epss": 0.0101
     },
     {
       "name": "react-router",
@@ -4207,7 +4207,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
-      "epss": 0.0075
+      "epss": 0.0101
     },
     {
       "name": "react-router",
@@ -5698,7 +5698,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "chainlit : Chainlit allows authenticated arbitrary file reads through custom element updates",
-      "epss": 0.0723
+      "epss": 0.0774
     },
     {
       "name": "codebase-memory-mcp",
@@ -6406,7 +6406,7 @@
       "cwe": "CWE-94",
       "sev": "high",
       "note": "Langflow: Prompt injection in Langflow Smart Transform can lead to code execution",
-      "epss": 0.0043
+      "epss": 0.0044
     },
     {
       "name": "langflow-base",
