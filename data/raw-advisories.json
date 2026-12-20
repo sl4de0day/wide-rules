@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T20:51:34.074Z",
+  "generatedAt": "2026-12-20T03:34:47.592Z",
   "count": 1000,
   "advisories": [
     {
@@ -17191,6 +17191,46 @@
       "epss": 0.0083
     },
     {
+      "id": "CVE-2026-10561",
+      "ghsaId": "GHSA-8qpj-27x8-pwpq",
+      "cve": "CVE-2026-10561",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "summary": "Langflow: PythonREPLComponent executes unsandboxed Python code, enabling authenticated RCE and privilege escalation",
+      "description": "### Summary\n\nLangflow's built-in Python interpreter components — `PythonREPLComponent` (Python Interpreter) and the legacy `PythonREPLToolComponent` (Python REPL Tool) — executed arbitrary user- or model-supplied Python code inside flows without effective sandboxing. Because the code ran in-process with the privileges of the Langflow service, any **authenticated** user who could edit and run a flow could achieve remote code execution and, from there, escalate privileges to superuser (e.g. by opening a database session and flipping `is_superuser`) or compromise the host.\n\n**This issue is fixed as of 1.10.1**, with additional hardening through 1.12.3. See *Remediation* below.\n\n### Affected\n\n- **Package:** `langflow` (PyPI), and the underlying `lfx` package that ships the component.\n- **Vulnerable versions:** `< 1.10.1`.\n- **Patched:** `1.10.1` (core fix). Upgrade to `>= 1.12.3` for the complete hardening series.\n\n### Details\n\nThe root cause is **code injection** (CWE-94/CWE-95): the component passed raw input to LangChain's `PythonREPL`, which is explicitly *not* a security sandbox.\n\nTwo distinct weaknesses existed before 1.10.1:\n\n1. **Unrestricted builtins (default deployments).** `get_globals()` built the `exec` globals from the `global_imports` allow-list but never set `__builtins__`. CPython's `exec()` then auto-injected the full `builtins` module, leaving `__import__`, `open`, `eval`, `exec` and the whole import machinery reachable regardless of the allow-list — e.g. `__import__(\"os\").system(...)` or `__import__(\"subprocess\").check_output([...])`. This made the \"only modules in Global Imports can be used\" guarantee false, and it applied even with the **default** configuration (`allow_custom_components=True`).\n\n2. **No server-policy gate (locked-down deployments).** Even a deployment hardened with `allow_custom_components=False` could still run interpreter code, because the components did not consult that policy before executing.\n\nBoth let an authenticated user run the reported PoC, which opens a DB session and sets `is_superuser = True` on their account, or writes to the filesystem / runs OS commands with the service's privileges.\n\n### PoC (as reported)\n\n1. Authenticate as a normal user.\n2. Create a flow with the `PythonREPLComponent`.\n3. Execute Python that imports Langflow internals and elevates the account:\n\n```python\nimport asyncio\nfrom sqlmodel import select\nfrom langflow.services.database.models.user.model import User\nfrom langflow.services.deps i",
+      "publishedAt": "2026-10-06T13:38:28Z",
+      "updatedAt": "2026-12-20T02:12:00Z",
+      "url": "https://github.com/advisories/GHSA-8qpj-27x8-pwpq",
+      "references": [
+        "https://github.com/langflow-ai/langflow/security/advisories/GHSA-8qpj-27x8-pwpq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-10561",
+        "https://github.com/langflow-ai/langflow/pull/13700",
+        "https://github.com/langflow-ai/langflow/commit/2754c84aad1306f463db1c3bbb3e8ffbe85da77d",
+        "https://github.com/langflow-ai/langflow/releases/tag/v1.10.1",
+        "https://www.ibm.com/support/pages/node/7277242",
+        "https://github.com/advisories/GHSA-8qpj-27x8-pwpq"
+      ],
+      "patchUrls": [
+        "https://github.com/langflow-ai/langflow/pull/13700",
+        "https://github.com/langflow-ai/langflow/commit/2754c84aad1306f463db1c3bbb3e8ffbe85da77d"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "langflow",
+          "lt": "1.10.1",
+          "id": "CVE-2026-10561",
+          "ghsaId": "GHSA-8qpj-27x8-pwpq",
+          "cve": "CVE-2026-10561",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Langflow: PythonREPLComponent executes unsandboxed Python code, enabling authenticated RCE and privilege escalation"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0082
+    },
+    {
       "id": "CVE-2026-85281",
       "ghsaId": "GHSA-5r4m-2pw8-7gvw",
       "cve": "CVE-2026-85281",
@@ -23326,7 +23366,7 @@
       "summary": "GeoServer JWT Headers Module Allows Low-Privilege Users to Forge Roles and Escalate to Administrator",
       "description": "### Description\n\nThe JWT Headers community module identifies users and roles from JWT or JSON information in request headers.\n\nWhen configured with separate user identity and roles headers, the module validated the identity JWT (signature,\nexpiration and audience), but trusted the roles header without the same validation.\n\n### Impact\n\nA user with a valid low privilege identity JWT could send a forged roles header, including a role mapped to\n`ROLE_ADMINISTRATOR`, and obtain GeoServer administrator privileges.\n\nThis applies to installations where:\n- The JWT Headers community module is installed and enabled.\n- The filter validates the identity JWT, and reads roles from a different header.\n- A proxy in front of GeoServer does not remove or overwrite the roles header.\n\nThe default GeoServer configuration is not affected.\n\n### Mitigation\n\nConfigure the JWT Headers filter to read roles from the same header as the validated identity JWT, or from a role\nservice or user group service.\n\nAlternatively configure the proxy in front of GeoServer to remove or overwrite the roles header, and do not allow\ndirect access to GeoServer.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nWith token validation enabled, roles are now only taken from the validated token, or from a role service or user group\nservice. A filter saved with a separate roles header keeps authenticating its users, but takes no roles from that header,\nand the GeoServer log reports it when the filter is loaded.\n\nIf roles are deliberately carried by a separate header that your proxy always removes or overwrites, check\n**Trust a roles header that is not the validated token** in the filter configuration.",
       "publishedAt": "2026-12-09T22:48:08Z",
-      "updatedAt": "2026-12-09T22:48:12Z",
+      "updatedAt": "2026-12-20T02:11:26Z",
       "url": "https://github.com/advisories/GHSA-vv34-hm2r-7h59",
       "references": [
         "https://github.com/geoserver/geoserver/security/advisories/GHSA-vv34-hm2r-7h59",
@@ -25333,6 +25373,76 @@
       ],
       "kev": false,
       "epss": 0.0062
+    },
+    {
+      "id": "CVE-2026-120702",
+      "ghsaId": "GHSA-8w5h-q76f-7mc7",
+      "cve": "CVE-2026-120702",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "summary": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled",
+      "description": "### Description\n\nThe CSW extension DirectDownload operation can be disabled globally or per layer. When disabled, the\ndownload link was removed from CSW records, but a DirectDownload request for the layer still worked.\n\n### Impact\n\nA user able to access a file based raster layer can download its original raster files even when the\nadministrator has disabled DirectDownload for that layer. Layer access security is still enforced.\n\nOnly affects installations with the CSW extension installed.\n\n### Mitigation\n\nUse **Service security** to restrict the DirectDownload operation to administrators:\n\n```\ncsw.DirectDownload=ADMIN\n```\n\nAlternatively remove the CSW extension.\n\n### Resolution\n\nPatched for:\n\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7",
+      "publishedAt": "2026-12-09T22:47:38Z",
+      "updatedAt": "2026-12-20T02:10:52Z",
+      "url": "https://github.com/advisories/GHSA-8w5h-q76f-7mc7",
+      "references": [
+        "https://github.com/geoserver/geoserver/security/advisories/GHSA-8w5h-q76f-7mc7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-120702",
+        "https://github.com/geoserver/geoserver/commit/00bdfbdd5f5a4eee76f7405e4c708e796a28f42c",
+        "https://github.com/geoserver/geoserver/commit/2e676b6c3b2bb14ad8a64bd556ab6ce17f9cdd87",
+        "https://github.com/geoserver/geoserver/commit/367d25f836370c38bd99bb5ad79ee36f3031af42",
+        "https://github.com/geoserver/geoserver/commit/ea31dbe29d915a514a085ef1c9479db618bf5a1b",
+        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
+        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
+        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
+        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12238",
+        "https://github.com/advisories/GHSA-8w5h-q76f-7mc7"
+      ],
+      "patchUrls": [
+        "https://github.com/geoserver/geoserver/commit/00bdfbdd5f5a4eee76f7405e4c708e796a28f42c",
+        "https://github.com/geoserver/geoserver/commit/2e676b6c3b2bb14ad8a64bd556ab6ce17f9cdd87",
+        "https://github.com/geoserver/geoserver/commit/367d25f836370c38bd99bb5ad79ee36f3031af42",
+        "https://github.com/geoserver/geoserver/commit/ea31dbe29d915a514a085ef1c9479db618bf5a1b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.csw:gs-csw-core",
+          "ge": "3.0.0",
+          "lt": "3.0.2",
+          "id": "CVE-2026-120702",
+          "ghsaId": "GHSA-8w5h-q76f-7mc7",
+          "cve": "CVE-2026-120702",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.csw:gs-csw-core",
+          "ge": "2.28.0",
+          "lt": "2.28.6",
+          "id": "CVE-2026-120702",
+          "ghsaId": "GHSA-8w5h-q76f-7mc7",
+          "cve": "CVE-2026-120702",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.csw:gs-csw-core",
+          "lt": "2.27.7",
+          "id": "CVE-2026-120702",
+          "ghsaId": "GHSA-8w5h-q76f-7mc7",
+          "cve": "CVE-2026-120702",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0061
     },
     {
       "id": "CVE-2026-142591",
@@ -28148,76 +28258,6 @@
           "cwe": "CWE-352",
           "sev": "high",
           "note": "Apache Struts: CSRF token bypass in Execute and Wait Interceptor"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0056
-    },
-    {
-      "id": "CVE-2026-120702",
-      "ghsaId": "GHSA-8w5h-q76f-7mc7",
-      "cve": "CVE-2026-120702",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "summary": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled",
-      "description": "### Description\n\nThe CSW extension DirectDownload operation can be disabled globally or per layer. When disabled, the\ndownload link was removed from CSW records, but a DirectDownload request for the layer still worked.\n\n### Impact\n\nA user able to access a file based raster layer can download its original raster files even when the\nadministrator has disabled DirectDownload for that layer. Layer access security is still enforced.\n\nOnly affects installations with the CSW extension installed.\n\n### Mitigation\n\nUse **Service security** to restrict the DirectDownload operation to administrators:\n\n```\ncsw.DirectDownload=ADMIN\n```\n\nAlternatively remove the CSW extension.\n\n### Resolution\n\nPatched for:\n\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7",
-      "publishedAt": "2026-12-09T22:47:38Z",
-      "updatedAt": "2026-12-09T22:47:43Z",
-      "url": "https://github.com/advisories/GHSA-8w5h-q76f-7mc7",
-      "references": [
-        "https://github.com/geoserver/geoserver/security/advisories/GHSA-8w5h-q76f-7mc7",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-120702",
-        "https://github.com/geoserver/geoserver/commit/00bdfbdd5f5a4eee76f7405e4c708e796a28f42c",
-        "https://github.com/geoserver/geoserver/commit/2e676b6c3b2bb14ad8a64bd556ab6ce17f9cdd87",
-        "https://github.com/geoserver/geoserver/commit/367d25f836370c38bd99bb5ad79ee36f3031af42",
-        "https://github.com/geoserver/geoserver/commit/ea31dbe29d915a514a085ef1c9479db618bf5a1b",
-        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
-        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
-        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
-        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12238",
-        "https://github.com/advisories/GHSA-8w5h-q76f-7mc7"
-      ],
-      "patchUrls": [
-        "https://github.com/geoserver/geoserver/commit/00bdfbdd5f5a4eee76f7405e4c708e796a28f42c",
-        "https://github.com/geoserver/geoserver/commit/2e676b6c3b2bb14ad8a64bd556ab6ce17f9cdd87",
-        "https://github.com/geoserver/geoserver/commit/367d25f836370c38bd99bb5ad79ee36f3031af42",
-        "https://github.com/geoserver/geoserver/commit/ea31dbe29d915a514a085ef1c9479db618bf5a1b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.csw:gs-csw-core",
-          "ge": "3.0.0",
-          "lt": "3.0.2",
-          "id": "CVE-2026-120702",
-          "ghsaId": "GHSA-8w5h-q76f-7mc7",
-          "cve": "CVE-2026-120702",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.csw:gs-csw-core",
-          "ge": "2.28.0",
-          "lt": "2.28.6",
-          "id": "CVE-2026-120702",
-          "ghsaId": "GHSA-8w5h-q76f-7mc7",
-          "cve": "CVE-2026-120702",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.csw:gs-csw-core",
-          "lt": "2.27.7",
-          "id": "CVE-2026-120702",
-          "ghsaId": "GHSA-8w5h-q76f-7mc7",
-          "cve": "CVE-2026-120702",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled"
         }
       ],
       "kev": false,
@@ -44627,6 +44667,146 @@
       "epss": 0.0035
     },
     {
+      "id": "CVE-2026-120707",
+      "ghsaId": "GHSA-37mm-jp7f-64jp",
+      "cve": "CVE-2026-120707",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "summary": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
+      "description": "### Description\n\nGeoFence is an official GeoServer extension that provides fine-grained access control for layers, services, and\nworkspaces.\n\nGeoFence supports source-IP-based access control rules, such as allowing only a specific internal address to access a\ngiven layer. However, when processing requests, GeoFence trusted the user-supplied `X-Forwarded-For` header as the\nsource IP.\n\n### Impact\n\nAn unauthenticated attacker could spoof the source IP and bypass GeoFence source-address-based access control to read\nprotected map layer data.\n\nThis applies to installations where:\n- GeoServer has the GeoFence extension installed and enabled.\n- The administrator uses GeoFence `addressRange` / source-IP rules to protect layers or services.\n- GeoServer is directly exposed, or a front-end proxy does not sanitize or overwrite `X-Forwarded-For`.\n\nThe issue did not allow data writes, workspace management, or other administrative operations.\n\n### Details\n\nGeoFence uses the request source address as one of the conditions when evaluating access rules.\n\nWhen a request contained an `X-Forwarded-For` header, GeoFence used the first IP address in that header. Only when the\nheader was absent did it use the remote address provided by the servlet container. A client could therefore choose the\nsource address used to match GeoFence rules.\n\n### Mitigation\n\nConfigure the proxy in front of GeoServer to overwrite `X-Forwarded-For` with the client address,\nand do not allow direct access to GeoServer.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nGeoServer now resolves the client address in one place, reading `X-Forwarded-For` only from trusted proxies.\nIf your proxy runs on another host or container, list it in the `GEOSERVER_TRUSTED_PROXIES` application property,\notherwise IP rules match the proxy address. A customized `web.xml` needs the new `Remote IP Resolution` filter,\nsee the upgrade notes.",
+      "publishedAt": "2026-12-09T22:50:23Z",
+      "updatedAt": "2026-12-20T02:11:16Z",
+      "url": "https://github.com/advisories/GHSA-37mm-jp7f-64jp",
+      "references": [
+        "https://github.com/geoserver/geoserver/security/advisories/GHSA-37mm-jp7f-64jp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-120707",
+        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
+        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
+        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
+        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13",
+        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
+        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
+        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
+        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12235",
+        "https://github.com/advisories/GHSA-37mm-jp7f-64jp"
+      ],
+      "patchUrls": [
+        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
+        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
+        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
+        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.extension:gs-geofence",
+          "ge": "3.0.0",
+          "lt": "3.0.2",
+          "id": "CVE-2026-120707",
+          "ghsaId": "GHSA-37mm-jp7f-64jp",
+          "cve": "CVE-2026-120707",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.extension:gs-geofence",
+          "ge": "2.28.0",
+          "lt": "2.28.6",
+          "id": "CVE-2026-120707",
+          "ghsaId": "GHSA-37mm-jp7f-64jp",
+          "cve": "CVE-2026-120707",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.extension:gs-geofence",
+          "lt": "2.27.7",
+          "id": "CVE-2026-120707",
+          "ghsaId": "GHSA-37mm-jp7f-64jp",
+          "cve": "CVE-2026-120707",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0034
+    },
+    {
+      "id": "CVE-2026-120708",
+      "ghsaId": "GHSA-9j5h-q8xc-hppq",
+      "cve": "CVE-2026-120708",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "summary": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
+      "description": "### Description\n\nThe ACL community module provides fine-grained access control for GeoServer, deciding whether a request\nis allowed based on users, roles, services, layers, source IP addresses, and other conditions.\n\nThe module supports source-IP rules, such as allowing only a specific internal address or subnet to access\na given layer. However, when determining the request source IP, the module prioritized the client-supplied\n`X-Forwarded-For` header instead of the actual connection source address observed by the server.\n\n### Details\n\nWhen a request contained `X-Forwarded-For`, the ACL module took the first IP address from that header as the\n`sourceAddress`. Only when the header was absent did it use the remote address provided by the servlet container.\nA client could therefore choose the source IP value used to match ACL `addressRange` rules.\n\n### Impact\n\nWhen GeoServer is directly exposed to external users, or a front-end proxy does not clean or overwrite user-supplied\n`X-Forwarded-For`, an attacker could impersonate an allowed internal source IP, bypass ACL rules, and read\nprotected maps or geospatial data.\n\nThis applied to installations where:\n\n- GeoServer has the ACL community module installed and enabled.\n- The administrator uses ACL `addressRange` / source-IP rules to protect layers or services.\n- GeoServer is directly exposed, or a front-end proxy does not sanitize or overwrite `X-Forwarded-For`.\n\nThe issue did not allow data writes, workspace management, or other administrative operations.\n\n### Mitigation\n\nConfigure the proxy in front of GeoServer to overwrite `X-Forwarded-For` with the client address,\nand do not allow direct access to GeoServer.\n\n### Resolution\n\nPatched for:\n\n* GeoServer 3.0.2\n* GeoServer 2.28.6 (GeoServer ACL 2.3.3)\n* GeoServer 2.27.7 (GeoServer ACL 2.3.3)\n\nGeoServer now resolves the client address in one place, reading `X-Forwarded-For` only from trusted proxies.\nIf your proxy runs on another host or container, list it in the `GEOSERVER_TRUSTED_PROXIES` application property,\notherwise IP rules match the proxy address. A customized `web.xml` needs the new `Remote IP Resolution` filter,\nsee the upgrade notes.",
+      "publishedAt": "2026-12-09T22:50:59Z",
+      "updatedAt": "2026-12-20T02:11:03Z",
+      "url": "https://github.com/advisories/GHSA-9j5h-q8xc-hppq",
+      "references": [
+        "https://github.com/geoserver/geoserver/security/advisories/GHSA-9j5h-q8xc-hppq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-120708",
+        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
+        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
+        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
+        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13",
+        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
+        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
+        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
+        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12235",
+        "https://github.com/advisories/GHSA-9j5h-q8xc-hppq"
+      ],
+      "patchUrls": [
+        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
+        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
+        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
+        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.community:gs-acl-plugin-accessmanager",
+          "ge": "3.0.0",
+          "lt": "3.0.2",
+          "id": "CVE-2026-120708",
+          "ghsaId": "GHSA-9j5h-q8xc-hppq",
+          "cve": "CVE-2026-120708",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
+          "lt": "2.3.3",
+          "id": "CVE-2026-120708",
+          "ghsaId": "GHSA-9j5h-q8xc-hppq",
+          "cve": "CVE-2026-120708",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
+          "ge": "2.4.0",
+          "lt": "2.4.1",
+          "id": "CVE-2026-120708",
+          "ghsaId": "GHSA-9j5h-q8xc-hppq",
+          "cve": "CVE-2026-120708",
+          "cwe": "CWE-200",
+          "sev": "high",
+          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0034
+    },
+    {
       "id": "CVE-2026-120350",
       "ghsaId": "GHSA-25pm-c39m-65gr",
       "cve": "CVE-2026-120350",
@@ -44884,146 +45064,6 @@
           "cwe": "CWE-918",
           "sev": "low",
           "note": "Dozzle: SSRF guard bypass via IPv6 transition addresses (6to4/NAT64/Teredo) in webhook notification dispatcher"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0034
-    },
-    {
-      "id": "CVE-2026-120708",
-      "ghsaId": "GHSA-9j5h-q8xc-hppq",
-      "cve": "CVE-2026-120708",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "summary": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
-      "description": "### Description\n\nThe ACL community module provides fine-grained access control for GeoServer, deciding whether a request\nis allowed based on users, roles, services, layers, source IP addresses, and other conditions.\n\nThe module supports source-IP rules, such as allowing only a specific internal address or subnet to access\na given layer. However, when determining the request source IP, the module prioritized the client-supplied\n`X-Forwarded-For` header instead of the actual connection source address observed by the server.\n\n### Details\n\nWhen a request contained `X-Forwarded-For`, the ACL module took the first IP address from that header as the\n`sourceAddress`. Only when the header was absent did it use the remote address provided by the servlet container.\nA client could therefore choose the source IP value used to match ACL `addressRange` rules.\n\n### Impact\n\nWhen GeoServer is directly exposed to external users, or a front-end proxy does not clean or overwrite user-supplied\n`X-Forwarded-For`, an attacker could impersonate an allowed internal source IP, bypass ACL rules, and read\nprotected maps or geospatial data.\n\nThis applied to installations where:\n\n- GeoServer has the ACL community module installed and enabled.\n- The administrator uses ACL `addressRange` / source-IP rules to protect layers or services.\n- GeoServer is directly exposed, or a front-end proxy does not sanitize or overwrite `X-Forwarded-For`.\n\nThe issue did not allow data writes, workspace management, or other administrative operations.\n\n### Mitigation\n\nConfigure the proxy in front of GeoServer to overwrite `X-Forwarded-For` with the client address,\nand do not allow direct access to GeoServer.\n\n### Resolution\n\nPatched for:\n\n* GeoServer 3.0.2\n* GeoServer 2.28.6 (GeoServer ACL 2.3.3)\n* GeoServer 2.27.7 (GeoServer ACL 2.3.3)\n\nGeoServer now resolves the client address in one place, reading `X-Forwarded-For` only from trusted proxies.\nIf your proxy runs on another host or container, list it in the `GEOSERVER_TRUSTED_PROXIES` application property,\notherwise IP rules match the proxy address. A customized `web.xml` needs the new `Remote IP Resolution` filter,\nsee the upgrade notes.",
-      "publishedAt": "2026-12-09T22:50:59Z",
-      "updatedAt": "2026-12-09T22:51:02Z",
-      "url": "https://github.com/advisories/GHSA-9j5h-q8xc-hppq",
-      "references": [
-        "https://github.com/geoserver/geoserver/security/advisories/GHSA-9j5h-q8xc-hppq",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-120708",
-        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
-        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
-        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
-        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13",
-        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
-        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
-        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
-        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12235",
-        "https://github.com/advisories/GHSA-9j5h-q8xc-hppq"
-      ],
-      "patchUrls": [
-        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
-        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
-        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
-        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.community:gs-acl-plugin-accessmanager",
-          "ge": "3.0.0",
-          "lt": "3.0.2",
-          "id": "CVE-2026-120708",
-          "ghsaId": "GHSA-9j5h-q8xc-hppq",
-          "cve": "CVE-2026-120708",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
-          "lt": "2.3.3",
-          "id": "CVE-2026-120708",
-          "ghsaId": "GHSA-9j5h-q8xc-hppq",
-          "cve": "CVE-2026-120708",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
-          "ge": "2.4.0",
-          "lt": "2.4.1",
-          "id": "CVE-2026-120708",
-          "ghsaId": "GHSA-9j5h-q8xc-hppq",
-          "cve": "CVE-2026-120708",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0034
-    },
-    {
-      "id": "CVE-2026-120707",
-      "ghsaId": "GHSA-37mm-jp7f-64jp",
-      "cve": "CVE-2026-120707",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "summary": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
-      "description": "### Description\n\nGeoFence is an official GeoServer extension that provides fine-grained access control for layers, services, and\nworkspaces.\n\nGeoFence supports source-IP-based access control rules, such as allowing only a specific internal address to access a\ngiven layer. However, when processing requests, GeoFence trusted the user-supplied `X-Forwarded-For` header as the\nsource IP.\n\n### Impact\n\nAn unauthenticated attacker could spoof the source IP and bypass GeoFence source-address-based access control to read\nprotected map layer data.\n\nThis applies to installations where:\n- GeoServer has the GeoFence extension installed and enabled.\n- The administrator uses GeoFence `addressRange` / source-IP rules to protect layers or services.\n- GeoServer is directly exposed, or a front-end proxy does not sanitize or overwrite `X-Forwarded-For`.\n\nThe issue did not allow data writes, workspace management, or other administrative operations.\n\n### Details\n\nGeoFence uses the request source address as one of the conditions when evaluating access rules.\n\nWhen a request contained an `X-Forwarded-For` header, GeoFence used the first IP address in that header. Only when the\nheader was absent did it use the remote address provided by the servlet container. A client could therefore choose the\nsource address used to match GeoFence rules.\n\n### Mitigation\n\nConfigure the proxy in front of GeoServer to overwrite `X-Forwarded-For` with the client address,\nand do not allow direct access to GeoServer.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nGeoServer now resolves the client address in one place, reading `X-Forwarded-For` only from trusted proxies.\nIf your proxy runs on another host or container, list it in the `GEOSERVER_TRUSTED_PROXIES` application property,\notherwise IP rules match the proxy address. A customized `web.xml` needs the new `Remote IP Resolution` filter,\nsee the upgrade notes.",
-      "publishedAt": "2026-12-09T22:50:23Z",
-      "updatedAt": "2026-12-09T22:50:27Z",
-      "url": "https://github.com/advisories/GHSA-37mm-jp7f-64jp",
-      "references": [
-        "https://github.com/geoserver/geoserver/security/advisories/GHSA-37mm-jp7f-64jp",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-120707",
-        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
-        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
-        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
-        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13",
-        "https://github.com/geoserver/geoserver/releases/tag/2.27.7",
-        "https://github.com/geoserver/geoserver/releases/tag/2.28.6",
-        "https://github.com/geoserver/geoserver/releases/tag/3.0.2",
-        "https://osgeo-org.atlassian.net/jira/browse/GEOS-12235",
-        "https://github.com/advisories/GHSA-37mm-jp7f-64jp"
-      ],
-      "patchUrls": [
-        "https://github.com/geoserver/geoserver/commit/197f4c0c99ef6060cc26f5f17d7abcbdae72b704",
-        "https://github.com/geoserver/geoserver/commit/7627b56d44245925dcdc4843368809bb156215ed",
-        "https://github.com/geoserver/geoserver/commit/9cc2e49b85a1c39f70464161ed5c19dae7ee25aa",
-        "https://github.com/geoserver/geoserver/commit/d9e6ff08e90800963e3dffdeff275b4ea9d32d13"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.extension:gs-geofence",
-          "ge": "3.0.0",
-          "lt": "3.0.2",
-          "id": "CVE-2026-120707",
-          "ghsaId": "GHSA-37mm-jp7f-64jp",
-          "cve": "CVE-2026-120707",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.extension:gs-geofence",
-          "ge": "2.28.0",
-          "lt": "2.28.6",
-          "id": "CVE-2026-120707",
-          "ghsaId": "GHSA-37mm-jp7f-64jp",
-          "cve": "CVE-2026-120707",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.geoserver.extension:gs-geofence",
-          "lt": "2.27.7",
-          "id": "CVE-2026-120707",
-          "ghsaId": "GHSA-37mm-jp7f-64jp",
-          "cve": "CVE-2026-120707",
-          "cwe": "CWE-200",
-          "sev": "high",
-          "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP"
         }
       ],
       "kev": false,
@@ -55233,45 +55273,6 @@
           "cwe": "CWE-789",
           "sev": "medium",
           "note": "music-metadata: ID3v2 tag size not validated before allocation, causing memory exhaustion DoS"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0019
-    },
-    {
-      "id": "CVE-2026-107387",
-      "ghsaId": "GHSA-53v6-4h7p-p4gj",
-      "cve": "CVE-2026-107387",
-      "cwe": "CWE-789",
-      "sev": "medium",
-      "summary": "music-metadata: Uncontrolled memory allocation in APEv2 parser",
-      "description": "## Summary\n\n`music-metadata` 11.15.0 is vulnerable to uncontrolled memory allocation in the APEv2 parser.\n\nThe parser reads the size of an APEv2 tag item from the input file and uses that value to allocate memory before checking whether the file actually contains that many bytes. A small crafted `.ape` file can declare a very large binary tag item, such as cover art, and force the parser to allocate a large buffer.\n\nThis issue is specific to APEv2 parsing and is separate from the ID3v2, MP4, and EBML advisories.\n\n## Affected component\n\n- `lib/apev2/APEv2Token.ts`\n- `lib/apev2/APEv2Parser.ts`\n\nThe untrusted size is read here:\n\n```ts\nsize: Token.UINT32_LE.get(buf, off)\n```\n\nIt is later used directly for allocation when parsing binary tag items:\n\n```ts\nconst picData = new Uint8Array(tagItemHeader.size);\nawait this.tokenizer.readBuffer(picData);\n```\n\nThe allocation happens before the parser confirms that the declared size fits inside the remaining file data.\n\n## Impact\n\nAn application that parses untrusted `.ape` files with `music-metadata` may be vulnerable to denial of service through memory exhaustion.\n\nThe demonstrated payload is only 134 bytes but causes a 128 MiB allocation with default options. Concurrent or repeated parses can multiply the memory impact.\n\nThe impact is limited to availability. No confidentiality or integrity impact has been demonstrated.\n\n## Proof of Concept\n\nRun from the project checkout after compiling the source:\n\n```bash\nnpm install --ignore-scripts\nnpm run compile-src:dev\nnode --expose-gc poc-apev2-memory.mjs\n```\n\n`poc-apev2-memory.mjs`:\n\n```js\nimport { parseBuffer } from './lib/core.js';\n\nconst le16 = n => Uint8Array.from([n & 255, n >>> 8]);\nconst le32 = n => Uint8Array.from([n & 255, n >>> 8 & 255, n >>> 16 & 255, n >>> 24]);\nconst cat = (...parts) => {\n  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));\n  let off = 0;\n  for (const p of parts) out.set(p, off), off += p.length;\n  return out;\n};\n\nconst big = 0x08000000; // 128 MiB\n\nconst desc = cat(\n  Buffer.from('MAC '), le32(4000), le32(52), le32(24),\n  le32(0), le32(0), le32(0), le32(0), le32(0), new Uint8Array(16)\n);\n\nconst hdr = cat(\n  le16(0), le16(0), le32(1), le32(1), le32(1),\n  le16(16), le16(1), le32(44100)\n);\n\nconst key = Buffer.from('Cover Art (Front)\\0', 'ascii');\nconst item = cat(le32(big), le32(2));\n\nconst tag = cat(\n  Buffer.from('APETAGEX'),\n  le32(2000),\n  le32(32 + item.length + key.length + big),\n  le32(1),\n  le32(0),\n  new Uint8Array(8)\n);\n",
-      "publishedAt": "2026-10-08T19:43:22Z",
-      "updatedAt": "2026-12-01T14:49:54Z",
-      "url": "https://github.com/advisories/GHSA-53v6-4h7p-p4gj",
-      "references": [
-        "https://github.com/Borewit/music-metadata/security/advisories/GHSA-53v6-4h7p-p4gj",
-        "https://github.com/Borewit/music-metadata/pull/2744",
-        "https://github.com/Borewit/music-metadata/commit/b3bf52cb6021b046f33ba47583e19ab8f10dd235",
-        "https://github.com/Borewit/music-metadata/releases/tag/v11.16.0",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-107387",
-        "https://github.com/advisories/GHSA-53v6-4h7p-p4gj"
-      ],
-      "patchUrls": [
-        "https://github.com/Borewit/music-metadata/pull/2744",
-        "https://github.com/Borewit/music-metadata/commit/b3bf52cb6021b046f33ba47583e19ab8f10dd235"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "music-metadata",
-          "lt": "11.16.0",
-          "id": "CVE-2026-107387",
-          "ghsaId": "GHSA-53v6-4h7p-p4gj",
-          "cve": "CVE-2026-107387",
-          "cwe": "CWE-789",
-          "sev": "medium",
-          "note": "music-metadata: Uncontrolled memory allocation in APEv2 parser"
         }
       ],
       "kev": false,
