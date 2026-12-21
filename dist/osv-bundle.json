@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T21:04:08.419Z",
+  "generatedAt": "2026-12-21T03:53:03.993Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -14,11 +14,11 @@
       "npm": 468,
       "pip": 263,
       "maven": 312,
-      "go": 188,
+      "go": 180,
       "cargo": 47,
       "nuget": 500,
       "composer": 184,
-      "rubygems": 38
+      "rubygems": 46
     }
   },
   "npm": [
@@ -12180,42 +12180,6 @@
       "name": "github.com/akuity/kargo",
       "ge": "1.10.0",
       "lt": "1.10.9",
-      "id": "CVE-2026-77623",
-      "ghsaId": "GHSA-f72x-6fm6-94rq",
-      "cve": "CVE-2026-77623",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "note": "Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints",
-      "epss": 0.0091
-    },
-    {
-      "name": "github.com/akuity/kargo",
-      "ge": "1.11.0",
-      "lt": "1.11.12",
-      "id": "CVE-2026-77623",
-      "ghsaId": "GHSA-f72x-6fm6-94rq",
-      "cve": "CVE-2026-77623",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "note": "Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints",
-      "epss": 0.0091
-    },
-    {
-      "name": "github.com/akuity/kargo",
-      "ge": "0.1.0",
-      "lt": "1.9.10",
-      "id": "CVE-2026-77623",
-      "ghsaId": "GHSA-f72x-6fm6-94rq",
-      "cve": "CVE-2026-77623",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "note": "Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints",
-      "epss": 0.0091
-    },
-    {
-      "name": "github.com/akuity/kargo",
-      "ge": "1.10.0",
-      "lt": "1.10.9",
       "id": "CVE-2026-77624",
       "ghsaId": "GHSA-xx8h-gw9m-m95p",
       "cve": "CVE-2026-77624",
@@ -12472,17 +12436,6 @@
       "cwe": "CWE-129",
       "sev": "high",
       "note": "blakesmith/ar: Denial of service through negative archive-member size"
-    },
-    {
-      "name": "github.com/ckotzbauer/vulnerability-operator",
-      "lt": "0.0.0-20260703063738-b083ab0146e7",
-      "id": "CVE-2026-64858",
-      "ghsaId": "GHSA-6v6c-4cxg-cc93",
-      "cve": "CVE-2026-64858",
-      "cwe": "CWE-306",
-      "sev": "medium",
-      "note": "vulnerability-operator IDOR exposes vulnerability reports via unauthenticated Report Handler",
-      "epss": 0.0111
     },
     {
       "name": "github.com/clidey/whodb/core",
@@ -12903,17 +12856,6 @@
       "epss": 0.0071
     },
     {
-      "name": "github.com/gruntwork-io/terragrunt",
-      "lt": "1.1.1",
-      "id": "CVE-2026-64673",
-      "ghsaId": "GHSA-qchr-fph4-5x9f",
-      "cve": "CVE-2026-64673",
-      "cwe": "CWE-409",
-      "sev": "medium",
-      "note": "Terragrunt: Engine ZIP archive extraction has no size or file-count limits, enabling decompression bomb DoS",
-      "epss": 0.0053
-    },
-    {
       "name": "github.com/imgproxy/imgproxy",
       "lt": "4.0.12",
       "id": "CVE-2026-115582",
@@ -13034,39 +12976,6 @@
       "sev": "high",
       "note": "DevGuard: Path traversal in in-toto supply-chain link upload allows authenticated project members to write arbitrary files on the DevGuard server",
       "epss": 0.0102
-    },
-    {
-      "name": "github.com/l3montree-dev/devguard",
-      "lt": "1.9.1",
-      "id": "CVE-2026-77527",
-      "ghsaId": "GHSA-479r-gv45-rqj9",
-      "cve": "CVE-2026-77527",
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "note": "DevGuard: Missing server-side validation of dependency-proxy \"Minimum release age\" allows silently disabling the cooldown supply-chain protection",
-      "epss": 0.0072
-    },
-    {
-      "name": "github.com/l3montree-dev/devguard",
-      "lt": "1.8.0",
-      "id": "CVE-2026-77562",
-      "ghsaId": "GHSA-2r59-v6hw-47v8",
-      "cve": "CVE-2026-77562",
-      "cwe": "CWE-285",
-      "sev": "medium",
-      "note": "DevGuard: Cross-tenant write to vulnerability events: missing object-level authorization on dependency-vuln event creation",
-      "epss": 0.0059
-    },
-    {
-      "name": "github.com/l3montree-dev/devguard",
-      "lt": "1.9.1",
-      "id": "CVE-2026-77563",
-      "ghsaId": "GHSA-pr5r-qq8m-ppjq",
-      "cve": "CVE-2026-77563",
-      "cwe": "CWE-440",
-      "sev": "medium",
-      "note": "DevGuard: Remote Code Execution via config files (checkov)",
-      "epss": 0.0091
     },
     {
       "name": "github.com/l3montree-dev/devguard",
@@ -22995,6 +22904,102 @@
       "sev": "high",
       "note": "ERB has an @_init deserialization guard bypass via def_module / def_method / def_class",
       "epss": 0.0113
+    },
+    {
+      "name": "graphql",
+      "ge": "1.11.5",
+      "lt": "1.11.11",
+      "id": "CVE-2025-27407",
+      "ghsaId": "GHSA-q92j-grw3-h492",
+      "cve": "CVE-2025-27407",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "graphql allows remote code execution when loading a crafted GraphQL schema",
+      "epss": 0.0307
+    },
+    {
+      "name": "graphql",
+      "ge": "1.12.0",
+      "lt": "1.12.25",
+      "id": "CVE-2025-27407",
+      "ghsaId": "GHSA-q92j-grw3-h492",
+      "cve": "CVE-2025-27407",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "graphql allows remote code execution when loading a crafted GraphQL schema",
+      "epss": 0.0307
+    },
+    {
+      "name": "graphql",
+      "ge": "1.13.0",
+      "lt": "1.13.24",
+      "id": "CVE-2025-27407",
+      "ghsaId": "GHSA-q92j-grw3-h492",
+      "cve": "CVE-2025-27407",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "graphql allows remote code execution when loading a crafted GraphQL schema",
+      "epss": 0.0307
+    },
+    {
+      "name": "graphql",
+      "ge": "2.0.0",
+      "lt": "2.0.32",
+      "id": "CVE-2025-27407",
+      "ghsaId": "GHSA-q92j-grw3-h492",
+      "cve": "CVE-2025-27407",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "graphql allows remote code execution when loading a crafted GraphQL schema",
+      "epss": 0.0307
+    },
+    {
+      "name": "graphql",
+      "ge": "2.1.0",
+      "lt": "2.1.15",
+      "id": "CVE-2025-27407",
+      "ghsaId": "GHSA-q92j-grw3-h492",
+      "cve": "CVE-2025-27407",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "graphql allows remote code execution when loading a crafted GraphQL schema",
+      "epss": 0.0307
+    },
+    {
+      "name": "graphql",
+      "ge": "2.2.0",
+      "lt": "2.2.17",
+      "id": "CVE-2025-27407",
+      "ghsaId": "GHSA-q92j-grw3-h492",
+      "cve": "CVE-2025-27407",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "graphql allows remote code execution when loading a crafted GraphQL schema",
+      "epss": 0.0307
+    },
+    {
+      "name": "graphql",
+      "ge": "2.3.0",
+      "lt": "2.3.21",
+      "id": "CVE-2025-27407",
+      "ghsaId": "GHSA-q92j-grw3-h492",
+      "cve": "CVE-2025-27407",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "graphql allows remote code execution when loading a crafted GraphQL schema",
+      "epss": 0.0307
+    },
+    {
+      "name": "graphql",
+      "ge": "2.4.0",
+      "lt": "2.4.13",
+      "id": "CVE-2025-27407",
+      "ghsaId": "GHSA-q92j-grw3-h492",
+      "cve": "CVE-2025-27407",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "graphql allows remote code execution when loading a crafted GraphQL schema",
+      "epss": 0.0307
     },
     {
       "name": "json",
