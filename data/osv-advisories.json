@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T14:11:06.093Z",
+  "generatedAt": "2026-12-22T00:00:49.959Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -11,13 +11,13 @@
     "kevCount": 222,
     "highEpssCount": 143,
     "byEcosystem": {
-      "npm": 468,
-      "pip": 263,
-      "maven": 312,
-      "go": 180,
-      "cargo": 47,
-      "nuget": 500,
-      "composer": 184,
+      "npm": 479,
+      "pip": 273,
+      "maven": 323,
+      "go": 161,
+      "cargo": 48,
+      "nuget": 499,
+      "composer": 171,
       "rubygems": 46
     }
   },
@@ -901,7 +901,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.002
+      "epss": 0.0021
     },
     {
       "name": "@phala/dcap-qvl-node",
@@ -912,7 +912,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.002
+      "epss": 0.0021
     },
     {
       "name": "@phala/dcap-qvl-node",
@@ -923,7 +923,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.002
+      "epss": 0.0021
     },
     {
       "name": "@phala/dcap-qvl-web",
@@ -934,7 +934,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.002
+      "epss": 0.0021
     },
     {
       "name": "@phala/dcap-qvl-web",
@@ -945,7 +945,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.002
+      "epss": 0.0021
     },
     {
       "name": "@pkgr/core",
@@ -2010,6 +2010,18 @@
       "epss": 0.0039
     },
     {
+      "name": "browser-use",
+      "ge": "0.6.0rc1",
+      "lt": "1.0.0",
+      "id": "CVE-2026-136453",
+      "ghsaId": "GHSA-4vv7-w5fq-6r65",
+      "cve": "CVE-2026-136453",
+      "cwe": "CWE-187",
+      "sev": "high",
+      "note": "browser-use: SecurityWatchdog allowed-domains bypass through raw URL prefix matching",
+      "epss": 0.0048
+    },
+    {
       "name": "budibase",
       "lt": "3.35.10",
       "id": "CVE-2026-45061",
@@ -2126,6 +2138,15 @@
       "cwe": "CWE-20",
       "sev": "high",
       "note": "convex-helpers stream and paginator cursors can bypass index range constraints"
+    },
+    {
+      "name": "cron-parser",
+      "lt": "5.10.1",
+      "id": "GHSA-r36q-8586-9vhq",
+      "ghsaId": "GHSA-r36q-8586-9vhq",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "Duplicate Advisory: cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`"
     },
     {
       "name": "cross-spawn",
@@ -2426,29 +2447,6 @@
       "epss": 0.005
     },
     {
-      "name": "glob",
-      "ge": "13.0.5",
-      "lt": "14.0.6",
-      "id": "CVE-2026-137196",
-      "ghsaId": "GHSA-qxr8-q827-836c",
-      "cve": "CVE-2026-137196",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
-      "epss": 0.0083
-    },
-    {
-      "name": "glob",
-      "lt": "14.0.6",
-      "id": "CVE-2026-144291",
-      "ghsaId": "GHSA-c6wh-w8c3-cv3g",
-      "cve": "CVE-2026-144291",
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "note": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
-      "epss": 0.009
-    },
-    {
       "name": "got-fetch",
       "ge": "5.1.11",
       "lt": "6.0.0",
@@ -2462,15 +2460,39 @@
       "epss": 0.053
     },
     {
-      "name": "grapesjs",
-      "lt": "0.19.5",
-      "id": "CVE-2022-21802",
-      "ghsaId": "GHSA-589f-c66p-hxr4",
-      "cve": "CVE-2022-21802",
+      "name": "handlebars",
+      "ge": "3.0.0",
+      "lt": "4.7.9",
+      "id": "CVE-2026-33937",
+      "ghsaId": "GHSA-2w6w-674q-4c4q",
+      "cve": "CVE-2026-33937",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "note": "Handlebars.js has JavaScript Injection via AST Type Confusion",
+      "epss": 0.0213
+    },
+    {
+      "name": "handlebars",
+      "ge": "3.0.0",
+      "lt": "4.7.9",
+      "id": "CVE-2026-33940",
+      "ghsaId": "GHSA-xhpv-hc6g-r9c6",
+      "cve": "CVE-2026-33940",
+      "cwe": "CWE-94",
+      "sev": "high",
+      "note": "Handlebars.js has JavaScript Injection via AST Type Confusion when passing an object as dynamic partial",
+      "epss": 0.0077
+    },
+    {
+      "name": "handlebars",
+      "lt": "4.7.9",
+      "id": "CVE-2026-33941",
+      "ghsaId": "GHSA-xjpj-3mr7-gcpf",
+      "cve": "CVE-2026-33941",
       "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "grapesjs before 0.19.5 vulnerable to Cross-site Scripting",
-      "epss": 0.0083
+      "sev": "high",
+      "note": "Handlebars.js has JavaScript Injection in CLI Precompiler via Unescaped Names and Options",
+      "epss": 0.0033
     },
     {
       "name": "hfs",
@@ -2499,18 +2521,6 @@
     },
     {
       "name": "html-minifier-next",
-      "ge": "4.6.0",
-      "lt": "7.5.2",
-      "id": "CVE-2026-104205",
-      "ghsaId": "GHSA-34rq-ghfm-r98r",
-      "cve": "CVE-2026-104205",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "note": "HTML Minifier Next: JSON script minification decodes `\\u003C` escapes, allowing payload breakout from `<script>`",
-      "epss": 0.005
-    },
-    {
-      "name": "html-minifier-next",
       "lt": "9.1.2",
       "id": "CVE-2026-140010",
       "ghsaId": "GHSA-9wmg-23wv-h297",
@@ -2519,6 +2529,17 @@
       "sev": "high",
       "note": "HTML Minifier Next: Regular expressions in `minify()` cause O(n²) backtracking on ignored and custom-fragment content",
       "epss": 0.0077
+    },
+    {
+      "name": "http-cache-semantics",
+      "lt": "4.3.0",
+      "id": "CVE-2026-93750",
+      "ghsaId": "GHSA-f27v-pv5m-c5g6",
+      "cve": "CVE-2026-93750",
+      "cwe": "CWE-436",
+      "sev": "high",
+      "note": "http-cache-semantics: improperly matches Vary wildcard values",
+      "epss": 0.0035
     },
     {
       "name": "http-proxy-middleware",
@@ -2555,42 +2576,6 @@
       "sev": "high",
       "note": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
       "epss": 0.0102
-    },
-    {
-      "name": "http-proxy-middleware",
-      "ge": "2.0.9",
-      "lt": "2.0.11",
-      "id": "CVE-2026-140103",
-      "ghsaId": "GHSA-vp89-2qrg-8fwc",
-      "cve": "CVE-2026-140103",
-      "cwe": "CWE-444",
-      "sev": "medium",
-      "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "epss": 0.0079
-    },
-    {
-      "name": "http-proxy-middleware",
-      "ge": "3.0.5",
-      "lt": "3.0.10",
-      "id": "CVE-2026-140103",
-      "ghsaId": "GHSA-vp89-2qrg-8fwc",
-      "cve": "CVE-2026-140103",
-      "cwe": "CWE-444",
-      "sev": "medium",
-      "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "epss": 0.0079
-    },
-    {
-      "name": "http-proxy-middleware",
-      "ge": "4.0.0-beta.0",
-      "lt": "4.2.1",
-      "id": "CVE-2026-140103",
-      "ghsaId": "GHSA-vp89-2qrg-8fwc",
-      "cve": "CVE-2026-140103",
-      "cwe": "CWE-444",
-      "sev": "medium",
-      "note": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "epss": 0.0079
     },
     {
       "name": "install-artifact-from-github",
@@ -2659,6 +2644,17 @@
       "epss": 0.0035
     },
     {
+      "name": "liquidjs",
+      "lt": "10.25.1",
+      "id": "CVE-2026-33285",
+      "ghsaId": "GHSA-9r5m-9576-7f6x",
+      "cve": "CVE-2026-33285",
+      "cwe": "CWE-20",
+      "sev": "high",
+      "note": "LiquidJS: memoryLimit Bypass through Negative Range Values Leads to Process Crash",
+      "epss": 0.0047
+    },
+    {
       "name": "lodash",
       "ge": "4.0.0",
       "lt": "4.17.23",
@@ -2719,6 +2715,18 @@
       "epss": 0.0182
     },
     {
+      "name": "mammoth",
+      "ge": "1.3.0",
+      "lt": "1.12.3",
+      "id": "CVE-2026-105219",
+      "ghsaId": "GHSA-fp33-4hh4-xjj5",
+      "cve": "CVE-2026-105219",
+      "cwe": "CWE-1333",
+      "sev": "high",
+      "note": "Mammoth.js: style-map tokenizer regular expression denial of service",
+      "epss": 0.0036
+    },
+    {
       "name": "maplibre-gl",
       "lt": "5.24.1",
       "id": "CVE-2026-85061",
@@ -2751,6 +2759,30 @@
       "sev": "critical",
       "note": "Remote Code Execution (RCE) via String Literal Injection into math-codegen",
       "epss": 0.004
+    },
+    {
+      "name": "mcp-remote",
+      "ge": "0.1.32",
+      "le": "0.1.38",
+      "id": "CVE-2026-51995",
+      "ghsaId": "GHSA-5wmf-76f4-cg47",
+      "cve": "CVE-2026-51995",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "mcp-remote OAuth authorization-server metadata allows blind SSRF",
+      "epss": 0.0047
+    },
+    {
+      "name": "mcp-remote",
+      "ge": "0.1.18",
+      "le": "0.1.38",
+      "id": "CVE-2026-52001",
+      "ghsaId": "GHSA-4gh6-j99c-x6g2",
+      "cve": "CVE-2026-52001",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "mcp-remote: SSE bearer-token origin binding claim requires validity review",
+      "epss": 0.0047
     },
     {
       "name": "mcp-ssh-manager",
@@ -3233,6 +3265,26 @@
       "sev": "high",
       "note": "Muhammara has a NULL pointer dereference in LZWDecode filter when DecodeParms omits EarlyChange key",
       "epss": 0.0051
+    },
+    {
+      "name": "mysql2",
+      "lt": "3.25.0",
+      "id": "CVE-2026-139877",
+      "ghsaId": "GHSA-f763-mv98-7rv9",
+      "cve": "CVE-2026-139877",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+      "epss": 0.0078
+    },
+    {
+      "name": "mysql2",
+      "le": "3.24.6",
+      "id": "GHSA-fx9j-5664-pqx4",
+      "ghsaId": "GHSA-fx9j-5664-pqx4",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "Duplicate Advisory: SQL injection in mysql2 under the server's NO_BACKSLASH_ESCAPES SQL mode"
     },
     {
       "name": "n8n",
@@ -3727,6 +3779,17 @@
       "epss": 0.01
     },
     {
+      "name": "papaparse",
+      "lt": "5.7.1",
+      "id": "CVE-2026-127056",
+      "ghsaId": "GHSA-2m3w-6mh6-8j3w",
+      "cve": "CVE-2026-127056",
+      "cwe": "CWE-407",
+      "sev": "high",
+      "note": "PapaParse: quadratic-time quoted CSV parsing causes denial of service",
+      "epss": 0.0068
+    },
+    {
       "name": "parse-nested-form-data",
       "ge": "1.0.0",
       "lt": "1.1.0",
@@ -3769,6 +3832,18 @@
       "sev": "high",
       "note": "Parse Server crash via deeply nested query condition operators",
       "epss": 0.0053
+    },
+    {
+      "name": "parse5",
+      "ge": "7.0.0",
+      "lt": "8.1.1",
+      "id": "CVE-2026-133245",
+      "ghsaId": "GHSA-wp8c-jm64-5g84",
+      "cve": "CVE-2026-133245",
+      "cwe": "CWE-248",
+      "sev": "high",
+      "note": "parse5: denial of service through incorrect low-surrogate pairing",
+      "epss": 0.0065
     },
     {
       "name": "petite-vue-i18n",
@@ -3902,6 +3977,17 @@
       "epss": 0.0034
     },
     {
+      "name": "plist",
+      "lt": "5.0.1",
+      "id": "CVE-2026-124078",
+      "ghsaId": "GHSA-rwwr-mcmf-whxp",
+      "cve": "CVE-2026-124078",
+      "cwe": "CWE-674",
+      "sev": "high",
+      "note": "plist has uncontrolled recursion in its binary property-list parser",
+      "epss": 0.0052
+    },
+    {
       "name": "powershell-mcp",
       "le": "0.3.2",
       "id": "CVE-2026-137184",
@@ -4018,6 +4104,37 @@
       "sev": "high",
       "note": "probe-image-size: Quadratic-time Denial of Service in the SVG Parser",
       "epss": 0.0042
+    },
+    {
+      "name": "probe-image-size",
+      "lt": "7.5.0",
+      "id": "CVE-2026-134164",
+      "ghsaId": "GHSA-gvwc-5hr5-44p8",
+      "cve": "CVE-2026-134164",
+      "cwe": "CWE-407",
+      "sev": "high",
+      "note": "probe-image-size EXIF sub-IFD fan-out blocks the event loop (9.6 KB JPEG, 23 s)",
+      "epss": 0.012
+    },
+    {
+      "name": "probe-image-size",
+      "lt": "7.5.0",
+      "id": "GHSA-mgwr-4754-f2x8",
+      "ghsaId": "GHSA-mgwr-4754-f2x8",
+      "cwe": "CWE-407",
+      "sev": "high",
+      "note": "Duplicate Advisory: probe-image-size EXIF sub-IFD fan-out blocks the event loop (9.6 KB JPEG, 23 s)"
+    },
+    {
+      "name": "promzard",
+      "le": "4.0.0",
+      "id": "CVE-2026-127109",
+      "ghsaId": "GHSA-fc4x-77cm-c82f",
+      "cve": "CVE-2026-127109",
+      "cwe": "CWE-94",
+      "sev": "high",
+      "note": "promzard context property names allow JavaScript code injection",
+      "epss": 0.0043
     },
     {
       "name": "protobufjs",
@@ -5099,7 +5216,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "VM2 Sandbox Breakout Through __lookupGetter__",
-      "epss": 0.0094
+      "epss": 0.0096
     },
     {
       "name": "vm2",
@@ -5110,7 +5227,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "VM2 Has Sandbox Breakout Through Inspect Function",
-      "epss": 0.0121
+      "epss": 0.0123
     },
     {
       "name": "vm2",
@@ -5121,7 +5238,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "VM2 Has a Sandbox Escape Issue via SuppressedError",
-      "epss": 0.0073
+      "epss": 0.0074
     },
     {
       "name": "vm2",
@@ -5742,7 +5859,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.002
+      "epss": 0.0021
     },
     {
       "name": "Django",
@@ -6165,6 +6282,18 @@
       "epss": 0.2014
     },
     {
+      "name": "gradio",
+      "ge": "6.27.0",
+      "lt": "6.32.0",
+      "id": "CVE-2026-134825",
+      "ghsaId": "GHSA-4cx6-qfwr-9vfq",
+      "cve": "CVE-2026-134825",
+      "cwe": "CWE-290",
+      "sev": "high",
+      "note": "Gradio run-history endpoints can use the operator's Hugging Face token through a forged Host header",
+      "epss": 0.0094
+    },
+    {
       "name": "guard-core",
       "ge": "3.5.0",
       "lt": "3.13.0",
@@ -6209,29 +6338,6 @@
       "sev": "medium",
       "note": "Holocron: Path traversal / arbitrary file write via a crafted webhook repository name (holocron-sync --webhook)",
       "epss": 0.0164
-    },
-    {
-      "name": "holocron-sync",
-      "lt": "1.4.1",
-      "id": "CVE-2026-81514",
-      "ghsaId": "GHSA-fcw5-h6vw-hqqh",
-      "cve": "CVE-2026-81514",
-      "cwe": "CWE-522",
-      "sev": "medium",
-      "note": "Holocron: GitHub token exfiltration via a crafted webhook clone URL host (holocron-sync --webhook)",
-      "epss": 0.0088
-    },
-    {
-      "name": "inscriptis",
-      "ge": "2.0.0",
-      "lt": "2.7.6",
-      "id": "CVE-2026-132277",
-      "ghsaId": "GHSA-q87h-c5m7-659j",
-      "cve": "CVE-2026-132277",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Inscriptis: Quadratic memory growth from sibling <table> elements in get_text()",
-      "epss": 0.0091
     },
     {
       "name": "ironic-inspector",
@@ -6421,6 +6527,17 @@
       "epss": 0.9999
     },
     {
+      "name": "lightgbm",
+      "le": "4.7.0",
+      "id": "CVE-2026-92786",
+      "ghsaId": "GHSA-fhjh-xqqj-cjf5",
+      "cve": "CVE-2026-92786",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "LightGBM crafted text models can cause out-of-bounds writes during SHAP prediction",
+      "epss": 0.0013
+    },
+    {
       "name": "lightning",
       "lt": "2.3.3",
       "id": "CVE-2024-5980",
@@ -6503,6 +6620,18 @@
       "note": "LiteLLM: MCP Authentication Bypass via OAuth2 Passthrough Fallback",
       "kev": true,
       "epss": 0.1354
+    },
+    {
+      "name": "litellm",
+      "ge": "1.90.0rc1",
+      "lt": "1.101.0",
+      "id": "CVE-2026-89032",
+      "ghsaId": "GHSA-237m-2qxv-ww7c",
+      "cve": "CVE-2026-89032",
+      "cwe": "CWE-863",
+      "sev": "high",
+      "note": "LiteLLM: semantic cache can return cross-tenant responses",
+      "epss": 0.0036
     },
     {
       "name": "lmcache",
@@ -6640,6 +6769,18 @@
       "epss": 0.0033
     },
     {
+      "name": "mcp-remote",
+      "ge": "0.1.32",
+      "le": "0.1.38",
+      "id": "CVE-2026-51994",
+      "ghsaId": "GHSA-8rrr-xx35-4q6h",
+      "cve": "CVE-2026-51994",
+      "cwe": "CWE-918",
+      "sev": "critical",
+      "note": "mcp-remote vulnerable to SSRF through unvalidated resource_metadata URL",
+      "epss": 0.0045
+    },
+    {
       "name": "mem0ai",
       "le": "1.0.0",
       "id": "CVE-2026-31240",
@@ -6726,6 +6867,18 @@
       "sev": "high",
       "note": "MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id",
       "epss": 0.0028
+    },
+    {
+      "name": "mlflow",
+      "ge": "3.9.0",
+      "lt": "3.13.0",
+      "id": "CVE-2026-96775",
+      "ghsaId": "GHSA-q5f3-5gj6-hmj7",
+      "cve": "CVE-2026-96775",
+      "cwe": "CWE-502",
+      "sev": "high",
+      "note": "MLflow: DSPy non-pkl model loading bypasses the pickle deserialization control",
+      "epss": 0.0039
     },
     {
       "name": "mobsf",
@@ -7071,6 +7224,52 @@
       "sev": "high",
       "note": "JupyterLab: Cross-site scripting (XSS) in JupyterLab via notebook cells pasted from the system clipboard",
       "epss": 0.0024
+    },
+    {
+      "name": "numcodecs",
+      "ge": "0.1.0",
+      "lt": "0.15.2",
+      "id": "CVE-2026-149205",
+      "ghsaId": "GHSA-jqc8-qjfv-5m6r",
+      "cve": "CVE-2026-149205",
+      "cwe": "CWE-502",
+      "sev": "high",
+      "note": "numcodecs: Arbitrary code execution when decoding data with the Pickle codec",
+      "epss": 0.007
+    },
+    {
+      "name": "numcodecs",
+      "ge": "0.16.0",
+      "lt": "0.16.6",
+      "id": "CVE-2026-149205",
+      "ghsaId": "GHSA-jqc8-qjfv-5m6r",
+      "cve": "CVE-2026-149205",
+      "cwe": "CWE-502",
+      "sev": "high",
+      "note": "numcodecs: Arbitrary code execution when decoding data with the Pickle codec",
+      "epss": 0.007
+    },
+    {
+      "name": "numcodecs",
+      "ge": "0.17.0",
+      "lt": "0.17.1",
+      "id": "CVE-2026-149205",
+      "ghsaId": "GHSA-jqc8-qjfv-5m6r",
+      "cve": "CVE-2026-149205",
+      "cwe": "CWE-502",
+      "sev": "high",
+      "note": "numcodecs: Arbitrary code execution when decoding data with the Pickle codec",
+      "epss": 0.007
+    },
+    {
+      "name": "numcodecs",
+      "ge": "0.1.0",
+      "lt": "0.15.2",
+      "id": "GHSA-jhx3-h4jg-xvj3",
+      "ghsaId": "GHSA-jhx3-h4jg-xvj3",
+      "cwe": "CWE-502",
+      "sev": "high",
+      "note": "Duplicate Advisory: numcodecs: Arbitrary code execution when decoding data with the Pickle codec"
     },
     {
       "name": "open-webui",
@@ -8293,6 +8492,41 @@
       "epss": 0.0062
     },
     {
+      "name": "snowflake-connector-python",
+      "ge": "2.3.4",
+      "lt": "4.8.1",
+      "id": "CVE-2026-123859",
+      "ghsaId": "GHSA-wfjf-896m-7r59",
+      "cve": "CVE-2026-123859",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Snowflake Connector for Python write_pandas SQL injection when identifier quoting is disabled",
+      "epss": 0.0037
+    },
+    {
+      "name": "snowflake-connector-python",
+      "ge": "5.0.0b1",
+      "lt": "5.2.0",
+      "id": "CVE-2026-123859",
+      "ghsaId": "GHSA-wfjf-896m-7r59",
+      "cve": "CVE-2026-123859",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Snowflake Connector for Python write_pandas SQL injection when identifier quoting is disabled",
+      "epss": 0.0037
+    },
+    {
+      "name": "snowflake-snowpark-python",
+      "lt": "1.53.0",
+      "id": "CVE-2026-15062",
+      "ghsaId": "GHSA-872q-cxrp-279p",
+      "cve": "CVE-2026-15062",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "Snowflake Snowpark Python SDK SQL injection through unescaped identifiers and path locations",
+      "epss": 0.0029
+    },
+    {
       "name": "soapbar",
       "lt": "0.13.0",
       "id": "CVE-2026-64855",
@@ -8619,6 +8853,30 @@
       "epss": 0.0018
     },
     {
+      "name": "com.vaadin:vaadin-server",
+      "ge": "8.16.0",
+      "lt": "8.32.2",
+      "id": "CVE-2026-110803",
+      "ghsaId": "GHSA-xfv2-cqh5-2wc4",
+      "cve": "CVE-2026-110803",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "Vaadin Framework 8 session lock leak allows denial of service",
+      "epss": 0.0034
+    },
+    {
+      "name": "com.vaadin:vaadin-server-mpr-jakarta",
+      "ge": "8.18.0",
+      "lt": "8.32.2",
+      "id": "CVE-2026-110803",
+      "ghsaId": "GHSA-xfv2-cqh5-2wc4",
+      "cve": "CVE-2026-110803",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "Vaadin Framework 8 session lock leak allows denial of service",
+      "epss": 0.0034
+    },
+    {
       "name": "de.tk.opensource:secon-tool",
       "lt": "1.2.2",
       "id": "CVE-2026-62358",
@@ -8698,29 +8956,6 @@
       "epss": 0.0034
     },
     {
-      "name": "io.apicurio:apicurio-registry-schema-util-xml",
-      "lt": "3.2.6",
-      "id": "CVE-2026-12993",
-      "ghsaId": "GHSA-748j-wm96-4wh5",
-      "cve": "CVE-2026-12993",
-      "cwe": "CWE-776",
-      "sev": "medium",
-      "note": "Apicurio Registry is vulnerable to denial of service through XML entity expansion",
-      "epss": 0.0052
-    },
-    {
-      "name": "io.apicurio:apicurio-registry-schema-util-xml",
-      "ge": "3.3.0",
-      "lt": "3.3.1",
-      "id": "CVE-2026-12993",
-      "ghsaId": "GHSA-748j-wm96-4wh5",
-      "cve": "CVE-2026-12993",
-      "cwe": "CWE-776",
-      "sev": "medium",
-      "note": "Apicurio Registry is vulnerable to denial of service through XML entity expansion",
-      "epss": 0.0052
-    },
-    {
       "name": "io.contract-testing.contractcase:contract-case",
       "ge": "0.19.0",
       "lt": "0.30.0",
@@ -8742,29 +8977,6 @@
       "sev": "high",
       "note": "zserio-runtime: Denial of service via unchecked variable-size array preallocation",
       "epss": 0.0092
-    },
-    {
-      "name": "io.kestra:kestra",
-      "lt": "1.3.39",
-      "id": "CVE-2026-123349",
-      "ghsaId": "GHSA-6wcq-4vx6-rx53",
-      "cve": "CVE-2026-123349",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Kestra: Unauthenticated flow/namespace enumeration oracle in Kestra webhook endpoint via distinguishable \"Flow not found\" vs \"Webhook not found\" responses",
-      "epss": 0.0056
-    },
-    {
-      "name": "io.kestra:kestra",
-      "ge": "2.0.0",
-      "lt": "2.0.1",
-      "id": "CVE-2026-123349",
-      "ghsaId": "GHSA-6wcq-4vx6-rx53",
-      "cve": "CVE-2026-123349",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "note": "Kestra: Unauthenticated flow/namespace enumeration oracle in Kestra webhook endpoint via distinguishable \"Flow not found\" vs \"Webhook not found\" responses",
-      "epss": 0.0056
     },
     {
       "name": "io.micronaut:micronaut-http-client",
@@ -9369,6 +9581,18 @@
       "epss": 0.7186
     },
     {
+      "name": "org.apache.httpcomponents.client5:httpclient5",
+      "ge": "5.4",
+      "lt": "5.6.4",
+      "id": "CVE-2026-71290",
+      "ghsaId": "GHSA-72q8-9rgw-5g6j",
+      "cve": "CVE-2026-71290",
+      "cwe": "CWE-295",
+      "sev": "critical",
+      "note": "Apache HttpComponents Client async HttpClient does not enforce BUILTIN hostname verification",
+      "epss": 0.0022
+    },
+    {
       "name": "org.apache.struts:struts2-bean-validation-plugin",
       "ge": "2.5.0",
       "lt": "6.13.0",
@@ -9880,6 +10104,54 @@
     },
     {
       "name": "org.apache.tomcat:tomcat",
+      "ge": "10.1.20",
+      "lt": "10.1.62",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat",
+      "ge": "11.0.0-M18",
+      "lt": "11.0.29",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat",
+      "ge": "8.5.100",
+      "le": "8.5.100",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat",
+      "ge": "9.0.87",
+      "lt": "9.0.124",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat",
       "ge": "10.1.53",
       "lt": "10.1.54",
       "id": "CVE-2026-34486",
@@ -10282,6 +10554,54 @@
       "sev": "high",
       "note": "Apache Tomcat has a Missing Critical Step in Authentication vulnerability",
       "epss": 0.0285
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-catalina",
+      "ge": "10.1.20",
+      "lt": "10.1.62",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-catalina",
+      "ge": "11.0.0-M18",
+      "lt": "11.0.29",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-catalina",
+      "ge": "8.5.100",
+      "le": "8.5.100",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-catalina",
+      "ge": "9.0.87",
+      "lt": "9.0.124",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
     },
     {
       "name": "org.apache.tomcat:tomcat-catalina",
@@ -10757,6 +11077,54 @@
       "note": "Apache Tomcat Improper Input Validation vulnerability",
       "kev": true,
       "epss": 0.0588
+    },
+    {
+      "name": "org.apache.tomcat.embed:tomcat-embed-core",
+      "ge": "10.1.20",
+      "lt": "10.1.62",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat.embed:tomcat-embed-core",
+      "ge": "11.0.0-M18",
+      "lt": "11.0.29",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat.embed:tomcat-embed-core",
+      "ge": "8.5.100",
+      "le": "8.5.100",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
+    },
+    {
+      "name": "org.apache.tomcat.embed:tomcat-embed-core",
+      "ge": "9.0.87",
+      "lt": "9.0.124",
+      "id": "CVE-2026-118028",
+      "ghsaId": "GHSA-hjgg-fgrg-v37h",
+      "cve": "CVE-2026-118028",
+      "cwe": "CWE-698",
+      "sev": "critical",
+      "note": "Apache Tomcat - RewriteValve [F]/[G]/[R] rule matches do not stop processing",
+      "epss": 0.0052
     },
     {
       "name": "org.apache.tomcat.embed:tomcat-embed-core",
@@ -12531,6 +12899,17 @@
       "epss": 0.005
     },
     {
+      "name": "github.com/docker/docker",
+      "le": "28.5.2",
+      "id": "CVE-2026-92543",
+      "ghsaId": "GHSA-7cfq-22r6-qp73",
+      "cve": "CVE-2026-92543",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "note": "Docker Engine insecure-registry fallback via malicious DNS responses",
+      "epss": 0.0009
+    },
+    {
       "name": "github.com/drakkan/sftpgo",
       "le": "1.2.2",
       "id": "CVE-2025-24366",
@@ -12845,6 +13224,28 @@
       "epss": 0.974
     },
     {
+      "name": "github.com/grpc-ecosystem/grpc-gateway",
+      "le": "1.16.0",
+      "id": "CVE-2026-37236",
+      "ghsaId": "GHSA-6gx8-r37x-4vw8",
+      "cve": "CVE-2026-37236",
+      "cwe": "CWE-639",
+      "sev": "critical",
+      "note": "grpc-gateway: HTTP method override can bypass upstream method-based access controls",
+      "epss": 0.0043
+    },
+    {
+      "name": "github.com/grpc-ecosystem/grpc-gateway/v2",
+      "lt": "2.29.0",
+      "id": "CVE-2026-37236",
+      "ghsaId": "GHSA-6gx8-r37x-4vw8",
+      "cve": "CVE-2026-37236",
+      "cwe": "CWE-639",
+      "sev": "critical",
+      "note": "grpc-gateway: HTTP method override can bypass upstream method-based access controls",
+      "epss": 0.0043
+    },
+    {
       "name": "github.com/gruntwork-io/terragrunt",
       "lt": "1.1.1",
       "id": "CVE-2026-104193",
@@ -13022,6 +13423,17 @@
       "epss": 0.004
     },
     {
+      "name": "github.com/moby/moby/v2",
+      "lt": "2.0.0-beta.25",
+      "id": "CVE-2026-92543",
+      "ghsaId": "GHSA-7cfq-22r6-qp73",
+      "cve": "CVE-2026-92543",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "note": "Docker Engine insecure-registry fallback via malicious DNS responses",
+      "epss": 0.0009
+    },
+    {
       "name": "github.com/mysteriumnetwork/node",
       "ge": "0.0.0-20230518140606-83051199cd64",
       "lt": "0.0.0-20251114073527-bc099fcaff59",
@@ -13032,29 +13444,6 @@
       "sev": "high",
       "note": "Mysterium Node: Improper authorization in the /tequilapi/config/user endpoint",
       "epss": 0.0044
-    },
-    {
-      "name": "github.com/nats-io/nats-server/v2",
-      "lt": "2.12.12",
-      "id": "CVE-2026-58208",
-      "ghsaId": "GHSA-p957-7v2w-g93g",
-      "cve": "CVE-2026-58208",
-      "cwe": "CWE-248",
-      "sev": "medium",
-      "note": "NATS Server: MQTT-over-WebSocket Path Can Crash WebSocket-Only JetStream Servers Before MQTT Is Enabled",
-      "epss": 0.006
-    },
-    {
-      "name": "github.com/nats-io/nats-server/v2",
-      "ge": "2.14.0-RC.1",
-      "lt": "2.14.3",
-      "id": "CVE-2026-58208",
-      "ghsaId": "GHSA-p957-7v2w-g93g",
-      "cve": "CVE-2026-58208",
-      "cwe": "CWE-248",
-      "sev": "medium",
-      "note": "NATS Server: MQTT-over-WebSocket Path Can Crash WebSocket-Only JetStream Servers Before MQTT Is Enabled",
-      "epss": 0.006
     },
     {
       "name": "github.com/nats-io/nats-server/v2",
@@ -13137,17 +13526,6 @@
       "epss": 0.0106
     },
     {
-      "name": "github.com/nyaruka/phonenumbers",
-      "lt": "1.8.1",
-      "id": "CVE-2026-81492",
-      "ghsaId": "GHSA-4h7c-rcfg-mqmw",
-      "cve": "CVE-2026-81492",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros",
-      "epss": 0.0086
-    },
-    {
       "name": "github.com/nyaruka/phonenumbers/v2",
       "ge": "2.0.0",
       "lt": "2.0.4",
@@ -13158,41 +13536,6 @@
       "sev": "high",
       "note": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
       "epss": 0.0106
-    },
-    {
-      "name": "github.com/nyaruka/phonenumbers/v2",
-      "ge": "2.0.0",
-      "lt": "2.0.4",
-      "id": "CVE-2026-81492",
-      "ghsaId": "GHSA-4h7c-rcfg-mqmw",
-      "cve": "CVE-2026-81492",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros",
-      "epss": 0.0086
-    },
-    {
-      "name": "github.com/OliveTin/OliveTin",
-      "lt": "0.0.0-20260728155752-e5d29b68da66",
-      "id": "CVE-2026-75506",
-      "ghsaId": "GHSA-vc6p-m6vx-6cwq",
-      "cve": "CVE-2026-75506",
-      "cwe": "CWE-74",
-      "sev": "medium",
-      "note": "OliveTin: Second-Order OS Command Injection via shellAfterCompleted",
-      "epss": 0.0062
-    },
-    {
-      "name": "github.com/open-telemetry/opentelemetry-collector-contrib/extension/bearertokenauthextension",
-      "ge": "0.80.0",
-      "lt": "0.107.0",
-      "id": "CVE-2024-42368",
-      "ghsaId": "GHSA-rfxf-mf63-cpqv",
-      "cve": "CVE-2024-42368",
-      "cwe": "CWE-208",
-      "sev": "medium",
-      "note": "open-telemetry has an Observable Timing Discrepancy",
-      "epss": 0.0062
     },
     {
       "name": "github.com/openbao/openbao",
@@ -13227,28 +13570,6 @@
       "sev": "high",
       "note": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
       "epss": 0.0056
-    },
-    {
-      "name": "github.com/OpenListTeam/OpenList",
-      "le": "1.0.6",
-      "id": "CVE-2026-75602",
-      "ghsaId": "GHSA-h6cj-26g5-67fv",
-      "cve": "CVE-2026-75602",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "note": "OpenList: Authenticated arbitrary file write via Content-Disposition path traversal in SimpleHttp offline-download tool",
-      "epss": 0.0051
-    },
-    {
-      "name": "github.com/OpenListTeam/OpenList/v4",
-      "lt": "4.2.3",
-      "id": "CVE-2026-75602",
-      "ghsaId": "GHSA-h6cj-26g5-67fv",
-      "cve": "CVE-2026-75602",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "note": "OpenList: Authenticated arbitrary file write via Content-Disposition path traversal in SimpleHttp offline-download tool",
-      "epss": 0.0051
     },
     {
       "name": "github.com/patrickhener/goshs",
@@ -13340,18 +13661,6 @@
       "epss": 0.0062
     },
     {
-      "name": "github.com/pion/dtls",
-      "ge": "1.2.2",
-      "le": "1.5.4",
-      "id": "CVE-2026-135393",
-      "ghsaId": "GHSA-qpgj-64qg-5m4r",
-      "cve": "CVE-2026-135393",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
-      "epss": 0.006
-    },
-    {
       "name": "github.com/pion/dtls/v2",
       "ge": "2.0.0",
       "le": "2.2.12",
@@ -13386,18 +13695,6 @@
       "sev": "high",
       "note": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
       "epss": 0.0069
-    },
-    {
-      "name": "github.com/pion/dtls/v2",
-      "ge": "2.0.0",
-      "le": "2.2.12",
-      "id": "CVE-2026-135391",
-      "ghsaId": "GHSA-jp25-wc3w-p9xp",
-      "cve": "CVE-2026-135391",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
-      "epss": 0.0051
     },
     {
       "name": "github.com/pion/dtls/v2",
@@ -13412,18 +13709,6 @@
       "epss": 0.0094
     },
     {
-      "name": "github.com/pion/dtls/v2",
-      "ge": "2.0.0",
-      "le": "2.2.12",
-      "id": "CVE-2026-135393",
-      "ghsaId": "GHSA-qpgj-64qg-5m4r",
-      "cve": "CVE-2026-135393",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
-      "epss": 0.006
-    },
-    {
       "name": "github.com/pion/dtls/v3",
       "ge": "3.0.0",
       "lt": "3.1.13",
@@ -13461,18 +13746,6 @@
       "name": "github.com/pion/dtls/v3",
       "ge": "3.0.0",
       "lt": "3.1.13",
-      "id": "CVE-2026-135391",
-      "ghsaId": "GHSA-jp25-wc3w-p9xp",
-      "cve": "CVE-2026-135391",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
-      "epss": 0.0051
-    },
-    {
-      "name": "github.com/pion/dtls/v3",
-      "ge": "3.0.0",
-      "lt": "3.1.13",
       "id": "CVE-2026-135392",
       "ghsaId": "GHSA-jm57-r6vj-mwg9",
       "cve": "CVE-2026-135392",
@@ -13480,18 +13753,6 @@
       "sev": "high",
       "note": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion",
       "epss": 0.0094
-    },
-    {
-      "name": "github.com/pion/dtls/v3",
-      "ge": "3.0.0",
-      "lt": "3.1.13",
-      "id": "CVE-2026-135393",
-      "ghsaId": "GHSA-qpgj-64qg-5m4r",
-      "cve": "CVE-2026-135393",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
-      "epss": 0.006
     },
     {
       "name": "github.com/pion/dtls/v4",
@@ -13516,28 +13777,6 @@
       "epss": 0.0069
     },
     {
-      "name": "github.com/pion/dtls/v4",
-      "lt": "4.0.0-rc.6",
-      "id": "CVE-2026-135391",
-      "ghsaId": "GHSA-jp25-wc3w-p9xp",
-      "cve": "CVE-2026-135391",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
-      "epss": 0.0051
-    },
-    {
-      "name": "github.com/pion/dtls/v4",
-      "lt": "4.0.0-rc.6",
-      "id": "CVE-2026-135393",
-      "ghsaId": "GHSA-qpgj-64qg-5m4r",
-      "cve": "CVE-2026-135393",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
-      "epss": 0.006
-    },
-    {
       "name": "github.com/pocket-id/pocket-id/backend",
       "lt": "0.0.0-20260727180059-43aaccd5bfac",
       "id": "CVE-2026-115770",
@@ -13547,42 +13786,6 @@
       "sev": "critical",
       "note": "Pocket ID: Email verification token remains valid after address change, enabling arbitrary verified-email spoofing",
       "epss": 0.0017
-    },
-    {
-      "name": "github.com/portainer/portainer",
-      "ge": "2.22.0",
-      "lt": "2.39.0",
-      "id": "CVE-2026-102644",
-      "ghsaId": "GHSA-xgxf-49p8-rqqp",
-      "cve": "CVE-2026-102644",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "note": "Portainer: Authorization Bypass in Docker Dashboard Endpoint",
-      "epss": 0.0084
-    },
-    {
-      "name": "github.com/portainer/portainer",
-      "ge": "2.39.0",
-      "lt": "2.39.4",
-      "id": "CVE-2026-102644",
-      "ghsaId": "GHSA-xgxf-49p8-rqqp",
-      "cve": "CVE-2026-102644",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "note": "Portainer: Authorization Bypass in Docker Dashboard Endpoint",
-      "epss": 0.0084
-    },
-    {
-      "name": "github.com/portainer/portainer",
-      "ge": "2.40.0",
-      "lt": "2.44.0",
-      "id": "CVE-2026-102644",
-      "ghsaId": "GHSA-xgxf-49p8-rqqp",
-      "cve": "CVE-2026-102644",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "note": "Portainer: Authorization Bypass in Docker Dashboard Endpoint",
-      "epss": 0.0084
     },
     {
       "name": "github.com/prest/prest",
@@ -13682,17 +13885,6 @@
       "sev": "high",
       "note": "sqlite-mcp: Read-only mode bypass via statement chaining and SQL injection in describe_table",
       "epss": 0.0054
-    },
-    {
-      "name": "github.com/strukturag/libheif",
-      "lt": "1.15.2",
-      "id": "CVE-2023-29659",
-      "ghsaId": "GHSA-22fx-6r9m-r8h9",
-      "cve": "CVE-2023-29659",
-      "cwe": "CWE-369",
-      "sev": "medium",
-      "note": "libheif vulnerable to segmentation fault via floating point exception",
-      "epss": 0.0093
     },
     {
       "name": "github.com/telepresenceio/telepresence",
@@ -13938,15 +14130,48 @@
       "epss": 0.008
     },
     {
-      "name": "gogs.io/gogs",
-      "lt": "0.14.4",
-      "id": "CVE-2026-84362",
-      "ghsaId": "GHSA-mxrh-2rxr-6mqc",
-      "cve": "CVE-2026-84362",
-      "cwe": "CWE-88",
-      "sev": "medium",
-      "note": "Gogs repository API revision argument injection exposes internal details to logs",
-      "epss": 0.0078
+      "name": "golang.org/x/image/tiff",
+      "lt": "0.43.0",
+      "id": "CVE-2026-46602",
+      "ghsaId": "GHSA-pwfv-328h-75x9",
+      "cve": "CVE-2026-46602",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "note": "golang.org/x/image/tiff permits excessive memory consumption from oversized tiles",
+      "epss": 0.0034
+    },
+    {
+      "name": "golang.org/x/image/webp",
+      "lt": "0.43.0",
+      "id": "CVE-2026-46601",
+      "ghsaId": "GHSA-m43h-mp45-ghq6",
+      "cve": "CVE-2026-46601",
+      "cwe": "CWE-1284",
+      "sev": "high",
+      "note": "golang.org/x/image/webp panics when VP8 dimensions do not match the canvas",
+      "epss": 0.0034
+    },
+    {
+      "name": "golang.org/x/net/html",
+      "lt": "0.62.0",
+      "id": "CVE-2026-78661",
+      "ghsaId": "GHSA-75pg-wvh3-34jr",
+      "cve": "CVE-2026-78661",
+      "cwe": "CWE-407",
+      "sev": "high",
+      "note": "golang.org/x/net/html has quadratic complexity when coalescing text nodes",
+      "epss": 0.0048
+    },
+    {
+      "name": "golang.org/x/text/secure/precis",
+      "lt": "0.41.0",
+      "id": "CVE-2026-56851",
+      "ghsaId": "GHSA-gx9w-9qq8-m485",
+      "cve": "CVE-2026-56851",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "golang.org/x/text/secure/precis panics on short destination buffers",
+      "epss": 0.0047
     },
     {
       "name": "goshs.de/goshs",
@@ -13969,18 +14194,6 @@
       "sev": "critical",
       "note": "goshs --no-delete WebDAV MOVE bypass allows file deletion/overwrite",
       "epss": 0.0042
-    },
-    {
-      "name": "istio.io/istio",
-      "ge": "0.0.0-20251015190908-65bd03319f07",
-      "lt": "0.0.0-20260916131226-4b210ceabf41",
-      "id": "CVE-2026-144418",
-      "ghsaId": "GHSA-qm8v-g4f9-qhjx",
-      "cve": "CVE-2026-144418",
-      "cwe": "CWE-636",
-      "sev": "medium",
-      "note": "Istio: BackendTLSPolicy fails open to plaintext on sidecars when its CA reference is unresolved",
-      "epss": 0.0069
     },
     {
       "name": "istio.io/istio",
@@ -14009,42 +14222,6 @@
     {
       "name": "istio.io/istio",
       "ge": "0.0.0-20260112152740-3af7534ca9a9",
-      "lt": "0.0.0-20261107225427-1556b352b64d",
-      "id": "CVE-2026-144421",
-      "ghsaId": "GHSA-8jw7-82jp-wr2c",
-      "cve": "CVE-2026-144421",
-      "cwe": "CWE-476",
-      "sev": "medium",
-      "note": "Istio: istiod crash via AuthorizationPolicy with empty to or from entry in ambient mode",
-      "epss": 0.0102
-    },
-    {
-      "name": "istio.io/istio",
-      "ge": "0.0.0-20260112152740-3af7534ca9a9",
-      "lt": "0.0.0-20261107225437-4f9c89717ca8",
-      "id": "CVE-2026-145236",
-      "ghsaId": "GHSA-7m6f-j3gp-2r53",
-      "cve": "CVE-2026-145236",
-      "cwe": "CWE-178",
-      "sev": "medium",
-      "note": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
-      "epss": 0.0087
-    },
-    {
-      "name": "istio.io/istio",
-      "ge": "0.0.0-20260112152740-3af7534ca9a9",
-      "lt": "0.0.0-20261107225448-c8e9b6aa7312",
-      "id": "CVE-2026-145237",
-      "ghsaId": "GHSA-gf6w-6mxv-5fj4",
-      "cve": "CVE-2026-145237",
-      "cwe": "CWE-639",
-      "sev": "medium",
-      "note": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
-      "epss": 0.0085
-    },
-    {
-      "name": "istio.io/istio",
-      "ge": "0.0.0-20260112152740-3af7534ca9a9",
       "lt": "0.0.0-20261106204328-1c37c1e13cf2",
       "id": "CVE-2026-145238",
       "ghsaId": "GHSA-635j-qv98-9275",
@@ -14053,18 +14230,6 @@
       "sev": "high",
       "note": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
       "epss": 0.0103
-    },
-    {
-      "name": "istio.io/istio",
-      "ge": "0.0.0-20260112152740-3af7534ca9a9",
-      "lt": "0.0.0-20261104183325-d9fa8b0cb2f6",
-      "id": "CVE-2026-145239",
-      "ghsaId": "GHSA-9gqj-583v-mpqp",
-      "cve": "CVE-2026-145239",
-      "cwe": "CWE-863",
-      "sev": "medium",
-      "note": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
-      "epss": 0.008
     },
     {
       "name": "istio.io/istio",
@@ -14105,18 +14270,6 @@
     {
       "name": "istio.io/istio",
       "ge": "0.0.0-20260112152740-3af7534ca9a9",
-      "lt": "0.0.0-20261202191158-a07a301441fc",
-      "id": "CVE-2026-145367",
-      "ghsaId": "GHSA-2crx-44xc-8wq7",
-      "cve": "CVE-2026-145367",
-      "cwe": "CWE-636",
-      "sev": "medium",
-      "note": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions",
-      "epss": 0.0077
-    },
-    {
-      "name": "istio.io/istio",
-      "ge": "0.0.0-20260112152740-3af7534ca9a9",
       "lt": "0.0.0-20261203004201-f36614deb086",
       "id": "CVE-2026-145368",
       "ghsaId": "GHSA-r567-vfff-9c27",
@@ -14125,18 +14278,6 @@
       "sev": "high",
       "note": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
       "epss": 0.0105
-    },
-    {
-      "name": "istio.io/istio",
-      "ge": "0.0.0-20260112152740-3af7534ca9a9",
-      "lt": "0.0.0-20261202224500-02f27003a69d",
-      "id": "CVE-2026-145369",
-      "ghsaId": "GHSA-94hp-7c48-x2x3",
-      "cve": "CVE-2026-145369",
-      "cwe": "CWE-807",
-      "sev": "medium",
-      "note": "Istio Gateway can bypass strict gateway merging via internal annotations",
-      "epss": 0.008
     },
     {
       "name": "istio.io/istio",
@@ -14369,7 +14510,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.002
+      "epss": 0.0021
     },
     {
       "name": "fulgur",
@@ -14406,6 +14547,16 @@
       "sev": "high",
       "note": "fulgur denial of service via quadratic style processing",
       "epss": 0.0073
+    },
+    {
+      "name": "gix",
+      "ge": "0.63.0",
+      "lt": "0.90.0",
+      "id": "GHSA-q54r-jf2p-rfr2",
+      "ghsaId": "GHSA-q54r-jf2p-rfr2",
+      "cwe": "CWE-349",
+      "sev": "high",
+      "note": "gitoxide gix: untrusted .git/config disables filesystem .git-protection path checks via unfiltered protect_options()"
     },
     {
       "name": "gotatun",
@@ -15014,6 +15165,54 @@
       "cwe": "CWE-88",
       "sev": "high",
       "note": "CliInvoke has argument injection via missing option terminator in RunnerConfigurationFactory non-shell branch"
+    },
+    {
+      "name": "log4net",
+      "ge": "1.2.9",
+      "lt": "3.5.0",
+      "id": "CVE-2026-105241",
+      "ghsaId": "GHSA-r5vq-477m-wcfc",
+      "cve": "CVE-2026-105241",
+      "cwe": "CWE-176",
+      "sev": "medium",
+      "note": "Apache log4net: Unencodable content discards a whole SmtpPickupDirAppender batch",
+      "epss": 0.0082
+    },
+    {
+      "name": "log4net",
+      "ge": "1.2.11",
+      "lt": "3.5.0",
+      "id": "CVE-2026-105242",
+      "ghsaId": "GHSA-r886-mf8r-26c7",
+      "cve": "CVE-2026-105242",
+      "cwe": "CWE-755",
+      "sev": "medium",
+      "note": "Apache log4net: Request validation failure drops the event in the aspnet-request converter",
+      "epss": 0.0082
+    },
+    {
+      "name": "log4net",
+      "ge": "1.2.9",
+      "lt": "3.5.0",
+      "id": "CVE-2026-105243",
+      "ghsaId": "GHSA-j8mm-w573-8v6c",
+      "cve": "CVE-2026-105243",
+      "cwe": "CWE-778",
+      "sev": "medium",
+      "note": "Apache log4net: Oversize EventLogAppender record silently discarded",
+      "epss": 0.0081
+    },
+    {
+      "name": "log4net",
+      "ge": "2.0.0",
+      "lt": "3.5.0",
+      "id": "CVE-2026-105244",
+      "ghsaId": "GHSA-g956-ph29-3vq5",
+      "cve": "CVE-2026-105244",
+      "cwe": "CWE-116",
+      "sev": "medium",
+      "note": "Apache log4net: RemoteSyslogAppender silently deletes non-ASCII content",
+      "epss": 0.0082
     },
     {
       "name": "Microsoft.AspNetCore.App",
@@ -15933,30 +16132,6 @@
       "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
       "ge": "10.0.0",
       "lt": "10.0.16",
-      "id": "CVE-2026-133291",
-      "ghsaId": "GHSA-cxwx-m655-xx65",
-      "cve": "CVE-2026-133291",
-      "cwe": "CWE-407",
-      "sev": "medium",
-      "note": "Microsoft Security Advisory CVE-2026-133291 - ASP.NET Core Denial of Service Vulnerability",
-      "epss": 0.0105
-    },
-    {
-      "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
-      "ge": "11.0.0",
-      "lt": "11.0.1",
-      "id": "CVE-2026-133291",
-      "ghsaId": "GHSA-cxwx-m655-xx65",
-      "cve": "CVE-2026-133291",
-      "cwe": "CWE-407",
-      "sev": "medium",
-      "note": "Microsoft Security Advisory CVE-2026-133291 - ASP.NET Core Denial of Service Vulnerability",
-      "epss": 0.0105
-    },
-    {
-      "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
-      "ge": "10.0.0",
-      "lt": "10.0.16",
       "id": "CVE-2026-133298",
       "ghsaId": "GHSA-c35g-x539-955v",
       "cve": "CVE-2026-133298",
@@ -15976,42 +16151,6 @@
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-133298 - ASP.NET Core Denial of Service Vulnerability",
       "epss": 0.0136
-    },
-    {
-      "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
-      "ge": "10.0.0",
-      "lt": "10.0.16",
-      "id": "CVE-2026-133299",
-      "ghsaId": "GHSA-47mj-p88x-hjwc",
-      "cve": "CVE-2026-133299",
-      "cwe": "CWE-833",
-      "sev": "medium",
-      "note": "Microsoft Security Advisory CVE-2026-133299 - ASP.NET Core Denial of Service Vulnerability",
-      "epss": 0.008
-    },
-    {
-      "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
-      "ge": "11.0.0",
-      "lt": "11.0.1",
-      "id": "CVE-2026-133299",
-      "ghsaId": "GHSA-47mj-p88x-hjwc",
-      "cve": "CVE-2026-133299",
-      "cwe": "CWE-833",
-      "sev": "medium",
-      "note": "Microsoft Security Advisory CVE-2026-133299 - ASP.NET Core Denial of Service Vulnerability",
-      "epss": 0.008
-    },
-    {
-      "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
-      "ge": "11.0.0",
-      "lt": "11.0.1",
-      "id": "CVE-2026-133302",
-      "ghsaId": "GHSA-vq9m-jrff-ch65",
-      "cve": "CVE-2026-133302",
-      "cwe": "CWE-770",
-      "sev": "medium",
-      "note": "Microsoft Security Advisory CVE-2026-133302 - ASP.NET Core Denial of Service Vulnerability",
-      "epss": 0.0122
     },
     {
       "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
@@ -16104,18 +16243,6 @@
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-133289 - ASP.NET Core Denial of Service Vulnerability",
       "epss": 0.0112
-    },
-    {
-      "name": "Microsoft.AspNetCore.App.Runtime.osx-arm64",
-      "ge": "10.0.0",
-      "lt": "10.0.16",
-      "id": "CVE-2026-133291",
-      "ghsaId": "GHSA-cxwx-m655-xx65",
-      "cve": "CVE-2026-133291",
-      "cwe": "CWE-407",
-      "sev": "medium",
-      "note": "Microsoft Security Advisory CVE-2026-133291 - ASP.NET Core Denial of Service Vulnerability",
-      "epss": 0.0105
     },
     {
       "name": "Microsoft.AspNetCore.App.Runtime.osx-arm64",
@@ -20577,6 +20704,17 @@
       "cwe": "CWE-407",
       "sev": "high",
       "note": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability"
+    },
+    {
+      "name": "YamlDotNet",
+      "lt": "18.1.2",
+      "id": "CVE-2026-142212",
+      "ghsaId": "GHSA-r5w3-c3gf-w53h",
+      "cve": "CVE-2026-142212",
+      "cwe": "CWE-674",
+      "sev": "high",
+      "note": "YamlDotNet: recursive node hashing can cause stack exhaustion",
+      "epss": 0.0099
     }
   ],
   "composer": [
@@ -20976,17 +21114,6 @@
       "epss": 0.0051
     },
     {
-      "name": "kimai/kimai",
-      "lt": "2.60.0",
-      "id": "CVE-2026-63008",
-      "ghsaId": "GHSA-9cxw-hp3c-637x",
-      "cve": "CVE-2026-63008",
-      "cwe": "CWE-89",
-      "sev": "medium",
-      "note": "Kimai: DQL Injection via unsanitized search term meta-field name in SearchHelper",
-      "epss": 0.0069
-    },
-    {
       "name": "laravel/framework",
       "lt": "12.74.0",
       "id": "CVE-2026-142610",
@@ -21031,144 +21158,6 @@
       "sev": "high",
       "note": "Laravel: Denial of service via crafted JSON request body",
       "epss": 0.0064
-    },
-    {
-      "name": "laravel/framework",
-      "lt": "12.73.0",
-      "id": "CVE-2026-142623",
-      "ghsaId": "GHSA-cgwv-q695-mj8g",
-      "cve": "CVE-2026-142623",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
-      "epss": 0.0053
-    },
-    {
-      "name": "laravel/framework",
-      "ge": "13.0.0",
-      "lt": "13.43.0",
-      "id": "CVE-2026-142623",
-      "ghsaId": "GHSA-cgwv-q695-mj8g",
-      "cve": "CVE-2026-142623",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
-      "epss": 0.0053
-    },
-    {
-      "name": "laravel/framework",
-      "lt": "12.72.0",
-      "id": "CVE-2026-142625",
-      "ghsaId": "GHSA-cvfq-f547-rv2g",
-      "cve": "CVE-2026-142625",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Laravel: Denial of service in email validation via oversized Unicode domains",
-      "epss": 0.0054
-    },
-    {
-      "name": "laravel/framework",
-      "ge": "13.0.0",
-      "lt": "13.43.0",
-      "id": "CVE-2026-142625",
-      "ghsaId": "GHSA-cvfq-f547-rv2g",
-      "cve": "CVE-2026-142625",
-      "cwe": "CWE-400",
-      "sev": "medium",
-      "note": "Laravel: Denial of service in email validation via oversized Unicode domains",
-      "epss": 0.0054
-    },
-    {
-      "name": "laravel/framework",
-      "lt": "12.73.0",
-      "id": "CVE-2026-142644",
-      "ghsaId": "GHSA-h84h-g58v-xg2h",
-      "cve": "CVE-2026-142644",
-      "cwe": "CWE-1333",
-      "sev": "medium",
-      "note": "Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
-      "epss": 0.0059
-    },
-    {
-      "name": "laravel/framework",
-      "ge": "13.0.0",
-      "lt": "13.43.0",
-      "id": "CVE-2026-142644",
-      "ghsaId": "GHSA-h84h-g58v-xg2h",
-      "cve": "CVE-2026-142644",
-      "cwe": "CWE-1333",
-      "sev": "medium",
-      "note": "Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
-      "epss": 0.0059
-    },
-    {
-      "name": "laravel/framework",
-      "lt": "12.67.0",
-      "id": "CVE-2026-142648",
-      "ghsaId": "GHSA-gvpq-g4gw-8p4x",
-      "cve": "CVE-2026-142648",
-      "cwe": "CWE-863",
-      "sev": "medium",
-      "note": "Laravel: Storage Signed URL Mode Confusion",
-      "epss": 0.0059
-    },
-    {
-      "name": "laravel/framework",
-      "ge": "13.0.0",
-      "lt": "13.26.0",
-      "id": "CVE-2026-142648",
-      "ghsaId": "GHSA-gvpq-g4gw-8p4x",
-      "cve": "CVE-2026-142648",
-      "cwe": "CWE-863",
-      "sev": "medium",
-      "note": "Laravel: Storage Signed URL Mode Confusion",
-      "epss": 0.0059
-    },
-    {
-      "name": "laravel/framework",
-      "lt": "12.67.0",
-      "id": "CVE-2026-142649",
-      "ghsaId": "GHSA-h2hg-mfj4-rg7q",
-      "cve": "CVE-2026-142649",
-      "cwe": "CWE-697",
-      "sev": "medium",
-      "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
-      "epss": 0.0062
-    },
-    {
-      "name": "laravel/framework",
-      "ge": "13.0.0",
-      "lt": "13.26.0",
-      "id": "CVE-2026-142649",
-      "ghsaId": "GHSA-h2hg-mfj4-rg7q",
-      "cve": "CVE-2026-142649",
-      "cwe": "CWE-697",
-      "sev": "medium",
-      "note": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
-      "epss": 0.0062
-    },
-    {
-      "name": "laravel/framework",
-      "lt": "12.67.0",
-      "id": "CVE-2026-142650",
-      "ghsaId": "GHSA-hmj2-jgmw-v4m4",
-      "cve": "CVE-2026-142650",
-      "cwe": "CWE-89",
-      "sev": "medium",
-      "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
-      "epss": 0.0069
-    },
-    {
-      "name": "laravel/framework",
-      "ge": "13.0.0",
-      "lt": "13.24.0",
-      "id": "CVE-2026-142650",
-      "ghsaId": "GHSA-hmj2-jgmw-v4m4",
-      "cve": "CVE-2026-142650",
-      "cwe": "CWE-89",
-      "sev": "medium",
-      "note": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
-      "epss": 0.0069
     },
     {
       "name": "litesaml/lightsaml",
