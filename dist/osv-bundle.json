@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T22:43:25.903Z",
+  "generatedAt": "2026-12-23T04:42:47.361Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -11,12 +11,12 @@
     "kevCount": 222,
     "highEpssCount": 146,
     "byEcosystem": {
-      "npm": 484,
-      "pip": 296,
-      "maven": 381,
+      "npm": 494,
+      "pip": 298,
+      "maven": 398,
       "go": 159,
-      "cargo": 42,
-      "nuget": 443,
+      "cargo": 41,
+      "nuget": 415,
       "composer": 157,
       "rubygems": 38
     }
@@ -3838,6 +3838,51 @@
     },
     {
       "name": "openclaw",
+      "ge": "2026.3.28",
+      "lt": "2026.8.1",
+      "id": "CVE-2026-100570",
+      "ghsaId": "GHSA-5mrc-77hj-xjxv",
+      "cve": "CVE-2026-100570",
+      "cwe": "CWE-88",
+      "sev": "high",
+      "note": "OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup",
+      "epss": 0.0013
+    },
+    {
+      "name": "openclaw",
+      "lt": "2026.7.1",
+      "id": "CVE-2026-100579",
+      "ghsaId": "GHSA-4wvr-f35r-f8w4",
+      "cve": "CVE-2026-100579",
+      "cwe": "CWE-639",
+      "sev": "high",
+      "note": "OpenClaw : message.action could trust spoofed requester provenance",
+      "epss": 0.0023
+    },
+    {
+      "name": "openclaw",
+      "lt": "2026.7.1",
+      "id": "CVE-2026-100580",
+      "ghsaId": "GHSA-8xxh-v4vc-qvm4",
+      "cve": "CVE-2026-100580",
+      "cwe": "CWE-178",
+      "sev": "high",
+      "note": "OpenClaw : Cron tool could accept mixed-case command payloads",
+      "epss": 0.0034
+    },
+    {
+      "name": "openclaw",
+      "lt": "2026.7.1",
+      "id": "CVE-2026-100597",
+      "ghsaId": "GHSA-crg9-c62w-j2p5",
+      "cve": "CVE-2026-100597",
+      "cwe": "CWE-367",
+      "sev": "high",
+      "note": "OpenClaw : OpenShell filesystem mutations could race path validation",
+      "epss": 0.0008
+    },
+    {
+      "name": "openclaw",
       "lt": "2026.3.28",
       "id": "CVE-2026-32846",
       "ghsaId": "GHSA-hggm-x7r9-mm7v",
@@ -3849,6 +3894,44 @@
     },
     {
       "name": "openclaw",
+      "lt": "2026.5.28",
+      "id": "CVE-2026-59261",
+      "ghsaId": "GHSA-4pqj-3c56-5fqq",
+      "cve": "CVE-2026-59261",
+      "cwe": "CWE-184",
+      "sev": "high",
+      "note": "OpenClaw : Workspace dotenv files could override provider credentials",
+      "epss": 0.0019
+    },
+    {
+      "name": "openclaw",
+      "lt": "2026.7.1",
+      "id": "GHSA-6462-h5cx-j55p",
+      "ghsaId": "GHSA-6462-h5cx-j55p",
+      "cwe": "CWE-639",
+      "sev": "high",
+      "note": "Duplicate Advisory:OpenClaw Gateway message.action requesters could spoof privileged sender identities on some channels"
+    },
+    {
+      "name": "openclaw",
+      "lt": "2026.7.1",
+      "id": "GHSA-6c5g-hrqv-57wr",
+      "ghsaId": "GHSA-6c5g-hrqv-57wr",
+      "cwe": "CWE-367",
+      "sev": "high",
+      "note": "Duplicate Advisory: OpenClaw OpenShell file-system bridge contains TOCTOU races in local mirror operations"
+    },
+    {
+      "name": "openclaw",
+      "lt": "2026.8.1",
+      "id": "GHSA-97x7-r22f-j42v",
+      "ghsaId": "GHSA-97x7-r22f-j42v",
+      "cwe": "CWE-918",
+      "sev": "high",
+      "note": "Duplicate Advisory: OpenClaw trusted-host SSRF protection accepts unspecified DNS results"
+    },
+    {
+      "name": "openclaw",
       "ge": "2026.3.28",
       "lt": "2026.8.1",
       "id": "GHSA-g53g-fv6q-g8f9",
@@ -3856,6 +3939,24 @@
       "cwe": "CWE-88",
       "sev": "high",
       "note": "Duplicate Advisory: OpenClaw Gmail setup inherits workspace-controlled gcloud Python arguments"
+    },
+    {
+      "name": "openclaw",
+      "lt": "2026.7.1",
+      "id": "GHSA-mq3g-mch3-5cqc",
+      "ghsaId": "GHSA-mq3g-mch3-5cqc",
+      "cwe": "CWE-178",
+      "sev": "high",
+      "note": "Duplicate Advisory: OpenClaw cron tool shell-execution guard can be bypassed with mixed-case payload kinds"
+    },
+    {
+      "name": "openclaw",
+      "lt": "2026.5.28",
+      "id": "GHSA-rwrg-63c8-2784",
+      "ghsaId": "GHSA-rwrg-63c8-2784",
+      "cwe": "CWE-184",
+      "sev": "high",
+      "note": "Duplicate Advisory: OpenClaw workspace .env loading permits provider credential injection"
     },
     {
       "name": "openlearnx",
@@ -5722,6 +5823,28 @@
       "epss": 0.0062
     },
     {
+      "name": "apache-airflow-providers-sftp",
+      "lt": "7.0.0",
+      "id": "CVE-2026-94134",
+      "ghsaId": "GHSA-p86c-663x-5pxq",
+      "cve": "CVE-2026-94134",
+      "cwe": "CWE-322",
+      "sev": "critical",
+      "note": "Apache Airflow SSH and SFTP providers disable host-key verification by default",
+      "epss": 0.006
+    },
+    {
+      "name": "apache-airflow-providers-ssh",
+      "lt": "7.0.0",
+      "id": "CVE-2026-94134",
+      "ghsaId": "GHSA-p86c-663x-5pxq",
+      "cve": "CVE-2026-94134",
+      "cwe": "CWE-322",
+      "sev": "critical",
+      "note": "Apache Airflow SSH and SFTP providers disable host-key verification by default",
+      "epss": 0.006
+    },
+    {
       "name": "arize-phoenix",
       "ge": "13.0.0",
       "lt": "15.7.0",
@@ -5793,17 +5916,6 @@
     },
     {
       "name": "brotlicffi",
-      "lt": "1.0.9.0",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "brotlicffi",
       "ge": "1.0.3",
       "lt": "1.2.1.0",
       "id": "CVE-2026-111497",
@@ -5814,17 +5926,6 @@
       "note": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package",
       "kev": true,
       "epss": 1
-    },
-    {
-      "name": "brotlipy",
-      "le": "0.7.0",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
     },
     {
       "name": "certifi",
@@ -7301,6 +7402,15 @@
       "epss": 0.0065
     },
     {
+      "name": "open-webui",
+      "lt": "0.3.33",
+      "id": "GHSA-6xcp-7mpr-m7wm",
+      "ghsaId": "GHSA-6xcp-7mpr-m7wm",
+      "cwe": "CWE-613",
+      "sev": "high",
+      "note": "Open WebUI has a CORS misconfiguration and session validation issue"
+    },
+    {
       "name": "openexr",
       "ge": "3.2.0",
       "lt": "3.2.7",
@@ -8659,6 +8769,17 @@
       "cwe": "CWE-441",
       "sev": "high",
       "note": "Duplicate Advisory: Workload identity attestation generated before login host validation in Snowflake drivers"
+    },
+    {
+      "name": "snowflake-core",
+      "lt": "1.13.0",
+      "id": "CVE-2026-19594",
+      "ghsaId": "GHSA-qfpg-v669-8p3h",
+      "cve": "CVE-2026-19594",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "Snowflake Python API vulnerable to confused-deputy privilege escalation through path traversal and HTTP parameter pollution",
+      "epss": 0.004
     },
     {
       "name": "snowflake-snowpark-python",
@@ -12467,6 +12588,39 @@
       "epss": 0.0056
     },
     {
+      "name": "org.bouncycastle:bcprov-jdk14",
+      "lt": "1.85",
+      "id": "CVE-2026-12860",
+      "ghsaId": "GHSA-cggx-vw4r-j93f",
+      "cve": "CVE-2026-12860",
+      "cwe": "CWE-347",
+      "sev": "high",
+      "note": "Bouncy Castle Java RSA PKCS#1 verification skips final hash bytes for NULL-omitted DigestInfo",
+      "epss": 0.0017
+    },
+    {
+      "name": "org.bouncycastle:bcprov-jdk15to18",
+      "lt": "1.85",
+      "id": "CVE-2026-12860",
+      "ghsaId": "GHSA-cggx-vw4r-j93f",
+      "cve": "CVE-2026-12860",
+      "cwe": "CWE-347",
+      "sev": "high",
+      "note": "Bouncy Castle Java RSA PKCS#1 verification skips final hash bytes for NULL-omitted DigestInfo",
+      "epss": 0.0017
+    },
+    {
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "lt": "1.85",
+      "id": "CVE-2026-12860",
+      "ghsaId": "GHSA-cggx-vw4r-j93f",
+      "cve": "CVE-2026-12860",
+      "cwe": "CWE-347",
+      "sev": "high",
+      "note": "Bouncy Castle Java RSA PKCS#1 verification skips final hash bytes for NULL-omitted DigestInfo",
+      "epss": 0.0017
+    },
+    {
       "name": "org.geoserver:gs-main",
       "lt": "2.27.7",
       "id": "CVE-2026-129245",
@@ -13425,6 +13579,171 @@
       "sev": "high",
       "note": "PGPainless: Unbounded Compressed Packet Descent in inline-detach and MessageInspector leads to Denial of Service (DoS)",
       "epss": 0.0072
+    },
+    {
+      "name": "org.springframework:spring-web",
+      "ge": "6.2.0",
+      "le": "6.2.19",
+      "id": "CVE-2026-47889",
+      "ghsaId": "GHSA-53cv-4frm-9p27",
+      "cve": "CVE-2026-47889",
+      "cwe": "CWE-1275",
+      "sev": "high",
+      "note": "Spring Framework Jetty reactive adapter drops the SameSite response-cookie attribute",
+      "epss": 0.0025
+    },
+    {
+      "name": "org.springframework:spring-web",
+      "ge": "7.0.0",
+      "lt": "7.0.9",
+      "id": "CVE-2026-47889",
+      "ghsaId": "GHSA-53cv-4frm-9p27",
+      "cve": "CVE-2026-47889",
+      "cwe": "CWE-1275",
+      "sev": "high",
+      "note": "Spring Framework Jetty reactive adapter drops the SameSite response-cookie attribute",
+      "epss": 0.0025
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+      "le": "2.7.18",
+      "id": "CVE-2026-59414",
+      "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+      "cve": "CVE-2026-59414",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization",
+      "epss": 0.0076
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+      "ge": "3.0.0",
+      "le": "3.4.13",
+      "id": "CVE-2026-59414",
+      "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+      "cve": "CVE-2026-59414",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization",
+      "epss": 0.0076
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+      "ge": "3.5.0",
+      "le": "3.5.16",
+      "id": "CVE-2026-59414",
+      "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+      "cve": "CVE-2026-59414",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization",
+      "epss": 0.0076
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-autoconfigure",
+      "le": "2.7.18",
+      "id": "CVE-2026-59414",
+      "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+      "cve": "CVE-2026-59414",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization",
+      "epss": 0.0076
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-autoconfigure",
+      "ge": "3.0.0",
+      "le": "3.4.13",
+      "id": "CVE-2026-59414",
+      "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+      "cve": "CVE-2026-59414",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization",
+      "epss": 0.0076
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-autoconfigure",
+      "ge": "3.5.0",
+      "le": "3.5.16",
+      "id": "CVE-2026-59414",
+      "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+      "cve": "CVE-2026-59414",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization",
+      "epss": 0.0076
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-security",
+      "ge": "4.0.0",
+      "lt": "4.0.10",
+      "id": "CVE-2026-59414",
+      "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+      "cve": "CVE-2026-59414",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization",
+      "epss": 0.0076
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-security",
+      "ge": "4.1.0",
+      "lt": "4.1.3",
+      "id": "CVE-2026-59414",
+      "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+      "cve": "CVE-2026-59414",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization",
+      "epss": 0.0076
+    },
+    {
+      "name": "org.springframework.cloud:spring-cloud-context",
+      "le": "3.1.10",
+      "id": "CVE-2026-59284",
+      "ghsaId": "GHSA-9w5v-hq8q-c6h7",
+      "cve": "CVE-2026-59284",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list",
+      "epss": 0.0034
+    },
+    {
+      "name": "org.springframework.cloud:spring-cloud-context",
+      "ge": "4.0.0",
+      "le": "4.2.6",
+      "id": "CVE-2026-59284",
+      "ghsaId": "GHSA-9w5v-hq8q-c6h7",
+      "cve": "CVE-2026-59284",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list",
+      "epss": 0.0034
+    },
+    {
+      "name": "org.springframework.cloud:spring-cloud-context",
+      "ge": "4.3.0",
+      "le": "4.3.3",
+      "id": "CVE-2026-59284",
+      "ghsaId": "GHSA-9w5v-hq8q-c6h7",
+      "cve": "CVE-2026-59284",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list",
+      "epss": 0.0034
+    },
+    {
+      "name": "org.springframework.cloud:spring-cloud-context",
+      "ge": "5.0.0",
+      "lt": "5.0.3",
+      "id": "CVE-2026-59284",
+      "ghsaId": "GHSA-9w5v-hq8q-c6h7",
+      "cve": "CVE-2026-59284",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "note": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list",
+      "epss": 0.0034
     },
     {
       "name": "org.xwiki.platform:xwiki-platform-rest-server",
@@ -15438,17 +15757,6 @@
       "epss": 0.0055
     },
     {
-      "name": "compu-brotli-sys",
-      "lt": "1.0.9",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
       "name": "crw-renderer",
       "lt": "0.30.0",
       "id": "CVE-2026-87007",
@@ -17424,342 +17732,6 @@
       "cwe": "CWE-416",
       "sev": "critical",
       "note": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x86",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.browser-wasm",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-arm",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-arm64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-x86",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.browser-wasm",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.ios-arm",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.ios-arm64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-arm64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-x86",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-arm64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvos-arm64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvossimulator-arm64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvossimulator-x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm.Msi.x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64.Msi.x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x64.Msi.x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x86",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x86.Msi.x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.browser-wasm",
