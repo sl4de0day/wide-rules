@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T22:43:25.903Z",
+  "generatedAt": "2026-12-23T04:42:47.361Z",
   "count": 1000,
   "advisories": [
     {
@@ -21986,6 +21986,129 @@
       "epss": 0.0077
     },
     {
+      "id": "CVE-2026-59414",
+      "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+      "cve": "CVE-2026-59414",
+      "cwe": "CWE-22",
+      "sev": "critical",
+      "summary": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization",
+      "description": "Request matchers created by EndpointRequest and PathRequest may not correctly handle paths with trailing slashes.\nThis may prevent security matching rules from having the intended effect and leave a path unintentionally unsecured.",
+      "publishedAt": "2026-12-02T09:30:34Z",
+      "updatedAt": "2026-12-22T22:52:46Z",
+      "url": "https://github.com/advisories/GHSA-qrf8-rpgm-gx6r",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-59414",
+        "https://spring.io/security/cve-2026-59414",
+        "https://github.com/spring-projects/spring-boot/commit/7681ebe18ace1334adc395d802beed7681237b39",
+        "https://github.com/spring-projects/spring-boot/commit/a540dafae61eeb1312d7b9baa985be6cbc6914ff",
+        "https://github.com/spring-projects/spring-boot/releases/tag/v4.0.10",
+        "https://github.com/spring-projects/spring-boot/releases/tag/v4.1.3",
+        "https://github.com/advisories/GHSA-qrf8-rpgm-gx6r"
+      ],
+      "patchUrls": [
+        "https://github.com/spring-projects/spring-boot/commit/7681ebe18ace1334adc395d802beed7681237b39",
+        "https://github.com/spring-projects/spring-boot/commit/a540dafae61eeb1312d7b9baa985be6cbc6914ff"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.boot:spring-boot-security",
+          "ge": "4.0.0",
+          "lt": "4.0.10",
+          "id": "CVE-2026-59414",
+          "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+          "cve": "CVE-2026-59414",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.boot:spring-boot-security",
+          "ge": "4.1.0",
+          "lt": "4.1.3",
+          "id": "CVE-2026-59414",
+          "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+          "cve": "CVE-2026-59414",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+          "le": "2.7.18",
+          "id": "CVE-2026-59414",
+          "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+          "cve": "CVE-2026-59414",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+          "ge": "3.0.0",
+          "le": "3.4.13",
+          "id": "CVE-2026-59414",
+          "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+          "cve": "CVE-2026-59414",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+          "ge": "3.5.0",
+          "le": "3.5.16",
+          "id": "CVE-2026-59414",
+          "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+          "cve": "CVE-2026-59414",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.boot:spring-boot-autoconfigure",
+          "le": "2.7.18",
+          "id": "CVE-2026-59414",
+          "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+          "cve": "CVE-2026-59414",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.boot:spring-boot-autoconfigure",
+          "ge": "3.0.0",
+          "le": "3.4.13",
+          "id": "CVE-2026-59414",
+          "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+          "cve": "CVE-2026-59414",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.boot:spring-boot-autoconfigure",
+          "ge": "3.5.0",
+          "le": "3.5.16",
+          "id": "CVE-2026-59414",
+          "ghsaId": "GHSA-qrf8-rpgm-gx6r",
+          "cve": "CVE-2026-59414",
+          "cwe": "CWE-22",
+          "sev": "critical",
+          "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0076
+    },
+    {
       "id": "CVE-2026-144776",
       "ghsaId": "GHSA-mc5p-3gj7-h877",
       "cve": "CVE-2026-144776",
@@ -30204,6 +30327,58 @@
       ],
       "kev": false,
       "epss": 0.0061
+    },
+    {
+      "id": "CVE-2026-94134",
+      "ghsaId": "GHSA-p86c-663x-5pxq",
+      "cve": "CVE-2026-94134",
+      "cwe": "CWE-322",
+      "sev": "critical",
+      "summary": "Apache Airflow SSH and SFTP providers disable host-key verification by default",
+      "description": "The Apache Airflow SSH provider hook disables SSH host-key verification by default: unless `host_key` is configured or `no_host_key_check` is explicitly set to false, it accepts any server key. This affects SSH and SFTP connections that rely on the default. An attacker in a machine-in-the-middle position between the worker and the SSH or SFTP server can impersonate the server and capture the credentials or data a task sends.\n\nUsers of apache-airflow-providers-ssh and apache-airflow-providers-sftp are recommended to upgrade to apache-airflow-providers-ssh 7.0.0 and apache-airflow-providers-sftp 7.0.0 or later. The deferrable SFTP code paths had the same default and are covered separately by CVE-2026-94135; apache-airflow-providers-sftp 7.0.0 fixes both.",
+      "publishedAt": "2026-10-16T00:31:59Z",
+      "updatedAt": "2026-12-22T22:52:13Z",
+      "url": "https://github.com/advisories/GHSA-p86c-663x-5pxq",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-94134",
+        "https://github.com/apache/airflow/pull/73419",
+        "https://www.cve.org/CVERecord?id=CVE-2026-94135",
+        "https://lists.apache.org/thread/ksr1lztvd3zr74f8xd1hzch1ssl0l3lj",
+        "https://github.com/apache/airflow/commit/522cad1f248400c5dcc72c198bea89ea52704cd9",
+        "https://airflow.apache.org/docs/apache-airflow-providers-sftp/stable/changelog.html",
+        "https://airflow.apache.org/docs/apache-airflow-providers-ssh/stable/changelog.html",
+        "https://github.com/advisories/GHSA-p86c-663x-5pxq"
+      ],
+      "patchUrls": [
+        "https://github.com/apache/airflow/pull/73419",
+        "https://github.com/apache/airflow/commit/522cad1f248400c5dcc72c198bea89ea52704cd9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "apache-airflow-providers-ssh",
+          "lt": "7.0.0",
+          "id": "CVE-2026-94134",
+          "ghsaId": "GHSA-p86c-663x-5pxq",
+          "cve": "CVE-2026-94134",
+          "cwe": "CWE-322",
+          "sev": "critical",
+          "note": "Apache Airflow SSH and SFTP providers disable host-key verification by default"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "apache-airflow-providers-sftp",
+          "lt": "7.0.0",
+          "id": "CVE-2026-94134",
+          "ghsaId": "GHSA-p86c-663x-5pxq",
+          "cve": "CVE-2026-94134",
+          "cwe": "CWE-322",
+          "sev": "critical",
+          "note": "Apache Airflow SSH and SFTP providers disable host-key verification by default"
+        }
+      ],
+      "kev": false,
+      "epss": 0.006
     },
     {
       "id": "CVE-2026-144966",
@@ -41410,6 +41585,47 @@
       "epss": 0.0046
     },
     {
+      "id": "CVE-2025-5890",
+      "ghsaId": "GHSA-2gwh-2hvc-7qgh",
+      "cve": "CVE-2025-5890",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "summary": "@actions/glob globEscape is vulnerable to inefficient regular expression complexity",
+      "description": "A vulnerability classified as problematic has been found in actions toolkit 0.5.0. This affects the function globEscape of the file toolkit/packages/glob/src/internal-pattern.ts of the component glob. The manipulation leads to inefficient regular expression complexity. It is possible to initiate the attack remotely.",
+      "publishedAt": "2025-06-09T21:30:51Z",
+      "updatedAt": "2026-12-22T22:51:56Z",
+      "url": "https://github.com/advisories/GHSA-2gwh-2hvc-7qgh",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-5890",
+        "https://github.com/actions/toolkit/pull/2057",
+        "https://vuldb.com/?ctiid.311661",
+        "https://vuldb.com/?id.311661",
+        "https://vuldb.com/?submit.585727",
+        "https://github.com/actions/toolkit/commit/f1d6d994406ccf553f554631c8aeff565b051950",
+        "https://github.com/advisories/GHSA-2gwh-2hvc-7qgh"
+      ],
+      "patchUrls": [
+        "https://github.com/actions/toolkit/pull/2057",
+        "https://github.com/actions/toolkit/commit/f1d6d994406ccf553f554631c8aeff565b051950"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@actions/glob",
+          "ge": "0.5.0",
+          "le": "0.7.0",
+          "id": "CVE-2025-5890",
+          "ghsaId": "GHSA-2gwh-2hvc-7qgh",
+          "cve": "CVE-2025-5890",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "@actions/glob globEscape is vulnerable to inefficient regular expression complexity"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0045
+    },
+    {
       "id": "CVE-2026-128068",
       "ghsaId": "GHSA-cpgf-5mjf-73p7",
       "cve": "CVE-2026-128068",
@@ -45862,6 +46078,58 @@
       ],
       "kev": false,
       "epss": 0.0041
+    },
+    {
+      "id": "CVE-2026-107474",
+      "ghsaId": "GHSA-59x3-x3hh-x23q",
+      "cve": "CVE-2026-107474",
+      "cwe": "CWE-522",
+      "sev": "medium",
+      "summary": "Apache Airflow connections API exposes Apprise configuration credentials",
+      "description": "The Apache Airflow connections API did not mask the apprise provider's `config` connection extra, which can embed notification-service credentials. A user with permission to read connections could retrieve it in cleartext, although Airflow 3 treats connection credentials as write-only.\n\nUsers are advised to upgrade to apache-airflow 3.4.0 or later.",
+      "publishedAt": "2026-11-09T12:31:38Z",
+      "updatedAt": "2026-12-22T22:52:30Z",
+      "url": "https://github.com/advisories/GHSA-59x3-x3hh-x23q",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-107474",
+        "https://github.com/apache/airflow/pull/73794",
+        "https://lists.apache.org/thread.html/m7ywzkb3wo9jm6ksgskhgbkbbtll28lx",
+        "http://www.openwall.com/lists/oss-security/2026/11/09/12",
+        "https://github.com/apache/airflow/commit/c5f97cc7ee4aae2fda3197e7c12d64b55fe8bb14",
+        "https://github.com/apache/airflow/releases/tag/3.4.0",
+        "https://github.com/advisories/GHSA-59x3-x3hh-x23q"
+      ],
+      "patchUrls": [
+        "https://github.com/apache/airflow/pull/73794",
+        "https://github.com/apache/airflow/commit/c5f97cc7ee4aae2fda3197e7c12d64b55fe8bb14"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "apache-airflow-core",
+          "lt": "3.4.0",
+          "id": "CVE-2026-107474",
+          "ghsaId": "GHSA-59x3-x3hh-x23q",
+          "cve": "CVE-2026-107474",
+          "cwe": "CWE-522",
+          "sev": "medium",
+          "note": "Apache Airflow connections API exposes Apprise configuration credentials"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "apache-airflow",
+          "ge": "2.4.0",
+          "lt": "3.4.0",
+          "id": "CVE-2026-107474",
+          "ghsaId": "GHSA-59x3-x3hh-x23q",
+          "cve": "CVE-2026-107474",
+          "cwe": "CWE-522",
+          "sev": "medium",
+          "note": "Apache Airflow connections API exposes Apprise configuration credentials"
+        }
+      ],
+      "kev": false,
+      "epss": 0.004
     },
     {
       "id": "CVE-2026-150361",
@@ -50724,6 +50992,118 @@
       ],
       "kev": false,
       "epss": 0.0035
+    },
+    {
+      "id": "CVE-2026-59284",
+      "ghsaId": "GHSA-9w5v-hq8q-c6h7",
+      "cve": "CVE-2026-59284",
+      "cwe": "CWE-915",
+      "sev": "high",
+      "summary": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list",
+      "description": "There is no allow list for property keys when Spring Cloud Commons writable /actuator/env is enabled.\nSpring Cloud Commons 5.0.0 - 5.0.2\nSpring Cloud Commons 4.3.0 - 4.3.3\nSpring Cloud Commons 4.0.0 - 4.2.6\nSpring Cloud Commons 3.1.10 and earlier",
+      "publishedAt": "2026-08-27T21:31:42Z",
+      "updatedAt": "2026-12-22T22:51:30Z",
+      "url": "https://github.com/advisories/GHSA-9w5v-hq8q-c6h7",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-59284",
+        "https://spring.io/security/cve-2026-59284",
+        "https://github.com/spring-cloud/spring-cloud-commons/commit/9c478a698466bb5fb2df38f5f6459af18bb54d54",
+        "https://github.com/advisories/GHSA-9w5v-hq8q-c6h7"
+      ],
+      "patchUrls": [
+        "https://github.com/spring-cloud/spring-cloud-commons/commit/9c478a698466bb5fb2df38f5f6459af18bb54d54"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.cloud:spring-cloud-context",
+          "ge": "5.0.0",
+          "lt": "5.0.3",
+          "id": "CVE-2026-59284",
+          "ghsaId": "GHSA-9w5v-hq8q-c6h7",
+          "cve": "CVE-2026-59284",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.cloud:spring-cloud-context",
+          "ge": "4.3.0",
+          "le": "4.3.3",
+          "id": "CVE-2026-59284",
+          "ghsaId": "GHSA-9w5v-hq8q-c6h7",
+          "cve": "CVE-2026-59284",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.cloud:spring-cloud-context",
+          "ge": "4.0.0",
+          "le": "4.2.6",
+          "id": "CVE-2026-59284",
+          "ghsaId": "GHSA-9w5v-hq8q-c6h7",
+          "cve": "CVE-2026-59284",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list"
+        },
+        {
+          "ecosystem": "maven",
+          "name": "org.springframework.cloud:spring-cloud-context",
+          "le": "3.1.10",
+          "id": "CVE-2026-59284",
+          "ghsaId": "GHSA-9w5v-hq8q-c6h7",
+          "cve": "CVE-2026-59284",
+          "cwe": "CWE-915",
+          "sev": "high",
+          "note": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0034
+    },
+    {
+      "id": "CVE-2026-100580",
+      "ghsaId": "GHSA-8xxh-v4vc-qvm4",
+      "cve": "CVE-2026-100580",
+      "cwe": "CWE-178",
+      "sev": "high",
+      "summary": "OpenClaw : Cron tool could accept mixed-case command payloads",
+      "description": "### Summary\n\nCron tool could accept mixed-case command payloads. In affected versions, a mixed-case payload kind could pass the agent-facing shell-execution guard and later normalize into a command job.\n\nThis advisory is scoped to cron jobs created or edited through the model-facing `cron` tool. Direct CLI and authorized Gateway scheduling surfaces remain trusted operator controls.\n\n### Impact\n\nAn actor able to steer a tool-enabled agent could create a persistent cron job that executed attacker-selected commands with the OpenClaw process user's privileges. Practical impact includes access to host files, credentials, and scheduled service availability.\n\n### Patched Versions\n\nThe first stable patched version is `2026.7.1`.\n\n### Mitigations\n\nupgrade to `openclaw@2026.7.1` or later. Before upgrading, remove the `cron` tool from agents exposed to lower-trust content and inspect scheduled jobs for command payloads.",
+      "publishedAt": "2026-12-22T22:45:16Z",
+      "updatedAt": "2026-12-22T22:45:19Z",
+      "url": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4",
+      "references": [
+        "https://github.com/openclaw/openclaw/security/advisories/GHSA-8xxh-v4vc-qvm4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-100580",
+        "https://github.com/openclaw/openclaw/pull/101350",
+        "https://github.com/openclaw/openclaw/commit/9133d552ac19ebea40403f58a04415ea75053c25",
+        "https://github.com/openclaw/openclaw/releases/tag/v2026.7.1",
+        "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-remote-code-execution-via-cron-tool",
+        "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4"
+      ],
+      "patchUrls": [
+        "https://github.com/openclaw/openclaw/pull/101350",
+        "https://github.com/openclaw/openclaw/commit/9133d552ac19ebea40403f58a04415ea75053c25"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "openclaw",
+          "lt": "2026.7.1",
+          "id": "CVE-2026-100580",
+          "ghsaId": "GHSA-8xxh-v4vc-qvm4",
+          "cve": "CVE-2026-100580",
+          "cwe": "CWE-178",
+          "sev": "high",
+          "note": "OpenClaw : Cron tool could accept mixed-case command payloads"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0034
     },
     {
       "id": "CVE-2026-46602",
@@ -56545,259 +56925,6 @@
           "cwe": "CWE-362",
           "sev": "low",
           "note": "memtomem-stm: Concurrent LTM recovery can duplicate reconnects or reuse a cancelled transport session"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0027
-    },
-    {
-      "id": "CVE-2026-77382",
-      "ghsaId": "GHSA-25rm-9wvm-m38v",
-      "cve": "CVE-2026-77382",
-      "cwe": "CWE-1240",
-      "sev": "medium",
-      "summary": "falcon-rust: Discrete-Gaussian sampler runs at 2^-33 precision, far below Falcon's requirement (reference KAT vectors no longer pass)",
-      "description": "**Reporter:** Connor Webber\n**Package:** `falcon-rust` (crates.io), repository `github.com/aszepieniec/falcon-rust`\n**Affected:** v0.1.3 and the current `master` (HEAD `cfa1b35`). Regression introduced in commit `bf2cf00`.\n**Component:** discrete-Gaussian sampler, `src/samplerz.rs` (`approx_exp`, `ber_exp`, `sampler_z`)\n**Status:** Confirmed by source review and by empirical measurement of the crate's own compiled code.\n\n## Summary\n\nfalcon-rust's discrete-Gaussian rejection sampler evaluates its `exp()` acceptance step at only 32 bits of fractional precision. Measured directly against the crate's own compiled code, `approx_exp` has a maximum relative error of 2^-33. For comparison, the Falcon reference implementation achieves about 2^-63, and the f64 code this crate replaced achieved about 2^-52. The current sampler is therefore roughly 2^19 (about 500,000x) less precise than the version it replaced, and about 2^30 less precise than the reference.\n\nFalcon's security proof relies on the sampled signatures being statistically indistinguishable from an ideal discrete Gaussian, so the signature transcript leaks nothing about the secret trapdoor. That guarantee holds only when the sampler's relative error stays small enough, over the roughly 2^64 signature budget, to keep the Renyi divergence between the real and ideal distributions negligible. The precision the security analysis relies on is cited in the literature between roughly 2^-40 and 2^-46 (for example the FACCT and isochronous-sampling analyses). At 2^-33 the sampler is below every value in that range, roughly 128x to 4096x too coarse depending on which bound you take, so the precondition the proof depends on is not met.\n\nThere is a second, bound-independent piece of evidence that removes any ambiguity: the crate's sampler can no longer reproduce Falcon's known-answer test (KAT) vectors, which are the authoritative correctness oracle. Rather than restore the precision, the maintainers loosened their own test tolerance and noted that \"rejection decisions may differ at the boundary.\" The regression is already visible in-tree; its security significance was simply not recognized.\n\nBecause the sampler's sigma is derived from the secret basis Gram-Schmidt norms, the resulting distribution deviation is secret-dependent. The `exp` function itself is public, but its inputs, and therefore the deviation, depend on secret quantities. This is the class of flaw that statistical and hidden-number-problem learning att",
-      "publishedAt": "2026-11-20T00:17:04Z",
-      "updatedAt": "2026-11-20T00:17:04Z",
-      "url": "https://github.com/advisories/GHSA-25rm-9wvm-m38v",
-      "references": [
-        "https://github.com/aszepieniec/falcon-rust/security/advisories/GHSA-25rm-9wvm-m38v",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-77382",
-        "https://github.com/aszepieniec/falcon-rust/commit/930d766256f9d67ec9b6d437557286cf47f042ca",
-        "https://github.com/aszepieniec/falcon-rust/commit/bf2cf000e63a9803f7ab1a34f629a5a0e9c49cf6",
-        "https://github.com/aszepieniec/falcon-rust/releases/tag/v0.2.0",
-        "https://github.com/advisories/GHSA-25rm-9wvm-m38v"
-      ],
-      "patchUrls": [
-        "https://github.com/aszepieniec/falcon-rust/commit/930d766256f9d67ec9b6d437557286cf47f042ca",
-        "https://github.com/aszepieniec/falcon-rust/commit/bf2cf000e63a9803f7ab1a34f629a5a0e9c49cf6"
-      ],
-      "packages": [
-        {
-          "ecosystem": "cargo",
-          "name": "falcon-rust",
-          "lt": "0.2.0",
-          "id": "CVE-2026-77382",
-          "ghsaId": "GHSA-25rm-9wvm-m38v",
-          "cve": "CVE-2026-77382",
-          "cwe": "CWE-1240",
-          "sev": "medium",
-          "note": "falcon-rust: Discrete-Gaussian sampler runs at 2^-33 precision, far below Falcon's requirement (reference KAT vectors no longer pass)"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0027
-    },
-    {
-      "id": "CVE-2026-91113",
-      "ghsaId": "GHSA-4qv2-g5vp-wjjw",
-      "cve": "CVE-2026-91113",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "summary": "Silverstripe Framework: User-controlled ClassName allows unauthorized record type change",
-      "description": "### Impact\nA user who can edit a record through a GridField detail form could change the record to an unrelated class, without the permission checks for that class.\n\n### Reported by\nLachlan Davidson, Carapace",
-      "publishedAt": "2026-11-16T22:34:59Z",
-      "updatedAt": "2026-11-16T22:35:00Z",
-      "url": "https://github.com/advisories/GHSA-4qv2-g5vp-wjjw",
-      "references": [
-        "https://github.com/silverstripe/silverstripe-framework/security/advisories/GHSA-4qv2-g5vp-wjjw",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-91113",
-        "https://github.com/silverstripe/silverstripe-framework/pull/12042",
-        "https://github.com/silverstripe/silverstripe-framework/commit/8b6e9c4514cbe37feeaf9ddddf796a3109448187",
-        "https://github.com/FriendsOfPHP/security-advisories/blob/master/silverstripe/framework/CVE-2026-91113.yaml",
-        "https://github.com/silverstripe/silverstripe-framework/releases/tag/6.2.13",
-        "https://www.silverstripe.org/download/security-releases/cve-2026-91113",
-        "https://github.com/advisories/GHSA-4qv2-g5vp-wjjw"
-      ],
-      "patchUrls": [
-        "https://github.com/silverstripe/silverstripe-framework/pull/12042",
-        "https://github.com/silverstripe/silverstripe-framework/commit/8b6e9c4514cbe37feeaf9ddddf796a3109448187"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "silverstripe/framework",
-          "lt": "6.2.13",
-          "id": "CVE-2026-91113",
-          "ghsaId": "GHSA-4qv2-g5vp-wjjw",
-          "cve": "CVE-2026-91113",
-          "cwe": "CWE-862",
-          "sev": "medium",
-          "note": "Silverstripe Framework: User-controlled ClassName allows unauthorized record type change"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0027
-    },
-    {
-      "id": "CVE-2026-86046",
-      "ghsaId": "GHSA-259w-wmqg-fp76",
-      "cve": "CVE-2026-86046",
-      "cwe": "CWE-22",
-      "sev": "high",
-      "summary": "termux-sync: Arbitrary file write during restore via attacker-controlled manifest source path",
-      "description": "termux-sync restore trusts fields inside an untrusted backup manifest and uses them as the extraction destination without validation.\n\nDuring restore, each archive entry is handled as:\n\n  src_dir = Path(info.get(\"source\", ...)).parent\n  extract_archive(archive, src_dir, ...)\n\nextract_archive opens the archive and runs tarfile.extract for every member with no path jail and no filter:\n\n  with tarfile.open(archive_path, \"r:*\") as tf:\n      for member in tf.getmembers():\n          tf.extract(member, dest_path, set_attrs=True)\n\nThere is no check that manifest \"source\" stays under an expected restore root, that tar members stay inside dest_path, or that backup_name used in temporary paths cannot contain \"..\" or separators.\n\nImpact:\nA victim who restores a malicious backup (local, shared, or from a compromised GitHub/Google Drive storage backend) can have arbitrary files written anywhere the Termux user can write. Overwriting shell startup files or executable scripts leads to local code execution on later use.\n\nReproduction (benign markers only):\n\n1. Build a backup directory with home.tar.gz (members: proof filename + optional config names) and manifest.json.\n2. Set files.home.source to any path whose parent is the desired write directory (e.g. $HOME/dummy_for_parent so parent is $HOME).\n3. Run the same extract path the tool uses: src_dir = Path(source).parent; tarfile.extract each member into src_dir.\n4. Observe attacker-controlled files created under $HOME and under other chosen roots (config / shell-rc style overwrite).\n\nExpected: restore only writes under fixed, validated roots; reject unsafe source values and members that resolve outside dest.\nActual: write destination is fully controlled by manifest.source; proof files and overwrites appear outside any intended jail.\n\nFix direction:\n- Do not trust manifest \"source\" for extract roots; use fixed app-defined destinations\n- Sanitize backup_name (basename; reject \"..\" and separators)\n- Extract with tarfile filter=\"data\" (or equivalent boundary checks) and refuse escape\n- Treat backups as untrusted input\n\nActual result (local marker-only reproduction):\n\nPROOF path: /data/data/com.termux/files/home/PWNED_BY_TERMUX_SYNC_RESTORE.txt\nPROOF exists? True\nPROOF content:\nPWNED\nThis file was written by a malicious termux-sync backup restore path.\nRoot cause: manifest files.*.source controls extract destination.\n\n*** VULN CONFIRMED: arbitrary write to $HOME ***\n\nimportant.conf => secret=ATTACKER_CONTROLLED\n*** VULN CONFIRM",
-      "publishedAt": "2026-11-16T22:09:24Z",
-      "updatedAt": "2026-11-16T22:09:25Z",
-      "url": "https://github.com/advisories/GHSA-259w-wmqg-fp76",
-      "references": [
-        "https://github.com/djunekz/termux-sync/security/advisories/GHSA-259w-wmqg-fp76",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-86046",
-        "https://github.com/djunekz/termux-sync/commit/9c8637b280ee3e126885def5ff5b326c289ee7cf",
-        "https://github.com/djunekz/termux-sync/releases/tag/v1.2.4",
-        "https://github.com/advisories/GHSA-259w-wmqg-fp76"
-      ],
-      "patchUrls": [
-        "https://github.com/djunekz/termux-sync/commit/9c8637b280ee3e126885def5ff5b326c289ee7cf"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "termux-sync",
-          "lt": "1.2.4",
-          "id": "CVE-2026-86046",
-          "ghsaId": "GHSA-259w-wmqg-fp76",
-          "cve": "CVE-2026-86046",
-          "cwe": "CWE-22",
-          "sev": "high",
-          "note": "termux-sync: Arbitrary file write during restore via attacker-controlled manifest source path"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0027
-    },
-    {
-      "id": "CVE-2026-126070",
-      "ghsaId": "GHSA-rq8q-p985-fjq7",
-      "cve": "CVE-2026-126070",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "Action View: Possible XSS vulnerability in strip_tags",
-      "description": "### Impact\n`strip_tags` in Action View returns its sanitized output marked `html_safe`, but the underlying sanitizer encodes only `&`, `<` and `>`, leaving `\"` and `'` unencoded. Because ERB does not escape a string marked `html_safe`, untrusted input passed through `strip_tags` and rendered inside a quoted HTML attribute value could close the attribute and add new attributes, possibly leading to XSS. Applications that render `strip_tags` output from untrusted input inside an HTML attribute, for example in a `title` attribute or a `<meta content>` tag, are affected. Output rendered as element content is not affected.\n\n### Details\n`strip_tags` now encodes `\"` and `'` in its output, as well as `&`, `<` and `>`, without double-encoding existing entities. Applications that use `strip_tags` output outside HTML, such as in a text template or JSON, now see `&quot;` and `&#39;` where they saw `\"` and `'`; `CGI.unescapeHTML` decodes them. See the Action View CHANGELOG.\n\n### Workarounds\nPass `strip_tags` output to an attribute through a tag helper, which escapes attribute values, for example `tag.a(title: strip_tags(user_input))`.\n\n### Releases\nThe fixed releases are available at the normal locations.\n\nPatches for those who cannot upgrade at once:\n- 8.1: https://github.com/rails/rails/commit/568b19cb860322885593e308a7f27aceb779e9d7.patch\n- 8.0: https://github.com/rails/rails/commit/c3772a10f405f9644125cbb484adfd2aa7a25a59.patch\n\n### Credit\nThis issue was responsibly reported by HackerOne researcher [lucasluitjes](https://hackerone.com/lucasluitjes).",
-      "publishedAt": "2026-11-12T23:39:41Z",
-      "updatedAt": "2026-11-12T23:39:42Z",
-      "url": "https://github.com/advisories/GHSA-rq8q-p985-fjq7",
-      "references": [
-        "https://github.com/rails/rails/security/advisories/GHSA-rq8q-p985-fjq7",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126070",
-        "https://github.com/rails/rails/commit/568b19cb860322885593e308a7f27aceb779e9d7",
-        "https://github.com/rails/rails/commit/c3772a10f405f9644125cbb484adfd2aa7a25a59",
-        "https://github.com/rails/rails/releases/tag/v8.0.5.2",
-        "https://github.com/rails/rails/releases/tag/v8.1.4.1",
-        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/actionview/GHSA-rq8q-p985-fjq7.yml",
-        "https://github.com/advisories/GHSA-rq8q-p985-fjq7"
-      ],
-      "patchUrls": [
-        "https://github.com/rails/rails/commit/568b19cb860322885593e308a7f27aceb779e9d7",
-        "https://github.com/rails/rails/commit/c3772a10f405f9644125cbb484adfd2aa7a25a59"
-      ],
-      "packages": [
-        {
-          "ecosystem": "rubygems",
-          "name": "actionview",
-          "ge": "8.1.0.beta1",
-          "lt": "8.1.4.1",
-          "id": "CVE-2026-126070",
-          "ghsaId": "GHSA-rq8q-p985-fjq7",
-          "cve": "CVE-2026-126070",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Action View: Possible XSS vulnerability in strip_tags"
-        },
-        {
-          "ecosystem": "rubygems",
-          "name": "actionview",
-          "lt": "8.0.5.2",
-          "id": "CVE-2026-126070",
-          "ghsaId": "GHSA-rq8q-p985-fjq7",
-          "cve": "CVE-2026-126070",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Action View: Possible XSS vulnerability in strip_tags"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0027
-    },
-    {
-      "id": "CVE-2026-126348",
-      "ghsaId": "GHSA-9crm-g4mf-wc5j",
-      "cve": "CVE-2026-126348",
-      "cwe": "CWE-20",
-      "sev": "medium",
-      "summary": "Addressable display_uri can show misleading hosts with invalid Punycode A-labels",
-      "description": "### Impact\n\n`Addressable::IDNA.to_unicode`, in the pure-Ruby IDNA implementation, decodes Punycode labels (labels beginning with `xn--`) that are not valid A-labels. Those labels are returned in decoded form, when they should be returned unchanged. That includes:\n\n- labels that decode to only ASCII characters, e.g. `xn--google-` decodes to `google`;\n- labels that decode to text that doesn't convert back to the same label (RFC 3490 §4.2), e.g. text that isn't in normalized form.\n\n`Addressable::URI#display_uri` uses `to_unicode`, so for `https://xn--google-.example.org/` it displays the host `google.example.org`, while `#host`, `#normalized_host` and any connection made from the URI use `xn--google-.example.org`. An attacker who controls a domain can therefore have a URI displayed as a host they don't control. Applications that compare the result of `to_unicode` against a list of trusted names can likewise treat two different hosts as the same.\n\nThe native IDNA implementation, used when libidn and the `idn-ruby` gem are installed, is not affected. `to_ascii` and `normalized_host` are not affected.\n\n### Affected Versions\n\nThis vulnerability affects Addressable >= 2.0.0, the first version with the pure-Ruby IDNA implementation, when that implementation is in use. It is fixed in 2.9.1, where such labels are returned unchanged, as with libidn.\n\n### Workarounds\n\n- Install libidn and the `idn-ruby` gem, so that Addressable uses the native IDNA implementation.\n- Don't make security decisions on `display_uri` or `to_unicode` output. Compare hosts using `normalized_host`.\n\n### Credits\n\nReported by @tonghuaroot.\n\n### For more information\n\nIf there are any questions or comments about this advisory:\n* [Open an issue](https://github.com/sporkmonger/addressable/issues)",
-      "publishedAt": "2026-11-12T22:44:57Z",
-      "updatedAt": "2026-11-12T22:44:58Z",
-      "url": "https://github.com/advisories/GHSA-9crm-g4mf-wc5j",
-      "references": [
-        "https://github.com/sporkmonger/addressable/security/advisories/GHSA-9crm-g4mf-wc5j",
-        "https://github.com/sporkmonger/addressable/commit/b8a59cc0e03f8704f1d7c8122fc8f7ef8548362d",
-        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/addressable/GHSA-9crm-g4mf-wc5j.yml",
-        "https://github.com/sporkmonger/addressable/releases/tag/addressable-2.9.1",
-        "https://github.com/advisories/GHSA-9crm-g4mf-wc5j"
-      ],
-      "patchUrls": [
-        "https://github.com/sporkmonger/addressable/commit/b8a59cc0e03f8704f1d7c8122fc8f7ef8548362d"
-      ],
-      "packages": [
-        {
-          "ecosystem": "rubygems",
-          "name": "addressable",
-          "ge": "2.0.0",
-          "lt": "2.9.1",
-          "id": "CVE-2026-126348",
-          "ghsaId": "GHSA-9crm-g4mf-wc5j",
-          "cve": "CVE-2026-126348",
-          "cwe": "CWE-20",
-          "sev": "medium",
-          "note": "Addressable display_uri can show misleading hosts with invalid Punycode A-labels"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0027
-    },
-    {
-      "id": "CVE-2026-126203",
-      "ghsaId": "GHSA-h6v6-rg66-fqj4",
-      "cve": "CVE-2026-126203",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "Loofah: Mutation XSS in the HTML5 scrubbers through unescaped attribute values",
-      "description": "## Summary\n\nLoofah's HTML5 scrubbers could emit output that a browser parses into different markup, allowing mutation XSS. Nokogiri < 1.19.5 did not escape `<` and `>` in attribute values. When the output contained certain MathML, a browser treated markup inside an allowed attribute as live HTML. The `:strip` scrubber is affected in every browser. The `:prune` and `:escape` scrubbers are affected in WebKit browsers such as Safari.\n\nNokogiri 1.19.5 escapes `<` and `>` in attribute values, as the HTML standard requires. Loofah 2.25.3 requires Nokogiri >= 1.19.5.\n\n## Impact\n\nApplications that sanitize untrusted HTML with Loofah's HTML5 API (`Loofah.html5_fragment`, `Loofah.html5_document` and the `scrub_html5_*` methods) and display the result to other people are affected, including with the default allowlist.\n\nNot affected: Loofah's HTML4 API (including `Loofah::Helpers.sanitize`), the `:whitewash` scrubber, rails-html-sanitizer's default configuration, and JRuby.\n\n## Mitigation\n\nUpgrade to Loofah >= 2.25.3, or upgrade Nokogiri to >= 1.19.5.",
-      "publishedAt": "2026-11-12T20:52:09Z",
-      "updatedAt": "2026-11-12T20:52:10Z",
-      "url": "https://github.com/advisories/GHSA-h6v6-rg66-fqj4",
-      "references": [
-        "https://github.com/flavorjones/loofah/security/advisories/GHSA-h6v6-rg66-fqj4",
-        "https://github.com/flavorjones/loofah/pull/324",
-        "https://github.com/sparklemotion/nokogiri/pull/3741",
-        "https://github.com/flavorjones/loofah/commit/7ba1e7b77e043fb7dc832ef746fcbf83137135e6",
-        "https://github.com/sparklemotion/nokogiri/commit/635abc8d65c75d594ddf8957fbfbfd822c2c0dbd",
-        "https://github.com/flavorjones/loofah/releases/tag/v2.25.3",
-        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/loofah/GHSA-h6v6-rg66-fqj4.yml",
-        "https://github.com/sparklemotion/nokogiri/releases/tag/v1.19.5",
-        "https://github.com/advisories/GHSA-h6v6-rg66-fqj4"
-      ],
-      "patchUrls": [
-        "https://github.com/flavorjones/loofah/pull/324",
-        "https://github.com/sparklemotion/nokogiri/pull/3741",
-        "https://github.com/flavorjones/loofah/commit/7ba1e7b77e043fb7dc832ef746fcbf83137135e6",
-        "https://github.com/sparklemotion/nokogiri/commit/635abc8d65c75d594ddf8957fbfbfd822c2c0dbd"
-      ],
-      "packages": [
-        {
-          "ecosystem": "rubygems",
-          "name": "loofah",
-          "ge": "2.21.0",
-          "lt": "2.25.3",
-          "id": "CVE-2026-126203",
-          "ghsaId": "GHSA-h6v6-rg66-fqj4",
-          "cve": "CVE-2026-126203",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Loofah: Mutation XSS in the HTML5 scrubbers through unescaped attribute values"
         }
       ],
       "kev": false,
