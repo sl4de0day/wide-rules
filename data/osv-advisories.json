@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T04:42:47.361Z",
+  "generatedAt": "2026-12-23T13:03:49.267Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -14,9 +14,9 @@
       "npm": 494,
       "pip": 298,
       "maven": 398,
-      "go": 159,
+      "go": 162,
       "cargo": 41,
-      "nuget": 415,
+      "nuget": 412,
       "composer": 157,
       "rubygems": 38
     }
@@ -15354,6 +15354,41 @@
       "epss": 0.0137
     },
     {
+      "name": "github.com/zitadel/zitadel",
+      "lt": "1.80.0-v2.20.0.20260608144108-ed09b3df7f43",
+      "id": "CVE-2026-54693",
+      "ghsaId": "GHSA-jq8w-8q2f-ffm9",
+      "cve": "CVE-2026-54693",
+      "cwe": "CWE-863",
+      "sev": "high",
+      "note": "ZITADEL Users Can Self-Verify Email/Phone via API",
+      "epss": 0.0047
+    },
+    {
+      "name": "github.com/zitadel/zitadel",
+      "ge": "2.43.0",
+      "lt": "3.4.11",
+      "id": "CVE-2026-54693",
+      "ghsaId": "GHSA-jq8w-8q2f-ffm9",
+      "cve": "CVE-2026-54693",
+      "cwe": "CWE-863",
+      "sev": "high",
+      "note": "ZITADEL Users Can Self-Verify Email/Phone via API",
+      "epss": 0.0047
+    },
+    {
+      "name": "github.com/zitadel/zitadel",
+      "ge": "4.0.0",
+      "lt": "4.15.1",
+      "id": "CVE-2026-54693",
+      "ghsaId": "GHSA-jq8w-8q2f-ffm9",
+      "cve": "CVE-2026-54693",
+      "cwe": "CWE-863",
+      "sev": "high",
+      "note": "ZITADEL Users Can Self-Verify Email/Phone via API",
+      "epss": 0.0047
+    },
+    {
       "name": "github.com/zzet/gortex",
       "lt": "0.55.0",
       "id": "CVE-2026-62964",
@@ -17732,42 +17767,6 @@
       "cwe": "CWE-416",
       "sev": "critical",
       "note": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.browser-wasm",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.browser-wasm.Msi.x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.browser-wasm",
-      "ge": "5.0.0",
-      "lt": "5.0.15",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.linux-arm",
