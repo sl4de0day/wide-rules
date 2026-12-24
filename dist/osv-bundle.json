@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T13:12:45.021Z",
+  "generatedAt": "2026-12-24T22:28:06.685Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -2245,7 +2245,7 @@
       "cwe": "CWE-918",
       "sev": "high",
       "note": "Budibase vulnerable to SSRF via trivial `.tar.gz` substring bypass in Plugin URL upload (`/api/plugin`)",
-      "epss": 0.0033
+      "epss": 0.0034
     },
     {
       "name": "chrome-devtools-axi",
@@ -9130,7 +9130,8 @@
       "cve": "CVE-2026-55560",
       "cwe": "CWE-59",
       "sev": "high",
-      "note": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment"
+      "note": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
+      "epss": 0.0046
     },
     {
       "name": "zeep",

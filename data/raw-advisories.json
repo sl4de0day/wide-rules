@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T13:12:45.021Z",
+  "generatedAt": "2026-12-24T22:28:06.685Z",
   "count": 1000,
   "advisories": [
     {
@@ -41750,6 +41750,42 @@
       "epss": 0.0047
     },
     {
+      "id": "CVE-2026-55560",
+      "ghsaId": "GHSA-wm65-64rq-rh8r",
+      "cve": "CVE-2026-55560",
+      "cwe": "CWE-59",
+      "sev": "high",
+      "summary": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
+      "description": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the shared tree already contains an intermediate directory symlink that points outside the configured root, a WebDAV client can request a non-link descendant so the leaf-only guard and lexical containment check both pass, allowing the client to read, write, or delete files outside the share according to its WebDAV permissions. This issue is fixed in version 4.3.5.",
+      "publishedAt": "2026-12-23T22:00:01Z",
+      "updatedAt": "2026-12-23T22:00:03Z",
+      "url": "https://github.com/advisories/GHSA-wm65-64rq-rh8r",
+      "references": [
+        "https://github.com/mar10/wsgidav/security/advisories/GHSA-wm65-64rq-rh8r",
+        "https://github.com/mar10/wsgidav/commit/12380f3134491707ffa3431cfe45105c7c89998b",
+        "https://github.com/mar10/wsgidav/releases/tag/v4.3.5",
+        "https://github.com/advisories/GHSA-wm65-64rq-rh8r"
+      ],
+      "patchUrls": [
+        "https://github.com/mar10/wsgidav/commit/12380f3134491707ffa3431cfe45105c7c89998b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "wsgidav",
+          "lt": "4.3.5",
+          "id": "CVE-2026-55560",
+          "ghsaId": "GHSA-wm65-64rq-rh8r",
+          "cve": "CVE-2026-55560",
+          "cwe": "CWE-59",
+          "sev": "high",
+          "note": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0046
+    },
+    {
       "id": "CVE-2026-27697",
       "ghsaId": "GHSA-vh89-rjph-2g7p",
       "cve": "CVE-2026-27697",
@@ -54437,6 +54473,42 @@
       "epss": 0.0034
     },
     {
+      "id": "CVE-2026-45061",
+      "ghsaId": "GHSA-xh5j-727m-w6gg",
+      "cve": "CVE-2026-45061",
+      "cwe": "CWE-918",
+      "sev": "high",
+      "summary": "Budibase vulnerable to SSRF via trivial `.tar.gz` substring bypass in Plugin URL upload (`/api/plugin`)",
+      "description": "## 1. Summary\n\n| Field | Value |\n|-------|-------|\n| **Title** | SSRF via trivial `.tar.gz` substring bypass in Plugin URL upload |\n| **Product** | Budibase (Self-Hosted) |\n| **Version** | ≤ 3.34.11 (latest stable as of 2026-03-30) |\n| **Component** | `packages/server/src/api/controllers/plugin/url.ts` |\n| **Vulnerability Type** | CWE-918: Server-Side Request Forgery (SSRF), CWE-184: Incomplete List of Disallowed Inputs |\n| **Severity** | High (chained) / Medium (standalone) |\n| **CVSS 3.1 Score (chained)** | 7.7 — `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N` |\n| **CVSS 3.1 Score (standalone)** | 5.4 — `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N` |\n| **Attack Vector** | Network |\n| **Privileges Required** | Low (Global Builder role) |\n| **User Interaction** | None |\n| **Affected Deployments** | All Budibase instances with plugin loading enabled (default) |\n\n---\n\n## 2. Description\n\nThe Plugin URL upload endpoint (`POST /api/plugin`) validates the submitted URL with a single substring check: `url.includes(\".tar.gz\")`. Any URL containing `.tar.gz` anywhere in the string — in the path, query string, or fragment — passes this check. The URL then proceeds directly to `fetchWithBlacklist()` with no further validation of host, scheme, or path.\n\nStandalone, this vulnerability is blocked by Budibase's default SSRF blacklist, which covers private IP ranges. But the URL validation layer itself is broken regardless, and it directly enables SSRF in two realistic situations: (1) when chained with the `BLACKLIST_IPS` bypass ([001]), where the blacklist is empty; and (2) when the plugin server follows HTTP redirects from an external URL to an internal target (the default `node-fetch` behavior with `redirect: 'follow'`).\n\nThe developer team's own test suite (`objectStore.spec.ts:393`) tests that `downloadTarballDirect` passes through `fetchWithBlacklist` — confirming they're aware of the SSRF risk on this path. The `.tar.gz` substring check as the only URL-level guard was never intended to be the security boundary, but in practice it is.\n\n---\n\n## 3. Root Cause Analysis\n\n### 3.1 Trivial substring-based URL validation\n\n**File**: `packages/server/src/api/controllers/plugin/url.ts`\n\n```typescript\n// Lines 7-19\nexport async function urlUpload(url: string, name = \"\", headers = {}) {\n  if (!url.includes(\".tar.gz\")) {\n    // ← ONLY validation: any URL with \".tar.gz\" anywhere passes\n    throw new Error(\"Plugin must be compressed into a gzipped tarball.\")\n  }\n\n  const path = awai",
+      "publishedAt": "2026-05-11T16:20:27Z",
+      "updatedAt": "2026-11-05T21:41:07Z",
+      "url": "https://github.com/advisories/GHSA-xh5j-727m-w6gg",
+      "references": [
+        "https://github.com/Budibase/budibase/security/advisories/GHSA-xh5j-727m-w6gg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-45061",
+        "https://github.com/Budibase/budibase/commit/fc659c9cb61af067daec8610219c75eb3fd7c34d",
+        "https://github.com/advisories/GHSA-xh5j-727m-w6gg"
+      ],
+      "patchUrls": [
+        "https://github.com/Budibase/budibase/commit/fc659c9cb61af067daec8610219c75eb3fd7c34d"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "budibase",
+          "lt": "3.35.10",
+          "id": "CVE-2026-45061",
+          "ghsaId": "GHSA-xh5j-727m-w6gg",
+          "cve": "CVE-2026-45061",
+          "cwe": "CWE-918",
+          "sev": "high",
+          "note": "Budibase vulnerable to SSRF via trivial `.tar.gz` substring bypass in Plugin URL upload (`/api/plugin`)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0034
+    },
+    {
       "id": "CVE-2026-12992",
       "ghsaId": "GHSA-rcmh-vfq7-8gf4",
       "cve": "CVE-2026-12992",
@@ -55191,42 +55263,6 @@
           "cwe": "CWE-209",
           "sev": "medium",
           "note": "Nuxt exposes the message and data of unhandled errors thrown during server rendering"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-45061",
-      "ghsaId": "GHSA-xh5j-727m-w6gg",
-      "cve": "CVE-2026-45061",
-      "cwe": "CWE-918",
-      "sev": "high",
-      "summary": "Budibase vulnerable to SSRF via trivial `.tar.gz` substring bypass in Plugin URL upload (`/api/plugin`)",
-      "description": "## 1. Summary\n\n| Field | Value |\n|-------|-------|\n| **Title** | SSRF via trivial `.tar.gz` substring bypass in Plugin URL upload |\n| **Product** | Budibase (Self-Hosted) |\n| **Version** | ≤ 3.34.11 (latest stable as of 2026-03-30) |\n| **Component** | `packages/server/src/api/controllers/plugin/url.ts` |\n| **Vulnerability Type** | CWE-918: Server-Side Request Forgery (SSRF), CWE-184: Incomplete List of Disallowed Inputs |\n| **Severity** | High (chained) / Medium (standalone) |\n| **CVSS 3.1 Score (chained)** | 7.7 — `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N` |\n| **CVSS 3.1 Score (standalone)** | 5.4 — `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N` |\n| **Attack Vector** | Network |\n| **Privileges Required** | Low (Global Builder role) |\n| **User Interaction** | None |\n| **Affected Deployments** | All Budibase instances with plugin loading enabled (default) |\n\n---\n\n## 2. Description\n\nThe Plugin URL upload endpoint (`POST /api/plugin`) validates the submitted URL with a single substring check: `url.includes(\".tar.gz\")`. Any URL containing `.tar.gz` anywhere in the string — in the path, query string, or fragment — passes this check. The URL then proceeds directly to `fetchWithBlacklist()` with no further validation of host, scheme, or path.\n\nStandalone, this vulnerability is blocked by Budibase's default SSRF blacklist, which covers private IP ranges. But the URL validation layer itself is broken regardless, and it directly enables SSRF in two realistic situations: (1) when chained with the `BLACKLIST_IPS` bypass ([001]), where the blacklist is empty; and (2) when the plugin server follows HTTP redirects from an external URL to an internal target (the default `node-fetch` behavior with `redirect: 'follow'`).\n\nThe developer team's own test suite (`objectStore.spec.ts:393`) tests that `downloadTarballDirect` passes through `fetchWithBlacklist` — confirming they're aware of the SSRF risk on this path. The `.tar.gz` substring check as the only URL-level guard was never intended to be the security boundary, but in practice it is.\n\n---\n\n## 3. Root Cause Analysis\n\n### 3.1 Trivial substring-based URL validation\n\n**File**: `packages/server/src/api/controllers/plugin/url.ts`\n\n```typescript\n// Lines 7-19\nexport async function urlUpload(url: string, name = \"\", headers = {}) {\n  if (!url.includes(\".tar.gz\")) {\n    // ← ONLY validation: any URL with \".tar.gz\" anywhere passes\n    throw new Error(\"Plugin must be compressed into a gzipped tarball.\")\n  }\n\n  const path = awai",
-      "publishedAt": "2026-05-11T16:20:27Z",
-      "updatedAt": "2026-11-05T21:41:07Z",
-      "url": "https://github.com/advisories/GHSA-xh5j-727m-w6gg",
-      "references": [
-        "https://github.com/Budibase/budibase/security/advisories/GHSA-xh5j-727m-w6gg",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-45061",
-        "https://github.com/Budibase/budibase/commit/fc659c9cb61af067daec8610219c75eb3fd7c34d",
-        "https://github.com/advisories/GHSA-xh5j-727m-w6gg"
-      ],
-      "patchUrls": [
-        "https://github.com/Budibase/budibase/commit/fc659c9cb61af067daec8610219c75eb3fd7c34d"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "budibase",
-          "lt": "3.35.10",
-          "id": "CVE-2026-45061",
-          "ghsaId": "GHSA-xh5j-727m-w6gg",
-          "cve": "CVE-2026-45061",
-          "cwe": "CWE-918",
-          "sev": "high",
-          "note": "Budibase vulnerable to SSRF via trivial `.tar.gz` substring bypass in Plugin URL upload (`/api/plugin`)"
         }
       ],
       "kev": false,
@@ -57255,46 +57291,6 @@
           "cwe": "CWE-89",
           "sev": "critical",
           "note": "Snowflake Snowpark Python SDK SQL injection through unescaped identifiers and path locations"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0029
-    },
-    {
-      "id": "CVE-2026-33916",
-      "ghsaId": "GHSA-2qvq-rjwj-gvw9",
-      "cve": "CVE-2026-33916",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "Handlebars.js has Prototype Pollution Leading to XSS through Partial Template Injection",
-      "description": "## Summary\n\n`resolvePartial()` in the Handlebars runtime resolves partial names via a plain property lookup on `options.partials` without guarding against prototype-chain traversal. When `Object.prototype` has been polluted with a string value whose key matches a partial reference in a template, the polluted string is used as the partial body and rendered **without HTML escaping**, resulting in reflected or stored XSS.\n\n## Description\n\nThe root cause is in `lib/handlebars/runtime.js` inside `resolvePartial()` and `invokePartial()`:\n\n```javascript\n// Vulnerable: plain bracket access traverses Object.prototype\npartial = options.partials[options.name];\n```\n\n`hasOwnProperty` is never checked, so if `Object.prototype` has been seeded with a key whose name matches a partial reference in the template (e.g. `widget`), the lookup succeeds and the polluted string is returned. The runtime emits a prototype-access warning, but the partial is still resolved and its content is inserted into the rendered output unescaped. This contradicts the documented security model and is distinct from CVE-2021-23369 and CVE-2021-23383, which addressed data property access rather than partial template resolution.\n\n**Prerequisites for exploitation:**\n1. The target application must be vulnerable to prototype pollution (e.g. via `qs`, `minimist`, or\n   any querystring/JSON merge sink).\n2. The attacker must know or guess the name of a partial reference used in a template.\n\n## Proof of Concept\n\n```javascript\nconst Handlebars = require('handlebars');\n\n// Step 1: Prototype pollution (via qs, minimist, or another vector)\nObject.prototype.widget = '<img src=x onerror=\"alert(document.domain)\">';\n\n// Step 2: Normal template that references a partial\nconst template = Handlebars.compile('<div>Welcome! {{> widget}}</div>');\n\n// Step 3: Render — XSS payload injected unescaped\nconst output = template({});\n// Output: <div>Welcome! <img src=x onerror=\"alert(document.domain)\"></div>\n```\n\n> The runtime prints a prototype access warning claiming \"access has been denied,\" but the partial still resolves and returns the polluted value.\n\n## Workarounds\n\n- Apply `Object.freeze(Object.prototype)` early in application startup to prevent prototype  pollution. Note: this may break other libraries.\n- Use the Handlebars runtime-only build (`handlebars/runtime`), which does not compile templates  and reduces the attack surface.",
-      "publishedAt": "2026-03-26T22:20:51Z",
-      "updatedAt": "2026-12-21T16:42:20Z",
-      "url": "https://github.com/advisories/GHSA-2qvq-rjwj-gvw9",
-      "references": [
-        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-2qvq-rjwj-gvw9",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-23369",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-23383",
-        "https://github.com/handlebars-lang/handlebars.js/commit/68d8df5a88e0a26fe9e6084c5c6aaebe67b07da2",
-        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.9",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-33916",
-        "https://github.com/advisories/GHSA-2qvq-rjwj-gvw9"
-      ],
-      "patchUrls": [
-        "https://github.com/handlebars-lang/handlebars.js/commit/68d8df5a88e0a26fe9e6084c5c6aaebe67b07da2"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "handlebars",
-          "ge": "3.0.0",
-          "lt": "4.7.9",
-          "id": "CVE-2026-33916",
-          "ghsaId": "GHSA-2qvq-rjwj-gvw9",
-          "cve": "CVE-2026-33916",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Handlebars.js has Prototype Pollution Leading to XSS through Partial Template Injection"
         }
       ],
       "kev": false,
