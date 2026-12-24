@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T22:33:07.956Z",
+  "generatedAt": "2026-12-24T04:48:39.529Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -4180,6 +4180,7 @@
     },
     {
       "name": "plist",
+      "ge": "5.0.0",
       "lt": "5.0.1",
       "id": "CVE-2026-124078",
       "ghsaId": "GHSA-rwwr-mcmf-whxp",
@@ -4187,8 +4188,7 @@
       "cwe": "CWE-674",
       "sev": "high",
       "note": "plist has uncontrolled recursion in its binary property-list parser",
-      "epss": 0.0052,
-      "ge": "5.0.0"
+      "epss": 0.0052
     },
     {
       "name": "pnpm",
