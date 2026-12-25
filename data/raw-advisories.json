@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:00:40.454Z",
+  "generatedAt": "2026-12-25T22:27:34.070Z",
   "count": 1000,
   "advisories": [
     {
@@ -1210,7 +1210,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.8942
+      "epss": 0.897
     },
     {
       "id": "CVE-2021-43798",
@@ -5222,7 +5222,7 @@
         }
       ],
       "kev": false,
-      "epss": 0.1767
+      "epss": 0.1771
     },
     {
       "id": "CVE-2026-27577",
@@ -8655,7 +8655,7 @@
         }
       ],
       "kev": false,
-      "epss": 0.0224
+      "epss": 0.0221
     },
     {
       "id": "CVE-2026-33937",
@@ -9335,44 +9335,6 @@
       "epss": 0.0168
     },
     {
-      "id": "CVE-2026-30877",
-      "ghsaId": "GHSA-m9g7-rgfc-jcm7",
-      "cve": "CVE-2026-30877",
-      "cwe": "CWE-78",
-      "sev": "critical",
-      "summary": "baserCMS Update Functionality Vulnerable to OS Command Injection",
-      "description": "### Summary\nThe latest version of baserCMS (basercms-5.2.2) contains an OS command injection vulnerability (CWE-78) in its update functionality.\nDue to this issue, an authenticated user with administrator privileges in baserCMS can execute arbitrary OS commands on the server with the privileges of the user account running baserCMS.\n\n### Details\nPlease refer to the attached materials.\n[OSコマンドインジェクション（baserCMSのアップデート機能）.pdf](https://github.com/user-attachments/files/25468689/OS.baserCMS.pdf)\n\n\n\n### Impact\nAn authenticated user with administrator privileges in baserCMS can execute OS commands on the server with the privileges of the user account running baserCMS.",
-      "publishedAt": "2026-03-31T22:35:47Z",
-      "updatedAt": "2026-12-23T15:56:56Z",
-      "url": "https://github.com/advisories/GHSA-m9g7-rgfc-jcm7",
-      "references": [
-        "https://github.com/baserproject/basercms/security/advisories/GHSA-m9g7-rgfc-jcm7",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-30877",
-        "https://basercms.net/security/JVN_20837860",
-        "https://github.com/baserproject/basercms/releases/tag/5.2.3",
-        "https://github.com/baserproject/basercms/commit/395612c35497daf4b658195957a486db9c7bc93b",
-        "https://github.com/advisories/GHSA-m9g7-rgfc-jcm7"
-      ],
-      "patchUrls": [
-        "https://github.com/baserproject/basercms/commit/395612c35497daf4b658195957a486db9c7bc93b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "baserproject/basercms",
-          "lt": "5.2.3",
-          "id": "CVE-2026-30877",
-          "ghsaId": "GHSA-m9g7-rgfc-jcm7",
-          "cve": "CVE-2026-30877",
-          "cwe": "CWE-78",
-          "sev": "critical",
-          "note": "baserCMS Update Functionality Vulnerable to OS Command Injection"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0167
-    },
-    {
       "id": "CVE-2026-126346",
       "ghsaId": "GHSA-r4jh-29pc-gfqr",
       "cve": "CVE-2026-126346",
@@ -9443,6 +9405,44 @@
           "cwe": "CWE-22",
           "sev": "high",
           "note": "cockpit-hq/cockpit: Path traversal and local file inclusion"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0165
+    },
+    {
+      "id": "CVE-2026-30877",
+      "ghsaId": "GHSA-m9g7-rgfc-jcm7",
+      "cve": "CVE-2026-30877",
+      "cwe": "CWE-78",
+      "sev": "critical",
+      "summary": "baserCMS Update Functionality Vulnerable to OS Command Injection",
+      "description": "### Summary\nThe latest version of baserCMS (basercms-5.2.2) contains an OS command injection vulnerability (CWE-78) in its update functionality.\nDue to this issue, an authenticated user with administrator privileges in baserCMS can execute arbitrary OS commands on the server with the privileges of the user account running baserCMS.\n\n### Details\nPlease refer to the attached materials.\n[OSコマンドインジェクション（baserCMSのアップデート機能）.pdf](https://github.com/user-attachments/files/25468689/OS.baserCMS.pdf)\n\n\n\n### Impact\nAn authenticated user with administrator privileges in baserCMS can execute OS commands on the server with the privileges of the user account running baserCMS.",
+      "publishedAt": "2026-03-31T22:35:47Z",
+      "updatedAt": "2026-12-23T15:56:56Z",
+      "url": "https://github.com/advisories/GHSA-m9g7-rgfc-jcm7",
+      "references": [
+        "https://github.com/baserproject/basercms/security/advisories/GHSA-m9g7-rgfc-jcm7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-30877",
+        "https://basercms.net/security/JVN_20837860",
+        "https://github.com/baserproject/basercms/releases/tag/5.2.3",
+        "https://github.com/baserproject/basercms/commit/395612c35497daf4b658195957a486db9c7bc93b",
+        "https://github.com/advisories/GHSA-m9g7-rgfc-jcm7"
+      ],
+      "patchUrls": [
+        "https://github.com/baserproject/basercms/commit/395612c35497daf4b658195957a486db9c7bc93b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "baserproject/basercms",
+          "lt": "5.2.3",
+          "id": "CVE-2026-30877",
+          "ghsaId": "GHSA-m9g7-rgfc-jcm7",
+          "cve": "CVE-2026-30877",
+          "cwe": "CWE-78",
+          "sev": "critical",
+          "note": "baserCMS Update Functionality Vulnerable to OS Command Injection"
         }
       ],
       "kev": false,
@@ -10265,6 +10265,47 @@
       ],
       "kev": false,
       "epss": 0.0147
+    },
+    {
+      "id": "CVE-2026-145164",
+      "ghsaId": "GHSA-67qx-9g9r-35qr",
+      "cve": "CVE-2026-145164",
+      "cwe": "CWE-770",
+      "sev": "high",
+      "summary": "domutils: Nested feed items multiply media objects in getFeed()",
+      "description": "### Impact\n\nApplications that read RSS or Atom feeds from untrusted input with domutils' `getFeed()`, including through htmlparser2's `parseFeed()`, are affected. `getFeed()` collected `item` and `entry` elements at any depth, and the media elements at any depth below each of them. An item nested in another item became an item of its own, and its media were collected again for every item around it, so N nested items around M media elements give N × M media objects. With domutils 4.0.2 on Node.js, a 74 KB feed (N = M = 2,000) produces 4,000,000 media objects, and a 296 KB feed (N = M = 8,000) exhausts the default heap after about 40 seconds and terminates the process, which `try`/`catch` cannot prevent.\n\n### Affected versions\n\n`>= 2.8.0, <= 4.0.2`. `getFeed()` was added in 2.8.0.\n\n### Patches\n\nFixed in 4.1.0, which treats an item nested in another item as part of that item.\n\n### Workarounds\n\nReject feeds that have an `item` or `entry` element inside another one before calling `getFeed()`.\n\n### Proof of concept\n\n```js\nimport { parseDocument } from \"htmlparser2\";\nimport { getFeed } from \"domutils\";\n\nconst n = 400;\nconst xml = \"<rss><channel>\" + \"<item>\".repeat(n) +\n  '<media:content url=\"x\"/>'.repeat(n) + \"</item>\".repeat(n) +\n  \"</channel></rss>\";\nconst feed = getFeed(parseDocument(xml, { xmlMode: true }).children);\nconsole.log(feed.items.reduce((sum, item) => sum + item.media.length, 0));\n// 160000 with domutils 4.0.2 (15 KB of input)\n```",
+      "publishedAt": "2026-12-22T19:48:52Z",
+      "updatedAt": "2026-12-22T19:48:54Z",
+      "url": "https://github.com/advisories/GHSA-67qx-9g9r-35qr",
+      "references": [
+        "https://github.com/fb55/domutils/security/advisories/GHSA-67qx-9g9r-35qr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145164",
+        "https://github.com/fb55/domutils/pull/2409",
+        "https://github.com/fb55/domutils/commit/d57784b5a89b71b56abd63e6d8e625b6f6df185b",
+        "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+        "https://www.vulncheck.com/advisories/domutils-2.8.0-before-4.1.0-memory-exhaustion-via-getfeed-nested-feed-items",
+        "https://github.com/advisories/GHSA-67qx-9g9r-35qr"
+      ],
+      "patchUrls": [
+        "https://github.com/fb55/domutils/pull/2409",
+        "https://github.com/fb55/domutils/commit/d57784b5a89b71b56abd63e6d8e625b6f6df185b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "domutils",
+          "ge": "2.8.0",
+          "lt": "4.1.0",
+          "id": "CVE-2026-145164",
+          "ghsaId": "GHSA-67qx-9g9r-35qr",
+          "cve": "CVE-2026-145164",
+          "cwe": "CWE-770",
+          "sev": "high",
+          "note": "domutils: Nested feed items multiply media objects in getFeed()"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0146
     },
     {
       "id": "CVE-2026-137189",
@@ -14240,47 +14281,6 @@
       "epss": 0.0109
     },
     {
-      "id": "CVE-2026-145164",
-      "ghsaId": "GHSA-67qx-9g9r-35qr",
-      "cve": "CVE-2026-145164",
-      "cwe": "CWE-770",
-      "sev": "high",
-      "summary": "domutils: Nested feed items multiply media objects in getFeed()",
-      "description": "### Impact\n\nApplications that read RSS or Atom feeds from untrusted input with domutils' `getFeed()`, including through htmlparser2's `parseFeed()`, are affected. `getFeed()` collected `item` and `entry` elements at any depth, and the media elements at any depth below each of them. An item nested in another item became an item of its own, and its media were collected again for every item around it, so N nested items around M media elements give N × M media objects. With domutils 4.0.2 on Node.js, a 74 KB feed (N = M = 2,000) produces 4,000,000 media objects, and a 296 KB feed (N = M = 8,000) exhausts the default heap after about 40 seconds and terminates the process, which `try`/`catch` cannot prevent.\n\n### Affected versions\n\n`>= 2.8.0, <= 4.0.2`. `getFeed()` was added in 2.8.0.\n\n### Patches\n\nFixed in 4.1.0, which treats an item nested in another item as part of that item.\n\n### Workarounds\n\nReject feeds that have an `item` or `entry` element inside another one before calling `getFeed()`.\n\n### Proof of concept\n\n```js\nimport { parseDocument } from \"htmlparser2\";\nimport { getFeed } from \"domutils\";\n\nconst n = 400;\nconst xml = \"<rss><channel>\" + \"<item>\".repeat(n) +\n  '<media:content url=\"x\"/>'.repeat(n) + \"</item>\".repeat(n) +\n  \"</channel></rss>\";\nconst feed = getFeed(parseDocument(xml, { xmlMode: true }).children);\nconsole.log(feed.items.reduce((sum, item) => sum + item.media.length, 0));\n// 160000 with domutils 4.0.2 (15 KB of input)\n```",
-      "publishedAt": "2026-12-22T19:48:52Z",
-      "updatedAt": "2026-12-22T19:48:54Z",
-      "url": "https://github.com/advisories/GHSA-67qx-9g9r-35qr",
-      "references": [
-        "https://github.com/fb55/domutils/security/advisories/GHSA-67qx-9g9r-35qr",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-145164",
-        "https://github.com/fb55/domutils/pull/2409",
-        "https://github.com/fb55/domutils/commit/d57784b5a89b71b56abd63e6d8e625b6f6df185b",
-        "https://github.com/fb55/domutils/releases/tag/v4.1.0",
-        "https://www.vulncheck.com/advisories/domutils-2.8.0-before-4.1.0-memory-exhaustion-via-getfeed-nested-feed-items",
-        "https://github.com/advisories/GHSA-67qx-9g9r-35qr"
-      ],
-      "patchUrls": [
-        "https://github.com/fb55/domutils/pull/2409",
-        "https://github.com/fb55/domutils/commit/d57784b5a89b71b56abd63e6d8e625b6f6df185b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "domutils",
-          "ge": "2.8.0",
-          "lt": "4.1.0",
-          "id": "CVE-2026-145164",
-          "ghsaId": "GHSA-67qx-9g9r-35qr",
-          "cve": "CVE-2026-145164",
-          "cwe": "CWE-770",
-          "sev": "high",
-          "note": "domutils: Nested feed items multiply media objects in getFeed()"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0108
-    },
-    {
       "id": "CVE-2026-64854",
       "ghsaId": "GHSA-h9jm-vfr6-ppcp",
       "cve": "CVE-2026-64854",
@@ -15414,6 +15414,43 @@
       "epss": 0.0102
     },
     {
+      "id": "CVE-2026-41900",
+      "ghsaId": "GHSA-8h25-q488-4hxw",
+      "cve": "CVE-2026-41900",
+      "cwe": "CWE-78",
+      "sev": "high",
+      "summary": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment",
+      "description": "##  Overview\n\nA critical Remote Code Execution (RCE) vulnerability was identified in the OpenLearnX code execution environment, allowing sandbox escape and arbitrary command execution. The issue has been fixed.",
+      "publishedAt": "2026-04-23T21:46:07Z",
+      "updatedAt": "2026-12-05T20:46:16Z",
+      "url": "https://github.com/advisories/GHSA-8h25-q488-4hxw",
+      "references": [
+        "https://github.com/th30d4y/OpenLearnX/security/advisories/GHSA-8h25-q488-4hxw",
+        "https://github.com/th30d4y/OpenLearnX/commit/14765d7d1856d564747c55c5412e2f38feab079e",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-41900",
+        "https://github.com/th30d4y/OpenLearnX/releases/tag/v2.0.3-security-fix",
+        "https://github.com/advisories/GHSA-8h25-q488-4hxw"
+      ],
+      "patchUrls": [
+        "https://github.com/th30d4y/OpenLearnX/commit/14765d7d1856d564747c55c5412e2f38feab079e"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "openlearnx",
+          "lt": "2.0.3",
+          "id": "CVE-2026-41900",
+          "ghsaId": "GHSA-8h25-q488-4hxw",
+          "cve": "CVE-2026-41900",
+          "cwe": "CWE-78",
+          "sev": "high",
+          "note": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0102
+    },
+    {
       "id": "CVE-2026-144421",
       "ghsaId": "GHSA-8jw7-82jp-wr2c",
       "cve": "CVE-2026-144421",
@@ -15820,43 +15857,6 @@
       "epss": 0.01
     },
     {
-      "id": "CVE-2026-41900",
-      "ghsaId": "GHSA-8h25-q488-4hxw",
-      "cve": "CVE-2026-41900",
-      "cwe": "CWE-78",
-      "sev": "high",
-      "summary": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment",
-      "description": "##  Overview\n\nA critical Remote Code Execution (RCE) vulnerability was identified in the OpenLearnX code execution environment, allowing sandbox escape and arbitrary command execution. The issue has been fixed.",
-      "publishedAt": "2026-04-23T21:46:07Z",
-      "updatedAt": "2026-12-05T20:46:16Z",
-      "url": "https://github.com/advisories/GHSA-8h25-q488-4hxw",
-      "references": [
-        "https://github.com/th30d4y/OpenLearnX/security/advisories/GHSA-8h25-q488-4hxw",
-        "https://github.com/th30d4y/OpenLearnX/commit/14765d7d1856d564747c55c5412e2f38feab079e",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-41900",
-        "https://github.com/th30d4y/OpenLearnX/releases/tag/v2.0.3-security-fix",
-        "https://github.com/advisories/GHSA-8h25-q488-4hxw"
-      ],
-      "patchUrls": [
-        "https://github.com/th30d4y/OpenLearnX/commit/14765d7d1856d564747c55c5412e2f38feab079e"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "openlearnx",
-          "lt": "2.0.3",
-          "id": "CVE-2026-41900",
-          "ghsaId": "GHSA-8h25-q488-4hxw",
-          "cve": "CVE-2026-41900",
-          "cwe": "CWE-78",
-          "sev": "high",
-          "note": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment"
-        }
-      ],
-      "kev": false,
-      "epss": 0.01
-    },
-    {
       "id": "CVE-2026-44266",
       "ghsaId": "GHSA-7w38-ggh5-v542",
       "cve": "CVE-2026-44266",
@@ -16253,6 +16253,45 @@
       ],
       "kev": false,
       "epss": 0.0099
+    },
+    {
+      "id": "CVE-2026-97385",
+      "ghsaId": "GHSA-38q3-4r84-crr8",
+      "cve": "CVE-2026-97385",
+      "cwe": "CWE-284",
+      "sev": "medium",
+      "summary": "AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer",
+      "description": "- Vulnerabilities and Impacts\nAbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n\n✅ Vulnerability — allowed_ips empty = allow all (line 5714)\nCONFIRMED. The logic:\nif self.allowed_ips and ip not in self.allowed_ips:\nreturn False\nWhen allowed_ips is an empty set (default, line 5652),\nthe condition short-circuits to False → return True → all IPs allowed.\nThis is by design per the comment \"Empty = allow all\" but combined\nwith claim 1, means ANY IP can trigger the unsafe deserialization.\n\n- Patches\nThe Problem Has been Patched along with other related Vulnerabilities, the underlying patches are:\nFixed in 0.8.2:\n→ Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES\nexternal IPs instead of allowing all\n→ Startup validation warns about dangerous config combinations\n→ Loopback (127.0.0.1) always permitted for local agent comms\n→ DEVELOPMENT/STAGING retains allow-all behavior with explicit warning\nsince local P2P testing requires it\n-> used json.loads encoded with utf-8 for better security.\n\nAll users who must use P2P For Deployment must use version 0.8.2+ To avoid the Stated vulnerabilities.\n\n- Workarounds\nAbstractIntegratedModule Already Has Robust SSL Based Authentication and Rate Limiting security to prevent this Vulnerabilities in older version, these Security features are already hardened.\n\n- Credits:\nDU Hongfei\nInstitute of Software, Chinese Academy of Sciences",
+      "publishedAt": "2026-12-22T19:43:09Z",
+      "updatedAt": "2026-12-22T19:43:12Z",
+      "url": "https://github.com/advisories/GHSA-38q3-4r84-crr8",
+      "references": [
+        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/security/advisories/GHSA-38q3-4r84-crr8",
+        "https://github.com/Micro-Novelty/IntegratedPipeline-Specialized-Non-LLM-AI-Agent-Framework/security/advisories/GHSA-38q3-4r84-crr8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-97385",
+        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50",
+        "https://github.com/Micro-Novelty/abstract-modules/releases/tag/v0.8.2",
+        "https://github.com/advisories/GHSA-38q3-4r84-crr8"
+      ],
+      "patchUrls": [
+        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "AbstractIntegratedModule",
+          "ge": "0.1.0",
+          "lt": "0.8.2",
+          "id": "CVE-2026-97385",
+          "ghsaId": "GHSA-38q3-4r84-crr8",
+          "cve": "CVE-2026-97385",
+          "cwe": "CWE-284",
+          "sev": "medium",
+          "note": "AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0097
     },
     {
       "id": "CVE-2026-145168",
@@ -16813,6 +16852,47 @@
       ],
       "kev": false,
       "epss": 0.0095
+    },
+    {
+      "id": "CVE-2026-144776",
+      "ghsaId": "GHSA-mc5p-3gj7-h877",
+      "cve": "CVE-2026-144776",
+      "cwe": "CWE-94",
+      "sev": "high",
+      "summary": "es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)",
+      "description": "### Summary\n\n`template` in `es-toolkit/compat` assembles the body of a JavaScript function as\na string and compiles it with `new Function`. Three separate values taken from\nthe caller's `options` object are spliced into that source with no validation:\n\n1. **`options.variable`** — spliced into the generated function's parameter list\n2. **the keys of `options.imports`** — passed to `new Function` as parameter names\n3. **`options.sourceURL`** — placed in a `//# sourceURL=` line comment, with only\n   `\\r` and `\\n` stripped\n\nAn application that lets untrusted input reach any one of these options gives the\nattacker arbitrary JavaScript execution. In every case the injected code runs at\n**compile time**, during the `template(...)` call itself, before the returned\ntemplate function is ever invoked with data.\n\nThe three sites are reported together because they share one sink\n(`src/compat/string/template.ts:187`) and one fix strategy: validate or\nneutralise every option-derived value before it reaches source position.\n\nlodash tracks these separately: site 1 is **CVE-2021-23337**\n([GHSA-35jh-r3h4-6jhm](https://github.com/advisories/GHSA-35jh-r3h4-6jhm),\nCVSS 7.2), site 2 is **CVE-2026-4800**\n([GHSA-r5fr-rjxr-66jc](https://github.com/advisories/GHSA-r5fr-rjxr-66jc),\nCVSS 8.1), and site 3 has no CVE because lodash hardened it proactively in\n4.17.21. **None of the three is fixed in es-toolkit as of 1.51.0.**  Fixed in 1.53.1.\n\n### Details\n\nAll three sites feed a single `new Function` call:\n\n```ts\n// src/compat/string/template.ts:187\nconst result = attempt(() => new Function(...importsKeys, `${sourceURL}return ${compiledFunction}`)(...importValues));\n```\n\nNote that the constructed function is invoked immediately, which is what turns\neach injection into execution rather than a latent payload.\n\n#### Site 1 — `options.variable`\n\n```ts\n// src/compat/string/template.ts:179-185\nconst compiledFunction = `function(${options.variable || 'obj'}) {\n  let __p = '';\n  ${options.variable ? '' : 'if (obj == null) { obj = {}; }'}\n\n  ${options.variable ? source : `with(obj) {\\n${source}\\n}`}\n  return __p;\n}`;\n```\n\n`options.variable` is interpolated verbatim into the parameter position. A value\nof `){ /* code */ }; with(obj` closes the parameter list, opens a body holding\nattacker code, and re-opens a `with(obj` block so the rest of the generated\nsource still parses.\n\nlodash 4.17.21 fixed this by rejecting `variable` values that are not plain\nidentifiers.\n\n#### Site 2 — keys of `options.i",
+      "publishedAt": "2026-12-22T18:43:31Z",
+      "updatedAt": "2026-12-22T18:43:35Z",
+      "url": "https://github.com/advisories/GHSA-mc5p-3gj7-h877",
+      "references": [
+        "https://github.com/toss/es-toolkit/security/advisories/GHSA-mc5p-3gj7-h877",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144776",
+        "https://github.com/toss/es-toolkit/commit/7204b9b47cfb07e1ada0b0aa6d089660d1b51693",
+        "https://github.com/toss/es-toolkit/releases/tag/v1.53.1",
+        "https://vuldb.com/cve/CVE-2026-144776",
+        "https://vuldb.com/submit/1083877",
+        "https://vuldb.com/vuln/449626",
+        "https://github.com/advisories/GHSA-mc5p-3gj7-h877"
+      ],
+      "patchUrls": [
+        "https://github.com/toss/es-toolkit/commit/7204b9b47cfb07e1ada0b0aa6d089660d1b51693"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "es-toolkit",
+          "ge": "1.26.0",
+          "lt": "1.53.1",
+          "id": "CVE-2026-144776",
+          "ghsaId": "GHSA-mc5p-3gj7-h877",
+          "cve": "CVE-2026-144776",
+          "cwe": "CWE-94",
+          "sev": "high",
+          "note": "es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0094
     },
     {
       "id": "CVE-2026-134825",
@@ -17596,45 +17676,6 @@
       ],
       "kev": false,
       "epss": 0.0091
-    },
-    {
-      "id": "CVE-2026-97385",
-      "ghsaId": "GHSA-38q3-4r84-crr8",
-      "cve": "CVE-2026-97385",
-      "cwe": "CWE-284",
-      "sev": "medium",
-      "summary": "AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer",
-      "description": "- Vulnerabilities and Impacts\nAbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n\n✅ Vulnerability — allowed_ips empty = allow all (line 5714)\nCONFIRMED. The logic:\nif self.allowed_ips and ip not in self.allowed_ips:\nreturn False\nWhen allowed_ips is an empty set (default, line 5652),\nthe condition short-circuits to False → return True → all IPs allowed.\nThis is by design per the comment \"Empty = allow all\" but combined\nwith claim 1, means ANY IP can trigger the unsafe deserialization.\n\n- Patches\nThe Problem Has been Patched along with other related Vulnerabilities, the underlying patches are:\nFixed in 0.8.2:\n→ Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES\nexternal IPs instead of allowing all\n→ Startup validation warns about dangerous config combinations\n→ Loopback (127.0.0.1) always permitted for local agent comms\n→ DEVELOPMENT/STAGING retains allow-all behavior with explicit warning\nsince local P2P testing requires it\n-> used json.loads encoded with utf-8 for better security.\n\nAll users who must use P2P For Deployment must use version 0.8.2+ To avoid the Stated vulnerabilities.\n\n- Workarounds\nAbstractIntegratedModule Already Has Robust SSL Based Authentication and Rate Limiting security to prevent this Vulnerabilities in older version, these Security features are already hardened.\n\n- Credits:\nDU Hongfei\nInstitute of Software, Chinese Academy of Sciences",
-      "publishedAt": "2026-12-22T19:43:09Z",
-      "updatedAt": "2026-12-22T19:43:12Z",
-      "url": "https://github.com/advisories/GHSA-38q3-4r84-crr8",
-      "references": [
-        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/security/advisories/GHSA-38q3-4r84-crr8",
-        "https://github.com/Micro-Novelty/IntegratedPipeline-Specialized-Non-LLM-AI-Agent-Framework/security/advisories/GHSA-38q3-4r84-crr8",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-97385",
-        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50",
-        "https://github.com/Micro-Novelty/abstract-modules/releases/tag/v0.8.2",
-        "https://github.com/advisories/GHSA-38q3-4r84-crr8"
-      ],
-      "patchUrls": [
-        "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "AbstractIntegratedModule",
-          "ge": "0.1.0",
-          "lt": "0.8.2",
-          "id": "CVE-2026-97385",
-          "ghsaId": "GHSA-38q3-4r84-crr8",
-          "cve": "CVE-2026-97385",
-          "cwe": "CWE-284",
-          "sev": "medium",
-          "note": "AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer"
-        }
-      ],
-      "kev": false,
-      "epss": 0.009
     },
     {
       "id": "CVE-2026-144291",
@@ -19453,6 +19494,45 @@
           "cwe": "CWE-668",
           "sev": "low",
           "note": "AbstractIntegratedModule: Unrestricted binding Security Vulnerability in the P2P Layer"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0084
+    },
+    {
+      "id": "CVE-2026-81874",
+      "ghsaId": "GHSA-f3h5-h6ch-chp2",
+      "cve": "CVE-2026-81874",
+      "cwe": "CWE-863",
+      "sev": "high",
+      "summary": "KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens",
+      "description": "keyguard-express supports two admin token roles: owner (full access) and org_admin (intended to be scoped to a single organization). The middleware requireOrgAccess only verified that a calling token had an organization assigned to it — it did not verify that the organization matched the specific resource being acted on. As a result, the following endpoints performed no ownership check against the target resource:\n\nPOST /keys/:keyId/rotate\nDELETE /keys/:keyId\nGET /orgs/:orgId/route-limits\nPUT /orgs/:orgId/route-limits\n\nAny valid org_admin token could revoke, rotate, or view/modify keys and rate limits for any other organization.",
+      "publishedAt": "2026-12-22T19:37:00Z",
+      "updatedAt": "2026-12-22T19:37:04Z",
+      "url": "https://github.com/advisories/GHSA-f3h5-h6ch-chp2",
+      "references": [
+        "https://github.com/tyrmoga/keyguard_express/security/advisories/GHSA-f3h5-h6ch-chp2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-81874",
+        "https://github.com/tyrmoga/keyguard_express/pull/6",
+        "https://github.com/tyrmoga/keyguard_express/commit/52c3835c42c4e3885dfbab19d8e9af1965c6e10b",
+        "https://github.com/tyrmoga/keyguard_express/releases/tag/0.4.0",
+        "https://github.com/advisories/GHSA-f3h5-h6ch-chp2"
+      ],
+      "patchUrls": [
+        "https://github.com/tyrmoga/keyguard_express/pull/6",
+        "https://github.com/tyrmoga/keyguard_express/commit/52c3835c42c4e3885dfbab19d8e9af1965c6e10b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "keyguard-express",
+          "lt": "0.4.0",
+          "id": "CVE-2026-81874",
+          "ghsaId": "GHSA-f3h5-h6ch-chp2",
+          "cve": "CVE-2026-81874",
+          "cwe": "CWE-863",
+          "sev": "high",
+          "note": "KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens"
         }
       ],
       "kev": false,
@@ -21950,6 +22030,42 @@
       "epss": 0.0078
     },
     {
+      "id": "CVE-2026-55560",
+      "ghsaId": "GHSA-wm65-64rq-rh8r",
+      "cve": "CVE-2026-55560",
+      "cwe": "CWE-59",
+      "sev": "high",
+      "summary": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
+      "description": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the shared tree already contains an intermediate directory symlink that points outside the configured root, a WebDAV client can request a non-link descendant so the leaf-only guard and lexical containment check both pass, allowing the client to read, write, or delete files outside the share according to its WebDAV permissions. This issue is fixed in version 4.3.5.",
+      "publishedAt": "2026-12-23T22:00:01Z",
+      "updatedAt": "2026-12-23T22:00:03Z",
+      "url": "https://github.com/advisories/GHSA-wm65-64rq-rh8r",
+      "references": [
+        "https://github.com/mar10/wsgidav/security/advisories/GHSA-wm65-64rq-rh8r",
+        "https://github.com/mar10/wsgidav/commit/12380f3134491707ffa3431cfe45105c7c89998b",
+        "https://github.com/mar10/wsgidav/releases/tag/v4.3.5",
+        "https://github.com/advisories/GHSA-wm65-64rq-rh8r"
+      ],
+      "patchUrls": [
+        "https://github.com/mar10/wsgidav/commit/12380f3134491707ffa3431cfe45105c7c89998b"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "wsgidav",
+          "lt": "4.3.5",
+          "id": "CVE-2026-55560",
+          "ghsaId": "GHSA-wm65-64rq-rh8r",
+          "cve": "CVE-2026-55560",
+          "cwe": "CWE-59",
+          "sev": "high",
+          "note": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0077
+    },
+    {
       "id": "CVE-2026-142597",
       "ghsaId": "GHSA-5554-xpxf-j3jr",
       "cve": "CVE-2026-142597",
@@ -22544,47 +22660,6 @@
           "cwe": "CWE-22",
           "sev": "critical",
           "note": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0076
-    },
-    {
-      "id": "CVE-2026-144776",
-      "ghsaId": "GHSA-mc5p-3gj7-h877",
-      "cve": "CVE-2026-144776",
-      "cwe": "CWE-94",
-      "sev": "high",
-      "summary": "es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)",
-      "description": "### Summary\n\n`template` in `es-toolkit/compat` assembles the body of a JavaScript function as\na string and compiles it with `new Function`. Three separate values taken from\nthe caller's `options` object are spliced into that source with no validation:\n\n1. **`options.variable`** — spliced into the generated function's parameter list\n2. **the keys of `options.imports`** — passed to `new Function` as parameter names\n3. **`options.sourceURL`** — placed in a `//# sourceURL=` line comment, with only\n   `\\r` and `\\n` stripped\n\nAn application that lets untrusted input reach any one of these options gives the\nattacker arbitrary JavaScript execution. In every case the injected code runs at\n**compile time**, during the `template(...)` call itself, before the returned\ntemplate function is ever invoked with data.\n\nThe three sites are reported together because they share one sink\n(`src/compat/string/template.ts:187`) and one fix strategy: validate or\nneutralise every option-derived value before it reaches source position.\n\nlodash tracks these separately: site 1 is **CVE-2021-23337**\n([GHSA-35jh-r3h4-6jhm](https://github.com/advisories/GHSA-35jh-r3h4-6jhm),\nCVSS 7.2), site 2 is **CVE-2026-4800**\n([GHSA-r5fr-rjxr-66jc](https://github.com/advisories/GHSA-r5fr-rjxr-66jc),\nCVSS 8.1), and site 3 has no CVE because lodash hardened it proactively in\n4.17.21. **None of the three is fixed in es-toolkit as of 1.51.0.**  Fixed in 1.53.1.\n\n### Details\n\nAll three sites feed a single `new Function` call:\n\n```ts\n// src/compat/string/template.ts:187\nconst result = attempt(() => new Function(...importsKeys, `${sourceURL}return ${compiledFunction}`)(...importValues));\n```\n\nNote that the constructed function is invoked immediately, which is what turns\neach injection into execution rather than a latent payload.\n\n#### Site 1 — `options.variable`\n\n```ts\n// src/compat/string/template.ts:179-185\nconst compiledFunction = `function(${options.variable || 'obj'}) {\n  let __p = '';\n  ${options.variable ? '' : 'if (obj == null) { obj = {}; }'}\n\n  ${options.variable ? source : `with(obj) {\\n${source}\\n}`}\n  return __p;\n}`;\n```\n\n`options.variable` is interpolated verbatim into the parameter position. A value\nof `){ /* code */ }; with(obj` closes the parameter list, opens a body holding\nattacker code, and re-opens a `with(obj` block so the rest of the generated\nsource still parses.\n\nlodash 4.17.21 fixed this by rejecting `variable` values that are not plain\nidentifiers.\n\n#### Site 2 — keys of `options.i",
-      "publishedAt": "2026-12-22T18:43:31Z",
-      "updatedAt": "2026-12-22T18:43:35Z",
-      "url": "https://github.com/advisories/GHSA-mc5p-3gj7-h877",
-      "references": [
-        "https://github.com/toss/es-toolkit/security/advisories/GHSA-mc5p-3gj7-h877",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-144776",
-        "https://github.com/toss/es-toolkit/commit/7204b9b47cfb07e1ada0b0aa6d089660d1b51693",
-        "https://github.com/toss/es-toolkit/releases/tag/v1.53.1",
-        "https://vuldb.com/cve/CVE-2026-144776",
-        "https://vuldb.com/submit/1083877",
-        "https://vuldb.com/vuln/449626",
-        "https://github.com/advisories/GHSA-mc5p-3gj7-h877"
-      ],
-      "patchUrls": [
-        "https://github.com/toss/es-toolkit/commit/7204b9b47cfb07e1ada0b0aa6d089660d1b51693"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "es-toolkit",
-          "ge": "1.26.0",
-          "lt": "1.53.1",
-          "id": "CVE-2026-144776",
-          "ghsaId": "GHSA-mc5p-3gj7-h877",
-          "cve": "CVE-2026-144776",
-          "cwe": "CWE-94",
-          "sev": "high",
-          "note": "es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)"
         }
       ],
       "kev": false,
@@ -24399,45 +24474,6 @@
       "epss": 0.0071
     },
     {
-      "id": "CVE-2026-81874",
-      "ghsaId": "GHSA-f3h5-h6ch-chp2",
-      "cve": "CVE-2026-81874",
-      "cwe": "CWE-863",
-      "sev": "high",
-      "summary": "KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens",
-      "description": "keyguard-express supports two admin token roles: owner (full access) and org_admin (intended to be scoped to a single organization). The middleware requireOrgAccess only verified that a calling token had an organization assigned to it — it did not verify that the organization matched the specific resource being acted on. As a result, the following endpoints performed no ownership check against the target resource:\n\nPOST /keys/:keyId/rotate\nDELETE /keys/:keyId\nGET /orgs/:orgId/route-limits\nPUT /orgs/:orgId/route-limits\n\nAny valid org_admin token could revoke, rotate, or view/modify keys and rate limits for any other organization.",
-      "publishedAt": "2026-12-22T19:37:00Z",
-      "updatedAt": "2026-12-22T19:37:04Z",
-      "url": "https://github.com/advisories/GHSA-f3h5-h6ch-chp2",
-      "references": [
-        "https://github.com/tyrmoga/keyguard_express/security/advisories/GHSA-f3h5-h6ch-chp2",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-81874",
-        "https://github.com/tyrmoga/keyguard_express/pull/6",
-        "https://github.com/tyrmoga/keyguard_express/commit/52c3835c42c4e3885dfbab19d8e9af1965c6e10b",
-        "https://github.com/tyrmoga/keyguard_express/releases/tag/0.4.0",
-        "https://github.com/advisories/GHSA-f3h5-h6ch-chp2"
-      ],
-      "patchUrls": [
-        "https://github.com/tyrmoga/keyguard_express/pull/6",
-        "https://github.com/tyrmoga/keyguard_express/commit/52c3835c42c4e3885dfbab19d8e9af1965c6e10b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "keyguard-express",
-          "lt": "0.4.0",
-          "id": "CVE-2026-81874",
-          "ghsaId": "GHSA-f3h5-h6ch-chp2",
-          "cve": "CVE-2026-81874",
-          "cwe": "CWE-863",
-          "sev": "high",
-          "note": "KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens"
-        }
-      ],
-      "kev": false,
-      "epss": 0.007
-    },
-    {
       "id": "CVE-2026-149639",
       "ghsaId": "GHSA-q4r3-45q2-2846",
       "cve": "CVE-2026-149639",
@@ -25935,6 +25971,61 @@
           "cwe": "CWE-22",
           "sev": "high",
           "note": "Black: Arbitrary file writes from unsanitized user input in cache file name"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0068
+    },
+    {
+      "id": "CVE-2026-141323",
+      "ghsaId": "GHSA-q747-mqgr-4gh7",
+      "cve": "CVE-2026-141323",
+      "cwe": "CWE-287",
+      "sev": "high",
+      "summary": "better-auth: Phone numbers can be claimed before they are verified",
+      "description": "## Am I affected?\n\nYou are affected if you use the phone number plugin from `better-auth` 0.4.12-beta.7 or later.\n\nThe shared code problem below affects 1.2.6-beta.8 and later, when you have not set a custom `verifyOTP` function.\n\n## Summary\n\n**Unverified numbers.** Sign-up and other flows could save a phone number on an account before anyone proved they own it. Phone sign-in then picked whichever account held the number. A one-time code (OTP) proves who controls the phone, not who owns that account.\n\n**Shared codes.** Phone verification codes were stored next to codes from other flows without a separate namespace. Wrong phone attempts could delete a pending code that another flow issued to a different user.\n\n## Impact\n\nAn attacker can save a victim's phone number on an account the attacker controls. When the victim later signs in with a valid OTP sent to their own phone, the victim gets a session for the attacker's account. Data the victim then enters may become available to the attacker. The attacker does not intercept or bypass the OTP, and does not get into the victim's own account.\n\nWith the shared code problem, anyone who can predict a pending code's record identifier can cancel it repeatedly. This blocks that user's sign-in or recovery attempt. It does not give access to the account.\n\n## Patches\n\nUpgrade `better-auth` to 1.7.16, or to 1.8.0-beta.5 on the beta line.\n\n1.7.16 stops new unverified numbers. Sign-up and sign-in requests that send a `phoneNumber` are rejected, and a number from a social profile is not stored, including on account linking. 1.8.0-beta.5 also requires proof of account ownership before a pending number is verified, which covers numbers saved before the upgrade.\n\nOn 1.7.16, clear numbers saved before the upgrade as shown in Workarounds.\n\n## Workarounds\n\nClear phone numbers that were never verified. For example, on PostgreSQL with the default schema names:\n\n```sql\nUPDATE \"user\" SET \"phoneNumber\" = NULL\nWHERE \"phoneNumber\" IS NOT NULL AND \"phoneNumberVerified\" IS NOT TRUE;\n```\n\nUsers who had not finished verification need to add their number again.\n\nUntil you upgrade, stop public flows from saving `phoneNumber` before verification, for example by removing it from sign-up request bodies. A strict `phoneNumberValidator` reduces the shared code problem but does not fix it.\n\n## Technical details\n\nPhone OTP sign-in and verification looked up the account by `phoneNumber` without requiring `phoneNumberVerified`. 1.7.16 rejects a `phoneN",
+      "publishedAt": "2026-12-22T18:41:51Z",
+      "updatedAt": "2026-12-22T18:42:41Z",
+      "url": "https://github.com/advisories/GHSA-q747-mqgr-4gh7",
+      "references": [
+        "https://github.com/better-auth/better-auth/security/advisories/GHSA-q747-mqgr-4gh7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-141323",
+        "https://github.com/better-auth/better-auth/pull/12198",
+        "https://github.com/better-auth/better-auth/commit/f25081ac0476a9a4295f7a9736ae7239974c7b1e",
+        "https://github.com/better-auth/better-auth/blob/v1.7.15/packages/better-auth/src/plugins/phone-number/routes.ts#L289-L292",
+        "https://github.com/better-auth/better-auth/releases/tag/v1.7.16",
+        "https://github.com/better-auth/better-auth/releases/tag/v1.8.0-beta.5",
+        "https://www.vulncheck.com/advisories/better-auth-1.2.6-beta.8-before-1.7.16-authentication-bypass-via-phone-number-plugin-verification",
+        "https://github.com/advisories/GHSA-q747-mqgr-4gh7"
+      ],
+      "patchUrls": [
+        "https://github.com/better-auth/better-auth/pull/12198",
+        "https://github.com/better-auth/better-auth/commit/f25081ac0476a9a4295f7a9736ae7239974c7b1e"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "better-auth",
+          "ge": "0.4.12-beta.7",
+          "lt": "1.7.16",
+          "id": "CVE-2026-141323",
+          "ghsaId": "GHSA-q747-mqgr-4gh7",
+          "cve": "CVE-2026-141323",
+          "cwe": "CWE-287",
+          "sev": "high",
+          "note": "better-auth: Phone numbers can be claimed before they are verified"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "better-auth",
+          "ge": "1.8.0-beta.0",
+          "lt": "1.8.0-beta.5",
+          "id": "CVE-2026-141323",
+          "ghsaId": "GHSA-q747-mqgr-4gh7",
+          "cve": "CVE-2026-141323",
+          "cwe": "CWE-287",
+          "sev": "high",
+          "note": "better-auth: Phone numbers can be claimed before they are verified"
         }
       ],
       "kev": false,
@@ -29014,61 +29105,6 @@
       ],
       "kev": false,
       "epss": 0.0064
-    },
-    {
-      "id": "CVE-2026-141323",
-      "ghsaId": "GHSA-q747-mqgr-4gh7",
-      "cve": "CVE-2026-141323",
-      "cwe": "CWE-287",
-      "sev": "high",
-      "summary": "better-auth: Phone numbers can be claimed before they are verified",
-      "description": "## Am I affected?\n\nYou are affected if you use the phone number plugin from `better-auth` 0.4.12-beta.7 or later.\n\nThe shared code problem below affects 1.2.6-beta.8 and later, when you have not set a custom `verifyOTP` function.\n\n## Summary\n\n**Unverified numbers.** Sign-up and other flows could save a phone number on an account before anyone proved they own it. Phone sign-in then picked whichever account held the number. A one-time code (OTP) proves who controls the phone, not who owns that account.\n\n**Shared codes.** Phone verification codes were stored next to codes from other flows without a separate namespace. Wrong phone attempts could delete a pending code that another flow issued to a different user.\n\n## Impact\n\nAn attacker can save a victim's phone number on an account the attacker controls. When the victim later signs in with a valid OTP sent to their own phone, the victim gets a session for the attacker's account. Data the victim then enters may become available to the attacker. The attacker does not intercept or bypass the OTP, and does not get into the victim's own account.\n\nWith the shared code problem, anyone who can predict a pending code's record identifier can cancel it repeatedly. This blocks that user's sign-in or recovery attempt. It does not give access to the account.\n\n## Patches\n\nUpgrade `better-auth` to 1.7.16, or to 1.8.0-beta.5 on the beta line.\n\n1.7.16 stops new unverified numbers. Sign-up and sign-in requests that send a `phoneNumber` are rejected, and a number from a social profile is not stored, including on account linking. 1.8.0-beta.5 also requires proof of account ownership before a pending number is verified, which covers numbers saved before the upgrade.\n\nOn 1.7.16, clear numbers saved before the upgrade as shown in Workarounds.\n\n## Workarounds\n\nClear phone numbers that were never verified. For example, on PostgreSQL with the default schema names:\n\n```sql\nUPDATE \"user\" SET \"phoneNumber\" = NULL\nWHERE \"phoneNumber\" IS NOT NULL AND \"phoneNumberVerified\" IS NOT TRUE;\n```\n\nUsers who had not finished verification need to add their number again.\n\nUntil you upgrade, stop public flows from saving `phoneNumber` before verification, for example by removing it from sign-up request bodies. A strict `phoneNumberValidator` reduces the shared code problem but does not fix it.\n\n## Technical details\n\nPhone OTP sign-in and verification looked up the account by `phoneNumber` without requiring `phoneNumberVerified`. 1.7.16 rejects a `phoneN",
-      "publishedAt": "2026-12-22T18:41:51Z",
-      "updatedAt": "2026-12-22T18:42:41Z",
-      "url": "https://github.com/advisories/GHSA-q747-mqgr-4gh7",
-      "references": [
-        "https://github.com/better-auth/better-auth/security/advisories/GHSA-q747-mqgr-4gh7",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-141323",
-        "https://github.com/better-auth/better-auth/pull/12198",
-        "https://github.com/better-auth/better-auth/commit/f25081ac0476a9a4295f7a9736ae7239974c7b1e",
-        "https://github.com/better-auth/better-auth/blob/v1.7.15/packages/better-auth/src/plugins/phone-number/routes.ts#L289-L292",
-        "https://github.com/better-auth/better-auth/releases/tag/v1.7.16",
-        "https://github.com/better-auth/better-auth/releases/tag/v1.8.0-beta.5",
-        "https://www.vulncheck.com/advisories/better-auth-1.2.6-beta.8-before-1.7.16-authentication-bypass-via-phone-number-plugin-verification",
-        "https://github.com/advisories/GHSA-q747-mqgr-4gh7"
-      ],
-      "patchUrls": [
-        "https://github.com/better-auth/better-auth/pull/12198",
-        "https://github.com/better-auth/better-auth/commit/f25081ac0476a9a4295f7a9736ae7239974c7b1e"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "better-auth",
-          "ge": "0.4.12-beta.7",
-          "lt": "1.7.16",
-          "id": "CVE-2026-141323",
-          "ghsaId": "GHSA-q747-mqgr-4gh7",
-          "cve": "CVE-2026-141323",
-          "cwe": "CWE-287",
-          "sev": "high",
-          "note": "better-auth: Phone numbers can be claimed before they are verified"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "better-auth",
-          "ge": "1.8.0-beta.0",
-          "lt": "1.8.0-beta.5",
-          "id": "CVE-2026-141323",
-          "ghsaId": "GHSA-q747-mqgr-4gh7",
-          "cve": "CVE-2026-141323",
-          "cwe": "CWE-287",
-          "sev": "high",
-          "note": "better-auth: Phone numbers can be claimed before they are verified"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0063
     },
     {
       "id": "CVE-2026-86006",
@@ -33663,6 +33699,48 @@
       "epss": 0.0057
     },
     {
+      "id": "CVE-2026-139876",
+      "ghsaId": "GHSA-6746-99mh-37fc",
+      "cve": "CVE-2026-139876",
+      "cwe": "CWE-1321",
+      "sev": "high",
+      "summary": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
+      "description": "## Summary\n\naxios versions 1.7.6 through 1.20.0 contain an unsafe prototype-chain method lookup in fetch-adapter signal cleanup. If another vulnerability has polluted Object.prototype.unsubscribe, axios may treat that inherited value as a signal method when a request uses the fetch adapter with a real AbortSignal.\n\nA truthy non-callable value causes an asynchronous, uncaught TypeError; in Node.js this can terminate the application process. A callable inherited value is also invoked, but arbitrary code execution depends on a separate capability to place an attacker-controlled callable in the prototype and is not demonstrated by axios alone.\n\n## Impact\n\nThe confirmed security impact is conditional denial of service in Node.js and similar runtimes where an uncaught microtask exception terminates the process.\n\nAffected applications must satisfy all of these conditions:\n\n- A separate primitive pollutes Object.prototype.unsubscribe with a truthy value.\n- axios uses the fetch adapter, either explicitly or because earlier default adapters are unavailable.\n- The request supplies a real AbortSignal through config.signal.\n- Signal cleanup is reached through completion, failure, abort, or streamed-response cleanup.\n\nDefault Node.js requests normally use the HTTP adapter, and ordinary browser requests normally use XHR. Installing an affected axios version is therefore insufficient by itself. Browser runtimes typically surface the non-callable case as an uncaught script error rather than terminating the page; their practical impact should be assessed separately.\n\nNo request credentials, response data, or module state are exposed to the inherited function by this call alone. The function receives the AbortSignal as this and axios's internal onabort callback as its sole argument.\n\n## Affected Functionality\n\nAffected:\n\n- adapter: 'fetch', or automatic selection of the fetch adapter.\n- A native or equivalent real AbortSignal supplied as config.signal.\n- Request cleanup in lib/helpers/composeSignals.js.\n\nUnaffected by this exact gadget:\n\n- The Node.js HTTP adapter.\n- The browser XHR adapter.\n- Requests without config.signal.\n- Timeout-only composition.\n- CancelToken-derived signals, which receive an own unsubscribe property.\n- axios 0.x, which does not contain the fetch adapter.\n\n## Technical Details\n\nIn composeSignals.js, cleanup uses:\n\n```js\n  signal.unsubscribe\n  ? signal.unsubscribe(onabort)\n  : signal.removeEventListener('abort', onabort);\n```\n\nA real AbortSignal has no",
+      "publishedAt": "2026-12-22T18:38:17Z",
+      "updatedAt": "2026-12-22T18:38:21Z",
+      "url": "https://github.com/advisories/GHSA-6746-99mh-37fc",
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-6746-99mh-37fc",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-139876",
+        "https://github.com/axios/axios/pull/11242",
+        "https://github.com/axios/axios/commit/2498c233438eb72c9a9ee8540ded19c6ef4224fa",
+        "https://github.com/axios/axios/blob/v1.20.0/lib/helpers/composeSignals.js#L36-L46",
+        "https://github.com/axios/axios/releases/tag/v1.21.0",
+        "https://www.vulncheck.com/advisories/axios-1.7.6-before-1.21.0-denial-of-service-via-prototype-polluted-unsubscribe",
+        "https://github.com/advisories/GHSA-6746-99mh-37fc"
+      ],
+      "patchUrls": [
+        "https://github.com/axios/axios/pull/11242",
+        "https://github.com/axios/axios/commit/2498c233438eb72c9a9ee8540ded19c6ef4224fa"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "axios",
+          "ge": "1.7.6",
+          "lt": "1.21.0",
+          "id": "CVE-2026-139876",
+          "ghsaId": "GHSA-6746-99mh-37fc",
+          "cve": "CVE-2026-139876",
+          "cwe": "CWE-1321",
+          "sev": "high",
+          "note": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0056
+    },
+    {
       "id": "CVE-2026-133638",
       "ghsaId": "GHSA-33cv-52c3-g6g9",
       "cve": "CVE-2026-133638",
@@ -35845,48 +35923,6 @@
           "cwe": "CWE-79",
           "sev": "medium",
           "note": "sanitize-html: SMIL attributeName extra-colon bypass (e.g. \"xlink:href:x\") allows javascript: URI injection (XSS); incomplete fix of GHSA-374f-7chj-9948"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0053
-    },
-    {
-      "id": "CVE-2026-139876",
-      "ghsaId": "GHSA-6746-99mh-37fc",
-      "cve": "CVE-2026-139876",
-      "cwe": "CWE-1321",
-      "sev": "high",
-      "summary": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
-      "description": "## Summary\n\naxios versions 1.7.6 through 1.20.0 contain an unsafe prototype-chain method lookup in fetch-adapter signal cleanup. If another vulnerability has polluted Object.prototype.unsubscribe, axios may treat that inherited value as a signal method when a request uses the fetch adapter with a real AbortSignal.\n\nA truthy non-callable value causes an asynchronous, uncaught TypeError; in Node.js this can terminate the application process. A callable inherited value is also invoked, but arbitrary code execution depends on a separate capability to place an attacker-controlled callable in the prototype and is not demonstrated by axios alone.\n\n## Impact\n\nThe confirmed security impact is conditional denial of service in Node.js and similar runtimes where an uncaught microtask exception terminates the process.\n\nAffected applications must satisfy all of these conditions:\n\n- A separate primitive pollutes Object.prototype.unsubscribe with a truthy value.\n- axios uses the fetch adapter, either explicitly or because earlier default adapters are unavailable.\n- The request supplies a real AbortSignal through config.signal.\n- Signal cleanup is reached through completion, failure, abort, or streamed-response cleanup.\n\nDefault Node.js requests normally use the HTTP adapter, and ordinary browser requests normally use XHR. Installing an affected axios version is therefore insufficient by itself. Browser runtimes typically surface the non-callable case as an uncaught script error rather than terminating the page; their practical impact should be assessed separately.\n\nNo request credentials, response data, or module state are exposed to the inherited function by this call alone. The function receives the AbortSignal as this and axios's internal onabort callback as its sole argument.\n\n## Affected Functionality\n\nAffected:\n\n- adapter: 'fetch', or automatic selection of the fetch adapter.\n- A native or equivalent real AbortSignal supplied as config.signal.\n- Request cleanup in lib/helpers/composeSignals.js.\n\nUnaffected by this exact gadget:\n\n- The Node.js HTTP adapter.\n- The browser XHR adapter.\n- Requests without config.signal.\n- Timeout-only composition.\n- CancelToken-derived signals, which receive an own unsubscribe property.\n- axios 0.x, which does not contain the fetch adapter.\n\n## Technical Details\n\nIn composeSignals.js, cleanup uses:\n\n```js\n  signal.unsubscribe\n  ? signal.unsubscribe(onabort)\n  : signal.removeEventListener('abort', onabort);\n```\n\nA real AbortSignal has no",
-      "publishedAt": "2026-12-22T18:38:17Z",
-      "updatedAt": "2026-12-22T18:38:21Z",
-      "url": "https://github.com/advisories/GHSA-6746-99mh-37fc",
-      "references": [
-        "https://github.com/axios/axios/security/advisories/GHSA-6746-99mh-37fc",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-139876",
-        "https://github.com/axios/axios/pull/11242",
-        "https://github.com/axios/axios/commit/2498c233438eb72c9a9ee8540ded19c6ef4224fa",
-        "https://github.com/axios/axios/blob/v1.20.0/lib/helpers/composeSignals.js#L36-L46",
-        "https://github.com/axios/axios/releases/tag/v1.21.0",
-        "https://www.vulncheck.com/advisories/axios-1.7.6-before-1.21.0-denial-of-service-via-prototype-polluted-unsubscribe",
-        "https://github.com/advisories/GHSA-6746-99mh-37fc"
-      ],
-      "patchUrls": [
-        "https://github.com/axios/axios/pull/11242",
-        "https://github.com/axios/axios/commit/2498c233438eb72c9a9ee8540ded19c6ef4224fa"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "axios",
-          "ge": "1.7.6",
-          "lt": "1.21.0",
-          "id": "CVE-2026-139876",
-          "ghsaId": "GHSA-6746-99mh-37fc",
-          "cve": "CVE-2026-139876",
-          "cwe": "CWE-1321",
-          "sev": "high",
-          "note": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup"
         }
       ],
       "kev": false,
@@ -40638,6 +40674,46 @@
       "epss": 0.0047
     },
     {
+      "id": "CVE-2026-150361",
+      "ghsaId": "GHSA-26xg-pprf-xrpv",
+      "cve": "CVE-2026-150361",
+      "cwe": "CWE-347",
+      "sev": "high",
+      "summary": "zeep: XML Signature Wrapping in WS-Security signature verification",
+      "description": "### Summary\n\nzeep's WS-Security signature verification (`zeep.wsse.signature.Signature`,\n`MemorySignature`, `BinarySignature` and `verify_envelope()`) is vulnerable to\nXML Signature Wrapping (XSW). Verification checked that the signature was\ncryptographically valid for the elements it referenced, but not that those\nelements were the ones the application processes. An attacker holding any\nmessage signed by the trusted party can make zeep accept a message with an\narbitrary, unsigned SOAP Body.\n\n### Details\n\nFor every `ds:Reference` in the signature, zeep looked up the first element\nanywhere in the document with a matching `wsu:Id` and let xmlsec verify the\ndigest over it. It never checked that the SOAP Body (the direct child of the\nEnvelope) was among the signed elements, nor that the referenced `wsu:Id` was\nunique. An attacker can move the original, signed Body into another part of the\nenvelope (e.g. a bogus header element) and insert their own Body:\n\n    <Envelope>\n      <Header>\n        <Security><Signature>... <Reference URI=\"#id-BODY\"/> ...</Signature></Security>\n        <bogus>\n          <Body wsu:Id=\"id-BODY\"><value>Alice</value></Body>  <!-- signed, ignored -->\n        </bogus>\n      </Header>\n      <Body><value>Charlie</value></Body>                     <!-- processed, unsigned -->\n    </Envelope>\n\nThis message passes `verify_envelope()`. The signed element does not have to\ncome from the same message: any message signed with the same key will do.\n\n### Proof of concept\n\n1. Sign a SOAP envelope with `zeep.wsse.signature.sign_envelope()`. The\n   signature references the Body via its `wsu:Id`.\n2. Move the signed Body, unchanged and with its `wsu:Id`, into a new element\n   inside the SOAP Header.\n3. Add a new, unsigned `soap:Body` with different content as a direct child of\n   the Envelope.\n4. Call `zeep.wsse.signature.verify_envelope()` on the modified envelope.\n\nOn zeep < 5.0.0 step 4 succeeds, even though the Body the application processes\nwas never signed. On zeep 5.0.0 it raises `SignatureVerificationFailed`.\n\nA regression test reproducing this is included in the fix:\n`tests/test_wsse_signature.py::test_verify_rejects_signature_wrapping`.\n\n### Impact\n\nApplications that rely on zeep to verify WS-Security signatures on incoming\nSOAP messages or responses can be made to accept forged message content as\nauthentic. This is exploitable by anyone who can obtain a single message signed\nby the trusted party (for example another recipient of messages from the",
+      "publishedAt": "2026-12-22T19:48:55Z",
+      "updatedAt": "2026-12-22T19:48:59Z",
+      "url": "https://github.com/advisories/GHSA-26xg-pprf-xrpv",
+      "references": [
+        "https://github.com/mvantellingen/python-zeep/security/advisories/GHSA-26xg-pprf-xrpv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-150361",
+        "https://github.com/mvantellingen/python-zeep/commit/c0b66a4aea65f1dfe6c6bb223bcbda21a8380994",
+        "https://github.com/mvantellingen/python-zeep/blob/4.3.3/src/zeep/wsse/signature.py#L305-L335",
+        "https://github.com/mvantellingen/python-zeep/releases/tag/5.0.0",
+        "https://www.vulncheck.com/advisories/zeep-from-0.26.0-before-5.0.0-xml-signature-wrapping-via-ws-security-verification",
+        "https://github.com/advisories/GHSA-26xg-pprf-xrpv"
+      ],
+      "patchUrls": [
+        "https://github.com/mvantellingen/python-zeep/commit/c0b66a4aea65f1dfe6c6bb223bcbda21a8380994"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "zeep",
+          "ge": "0.26.0",
+          "lt": "5.0.0",
+          "id": "CVE-2026-150361",
+          "ghsaId": "GHSA-26xg-pprf-xrpv",
+          "cve": "CVE-2026-150361",
+          "cwe": "CWE-347",
+          "sev": "high",
+          "note": "zeep: XML Signature Wrapping in WS-Security signature verification"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0047
+    },
+    {
       "id": "CVE-2026-63467",
       "ghsaId": "GHSA-7c7p-4mff-c9vg",
       "cve": "CVE-2026-63467",
@@ -41748,42 +41824,6 @@
       ],
       "kev": false,
       "epss": 0.0047
-    },
-    {
-      "id": "CVE-2026-55560",
-      "ghsaId": "GHSA-wm65-64rq-rh8r",
-      "cve": "CVE-2026-55560",
-      "cwe": "CWE-59",
-      "sev": "high",
-      "summary": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
-      "description": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the shared tree already contains an intermediate directory symlink that points outside the configured root, a WebDAV client can request a non-link descendant so the leaf-only guard and lexical containment check both pass, allowing the client to read, write, or delete files outside the share according to its WebDAV permissions. This issue is fixed in version 4.3.5.",
-      "publishedAt": "2026-12-23T22:00:01Z",
-      "updatedAt": "2026-12-23T22:00:03Z",
-      "url": "https://github.com/advisories/GHSA-wm65-64rq-rh8r",
-      "references": [
-        "https://github.com/mar10/wsgidav/security/advisories/GHSA-wm65-64rq-rh8r",
-        "https://github.com/mar10/wsgidav/commit/12380f3134491707ffa3431cfe45105c7c89998b",
-        "https://github.com/mar10/wsgidav/releases/tag/v4.3.5",
-        "https://github.com/advisories/GHSA-wm65-64rq-rh8r"
-      ],
-      "patchUrls": [
-        "https://github.com/mar10/wsgidav/commit/12380f3134491707ffa3431cfe45105c7c89998b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "wsgidav",
-          "lt": "4.3.5",
-          "id": "CVE-2026-55560",
-          "ghsaId": "GHSA-wm65-64rq-rh8r",
-          "cve": "CVE-2026-55560",
-          "cwe": "CWE-59",
-          "sev": "high",
-          "note": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0046
     },
     {
       "id": "CVE-2026-27697",
@@ -45928,45 +45968,6 @@
       "epss": 0.0043
     },
     {
-      "id": "CVE-2026-108551",
-      "ghsaId": "GHSA-3pr5-x7xf-mg4g",
-      "cve": "CVE-2026-108551",
-      "cwe": "CWE-94",
-      "sev": "critical",
-      "summary": "openapi-typescript-codegen generates executable JavaScript from unescaped OpenAPI strings",
-      "description": "openapi-typescript-codegen through 0.31.0 contains a code injection vulnerability that allows attackers controlling an OpenAPI document to inject JavaScript by supplying unescaped values interpolated into single-quoted string literals. Attackers can embed a single quote in path keys, parameter names, servers[0].url, or info.version to execute arbitrary JavaScript when generated clients are imported or service methods called.",
-      "publishedAt": "2026-10-10T15:30:23Z",
-      "updatedAt": "2026-12-23T19:21:13Z",
-      "url": "https://github.com/advisories/GHSA-3pr5-x7xf-mg4g",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-108551",
-        "https://github.com/ferdikoomen/openapi-typescript-codegen/issues/2809",
-        "https://github.com/ferdikoomen/openapi-typescript-codegen/blob/v0.31.0/src/templates/core/OpenAPI.hbs#L20-L23",
-        "https://github.com/ferdikoomen/openapi-typescript-codegen/blob/v0.31.0/src/templates/exportService.hbs#L89-L110",
-        "https://www.vulncheck.com/advisories/openapi-typescript-codegen-through-0.31.0-code-injection-via-handlebars-templates",
-        "https://github.com/ferdikoomen/openapi-typescript-codegen/pull/2808",
-        "https://github.com/advisories/GHSA-3pr5-x7xf-mg4g"
-      ],
-      "patchUrls": [
-        "https://github.com/ferdikoomen/openapi-typescript-codegen/pull/2808"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "openapi-typescript-codegen",
-          "le": "0.32.0",
-          "id": "CVE-2026-108551",
-          "ghsaId": "GHSA-3pr5-x7xf-mg4g",
-          "cve": "CVE-2026-108551",
-          "cwe": "CWE-94",
-          "sev": "critical",
-          "note": "openapi-typescript-codegen generates executable JavaScript from unescaped OpenAPI strings"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0042
-    },
-    {
       "id": "CVE-2026-129510",
       "ghsaId": "GHSA-834f-w75c-wxm6",
       "cve": "CVE-2026-129510",
@@ -46811,6 +46812,45 @@
       "epss": 0.0041
     },
     {
+      "id": "CVE-2026-108551",
+      "ghsaId": "GHSA-3pr5-x7xf-mg4g",
+      "cve": "CVE-2026-108551",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "summary": "openapi-typescript-codegen generates executable JavaScript from unescaped OpenAPI strings",
+      "description": "openapi-typescript-codegen through 0.31.0 contains a code injection vulnerability that allows attackers controlling an OpenAPI document to inject JavaScript by supplying unescaped values interpolated into single-quoted string literals. Attackers can embed a single quote in path keys, parameter names, servers[0].url, or info.version to execute arbitrary JavaScript when generated clients are imported or service methods called.",
+      "publishedAt": "2026-10-10T15:30:23Z",
+      "updatedAt": "2026-12-23T19:21:13Z",
+      "url": "https://github.com/advisories/GHSA-3pr5-x7xf-mg4g",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-108551",
+        "https://github.com/ferdikoomen/openapi-typescript-codegen/issues/2809",
+        "https://github.com/ferdikoomen/openapi-typescript-codegen/blob/v0.31.0/src/templates/core/OpenAPI.hbs#L20-L23",
+        "https://github.com/ferdikoomen/openapi-typescript-codegen/blob/v0.31.0/src/templates/exportService.hbs#L89-L110",
+        "https://www.vulncheck.com/advisories/openapi-typescript-codegen-through-0.31.0-code-injection-via-handlebars-templates",
+        "https://github.com/ferdikoomen/openapi-typescript-codegen/pull/2808",
+        "https://github.com/advisories/GHSA-3pr5-x7xf-mg4g"
+      ],
+      "patchUrls": [
+        "https://github.com/ferdikoomen/openapi-typescript-codegen/pull/2808"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "openapi-typescript-codegen",
+          "le": "0.32.0",
+          "id": "CVE-2026-108551",
+          "ghsaId": "GHSA-3pr5-x7xf-mg4g",
+          "cve": "CVE-2026-108551",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "openapi-typescript-codegen generates executable JavaScript from unescaped OpenAPI strings"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0041
+    },
+    {
       "id": "CVE-2026-57118",
       "ghsaId": "GHSA-x8cv-xmq7-p8xp",
       "cve": "CVE-2026-57118",
@@ -46954,6 +46994,49 @@
           "cwe": "CWE-295",
           "sev": "medium",
           "note": "secon-tool: Sender Impersonation via Certificate Issuer Validation Gap"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0041
+    },
+    {
+      "id": "CVE-2026-41507",
+      "ghsaId": "GHSA-p6x5-p4xf-cc4r",
+      "cve": "CVE-2026-41507",
+      "cwe": "CWE-94",
+      "sev": "critical",
+      "summary": "Remote Code Execution (RCE) via String Literal Injection into math-codegen",
+      "description": "### Impact\n\nString literal content passed to `cg.parse()` is injected verbatim into a `new Function()` body without sanitization. This allows an attacker to execute arbitrary system commands when user-controlled input reaches the parser. Any application exposing a math evaluation endpoint where user input flows into `cg.parse()` is vulnerable to full RCE.\n    \n### Patches\n\nThe vulnerability is addressed by using `JSON.stringify()` on string literal values in `lib/node/ConstantNode.js` to ensure they are treated as data rather than code. Users should upgrade to version 0.4.4 or later.\n    \n### Workarounds\n\nAvoid passing un-sanitized user input to the parser or manually escape string literals in the input.",
+      "publishedAt": "2026-04-17T22:31:45Z",
+      "updatedAt": "2026-12-09T00:07:38Z",
+      "url": "https://github.com/advisories/GHSA-p6x5-p4xf-cc4r",
+      "references": [
+        "https://github.com/mauriciopoppe/math-codegen/security/advisories/GHSA-p6x5-p4xf-cc4r",
+        "https://github.com/mauriciopoppe/math-codegen/pull/11",
+        "https://github.com/hits3134",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-41507",
+        "https://github.com/mauriciopoppe/math-codegen/commit/4bb52d3030683362b3559ee8dd91350555a05f6b",
+        "https://github.com/mauriciopoppe/math-codegen/pull/16",
+        "https://github.com/mauriciopoppe/math-codegen/commit/bf7de97c7983306c0da7c2241a291526a7b25dec",
+        "https://github.com/advisories/GHSA-p6x5-p4xf-cc4r"
+      ],
+      "patchUrls": [
+        "https://github.com/mauriciopoppe/math-codegen/pull/11",
+        "https://github.com/mauriciopoppe/math-codegen/commit/4bb52d3030683362b3559ee8dd91350555a05f6b",
+        "https://github.com/mauriciopoppe/math-codegen/pull/16",
+        "https://github.com/mauriciopoppe/math-codegen/commit/bf7de97c7983306c0da7c2241a291526a7b25dec"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "math-codegen",
+          "lt": "0.4.4",
+          "id": "CVE-2026-41507",
+          "ghsaId": "GHSA-p6x5-p4xf-cc4r",
+          "cve": "CVE-2026-41507",
+          "cwe": "CWE-94",
+          "sev": "critical",
+          "note": "Remote Code Execution (RCE) via String Literal Injection into math-codegen"
         }
       ],
       "kev": false,
@@ -47738,46 +47821,6 @@
       "epss": 0.004
     },
     {
-      "id": "CVE-2026-150361",
-      "ghsaId": "GHSA-26xg-pprf-xrpv",
-      "cve": "CVE-2026-150361",
-      "cwe": "CWE-347",
-      "sev": "high",
-      "summary": "zeep: XML Signature Wrapping in WS-Security signature verification",
-      "description": "### Summary\n\nzeep's WS-Security signature verification (`zeep.wsse.signature.Signature`,\n`MemorySignature`, `BinarySignature` and `verify_envelope()`) is vulnerable to\nXML Signature Wrapping (XSW). Verification checked that the signature was\ncryptographically valid for the elements it referenced, but not that those\nelements were the ones the application processes. An attacker holding any\nmessage signed by the trusted party can make zeep accept a message with an\narbitrary, unsigned SOAP Body.\n\n### Details\n\nFor every `ds:Reference` in the signature, zeep looked up the first element\nanywhere in the document with a matching `wsu:Id` and let xmlsec verify the\ndigest over it. It never checked that the SOAP Body (the direct child of the\nEnvelope) was among the signed elements, nor that the referenced `wsu:Id` was\nunique. An attacker can move the original, signed Body into another part of the\nenvelope (e.g. a bogus header element) and insert their own Body:\n\n    <Envelope>\n      <Header>\n        <Security><Signature>... <Reference URI=\"#id-BODY\"/> ...</Signature></Security>\n        <bogus>\n          <Body wsu:Id=\"id-BODY\"><value>Alice</value></Body>  <!-- signed, ignored -->\n        </bogus>\n      </Header>\n      <Body><value>Charlie</value></Body>                     <!-- processed, unsigned -->\n    </Envelope>\n\nThis message passes `verify_envelope()`. The signed element does not have to\ncome from the same message: any message signed with the same key will do.\n\n### Proof of concept\n\n1. Sign a SOAP envelope with `zeep.wsse.signature.sign_envelope()`. The\n   signature references the Body via its `wsu:Id`.\n2. Move the signed Body, unchanged and with its `wsu:Id`, into a new element\n   inside the SOAP Header.\n3. Add a new, unsigned `soap:Body` with different content as a direct child of\n   the Envelope.\n4. Call `zeep.wsse.signature.verify_envelope()` on the modified envelope.\n\nOn zeep < 5.0.0 step 4 succeeds, even though the Body the application processes\nwas never signed. On zeep 5.0.0 it raises `SignatureVerificationFailed`.\n\nA regression test reproducing this is included in the fix:\n`tests/test_wsse_signature.py::test_verify_rejects_signature_wrapping`.\n\n### Impact\n\nApplications that rely on zeep to verify WS-Security signatures on incoming\nSOAP messages or responses can be made to accept forged message content as\nauthentic. This is exploitable by anyone who can obtain a single message signed\nby the trusted party (for example another recipient of messages from the",
-      "publishedAt": "2026-12-22T19:48:55Z",
-      "updatedAt": "2026-12-22T19:48:59Z",
-      "url": "https://github.com/advisories/GHSA-26xg-pprf-xrpv",
-      "references": [
-        "https://github.com/mvantellingen/python-zeep/security/advisories/GHSA-26xg-pprf-xrpv",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-150361",
-        "https://github.com/mvantellingen/python-zeep/commit/c0b66a4aea65f1dfe6c6bb223bcbda21a8380994",
-        "https://github.com/mvantellingen/python-zeep/blob/4.3.3/src/zeep/wsse/signature.py#L305-L335",
-        "https://github.com/mvantellingen/python-zeep/releases/tag/5.0.0",
-        "https://www.vulncheck.com/advisories/zeep-from-0.26.0-before-5.0.0-xml-signature-wrapping-via-ws-security-verification",
-        "https://github.com/advisories/GHSA-26xg-pprf-xrpv"
-      ],
-      "patchUrls": [
-        "https://github.com/mvantellingen/python-zeep/commit/c0b66a4aea65f1dfe6c6bb223bcbda21a8380994"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "zeep",
-          "ge": "0.26.0",
-          "lt": "5.0.0",
-          "id": "CVE-2026-150361",
-          "ghsaId": "GHSA-26xg-pprf-xrpv",
-          "cve": "CVE-2026-150361",
-          "cwe": "CWE-347",
-          "sev": "high",
-          "note": "zeep: XML Signature Wrapping in WS-Security signature verification"
-        }
-      ],
-      "kev": false,
-      "epss": 0.004
-    },
-    {
       "id": "CVE-2026-102689",
       "ghsaId": "GHSA-xq25-2x9w-94w9",
       "cve": "CVE-2026-102689",
@@ -48046,49 +48089,6 @@
           "cwe": "CWE-532",
           "sev": "high",
           "note": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata"
-        }
-      ],
-      "kev": false,
-      "epss": 0.004
-    },
-    {
-      "id": "CVE-2026-41507",
-      "ghsaId": "GHSA-p6x5-p4xf-cc4r",
-      "cve": "CVE-2026-41507",
-      "cwe": "CWE-94",
-      "sev": "critical",
-      "summary": "Remote Code Execution (RCE) via String Literal Injection into math-codegen",
-      "description": "### Impact\n\nString literal content passed to `cg.parse()` is injected verbatim into a `new Function()` body without sanitization. This allows an attacker to execute arbitrary system commands when user-controlled input reaches the parser. Any application exposing a math evaluation endpoint where user input flows into `cg.parse()` is vulnerable to full RCE.\n    \n### Patches\n\nThe vulnerability is addressed by using `JSON.stringify()` on string literal values in `lib/node/ConstantNode.js` to ensure they are treated as data rather than code. Users should upgrade to version 0.4.4 or later.\n    \n### Workarounds\n\nAvoid passing un-sanitized user input to the parser or manually escape string literals in the input.",
-      "publishedAt": "2026-04-17T22:31:45Z",
-      "updatedAt": "2026-12-09T00:07:38Z",
-      "url": "https://github.com/advisories/GHSA-p6x5-p4xf-cc4r",
-      "references": [
-        "https://github.com/mauriciopoppe/math-codegen/security/advisories/GHSA-p6x5-p4xf-cc4r",
-        "https://github.com/mauriciopoppe/math-codegen/pull/11",
-        "https://github.com/hits3134",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-41507",
-        "https://github.com/mauriciopoppe/math-codegen/commit/4bb52d3030683362b3559ee8dd91350555a05f6b",
-        "https://github.com/mauriciopoppe/math-codegen/pull/16",
-        "https://github.com/mauriciopoppe/math-codegen/commit/bf7de97c7983306c0da7c2241a291526a7b25dec",
-        "https://github.com/advisories/GHSA-p6x5-p4xf-cc4r"
-      ],
-      "patchUrls": [
-        "https://github.com/mauriciopoppe/math-codegen/pull/11",
-        "https://github.com/mauriciopoppe/math-codegen/commit/4bb52d3030683362b3559ee8dd91350555a05f6b",
-        "https://github.com/mauriciopoppe/math-codegen/pull/16",
-        "https://github.com/mauriciopoppe/math-codegen/commit/bf7de97c7983306c0da7c2241a291526a7b25dec"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "math-codegen",
-          "lt": "0.4.4",
-          "id": "CVE-2026-41507",
-          "ghsaId": "GHSA-p6x5-p4xf-cc4r",
-          "cve": "CVE-2026-41507",
-          "cwe": "CWE-94",
-          "sev": "critical",
-          "note": "Remote Code Execution (RCE) via String Literal Injection into math-codegen"
         }
       ],
       "kev": false,

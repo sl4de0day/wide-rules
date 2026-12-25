@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T13:00:40.454Z",
+  "generatedAt": "2026-12-25T22:27:34.070Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -2130,7 +2130,7 @@
       "cwe": "CWE-1321",
       "sev": "high",
       "note": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
-      "epss": 0.0053
+      "epss": 0.0056
     },
     {
       "name": "axios",
@@ -2152,7 +2152,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "better-auth: Phone numbers can be claimed before they are verified",
-      "epss": 0.0063
+      "epss": 0.0068
     },
     {
       "name": "better-auth",
@@ -2164,7 +2164,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "better-auth: Phone numbers can be claimed before they are verified",
-      "epss": 0.0063
+      "epss": 0.0068
     },
     {
       "name": "better-auth",
@@ -2510,7 +2510,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "domutils: Nested feed items multiply media objects in getFeed()",
-      "epss": 0.0108
+      "epss": 0.0146
     },
     {
       "name": "domutils",
@@ -2621,7 +2621,7 @@
       "cwe": "CWE-94",
       "sev": "high",
       "note": "es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)",
-      "epss": 0.0076
+      "epss": 0.0094
     },
     {
       "name": "eslint-config-prettier",
@@ -3004,7 +3004,7 @@
       "cwe": "CWE-863",
       "sev": "high",
       "note": "KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens",
-      "epss": 0.007
+      "epss": 0.0084
     },
     {
       "name": "liquidjs",
@@ -3061,7 +3061,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "Remote Code Execution (RCE) via String Literal Injection into math-codegen",
-      "epss": 0.004
+      "epss": 0.0041
     },
     {
       "name": "mcp-remote",
@@ -3733,7 +3733,7 @@
       "cwe": "CWE-416",
       "sev": "critical",
       "note": "Node.js: V8's JSON parser has a use-after-free",
-      "epss": 0.1767
+      "epss": 0.1771
     },
     {
       "name": "node-forge",
@@ -3845,7 +3845,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "openapi-typescript-codegen generates executable JavaScript from unescaped OpenAPI strings",
-      "epss": 0.0042
+      "epss": 0.0041
     },
     {
       "name": "openclaw",
@@ -3978,7 +3978,7 @@
       "cwe": "CWE-78",
       "sev": "high",
       "note": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment",
-      "epss": 0.01
+      "epss": 0.0102
     },
     {
       "name": "papaparse",
@@ -6748,7 +6748,7 @@
       "sev": "critical",
       "note": "LiteLLM has SQL Injection in Proxy API key verification",
       "kev": true,
-      "epss": 0.8942
+      "epss": 0.897
     },
     {
       "name": "litellm",
@@ -9131,7 +9131,7 @@
       "cwe": "CWE-59",
       "sev": "high",
       "note": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
-      "epss": 0.0046
+      "epss": 0.0077
     },
     {
       "name": "zeep",
@@ -9143,7 +9143,7 @@
       "cwe": "CWE-347",
       "sev": "high",
       "note": "zeep: XML Signature Wrapping in WS-Security signature verification",
-      "epss": 0.004
+      "epss": 0.0047
     },
     {
       "name": "zeep",
@@ -20881,7 +20881,7 @@
       "cwe": "CWE-78",
       "sev": "critical",
       "note": "baserCMS Update Functionality Vulnerable to OS Command Injection",
-      "epss": 0.0167
+      "epss": 0.0165
     },
     {
       "name": "baserproject/basercms",
@@ -20892,7 +20892,7 @@
       "cwe": "CWE-78",
       "sev": "critical",
       "note": "baserCMS has OS command injection vulnerability in installer",
-      "epss": 0.0224
+      "epss": 0.0221
     },
     {
       "name": "baserproject/basercms",
