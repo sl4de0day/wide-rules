@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T12:23:58.090Z",
+  "generatedAt": "2026-12-26T21:21:59.911Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -9,7 +9,7 @@
   "stats": {
     "total": 2000,
     "kevCount": 225,
-    "highEpssCount": 150,
+    "highEpssCount": 156,
     "byEcosystem": {
       "npm": 495,
       "pip": 301,
@@ -64,7 +64,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Budibase: Cross-privilege Stored XSS in the Budibase Builder via broken HTML-escaping in `jsonFormatter.format()` rendered through `{@html}` in the CSP-less Builder origin",
-      "epss": 0.0068
+      "epss": 0.0509
     },
     {
       "name": "@budibase/server",
@@ -86,7 +86,7 @@
       "cwe": "CWE-346",
       "sev": "critical",
       "note": "CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT",
-      "epss": 0.0039
+      "epss": 0.004
     },
     {
       "name": "@circleci/mcp-server-circleci",
@@ -108,7 +108,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
-      "epss": 0.0076
+      "epss": 0.009
     },
     {
       "name": "@circleci/mcp-server-circleci",
@@ -120,7 +120,7 @@
       "cwe": "CWE-287",
       "sev": "critical",
       "note": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
-      "epss": 0.0078
+      "epss": 0.0181
     },
     {
       "name": "@connorbritain/mssql-mcp-core",
@@ -257,7 +257,7 @@
       "cwe": "CWE-693",
       "sev": "critical",
       "note": "Enclave: Protection Mechanism Failure in @enclave-vm/core",
-      "epss": 0.0053
+      "epss": 0.0057
     },
     {
       "name": "@enclave-vm/core",
@@ -268,7 +268,7 @@
       "cwe": "CWE-1395",
       "sev": "high",
       "note": "Enclave: The host process can crash on Node.js 24 when scripts are run repeatedly with @enclave-vm/core",
-      "epss": 0.008
+      "epss": 0.0084
     },
     {
       "name": "@enclave-vm/core",
@@ -279,7 +279,7 @@
       "cwe": "CWE-693",
       "sev": "critical",
       "note": "Enclave: Sandbox escape through host-realm functions behind the membrane in @enclave-vm/core",
-      "epss": 0.0036
+      "epss": 0.0049
     },
     {
       "name": "@enspirit/elo",
@@ -312,7 +312,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
-      "epss": 0.0068
+      "epss": 0.0071
     },
     {
       "name": "@frontmcp/sdk",
@@ -323,7 +323,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
-      "epss": 0.0068
+      "epss": 0.0071
     },
     {
       "name": "@imrrd/powershell-mcp",
@@ -346,7 +346,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/core",
@@ -358,7 +358,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/core",
@@ -370,7 +370,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/core",
@@ -382,7 +382,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/core",
@@ -394,7 +394,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/core",
@@ -406,7 +406,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/core",
@@ -418,7 +418,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/core",
@@ -430,7 +430,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/core-base",
@@ -442,7 +442,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/core-base",
@@ -454,7 +454,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/core-base",
@@ -466,7 +466,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/core-base",
@@ -478,7 +478,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/core-base",
@@ -490,7 +490,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/core-base",
@@ -502,7 +502,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/core-base",
@@ -514,7 +514,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/core-base",
@@ -526,7 +526,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/shared",
@@ -538,7 +538,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/shared",
@@ -550,7 +550,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/shared",
@@ -562,7 +562,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/shared",
@@ -574,7 +574,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/shared",
@@ -586,7 +586,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/shared",
@@ -598,7 +598,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/shared",
@@ -610,7 +610,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/shared",
@@ -622,7 +622,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -634,7 +634,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -646,7 +646,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -658,7 +658,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -670,7 +670,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -682,7 +682,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -694,7 +694,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -706,7 +706,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -718,7 +718,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -730,7 +730,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0053
+      "epss": 0.0067
     },
     {
       "name": "@intlify/vue-i18n-core",
@@ -742,7 +742,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0053
+      "epss": 0.0067
     },
     {
       "name": "@libp2p/crypto",
@@ -930,7 +930,7 @@
       "cwe": "CWE-306",
       "sev": "high",
       "note": "Mobile Next: HTTP server mode is reachable from the network without authentication",
-      "epss": 0.0063
+      "epss": 0.007
     },
     {
       "name": "@modelcontextprotocol/client",
@@ -1060,7 +1060,7 @@
       "cwe": "CWE-613",
       "sev": "high",
       "note": "OpenA2A AIM: Delegation verification does not enforce the signed expiry window (expired delegations verify as valid)",
-      "epss": 0.008
+      "epss": 0.0086
     },
     {
       "name": "@openeudi/openid4vp",
@@ -1082,7 +1082,7 @@
       "cwe": "CWE-295",
       "sev": "high",
       "note": "dcap-qvl: Unauthenticated CRL handling in the JavaScript verifier allows DCAP certificate-revocation bypass",
-      "epss": 0.0047
+      "epss": 0.005
     },
     {
       "name": "@phala/dcap-qvl",
@@ -1163,7 +1163,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9405
+      "epss": 0.9543
     },
     {
       "name": "@react-native-community/cli",
@@ -1176,7 +1176,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9405
+      "epss": 0.9543
     },
     {
       "name": "@react-native-community/cli",
@@ -1189,7 +1189,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9405
+      "epss": 0.9543
     },
     {
       "name": "@react-native-community/cli-server-api",
@@ -1202,7 +1202,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9405
+      "epss": 0.9543
     },
     {
       "name": "@react-native-community/cli-server-api",
@@ -1215,7 +1215,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9405
+      "epss": 0.9543
     },
     {
       "name": "@react-native-community/cli-server-api",
@@ -1228,7 +1228,7 @@
       "sev": "critical",
       "note": "@react-native-community/cli has arbitrary OS command injection",
       "kev": true,
-      "epss": 0.9405
+      "epss": 0.9543
     },
     {
       "name": "@saulx/utils",
@@ -1251,7 +1251,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "Signal K resources API path traversal can disclose the JWT signing secret and enable remote code execution",
-      "epss": 0.0229
+      "epss": 0.0234
     },
     {
       "name": "@siteboon/claude-code-ui",
@@ -1869,7 +1869,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Eclipse Theia: SSRF and internal response disclosure via request-service RPC",
-      "epss": 0.003
+      "epss": 0.0042
     },
     {
       "name": "@theia/request",
@@ -1881,7 +1881,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Eclipse Theia: SSRF and internal response disclosure via request-service RPC",
-      "epss": 0.003
+      "epss": 0.0042
     },
     {
       "name": "@theia/terminal",
@@ -1966,7 +1966,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Waline: UserList stored XSS via unescaped commenter fields",
-      "epss": 0.0027
+      "epss": 0.0029
     },
     {
       "name": "@wbce-d9/api",
@@ -2222,7 +2222,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata",
-      "epss": 0.0039
+      "epss": 0.0043
     },
     {
       "name": "browser-use",
@@ -2234,7 +2234,7 @@
       "cwe": "CWE-187",
       "sev": "high",
       "note": "browser-use: SecurityWatchdog allowed-domains bypass through raw URL prefix matching",
-      "epss": 0.0048
+      "epss": 0.0068
     },
     {
       "name": "budibase",
@@ -2256,7 +2256,7 @@
       "cwe": "CWE-290",
       "sev": "high",
       "note": "chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands",
-      "epss": 0.0049
+      "epss": 0.0052
     },
     {
       "name": "code-review-mcp-server",
@@ -2289,7 +2289,7 @@
       "cwe": "CWE-190",
       "sev": "high",
       "note": "codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity",
-      "epss": 0.0024
+      "epss": 0.0043
     },
     {
       "name": "coder.coder-remote",
@@ -2383,7 +2383,7 @@
       "cwe": "CWE-78",
       "sev": "high",
       "note": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
-      "epss": 0.0082
+      "epss": 0.011
     },
     {
       "name": "cross-spawn",
@@ -2395,7 +2395,7 @@
       "cwe": "CWE-78",
       "sev": "high",
       "note": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
-      "epss": 0.0082
+      "epss": 0.011
     },
     {
       "name": "cross-spawn",
@@ -2498,7 +2498,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
-      "epss": 0.0117
+      "epss": 0.0116
     },
     {
       "name": "domutils",
@@ -2510,7 +2510,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "domutils: Nested feed items multiply media objects in getFeed()",
-      "epss": 0.0146
+      "epss": 0.015
     },
     {
       "name": "domutils",
@@ -2522,7 +2522,7 @@
       "cwe": "CWE-407",
       "sev": "high",
       "note": "domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()",
-      "epss": 0.0137
+      "epss": 0.0138
     },
     {
       "name": "domutils",
@@ -2586,7 +2586,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
-      "epss": 0.0092
+      "epss": 0.0096
     },
     {
       "name": "engine.io",
@@ -2597,7 +2597,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "Socket.IO: Engine.IO DoS via memory exhaustion",
-      "epss": 0.0081
+      "epss": 0.0107
     },
     {
       "name": "ep_etherpad-lite",
@@ -2609,7 +2609,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "Etherpad: Pre-auth arbitrary file read",
-      "epss": 0.0388
+      "epss": 0.042
     },
     {
       "name": "es-toolkit",
@@ -2833,7 +2833,7 @@
       "cwe": "CWE-94",
       "sev": "high",
       "note": "Handlebars.js has JavaScript Injection via AST Type Confusion when passing an object as dynamic partial",
-      "epss": 0.0077
+      "epss": 0.0079
     },
     {
       "name": "handlebars",
@@ -2844,7 +2844,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Handlebars.js has JavaScript Injection in CLI Precompiler via Unescaped Names and Options",
-      "epss": 0.0033
+      "epss": 0.0034
     },
     {
       "name": "hfs",
@@ -2857,7 +2857,7 @@
       "sev": "critical",
       "note": "Rejetto HFS: Predictable session signing enables remote code execution",
       "kev": true,
-      "epss": 0.5559
+      "epss": 0.6428
     },
     {
       "name": "html-minifier",
@@ -2903,7 +2903,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
-      "epss": 0.0102
+      "epss": 0.0132
     },
     {
       "name": "http-proxy-middleware",
@@ -2915,7 +2915,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
-      "epss": 0.0102
+      "epss": 0.0132
     },
     {
       "name": "http-proxy-middleware",
@@ -2927,7 +2927,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
-      "epss": 0.0102
+      "epss": 0.0132
     },
     {
       "name": "install-artifact-from-github",
@@ -2960,7 +2960,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "isomorphic-git: NTFS .git::$INDEX_ALLOCATION alias bypass writes into the active gitdir",
-      "epss": 0.0088
+      "epss": 0.0087
     },
     {
       "name": "isomorphic-git",
@@ -2993,7 +2993,7 @@
       "cwe": "CWE-306",
       "sev": "high",
       "note": "Kanban: Command Execution via `runCommand` API is possible through DNS Rebinding",
-      "epss": 0.0035
+      "epss": 0.0036
     },
     {
       "name": "keyguard-express",
@@ -3027,7 +3027,7 @@
       "cwe": "CWE-1333",
       "sev": "high",
       "note": "Mammoth.js: style-map tokenizer regular expression denial of service",
-      "epss": 0.0036
+      "epss": 0.0035
     },
     {
       "name": "maplibre-gl",
@@ -3038,7 +3038,7 @@
       "cwe": "CWE-79",
       "sev": "critical",
       "note": "MapLibre GL JS: XSS Sanitizer Bypass in DOM.sanitize() via Live NamedNodeMap Removal Skip",
-      "epss": 0.004
+      "epss": 0.0042
     },
     {
       "name": "maplibre-gl",
@@ -3050,7 +3050,7 @@
       "cwe": "CWE-79",
       "sev": "critical",
       "note": "MapLibre GL JS: XSS Sanitizer Bypass in DOM.sanitize() via Live NamedNodeMap Removal Skip",
-      "epss": 0.004
+      "epss": 0.0042
     },
     {
       "name": "math-codegen",
@@ -3061,7 +3061,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "Remote Code Execution (RCE) via String Literal Injection into math-codegen",
-      "epss": 0.0041
+      "epss": 0.004
     },
     {
       "name": "mcp-remote",
@@ -3096,7 +3096,7 @@
       "cwe": "CWE-78",
       "sev": "high",
       "note": "mcp-ssh-manager: Remote code execution (RCE) via command injection in the backup subsystem",
-      "epss": 0.0123
+      "epss": 0.0131
     },
     {
       "name": "mcp-ssh-manager",
@@ -3107,7 +3107,7 @@
       "cwe": "CWE-78",
       "sev": "high",
       "note": "mcp-ssh-manager: Command injection in database helpers (ssh_db_list / ssh_db_dump / ssh_db_import)",
-      "epss": 0.007
+      "epss": 0.0091
     },
     {
       "name": "middleware-if-unless",
@@ -3344,7 +3344,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
-      "epss": 0.0069
+      "epss": 0.0092
     },
     {
       "name": "mongoose",
@@ -3356,7 +3356,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
-      "epss": 0.0069
+      "epss": 0.0092
     },
     {
       "name": "muhammara",
@@ -3378,7 +3378,7 @@
       "cwe": "CWE-89",
       "sev": "high",
       "note": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
-      "epss": 0.0078
+      "epss": 0.0074
     },
     {
       "name": "mysql2",
@@ -3494,7 +3494,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "n8n: Expression Sandbox Escape Leads to RCE",
-      "epss": 0.1057
+      "epss": 0.1058
     },
     {
       "name": "n8n",
@@ -3506,7 +3506,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "n8n: Expression Sandbox Escape Leads to RCE",
-      "epss": 0.1057
+      "epss": 0.1058
     },
     {
       "name": "n8n",
@@ -3518,7 +3518,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "n8n: Expression Sandbox Escape Leads to RCE",
-      "epss": 0.1057
+      "epss": 0.1058
     },
     {
       "name": "n8n",
@@ -3599,7 +3599,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "n8n: Expression Sandbox Escape Leads to RCE",
-      "epss": 0.1057
+      "epss": 0.1058
     },
     {
       "name": "n8n-workflow",
@@ -3611,7 +3611,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "n8n: Expression Sandbox Escape Leads to RCE",
-      "epss": 0.1057
+      "epss": 0.1058
     },
     {
       "name": "n8n-workflow",
@@ -3623,7 +3623,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "n8n: Expression Sandbox Escape Leads to RCE",
-      "epss": 0.1057
+      "epss": 0.1058
     },
     {
       "name": "napi-postinstall",
@@ -3658,7 +3658,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.997
+      "epss": 0.9903
     },
     {
       "name": "next",
@@ -3671,7 +3671,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.997
+      "epss": 0.9903
     },
     {
       "name": "next",
@@ -3684,7 +3684,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.997
+      "epss": 0.9903
     },
     {
       "name": "next",
@@ -3697,7 +3697,7 @@
       "sev": "critical",
       "note": "Authorization Bypass in Next.js Middleware",
       "kev": true,
-      "epss": 0.997
+      "epss": 0.9903
     },
     {
       "name": "next",
@@ -3857,7 +3857,7 @@
       "cwe": "CWE-88",
       "sev": "high",
       "note": "OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup",
-      "epss": 0.0013
+      "epss": 0.0014
     },
     {
       "name": "openclaw",
@@ -3989,7 +3989,7 @@
       "cwe": "CWE-407",
       "sev": "high",
       "note": "PapaParse: quadratic-time quoted CSV parsing causes denial of service",
-      "epss": 0.0068
+      "epss": 0.0067
     },
     {
       "name": "parse-nested-form-data",
@@ -4045,7 +4045,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "parse5: denial of service through incorrect low-surrogate pairing",
-      "epss": 0.0065
+      "epss": 0.0064
     },
     {
       "name": "petite-vue-i18n",
@@ -4057,7 +4057,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "petite-vue-i18n",
@@ -4069,7 +4069,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "petite-vue-i18n",
@@ -4081,7 +4081,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "petite-vue-i18n",
@@ -4093,7 +4093,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "petite-vue-i18n",
@@ -4105,7 +4105,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "petite-vue-i18n",
@@ -4117,7 +4117,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "petite-vue-i18n",
@@ -4129,7 +4129,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "petite-vue-i18n",
@@ -4141,7 +4141,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "petite-vue-i18n",
@@ -4153,7 +4153,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0053
+      "epss": 0.0067
     },
     {
       "name": "petite-vue-i18n",
@@ -4165,7 +4165,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0053
+      "epss": 0.0067
     },
     {
       "name": "picomatch",
@@ -4188,7 +4188,7 @@
       "cwe": "CWE-674",
       "sev": "high",
       "note": "plist has uncontrolled recursion in its binary property-list parser",
-      "epss": 0.0052
+      "epss": 0.0089
     },
     {
       "name": "pnpm",
@@ -4200,7 +4200,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store",
-      "epss": 0.0137
+      "epss": 0.0141
     },
     {
       "name": "pnpm",
@@ -4315,7 +4315,7 @@
       "cwe": "CWE-306",
       "sev": "critical",
       "note": "npm PraisonAI MCPServer exposes unauthenticated HTTP tools/call",
-      "epss": 0.0052
+      "epss": 0.0051
     },
     {
       "name": "praisonai",
@@ -4349,7 +4349,7 @@
       "cwe": "CWE-407",
       "sev": "high",
       "note": "probe-image-size EXIF sub-IFD fan-out blocks the event loop (9.6 KB JPEG, 23 s)",
-      "epss": 0.012
+      "epss": 0.0128
     },
     {
       "name": "probe-image-size",
@@ -4416,7 +4416,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
-      "epss": 0.0162
+      "epss": 0.0175
     },
     {
       "name": "react-router",
@@ -4428,7 +4428,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
-      "epss": 0.0162
+      "epss": 0.0175
     },
     {
       "name": "react-router",
@@ -4527,7 +4527,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-parcel",
@@ -4539,7 +4539,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-parcel",
@@ -4551,7 +4551,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-parcel",
@@ -4563,7 +4563,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-turbopack",
@@ -4614,7 +4614,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-turbopack",
@@ -4626,7 +4626,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-turbopack",
@@ -4638,7 +4638,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-turbopack",
@@ -4650,7 +4650,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-webpack",
@@ -4701,7 +4701,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-webpack",
@@ -4713,7 +4713,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-webpack",
@@ -4725,7 +4725,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "react-server-dom-webpack",
@@ -4737,7 +4737,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "React: Unauthenticated Remote Code Execution in React Server Components",
-      "epss": 0.0315
+      "epss": 0.0655
     },
     {
       "name": "ruflo",
@@ -4748,7 +4748,7 @@
       "cwe": "CWE-78",
       "sev": "critical",
       "note": "ruflo MCP bridge allows unauthenticated remote code execution in default Docker Compose deployments",
-      "epss": 0.3308
+      "epss": 0.3923
     },
     {
       "name": "seroval",
@@ -4772,7 +4772,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "Signal K resources API path traversal can disclose the JWT signing secret and enable remote code execution",
-      "epss": 0.0229
+      "epss": 0.0234
     },
     {
       "name": "snowflake-sdk",
@@ -4830,7 +4830,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
-      "epss": 0.008
+      "epss": 0.0085
     },
     {
       "name": "tar",
@@ -4841,7 +4841,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
-      "epss": 0.0081
+      "epss": 0.0088
     },
     {
       "name": "tar",
@@ -4852,7 +4852,7 @@
       "cwe": "CWE-409",
       "sev": "high",
       "note": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
-      "epss": 0.0065
+      "epss": 0.0069
     },
     {
       "name": "tar",
@@ -4863,7 +4863,7 @@
       "cwe": "CWE-158",
       "sev": "high",
       "note": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
-      "epss": 0.007
+      "epss": 0.0069
     },
     {
       "name": "tar",
@@ -4886,7 +4886,7 @@
       "cwe": "CWE-436",
       "sev": "high",
       "note": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
-      "epss": 0.0069
+      "epss": 0.0073
     },
     {
       "name": "tar",
@@ -4897,7 +4897,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
-      "epss": 0.0117
+      "epss": 0.0116
     },
     {
       "name": "tar",
@@ -4919,7 +4919,7 @@
       "cwe": "CWE-401",
       "sev": "high",
       "note": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
-      "epss": 0.0087
+      "epss": 0.0085
     },
     {
       "name": "tar",
@@ -4931,7 +4931,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
-      "epss": 0.0084
+      "epss": 0.0083
     },
     {
       "name": "tar",
@@ -4943,7 +4943,7 @@
       "cwe": "CWE-1284",
       "sev": "high",
       "note": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
-      "epss": 0.0089
+      "epss": 0.0088
     },
     {
       "name": "tar",
@@ -4954,7 +4954,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
-      "epss": 0.0092
+      "epss": 0.0093
     },
     {
       "name": "tar",
@@ -4977,7 +4977,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
-      "epss": 0.0094
+      "epss": 0.0093
     },
     {
       "name": "tar",
@@ -4988,7 +4988,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
-      "epss": 0.0094
+      "epss": 0.0093
     },
     {
       "name": "tar",
@@ -5000,7 +5000,7 @@
       "cwe": "CWE-59",
       "sev": "high",
       "note": "node-tar: Nested symlink target can escape node-tar extraction root",
-      "epss": 0.0092
+      "epss": 0.0093
     },
     {
       "name": "tar",
@@ -5012,7 +5012,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
-      "epss": 0.0094
+      "epss": 0.0093
     },
     {
       "name": "tar",
@@ -5024,7 +5024,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
-      "epss": 0.0094
+      "epss": 0.0093
     },
     {
       "name": "tar",
@@ -5036,7 +5036,7 @@
       "cwe": "CWE-667",
       "sev": "high",
       "note": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
-      "epss": 0.0059
+      "epss": 0.0058
     },
     {
       "name": "tar",
@@ -5048,7 +5048,7 @@
       "cwe": "CWE-667",
       "sev": "high",
       "note": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
-      "epss": 0.0067
+      "epss": 0.0066
     },
     {
       "name": "tedious",
@@ -5059,7 +5059,7 @@
       "cwe": "CWE-1284",
       "sev": "high",
       "note": "tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE",
-      "epss": 0.0096
+      "epss": 0.0098
     },
     {
       "name": "tedious",
@@ -5309,7 +5309,7 @@
       "cwe": "CWE-494",
       "sev": "high",
       "note": "Vite+: Code Execution via an Unverified Package Manager Download from a Repository-Named Registry",
-      "epss": 0.0031
+      "epss": 0.003
     },
     {
       "name": "vite-plus",
@@ -5398,7 +5398,7 @@
       "cwe": "CWE-94",
       "sev": "critical",
       "note": "vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function",
-      "epss": 0.0053
+      "epss": 0.0062
     },
     {
       "name": "vm2",
@@ -5448,7 +5448,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "vue-i18n",
@@ -5460,7 +5460,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "vue-i18n",
@@ -5472,7 +5472,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "vue-i18n",
@@ -5484,7 +5484,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
-      "epss": 0.0028
+      "epss": 0.003
     },
     {
       "name": "vue-i18n",
@@ -5496,7 +5496,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "vue-i18n",
@@ -5508,7 +5508,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "vue-i18n",
@@ -5520,7 +5520,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "vue-i18n",
@@ -5532,7 +5532,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "epss": 0.0043
+      "epss": 0.0055
     },
     {
       "name": "vue-i18n",
@@ -5544,7 +5544,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0053
+      "epss": 0.0067
     },
     {
       "name": "vue-i18n",
@@ -5556,7 +5556,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0053
+      "epss": 0.0067
     },
     {
       "name": "vue-i18n",
@@ -5568,7 +5568,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0053
+      "epss": 0.0067
     },
     {
       "name": "vue-i18n-bridge",
@@ -5579,7 +5579,7 @@
       "cwe": "CWE-915",
       "sev": "high",
       "note": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "epss": 0.0053
+      "epss": 0.0067
     },
     {
       "name": "webpack-dev-middleware",
@@ -5613,7 +5613,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
-      "epss": 0.0062
+      "epss": 0.0081
     },
     {
       "name": "websocket-driver",
@@ -5624,7 +5624,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
-      "epss": 0.0052
+      "epss": 0.0081
     },
     {
       "name": "websocket-driver",
@@ -5635,7 +5635,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
-      "epss": 0.0062
+      "epss": 0.0083
     },
     {
       "name": "websocket-driver",
@@ -5646,7 +5646,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
-      "epss": 0.0062
+      "epss": 0.0081
     },
     {
       "name": "websocket-driver",
@@ -5657,7 +5657,7 @@
       "cwe": "CWE-248",
       "sev": "critical",
       "note": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
-      "epss": 0.0064
+      "epss": 0.0081
     },
     {
       "name": "websocket-driver",
@@ -5668,7 +5668,7 @@
       "cwe": "CWE-248",
       "sev": "high",
       "note": "websocket-driver: Denial of service triggered by client sending a single pong frame",
-      "epss": 0.0061
+      "epss": 0.008
     },
     {
       "name": "websocket-driver",
@@ -5701,7 +5701,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
-      "epss": 0.0127
+      "epss": 0.0125
     },
     {
       "name": "ws",
@@ -5760,7 +5760,7 @@
       "sev": "critical",
       "note": "Xen Orchestra: Empty-object login token",
       "kev": true,
-      "epss": 0.3332
+      "epss": 0.5227
     }
   ],
   "pip": [
@@ -5774,7 +5774,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "AbstractIntegratedModule: Pickle loads Security Vulnerability in the P2P Layer",
-      "epss": 0.0099
+      "epss": 0.0113
     },
     {
       "name": "agenta",
@@ -5797,7 +5797,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "AIT-GUI route chain allows unauthenticated Python execution in server process",
-      "epss": 0.0105
+      "epss": 0.0107
     },
     {
       "name": "ajenti.plugin.core",
@@ -5889,7 +5889,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "Bracex: Denial of Service via Uncontrolled Recursion When Gathering Literals",
-      "epss": 0.0126
+      "epss": 0.0124
     },
     {
       "name": "bracex",
@@ -5923,7 +5923,7 @@
       "cwe": "CWE-532",
       "sev": "high",
       "note": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
-      "epss": 0.004
+      "epss": 0.0042
     },
     {
       "name": "brotli",
@@ -5961,7 +5961,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "certifi bundles emSign root CAs with compromised intermediate CA keys",
-      "epss": 0.0035
+      "epss": 0.0046
     },
     {
       "name": "chainlit",
@@ -5994,7 +5994,7 @@
       "cwe": "CWE-190",
       "sev": "high",
       "note": "codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity",
-      "epss": 0.0024
+      "epss": 0.0043
     },
     {
       "name": "crawl4ai",
@@ -6109,7 +6109,7 @@
       "cwe": "CWE-269",
       "sev": "high",
       "note": "Delegated django CMS administrators can take over superuser accounts",
-      "epss": 0.0119
+      "epss": 0.0128
     },
     {
       "name": "django-cms",
@@ -6121,7 +6121,7 @@
       "cwe": "CWE-269",
       "sev": "high",
       "note": "Delegated django CMS administrators can take over superuser accounts",
-      "epss": 0.0119
+      "epss": 0.0128
     },
     {
       "name": "django-cms",
@@ -6228,7 +6228,7 @@
       "cwe": "CWE-74",
       "sev": "high",
       "note": "Docutils has TeX injection in the LaTeX writer through image URIs",
-      "epss": 0.0068
+      "epss": 0.007
     },
     {
       "name": "electrum",
@@ -6250,7 +6250,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "ESPHome: XSS via malformed SSID in the captive portal",
-      "epss": 0.0064
+      "epss": 0.0063
     },
     {
       "name": "everos",
@@ -6261,7 +6261,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
-      "epss": 0.0079
+      "epss": 0.0081
     },
     {
       "name": "everos",
@@ -6273,7 +6273,7 @@
       "cwe": "CWE-22",
       "sev": "high",
       "note": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
-      "epss": 0.0079
+      "epss": 0.0081
     },
     {
       "name": "executor-engine",
@@ -6304,7 +6304,7 @@
       "cwe": "CWE-502",
       "sev": "critical",
       "note": "Feast vulnerable to arbitrary code execution via unsafe deserialization of dill-serialized UDFs",
-      "epss": 0.0076
+      "epss": 0.0093
     },
     {
       "name": "fickling",
@@ -6378,7 +6378,7 @@
       "cwe": "CWE-22",
       "sev": "critical",
       "note": "Flyto2 Core: Arbitrary file write via unguarded data.*/file.* modules (incomplete fix of CVE-2026-67429)",
-      "epss": 0.0077
+      "epss": 0.0076
     },
     {
       "name": "flyto-core",
@@ -6455,7 +6455,7 @@
       "sev": "critical",
       "note": "GPUStack: Authentication bypass via trusted loopback source (reverse-proxy TCP peer or X-GPUStack-Real-IP header) grants unauthenticated admin",
       "kev": true,
-      "epss": 0.2014
+      "epss": 0.2177
     },
     {
       "name": "gradio",
@@ -6513,7 +6513,7 @@
       "cwe": "CWE-346",
       "sev": "critical",
       "note": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
-      "epss": 0.0145
+      "epss": 0.0149
     },
     {
       "name": "jupyter-mcp-server",
@@ -6535,7 +6535,7 @@
       "cwe": "CWE-350",
       "sev": "critical",
       "note": "Jupyter MCP Server: Browser DNS rebinding can hijack the Jupyter backend through management routes",
-      "epss": 0.005
+      "epss": 0.011
     },
     {
       "name": "jupyterlab",
@@ -6735,7 +6735,7 @@
       "sev": "high",
       "note": "LiteLLM has a sandbox escape in custom-code guardrail",
       "kev": true,
-      "epss": 0.8403
+      "epss": 0.9699
     },
     {
       "name": "litellm",
@@ -6748,7 +6748,7 @@
       "sev": "critical",
       "note": "LiteLLM has SQL Injection in Proxy API key verification",
       "kev": true,
-      "epss": 0.897
+      "epss": 0.9127
     },
     {
       "name": "litellm",
@@ -6942,7 +6942,7 @@
       "cwe": "CWE-78",
       "sev": "high",
       "note": "mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)",
-      "epss": 0.0118
+      "epss": 0.0128
     },
     {
       "name": "mem0ai",
@@ -8287,7 +8287,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "pypdf allows excessive memory use through crafted CMap entries",
-      "epss": 0.0084
+      "epss": 0.0086
     },
     {
       "name": "pypdf",
@@ -8912,7 +8912,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "svglib: Unbounded Recursive Fragment Expansion and Exponential DoS via Internal <image href=\"#...\"> Vector References in SvgRenderer.renderNode()",
-      "epss": 0.0075
+      "epss": 0.0101
     },
     {
       "name": "svglib",
@@ -10492,7 +10492,7 @@
       "cwe": "CWE-409",
       "sev": "high",
       "note": "JWT vulnerable to memory exhaustion through unbounded JWE decompression",
-      "epss": 0.0089
+      "epss": 0.0108
     },
     {
       "name": "io.micronaut:micronaut-http-client",
@@ -10695,7 +10695,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "Undertow denial of service via WebSocket permessage-deflate buffer growth",
-      "epss": 0.0084
+      "epss": 0.0091
     },
     {
       "name": "io.undertow:undertow-core",
@@ -10707,7 +10707,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "Undertow denial of service via WebSocket permessage-deflate buffer growth",
-      "epss": 0.0084
+      "epss": 0.0091
     },
     {
       "name": "io.undertow:undertow-core",
@@ -10719,7 +10719,7 @@
       "cwe": "CWE-770",
       "sev": "high",
       "note": "Undertow denial of service via WebSocket permessage-deflate buffer growth",
-      "epss": 0.0084
+      "epss": 0.0091
     },
     {
       "name": "net.snowflake:snowflake-jdbc",
@@ -11213,7 +11213,7 @@
       "cwe": "CWE-400",
       "sev": "critical",
       "note": "Apache Kafka generated protocol readers allow excessive array preallocation",
-      "epss": 0.0059
+      "epss": 0.0057
     },
     {
       "name": "org.apache.kafka:kafka_2.12",
@@ -11225,7 +11225,7 @@
       "cwe": "CWE-770",
       "sev": "critical",
       "note": "Apache Kafka: Broker OutOfMemoryError via tagged-field allocation amplification in flexible protocol request parsing",
-      "epss": 0.0054
+      "epss": 0.0052
     },
     {
       "name": "org.apache.kafka:kafka_2.13",
@@ -11237,7 +11237,7 @@
       "cwe": "CWE-400",
       "sev": "critical",
       "note": "Apache Kafka generated protocol readers allow excessive array preallocation",
-      "epss": 0.0059
+      "epss": 0.0057
     },
     {
       "name": "org.apache.kafka:kafka_2.13",
@@ -11249,7 +11249,7 @@
       "cwe": "CWE-400",
       "sev": "critical",
       "note": "Apache Kafka generated protocol readers allow excessive array preallocation",
-      "epss": 0.0059
+      "epss": 0.0057
     },
     {
       "name": "org.apache.kafka:kafka_2.13",
@@ -11261,7 +11261,7 @@
       "cwe": "CWE-770",
       "sev": "critical",
       "note": "Apache Kafka: Broker OutOfMemoryError via tagged-field allocation amplification in flexible protocol request parsing",
-      "epss": 0.0054
+      "epss": 0.0052
     },
     {
       "name": "org.apache.kafka:kafka_2.13",
@@ -11273,7 +11273,7 @@
       "cwe": "CWE-770",
       "sev": "critical",
       "note": "Apache Kafka: Broker OutOfMemoryError via tagged-field allocation amplification in flexible protocol request parsing",
-      "epss": 0.0054
+      "epss": 0.0052
     },
     {
       "name": "org.apache.kafka:kafka-clients",
@@ -11309,7 +11309,7 @@
       "cwe": "CWE-400",
       "sev": "critical",
       "note": "Apache Kafka generated protocol readers allow excessive array preallocation",
-      "epss": 0.0059
+      "epss": 0.0057
     },
     {
       "name": "org.apache.kafka:kafka-clients",
@@ -11321,7 +11321,7 @@
       "cwe": "CWE-400",
       "sev": "critical",
       "note": "Apache Kafka generated protocol readers allow excessive array preallocation",
-      "epss": 0.0059
+      "epss": 0.0057
     },
     {
       "name": "org.apache.kafka:kafka-clients",
@@ -11333,7 +11333,7 @@
       "cwe": "CWE-770",
       "sev": "critical",
       "note": "Apache Kafka: Broker OutOfMemoryError via tagged-field allocation amplification in flexible protocol request parsing",
-      "epss": 0.0054
+      "epss": 0.0052
     },
     {
       "name": "org.apache.kafka:kafka-clients",
@@ -11345,7 +11345,7 @@
       "cwe": "CWE-770",
       "sev": "critical",
       "note": "Apache Kafka: Broker OutOfMemoryError via tagged-field allocation amplification in flexible protocol request parsing",
-      "epss": 0.0054
+      "epss": 0.0052
     },
     {
       "name": "org.apache.struts:struts2-bean-validation-plugin",
@@ -14684,7 +14684,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.2001
+      "epss": 0.8011
     },
     {
       "name": "github.com/argoproj/argo-cd/v2",
@@ -14697,7 +14697,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.2001
+      "epss": 0.8011
     },
     {
       "name": "github.com/argoproj/argo-cd/v2",
@@ -14710,7 +14710,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.2001
+      "epss": 0.8011
     },
     {
       "name": "github.com/argoproj/argo-cd/v2/server",
@@ -14723,7 +14723,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.2001
+      "epss": 0.8011
     },
     {
       "name": "github.com/argoproj/argo-cd/v2/server",
@@ -14736,7 +14736,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.2001
+      "epss": 0.8011
     },
     {
       "name": "github.com/argoproj/argo-cd/v2/server",
@@ -14749,7 +14749,7 @@
       "sev": "high",
       "note": "Unauthenticated Access to sensitive settings in Argo CD",
       "kev": true,
-      "epss": 0.2001
+      "epss": 0.8011
     },
     {
       "name": "github.com/argoproj/argo-workflows",
@@ -14929,7 +14929,7 @@
       "cwe": "CWE-295",
       "sev": "high",
       "note": "Docker Engine insecure-registry fallback via malicious DNS responses",
-      "epss": 0.0009
+      "epss": 0.0011
     },
     {
       "name": "github.com/drakkan/sftpgo",
@@ -15477,7 +15477,7 @@
       "cwe": "CWE-295",
       "sev": "high",
       "note": "Docker Engine insecure-registry fallback via malicious DNS responses",
-      "epss": 0.0009
+      "epss": 0.0011
     },
     {
       "name": "github.com/mysteriumnetwork/node",
@@ -16465,7 +16465,7 @@
       "cwe": "CWE-1284",
       "sev": "high",
       "note": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes",
-      "epss": 0.0045
+      "epss": 0.0062
     },
     {
       "name": "apollo-router",
@@ -16477,7 +16477,7 @@
       "cwe": "CWE-1284",
       "sev": "high",
       "note": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes",
-      "epss": 0.0045
+      "epss": 0.0062
     },
     {
       "name": "apollo-router",
@@ -16489,7 +16489,7 @@
       "cwe": "CWE-20",
       "sev": "high",
       "note": "Apollo Router: Stack overflow (DoS) in query planner via duplicate `@defer` labels",
-      "epss": 0.0121
+      "epss": 0.0139
     },
     {
       "name": "apollo-router",
@@ -16501,7 +16501,7 @@
       "cwe": "CWE-20",
       "sev": "high",
       "note": "Apollo Router: Stack overflow (DoS) in query planner via duplicate `@defer` labels",
-      "epss": 0.0121
+      "epss": 0.0139
     },
     {
       "name": "arrayref",
@@ -16604,7 +16604,7 @@
       "cwe": "CWE-306",
       "sev": "high",
       "note": "fastCRW: Admin and metrics routes are not covered by API key authentication, and CORS defaults to permissive",
-      "epss": 0.0059
+      "epss": 0.0066
     },
     {
       "name": "crw-server",
