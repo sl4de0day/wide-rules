@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T12:37:55.200Z",
+  "generatedAt": "2026-12-27T21:52:13.186Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -1093,7 +1093,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.0021
+      "epss": 0.0022
     },
     {
       "name": "@phala/dcap-qvl-node",
@@ -1104,7 +1104,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.0021
+      "epss": 0.0022
     },
     {
       "name": "@phala/dcap-qvl-node",
@@ -1115,7 +1115,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.0021
+      "epss": 0.0022
     },
     {
       "name": "@phala/dcap-qvl-web",
@@ -1126,7 +1126,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.0021
+      "epss": 0.0022
     },
     {
       "name": "@phala/dcap-qvl-web",
@@ -1137,7 +1137,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.0021
+      "epss": 0.0022
     },
     {
       "name": "@pkgr/core",
@@ -6016,7 +6016,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.0021
+      "epss": 0.0022
     },
     {
       "name": "dfir-unfurl",
@@ -16626,7 +16626,7 @@
       "cwe": "CWE-295",
       "sev": "critical",
       "note": "dcap-qvl has Missing Verification for QE Identity",
-      "epss": 0.0021
+      "epss": 0.0022
     },
     {
       "name": "fulgur",
