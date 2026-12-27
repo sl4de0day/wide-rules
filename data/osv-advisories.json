@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T04:12:41.273Z",
+  "generatedAt": "2026-12-27T12:37:55.200Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -6607,7 +6607,7 @@
       "sev": "critical",
       "note": "Langflow CORS misconfiguration enables Account Takeover and RCE",
       "kev": true,
-      "epss": 0.9366
+      "epss": 0.944
     },
     {
       "name": "langflow",
