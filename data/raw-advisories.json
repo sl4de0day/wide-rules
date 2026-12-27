@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T04:12:41.273Z",
+  "generatedAt": "2026-12-27T12:37:55.200Z",
   "count": 1000,
   "advisories": [
     {
@@ -1209,7 +1209,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.9366
+      "epss": 0.944
     },
     {
       "id": "CVE-2026-42208",
@@ -28549,6 +28549,45 @@
       ],
       "kev": false,
       "epss": 0.0067
+    },
+    {
+      "id": "CVE-2026-138383",
+      "ghsaId": "GHSA-9fgc-pq3h-6vf8",
+      "cve": "CVE-2026-138383",
+      "cwe": "CWE-770",
+      "sev": "low",
+      "summary": "Gokapi file request MaxSize limit bypass via apiChunkUploadRequestComplete",
+      "description": "Gokapi 2.2.4 contains an incomplete fix for CVE-2026-30961 that allows guests holding file request links to bypass the per-file MaxSize limit through apiChunkUploadRequestComplete. Attackers can upload chunks through a link with a larger limit and complete via a smaller-limit link, storing oversized files and consuming server storage.",
+      "publishedAt": "2026-11-29T18:31:31Z",
+      "updatedAt": "2026-12-27T05:08:19Z",
+      "url": "https://github.com/advisories/GHSA-9fgc-pq3h-6vf8",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-138383",
+        "https://github.com/Forceu/Gokapi/commit/88827deda9637ea1bc0706bf18f8d22343814fce",
+        "https://github.com/Forceu/Gokapi",
+        "https://github.com/Forceu/Gokapi/blob/9a4b289c604198c05589e34314e889d2c25386d8/internal/webserver/api/Api.go#L522-L541",
+        "https://www.vulncheck.com/advisories/gokapi-2.2.4-file-request-maxsize-limit-bypass-via-apichunkuploadrequestcomplete",
+        "https://github.com/advisories/GHSA-9fgc-pq3h-6vf8"
+      ],
+      "patchUrls": [
+        "https://github.com/Forceu/Gokapi/commit/88827deda9637ea1bc0706bf18f8d22343814fce"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/forceu/gokapi",
+          "ge": "2.2.4",
+          "le": "2.2.4",
+          "id": "CVE-2026-138383",
+          "ghsaId": "GHSA-9fgc-pq3h-6vf8",
+          "cve": "CVE-2026-138383",
+          "cwe": "CWE-770",
+          "sev": "low",
+          "note": "Gokapi file request MaxSize limit bypass via apiChunkUploadRequestComplete"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0066
     },
     {
       "id": "CVE-2026-102288",
@@ -57251,43 +57290,6 @@
       ],
       "kev": false,
       "epss": 0.003
-    },
-    {
-      "id": "CVE-2026-63487",
-      "ghsaId": "GHSA-vm58-h4v3-qw6w",
-      "cve": "CVE-2026-63487",
-      "cwe": "CWE-90",
-      "sev": "high",
-      "summary": "OpenAM: LDAP injection in entitlement REST API",
-      "description": "## Summary\n\nThe entitlement REST API (`/ws/1/entitlement/privilege`) builds LDAP search filters by directly concatenating the user-supplied `filter` query-parameter value, without RFC 4515 escaping (`SearchFilter.getFilter`). Any authenticated user can inject LDAP filter metacharacters (`*`, `(`, `)`, `\\`) into the entitlement/policy search filter.\n\n## Impact\n\n- LDAP filter injection allowing enumeration of entitlement privilege names and metadata.\n- Directory data extraction via blind LDAP injection techniques.\n- Potential authorization impact on policy searches/evaluation.\n- Exploitable by **any authenticated user** (not only administrators).\n\n## Affected / Fix\n\n- Affects OpenAM releases up to and including **16.1.1**.\n- A fix is prepared: the search value is placed into the LDAP filter via safe, RFC 4515-escaped construction (`Filter.equality(...)`).\n\n## Mitigation (before upgrading)\n\n- Restrict access to the entitlement REST endpoint (`/ws/1/entitlement/privilege`) to trusted callers at the reverse proxy / network layer.\n- Limit which accounts can authenticate to and query the entitlement/policy REST API.\n\n## Credit\n\nVulnerability independently discovered and responsibly disclosed by Zhixi \"Jace\" Sun (@manus-use).",
-      "publishedAt": "2026-12-22T19:40:22Z",
-      "updatedAt": "2026-12-22T19:40:26Z",
-      "url": "https://github.com/advisories/GHSA-vm58-h4v3-qw6w",
-      "references": [
-        "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-vm58-h4v3-qw6w",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-63487",
-        "https://github.com/OpenIdentityPlatform/OpenAM/commit/6a5bd8ae0346a6656ab644d31cc3ccf49b1aed64",
-        "https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/16.1.2",
-        "https://github.com/advisories/GHSA-vm58-h4v3-qw6w"
-      ],
-      "patchUrls": [
-        "https://github.com/OpenIdentityPlatform/OpenAM/commit/6a5bd8ae0346a6656ab644d31cc3ccf49b1aed64"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.openidentityplatform.openam:openam-entitlements",
-          "lt": "16.1.2",
-          "id": "CVE-2026-63487",
-          "ghsaId": "GHSA-vm58-h4v3-qw6w",
-          "cve": "CVE-2026-63487",
-          "cwe": "CWE-90",
-          "sev": "high",
-          "note": "OpenAM: LDAP injection in entitlement REST API"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0029
     }
   ]
 }
