@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T14:30:33.670Z",
+  "generatedAt": "2026-12-29T23:03:24.835Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -8,15 +8,15 @@
   ],
   "stats": {
     "total": 2000,
-    "kevCount": 230,
+    "kevCount": 232,
     "highEpssCount": 156,
     "byEcosystem": {
-      "npm": 500,
-      "pip": 307,
-      "maven": 469,
+      "npm": 498,
+      "pip": 300,
+      "maven": 485,
       "go": 166,
-      "cargo": 42,
-      "nuget": 308,
+      "cargo": 43,
+      "nuget": 300,
       "composer": 170,
       "rubygems": 38
     }
@@ -191,15 +191,6 @@
     },
     {
       "name": "@convex-dev/auth",
-      "lt": "0.0.96",
-      "id": "GHSA-579h-4cfp-fh53",
-      "ghsaId": "GHSA-579h-4cfp-fh53",
-      "cwe": "CWE-639",
-      "sev": "high",
-      "note": "convex-dev/auth: Unauthorized cross-table document modification via caller-controlled IDs"
-    },
-    {
-      "name": "@convex-dev/auth",
       "lt": "0.0.99",
       "id": "GHSA-8294-qrgq-r2pw",
       "ghsaId": "GHSA-8294-qrgq-r2pw",
@@ -225,6 +216,251 @@
       "cwe": "CWE-287",
       "sev": "critical",
       "note": "Convex Auth v1: Account takeover with phone sign-in"
+    },
+    {
+      "name": "@cubejs-backend/athena-driver",
+      "lt": "1.4.4",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/athena-driver",
+      "ge": "1.5.0",
+      "lt": "1.6.70",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/athena-driver",
+      "ge": "1.7.0",
+      "lt": "1.7.12",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/dremio-driver",
+      "lt": "1.4.4",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/dremio-driver",
+      "ge": "1.5.0",
+      "lt": "1.6.70",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/dremio-driver",
+      "ge": "1.7.0",
+      "lt": "1.7.12",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/jdbc-driver",
+      "lt": "1.4.4",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/jdbc-driver",
+      "ge": "1.5.0",
+      "lt": "1.6.70",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/jdbc-driver",
+      "ge": "1.7.0",
+      "lt": "1.7.12",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/pinot-driver",
+      "lt": "1.4.4",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/pinot-driver",
+      "ge": "1.5.0",
+      "lt": "1.6.70",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/pinot-driver",
+      "ge": "1.7.0",
+      "lt": "1.7.12",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/prestodb-driver",
+      "lt": "1.4.4",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/prestodb-driver",
+      "ge": "1.5.0",
+      "lt": "1.6.70",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/prestodb-driver",
+      "ge": "1.7.0",
+      "lt": "1.7.12",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/shared",
+      "lt": "1.4.4",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/shared",
+      "ge": "1.5.0",
+      "lt": "1.6.70",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/shared",
+      "ge": "1.7.0",
+      "lt": "1.7.12",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/trino-driver",
+      "lt": "1.4.4",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/trino-driver",
+      "ge": "1.5.0",
+      "lt": "1.6.70",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
+    },
+    {
+      "name": "@cubejs-backend/trino-driver",
+      "ge": "1.7.0",
+      "lt": "1.7.12",
+      "id": "CVE-2026-161194",
+      "ghsaId": "GHSA-hfjj-rfm5-6x53",
+      "cve": "CVE-2026-161194",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "note": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "epss": 0.0071
     },
     {
       "name": "@doist/todoist-mcp",
@@ -1312,7 +1548,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/eslint-plugin-router",
@@ -1325,7 +1561,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/eslint-plugin-start",
@@ -1338,7 +1574,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/history",
@@ -1351,7 +1587,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/nitro-v2-vite-plugin",
@@ -1364,7 +1600,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/react-router",
@@ -1377,7 +1613,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/react-router-devtools",
@@ -1390,7 +1626,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/react-router-ssr-query",
@@ -1403,7 +1639,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/react-start",
@@ -1416,7 +1652,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/react-start-client",
@@ -1429,7 +1665,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/react-start-rsc",
@@ -1442,7 +1678,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/react-start-server",
@@ -1455,7 +1691,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/router-cli",
@@ -1468,7 +1704,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/router-core",
@@ -1481,7 +1717,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/router-devtools",
@@ -1494,7 +1730,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/router-devtools-core",
@@ -1507,7 +1743,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/router-generator",
@@ -1520,7 +1756,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/router-plugin",
@@ -1533,7 +1769,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/router-ssr-query-core",
@@ -1546,7 +1782,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/router-utils",
@@ -1559,7 +1795,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/router-vite-plugin",
@@ -1572,7 +1808,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/solid-router",
@@ -1585,7 +1821,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/solid-router-devtools",
@@ -1598,7 +1834,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/solid-router-ssr-query",
@@ -1611,7 +1847,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/solid-start",
@@ -1624,7 +1860,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/solid-start-client",
@@ -1637,7 +1873,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/solid-start-server",
@@ -1650,7 +1886,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/start-client-core",
@@ -1663,7 +1899,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/start-fn-stubs",
@@ -1676,7 +1912,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/start-plugin-core",
@@ -1689,7 +1925,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/start-server-core",
@@ -1702,7 +1938,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/start-static-server-functions",
@@ -1715,7 +1951,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/start-storage-context",
@@ -1728,7 +1964,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/valibot-adapter",
@@ -1741,7 +1977,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/virtual-file-routes",
@@ -1754,7 +1990,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/vue-router",
@@ -1767,7 +2003,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/vue-router-devtools",
@@ -1780,7 +2016,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/vue-router-ssr-query",
@@ -1793,7 +2029,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/vue-start",
@@ -1806,7 +2042,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/vue-start-client",
@@ -1819,7 +2055,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/vue-start-server",
@@ -1832,7 +2068,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tanstack/zod-adapter",
@@ -1845,7 +2081,7 @@
       "sev": "critical",
       "note": "Malware in @tanstack/* packages exfiltrates cloud credentials, GitHub tokens, and SSH keys",
       "kev": true,
-      "epss": 0.0333
+      "epss": 0.0341
     },
     {
       "name": "@tapflowio/relay",
@@ -1855,7 +2091,8 @@
       "cve": "CVE-2026-161176",
       "cwe": "CWE-770",
       "sev": "high",
-      "note": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit"
+      "note": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit",
+      "epss": 0.0054
     },
     {
       "name": "@tapflowio/relay",
@@ -1865,7 +2102,8 @@
       "cve": "CVE-2026-161183",
       "cwe": "CWE-248",
       "sev": "high",
-      "note": "Tapflow: Unauthenticated relay crash from a truncated multipart upload"
+      "note": "Tapflow: Unauthenticated relay crash from a truncated multipart upload",
+      "epss": 0.0088
     },
     {
       "name": "@theia/core",
@@ -1949,24 +2187,6 @@
       "epss": 0.0047
     },
     {
-      "name": "@typespec/compiler",
-      "lt": "1.16.0",
-      "id": "GHSA-2q42-4q24-7rgv",
-      "ghsaId": "GHSA-2q42-4q24-7rgv",
-      "cwe": "CWE-22",
-      "sev": "high",
-      "note": "OpenAPI3 version value escapes `emitterOutputDir` and overwrites YAML/JSON outside the output tree"
-    },
-    {
-      "name": "@typespec/openapi3",
-      "lt": "1.16.0",
-      "id": "GHSA-2q42-4q24-7rgv",
-      "ghsaId": "GHSA-2q42-4q24-7rgv",
-      "cwe": "CWE-22",
-      "sev": "high",
-      "note": "OpenAPI3 version value escapes `emitterOutputDir` and overwrites YAML/JSON outside the output tree"
-    },
-    {
       "name": "@waline/client",
       "le": "3.16.2",
       "id": "CVE-2026-64670",
@@ -1987,114 +2207,6 @@
       "sev": "high",
       "note": "Waline: UserList stored XSS via unescaped commenter fields",
       "epss": 0.0029
-    },
-    {
-      "name": "@wbce-d9/api",
-      "lt": "12.9.1",
-      "id": "GHSA-3422-566c-6jgv",
-      "ghsaId": "GHSA-3422-566c-6jgv",
-      "cwe": "CWE-1321",
-      "sev": "high",
-      "note": "d9: Unauthenticated persistent Denial of Service via prototype pollution in the `deep` query parameter"
-    },
-    {
-      "name": "@wbce-d9/api",
-      "lt": "12.7.3",
-      "id": "GHSA-3hmc-phch-vq53",
-      "ghsaId": "GHSA-3hmc-phch-vq53",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "note": "d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver"
-    },
-    {
-      "name": "@wbce-d9/api",
-      "lt": "12.6.1",
-      "id": "GHSA-3xcw-6mj4-4c25",
-      "ghsaId": "GHSA-3xcw-6mj4-4c25",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "d9: Directus' Authenticated Users Can Extract Concealed Fields via Aggregate Queries"
-    },
-    {
-      "name": "@wbce-d9/api",
-      "lt": "12.5.11",
-      "id": "GHSA-783c-g97w-mq7q",
-      "ghsaId": "GHSA-783c-g97w-mq7q",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "d9 webhook flow error responses can expose sensitive data"
-    },
-    {
-      "name": "@wbce-d9/api",
-      "lt": "12.5.11",
-      "id": "GHSA-qvr7-q37g-v896",
-      "ghsaId": "GHSA-qvr7-q37g-v896",
-      "cwe": "CWE-346",
-      "sev": "high",
-      "note": "d9: Directus Has a Missing Cross-Origin Opener Policy"
-    },
-    {
-      "name": "@wbce-d9/api",
-      "lt": "12.9.1",
-      "id": "GHSA-vj8w-6ggc-jp53",
-      "ghsaId": "GHSA-vj8w-6ggc-jp53",
-      "cwe": "CWE-306",
-      "sev": "high",
-      "note": "d9: Directus is vulnerable to denial of service through unauthenticated Argon2 hash utility endpoints"
-    },
-    {
-      "name": "@wbce-d9/api",
-      "lt": "12.9.1",
-      "id": "GHSA-x6rf-prwv-q8pp",
-      "ghsaId": "GHSA-x6rf-prwv-q8pp",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "note": "d9: Denial of service via image-transform endpoint accepting unvalidated target dimensions"
-    },
-    {
-      "name": "@wbce-d9/directus9",
-      "lt": "12.0.29",
-      "id": "GHSA-3422-566c-6jgv",
-      "ghsaId": "GHSA-3422-566c-6jgv",
-      "cwe": "CWE-1321",
-      "sev": "high",
-      "note": "d9: Unauthenticated persistent Denial of Service via prototype pollution in the `deep` query parameter"
-    },
-    {
-      "name": "@wbce-d9/directus9",
-      "lt": "12.0.25",
-      "id": "GHSA-3hmc-phch-vq53",
-      "ghsaId": "GHSA-3hmc-phch-vq53",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "note": "d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver"
-    },
-    {
-      "name": "@wbce-d9/directus9",
-      "lt": "12.0.21",
-      "id": "GHSA-3xcw-6mj4-4c25",
-      "ghsaId": "GHSA-3xcw-6mj4-4c25",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "d9: Directus' Authenticated Users Can Extract Concealed Fields via Aggregate Queries"
-    },
-    {
-      "name": "@wbce-d9/directus9",
-      "lt": "12.0.29",
-      "id": "GHSA-vj8w-6ggc-jp53",
-      "ghsaId": "GHSA-vj8w-6ggc-jp53",
-      "cwe": "CWE-306",
-      "sev": "high",
-      "note": "d9: Directus is vulnerable to denial of service through unauthenticated Argon2 hash utility endpoints"
-    },
-    {
-      "name": "@wbce-d9/directus9",
-      "lt": "12.0.29",
-      "id": "GHSA-x6rf-prwv-q8pp",
-      "ghsaId": "GHSA-x6rf-prwv-q8pp",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "note": "d9: Denial of service via image-transform endpoint accepting unvalidated target dimensions"
     },
     {
       "name": "adm-zip",
@@ -2141,6 +2253,17 @@
       "epss": 0.0054
     },
     {
+      "name": "apostrophe",
+      "lt": "4.30.0",
+      "id": "CVE-2026-45013",
+      "ghsaId": "GHSA-gf43-24g3-5hw2",
+      "cve": "CVE-2026-45013",
+      "cwe": "CWE-20",
+      "sev": "high",
+      "note": "Apostrophe has a Weak Password Recovery Mechanism for Forgotten Password and Improper Input Validation",
+      "epss": 0.0031
+    },
+    {
       "name": "axios",
       "ge": "1.7.6",
       "lt": "1.21.0",
@@ -2153,16 +2276,6 @@
       "epss": 0.0056
     },
     {
-      "name": "axios",
-      "ge": "1.7.6",
-      "lt": "1.21.0",
-      "id": "GHSA-32c9-gh73-v4mq",
-      "ghsaId": "GHSA-32c9-gh73-v4mq",
-      "cwe": "CWE-1321",
-      "sev": "high",
-      "note": "Duplicate Advisory: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup"
-    },
-    {
       "name": "better-auth",
       "ge": "0.4.12-beta.7",
       "lt": "1.7.16",
@@ -2172,7 +2285,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "better-auth: Phone numbers can be claimed before they are verified",
-      "epss": 0.0068
+      "epss": 0.0081
     },
     {
       "name": "better-auth",
@@ -2184,17 +2297,7 @@
       "cwe": "CWE-287",
       "sev": "high",
       "note": "better-auth: Phone numbers can be claimed before they are verified",
-      "epss": 0.0068
-    },
-    {
-      "name": "better-auth",
-      "ge": "1.3.8-beta.3",
-      "lt": "1.7.0-rc.3",
-      "id": "GHSA-q84f-53jg-9ppm",
-      "ghsaId": "GHSA-q84f-53jg-9ppm",
-      "cwe": "CWE-451",
-      "sev": "high",
-      "note": "better-auth: Device login approval does not show the requesting client or permissions"
+      "epss": 0.0081
     },
     {
       "name": "bitcoinjs-lib",
@@ -2346,55 +2449,6 @@
       "epss": 0.0055
     },
     {
-      "name": "convex",
-      "ge": "1.22.0",
-      "lt": "1.41.0",
-      "id": "GHSA-p8mc-r577-q897",
-      "ghsaId": "GHSA-p8mc-r577-q897",
-      "cwe": "CWE-522",
-      "sev": "high",
-      "note": "convex: Cross-origin exposure of anonymous deployment keys enables local code execution"
-    },
-    {
-      "name": "convex",
-      "ge": "1.41.0",
-      "lt": "1.48.0",
-      "id": "GHSA-qw8j-4xj7-6f28",
-      "ghsaId": "GHSA-qw8j-4xj7-6f28",
-      "cwe": "CWE-346",
-      "sev": "high",
-      "note": "convex: DNS rebinding can execute code on a developer’s computer in anonymous mode"
-    },
-    {
-      "name": "convex",
-      "ge": "1.15.0",
-      "lt": "1.41.0",
-      "id": "GHSA-x7w9-v9f4-288p",
-      "ghsaId": "GHSA-x7w9-v9f4-288p",
-      "cwe": "CWE-321",
-      "sev": "high",
-      "note": "Convex CLI hardcoded local deployment secret enables code execution via malicious websites"
-    },
-    {
-      "name": "convex-helpers",
-      "ge": "0.1.64",
-      "lt": "0.1.127",
-      "id": "GHSA-g5c8-w9fp-h5vm",
-      "ghsaId": "GHSA-g5c8-w9fp-h5vm",
-      "cwe": "CWE-20",
-      "sev": "high",
-      "note": "convex-helpers stream and paginator cursors can bypass index range constraints"
-    },
-    {
-      "name": "cron-parser",
-      "lt": "5.10.1",
-      "id": "GHSA-r36q-8586-9vhq",
-      "ghsaId": "GHSA-r36q-8586-9vhq",
-      "cwe": "CWE-770",
-      "sev": "high",
-      "note": "Duplicate Advisory: cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`"
-    },
-    {
       "name": "cross-spawn",
       "lt": "6.0.8",
       "id": "CVE-2026-137197",
@@ -2543,26 +2597,6 @@
       "sev": "high",
       "note": "domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()",
       "epss": 0.0138
-    },
-    {
-      "name": "domutils",
-      "ge": "1.3.0",
-      "lt": "4.1.0",
-      "id": "GHSA-7qxh-jj2g-65rc",
-      "ghsaId": "GHSA-7qxh-jj2g-65rc",
-      "cwe": "CWE-407",
-      "sev": "high",
-      "note": "Duplicate Advisory: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()"
-    },
-    {
-      "name": "domutils",
-      "ge": "2.8.0",
-      "lt": "4.1.0",
-      "id": "GHSA-fxr6-p9fv-8hh3",
-      "ghsaId": "GHSA-fxr6-p9fv-8hh3",
-      "cwe": "CWE-770",
-      "sev": "high",
-      "note": "Duplicate Advisory: Nested feed items multiply media objects in getFeed()"
     },
     {
       "name": "effect",
@@ -2828,7 +2862,7 @@
       "cwe": "CWE-94",
       "sev": "high",
       "note": "Ghost: Remote Code Execution via Bookmark Card Images",
-      "epss": 0.0032
+      "epss": 0.0034
     },
     {
       "name": "ghost",
@@ -2840,7 +2874,7 @@
       "cwe": "CWE-79",
       "sev": "high",
       "note": "Ghost: Stored XSS via Embed Card Previews",
-      "epss": 0.0028
+      "epss": 0.0032
     },
     {
       "name": "got-fetch",
@@ -3683,15 +3717,6 @@
       "epss": 0.053
     },
     {
-      "name": "network-ai",
-      "lt": "5.13.4",
-      "id": "GHSA-3jf7-33vc-hgf4",
-      "ghsaId": "GHSA-3jf7-33vc-hgf4",
-      "cwe": "CWE-347",
-      "sev": "high",
-      "note": "network-ai: APSAdapter fail-open signature verification enables privilege escalation"
-    },
-    {
       "name": "next",
       "ge": "12.0.0",
       "lt": "12.3.5",
@@ -3810,7 +3835,8 @@
       "cve": "CVE-2026-159117",
       "cwe": "CWE-297",
       "sev": "high",
-      "note": "Forge: Host name check of forge.http ignores the names in subjectAltName"
+      "note": "Forge: Host name check of forge.http ignores the names in subjectAltName",
+      "epss": 0.0026
     },
     {
       "name": "node-forge",
@@ -3820,7 +3846,43 @@
       "cve": "CVE-2026-161164",
       "cwe": "CWE-20",
       "sev": "high",
-      "note": "Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data"
+      "note": "Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
+      "epss": 0.0048
+    },
+    {
+      "name": "node-forge",
+      "ge": "1.4.3",
+      "lt": "1.4.5",
+      "id": "CVE-2026-161318",
+      "ghsaId": "GHSA-3749-gxg9-4qm7",
+      "cve": "CVE-2026-161318",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "note": "Forge: X.509 name constraints bypass via the deprecated subjectAltName extension OID",
+      "epss": 0.0039
+    },
+    {
+      "name": "node-forge",
+      "ge": "1.4.3",
+      "lt": "1.4.5",
+      "id": "CVE-2026-161319",
+      "ghsaId": "GHSA-m29p-c7xq-xwj3",
+      "cve": "CVE-2026-161319",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "note": "Forge: X.509 name constraints of a trust anchor not applied when the chain ends in a self-issued certificate",
+      "epss": 0.0038
+    },
+    {
+      "name": "node-forge",
+      "lt": "1.4.5",
+      "id": "CVE-2026-161320",
+      "ghsaId": "GHSA-4f2g-8g52-xpr2",
+      "cve": "CVE-2026-161320",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "note": "Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain()",
+      "epss": 0.0038
     },
     {
       "name": "node-forge",
@@ -3832,15 +3894,6 @@
       "sev": "high",
       "note": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
       "epss": 0.0032
-    },
-    {
-      "name": "node-forge",
-      "lt": "1.4.1",
-      "id": "GHSA-86w9-cpqp-85rv",
-      "ghsaId": "GHSA-86w9-cpqp-85rv",
-      "cwe": "CWE-347",
-      "sev": "high",
-      "note": "Duplicate Advisory: node-forge RSA PKCS#1 v1.5 signature verification accepts extra nested DigestAlgorithm elements"
     },
     {
       "name": "node-opcua",
@@ -3980,61 +4033,6 @@
       "epss": 0.0019
     },
     {
-      "name": "openclaw",
-      "lt": "2026.7.1",
-      "id": "GHSA-6462-h5cx-j55p",
-      "ghsaId": "GHSA-6462-h5cx-j55p",
-      "cwe": "CWE-639",
-      "sev": "high",
-      "note": "Duplicate Advisory:OpenClaw Gateway message.action requesters could spoof privileged sender identities on some channels"
-    },
-    {
-      "name": "openclaw",
-      "lt": "2026.7.1",
-      "id": "GHSA-6c5g-hrqv-57wr",
-      "ghsaId": "GHSA-6c5g-hrqv-57wr",
-      "cwe": "CWE-367",
-      "sev": "high",
-      "note": "Duplicate Advisory: OpenClaw OpenShell file-system bridge contains TOCTOU races in local mirror operations"
-    },
-    {
-      "name": "openclaw",
-      "lt": "2026.8.1",
-      "id": "GHSA-97x7-r22f-j42v",
-      "ghsaId": "GHSA-97x7-r22f-j42v",
-      "cwe": "CWE-918",
-      "sev": "high",
-      "note": "Duplicate Advisory: OpenClaw trusted-host SSRF protection accepts unspecified DNS results"
-    },
-    {
-      "name": "openclaw",
-      "ge": "2026.3.28",
-      "lt": "2026.8.1",
-      "id": "GHSA-g53g-fv6q-g8f9",
-      "ghsaId": "GHSA-g53g-fv6q-g8f9",
-      "cwe": "CWE-88",
-      "sev": "high",
-      "note": "Duplicate Advisory: OpenClaw Gmail setup inherits workspace-controlled gcloud Python arguments"
-    },
-    {
-      "name": "openclaw",
-      "lt": "2026.7.1",
-      "id": "GHSA-mq3g-mch3-5cqc",
-      "ghsaId": "GHSA-mq3g-mch3-5cqc",
-      "cwe": "CWE-178",
-      "sev": "high",
-      "note": "Duplicate Advisory: OpenClaw cron tool shell-execution guard can be bypassed with mixed-case payload kinds"
-    },
-    {
-      "name": "openclaw",
-      "lt": "2026.5.28",
-      "id": "GHSA-rwrg-63c8-2784",
-      "ghsaId": "GHSA-rwrg-63c8-2784",
-      "cwe": "CWE-184",
-      "sev": "high",
-      "note": "Duplicate Advisory: OpenClaw workspace .env loading permits provider credential injection"
-    },
-    {
       "name": "openlearnx",
       "lt": "2.0.3",
       "id": "CVE-2026-41900",
@@ -4067,6 +4065,29 @@
       "sev": "high",
       "note": "parse-nested-form-data vulnerable to denial of service via large array indices",
       "epss": 0.0148
+    },
+    {
+      "name": "parse-server",
+      "lt": "8.6.21",
+      "id": "CVE-2026-30965",
+      "ghsaId": "GHSA-6r2j-cxgf-495f",
+      "cve": "CVE-2026-30965",
+      "cwe": "CWE-863",
+      "sev": "critical",
+      "note": "Parse Server vulnerable to session token exfiltration via `redirectClassNameForKey` query parameter",
+      "epss": 0.0143
+    },
+    {
+      "name": "parse-server",
+      "ge": "9.0.0-alpha.1",
+      "lt": "9.5.2-alpha.8",
+      "id": "CVE-2026-30965",
+      "ghsaId": "GHSA-6r2j-cxgf-495f",
+      "cve": "CVE-2026-30965",
+      "cwe": "CWE-863",
+      "sev": "critical",
+      "note": "Parse Server vulnerable to session token exfiltration via `redirectClassNameForKey` query parameter",
+      "epss": 0.0143
     },
     {
       "name": "parse-server",
@@ -4777,6 +4798,16 @@
       "epss": 0.0655
     },
     {
+      "name": "rnrun",
+      "lt": "0.4.0",
+      "id": "CVE-2026-161965",
+      "ghsaId": "GHSA-g8j9-wcpg-fwqf",
+      "cve": "CVE-2026-161965",
+      "cwe": "CWE-829",
+      "sev": "high",
+      "note": "ReactNative Run: Untrusted npm lifecycle scripts executed server-side and service bound to all interfaces in reactnative-esm"
+    },
+    {
       "name": "ruflo",
       "lt": "3.16.3",
       "id": "CVE-2026-59726",
@@ -4844,7 +4875,8 @@
       "cve": "CVE-2026-161176",
       "cwe": "CWE-770",
       "sev": "high",
-      "note": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit"
+      "note": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit",
+      "epss": 0.0054
     },
     {
       "name": "tapflow",
@@ -4854,7 +4886,8 @@
       "cve": "CVE-2026-161183",
       "cwe": "CWE-248",
       "sev": "high",
-      "note": "Tapflow: Unauthenticated relay crash from a truncated multipart upload"
+      "note": "Tapflow: Unauthenticated relay crash from a truncated multipart upload",
+      "epss": 0.0088
     },
     {
       "name": "tar",
@@ -5106,6 +5139,28 @@
       "sev": "high",
       "note": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
       "epss": 0.0066
+    },
+    {
+      "name": "tar",
+      "ge": "8.0.0",
+      "lt": "8.1.5",
+      "id": "CVE-2026-162048",
+      "ghsaId": "GHSA-qxp6-2fh7-hvwj",
+      "cve": "CVE-2026-162048",
+      "cwe": "CWE-248",
+      "sev": "high",
+      "note": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process"
+    },
+    {
+      "name": "tar",
+      "ge": "8.0.0",
+      "lt": "8.1.4",
+      "id": "CVE-2026-162092",
+      "ghsaId": "GHSA-q6pp-gp3x-fc7h",
+      "cve": "CVE-2026-162092",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory"
     },
     {
       "name": "tedious",
@@ -5494,7 +5549,9 @@
       "cve": "CVE-2026-161211",
       "cwe": "CWE-73",
       "sev": "critical",
-      "note": "Validator has remote code execution in the checker service through request-supplied schemas"
+      "note": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "kev": true,
+      "epss": 0.0295
     },
     {
       "name": "vue-i18n",
@@ -5893,6 +5950,28 @@
       "epss": 0.0062
     },
     {
+      "name": "apache-airflow-providers-fab",
+      "lt": "3.7.2",
+      "id": "CVE-2026-59245",
+      "ghsaId": "GHSA-fx25-85xr-cgxm",
+      "cve": "CVE-2026-59245",
+      "cwe": "CWE-269",
+      "sev": "high",
+      "note": "Apache Airflow FAB auth manager has an Improper Privilege Management issue",
+      "epss": 0.0036
+    },
+    {
+      "name": "apache-airflow-providers-git",
+      "lt": "0.4.1",
+      "id": "CVE-2026-58065",
+      "ghsaId": "GHSA-vw6g-9hpf-v3cq",
+      "cve": "CVE-2026-58065",
+      "cwe": "CWE-322",
+      "sev": "high",
+      "note": "Apache Airflow Git provider runs its git-over-SSH operations with `StrictHostKeyChecking=no` by default",
+      "epss": 0.0063
+    },
+    {
       "name": "apache-airflow-providers-sftp",
       "lt": "7.0.0",
       "id": "CVE-2026-94134",
@@ -6242,46 +6321,6 @@
       "epss": 0.0128
     },
     {
-      "name": "django-cms",
-      "ge": "5.0.0a1",
-      "lt": "5.0.12",
-      "id": "GHSA-79vf-xh44-8cpm",
-      "ghsaId": "GHSA-79vf-xh44-8cpm",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "django CMS allows staff users to disclose restricted plugin content via an unscoped parent lookup"
-    },
-    {
-      "name": "django-cms",
-      "ge": "5.1.0.dev1",
-      "lt": "5.1.3",
-      "id": "GHSA-79vf-xh44-8cpm",
-      "ghsaId": "GHSA-79vf-xh44-8cpm",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "django CMS allows staff users to disclose restricted plugin content via an unscoped parent lookup"
-    },
-    {
-      "name": "django-cms",
-      "ge": "3.0",
-      "lt": "5.0.10",
-      "id": "GHSA-vwcw-r26r-22cc",
-      "ghsaId": "GHSA-vwcw-r26r-22cc",
-      "cwe": "CWE-269",
-      "sev": "high",
-      "note": "Delegated django CMS administrators can take over superuser accounts"
-    },
-    {
-      "name": "django-cms",
-      "ge": "5.1.0",
-      "lt": "5.1.1",
-      "id": "GHSA-vwcw-r26r-22cc",
-      "ghsaId": "GHSA-vwcw-r26r-22cc",
-      "cwe": "CWE-269",
-      "sev": "high",
-      "note": "Delegated django CMS administrators can take over superuser accounts"
-    },
-    {
       "name": "django-docutils",
       "lt": "0.30.0",
       "id": "CVE-2026-59988",
@@ -6394,26 +6433,6 @@
       "epss": 0.0081
     },
     {
-      "name": "executor-engine",
-      "ge": "0.3.4",
-      "le": "0.3.4",
-      "id": "GHSA-jwjq-c2gw-w78m",
-      "ghsaId": "GHSA-jwjq-c2gw-w78m",
-      "cwe": "CWE-506",
-      "sev": "high",
-      "note": "Malicious code in executor-engine (PyPI)"
-    },
-    {
-      "name": "executor-engine",
-      "ge": "0.3.5",
-      "le": "0.3.5",
-      "id": "GHSA-jwjq-c2gw-w78m",
-      "ghsaId": "GHSA-jwjq-c2gw-w78m",
-      "cwe": "CWE-506",
-      "sev": "high",
-      "note": "Malicious code in executor-engine (PyPI)"
-    },
-    {
       "name": "feast",
       "lt": "0.67.0",
       "id": "CVE-2026-18948",
@@ -6448,25 +6467,6 @@
       "epss": 0.0041
     },
     {
-      "name": "fickling",
-      "ge": "0.1.4",
-      "lt": "0.1.12",
-      "id": "GHSA-mgx3-9w7v-8674",
-      "ghsaId": "GHSA-mgx3-9w7v-8674",
-      "cwe": "CWE-693",
-      "sev": "high",
-      "note": "Duplicate Advisory: Fickling MLAllowlist analysis can miss non-allowlisted imports"
-    },
-    {
-      "name": "fickling",
-      "lt": "0.1.11",
-      "id": "GHSA-v8cr-9jrc-fwf9",
-      "ghsaId": "GHSA-v8cr-9jrc-fwf9",
-      "cwe": "CWE-184",
-      "sev": "high",
-      "note": "Duplicate Advisory: Fickling safety checks can miss dangerous standard-library imports"
-    },
-    {
       "name": "fittrackee",
       "lt": "1.3.3",
       "id": "CVE-2026-77479",
@@ -6476,16 +6476,6 @@
       "sev": "high",
       "note": "FitTrackee: Map/route privacy bypass: precise GPS coordinates of a private route exposed via the chart_data API",
       "epss": 0.0052
-    },
-    {
-      "name": "flexviz",
-      "ge": "0.1.0b1",
-      "lt": "0.1.0b5",
-      "id": "GHSA-f858-585q-v7xp",
-      "ghsaId": "GHSA-f858-585q-v7xp",
-      "cwe": "CWE-79",
-      "sev": "high",
-      "note": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec"
     },
     {
       "name": "flyto-core",
@@ -6530,26 +6520,6 @@
       "sev": "high",
       "note": "Flyto2 Core: SSRF guard bypass via DNS rebinding (validate_url_ssrf resolves-then-connects without pinning)",
       "epss": 0.0037
-    },
-    {
-      "name": "funcdesc",
-      "ge": "0.2.2",
-      "le": "0.2.2",
-      "id": "GHSA-2cv2-jjxv-85fg",
-      "ghsaId": "GHSA-2cv2-jjxv-85fg",
-      "cwe": "CWE-506",
-      "sev": "high",
-      "note": "Malicious code in funcdesc (PyPI)"
-    },
-    {
-      "name": "funcdesc",
-      "ge": "0.2.3",
-      "le": "0.2.3",
-      "id": "GHSA-2cv2-jjxv-85fg",
-      "ghsaId": "GHSA-2cv2-jjxv-85fg",
-      "cwe": "CWE-506",
-      "sev": "high",
-      "note": "Malicious code in funcdesc (PyPI)"
     },
     {
       "name": "global-workqueue",
@@ -8446,7 +8416,8 @@
       "cve": "CVE-2026-161175",
       "cwe": "CWE-943",
       "sev": "high",
-      "note": "python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match"
+      "note": "python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match",
+      "epss": 0.0055
     },
     {
       "name": "python-ironic-inspector-client",
@@ -9183,6 +9154,26 @@
       "sev": "high",
       "note": "Transformers: serve model-pin bypass allows arbitrary model loading and conditional code execution",
       "epss": 0.0055
+    },
+    {
+      "name": "uproot",
+      "lt": "5.7.5",
+      "id": "CVE-2026-9147",
+      "ghsaId": "GHSA-6946-mq52-g438",
+      "cve": "CVE-2026-9147",
+      "cwe": "CWE-94",
+      "sev": "high",
+      "note": "Uproot: Code Injection via TStreamerInfo Metadata",
+      "epss": 0.0019
+    },
+    {
+      "name": "uproot",
+      "lt": "5.7.5",
+      "id": "GHSA-98vv-9pqj-g87v",
+      "ghsaId": "GHSA-98vv-9pqj-g87v",
+      "cwe": "CWE-94",
+      "sev": "high",
+      "note": "Duplicate Advisory: Code Injection via TStreamerInfo Metadata"
     },
     {
       "name": "vllm",
@@ -10623,6 +10614,41 @@
       "epss": 0.0108
     },
     {
+      "name": "io.kestra:kestra",
+      "lt": "1.3.51",
+      "id": "CVE-2026-73246",
+      "ghsaId": "GHSA-m65f-q5gj-hg46",
+      "cve": "CVE-2026-73246",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials",
+      "epss": 0.0043
+    },
+    {
+      "name": "io.kestra:kestra",
+      "ge": "2.0.0-rc1",
+      "lt": "2.0.18",
+      "id": "CVE-2026-73246",
+      "ghsaId": "GHSA-m65f-q5gj-hg46",
+      "cve": "CVE-2026-73246",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials",
+      "epss": 0.0043
+    },
+    {
+      "name": "io.kestra:kestra",
+      "ge": "2.1.0-rc1",
+      "lt": "2.1.3",
+      "id": "CVE-2026-73246",
+      "ghsaId": "GHSA-m65f-q5gj-hg46",
+      "cve": "CVE-2026-73246",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials",
+      "epss": 0.0043
+    },
+    {
       "name": "io.micronaut:micronaut-http-client",
       "lt": "3.10.7",
       "id": "GHSA-387m-935m-c4vw",
@@ -10893,7 +10919,9 @@
       "cve": "CVE-2026-161211",
       "cwe": "CWE-73",
       "sev": "critical",
-      "note": "Validator has remote code execution in the checker service through request-supplied schemas"
+      "note": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "kev": true,
+      "epss": 0.0295
     },
     {
       "name": "org.apache.activemq:activemq-all",
@@ -11592,6 +11620,162 @@
       "epss": 0.0052
     },
     {
+      "name": "org.apache.kylin:kylin",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62390",
+      "ghsaId": "GHSA-92vx-x7gx-68cf",
+      "cve": "CVE-2026-62390",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "Apache Kylin: SQL Injection vulnerability",
+      "epss": 0.0043
+    },
+    {
+      "name": "org.apache.kylin:kylin",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62392",
+      "ghsaId": "GHSA-vv75-pcv7-p758",
+      "cve": "CVE-2026-62392",
+      "cwe": "CWE-78",
+      "sev": "critical",
+      "note": "Apache Kylin: OS Command Injection vulnerability",
+      "epss": 0.021
+    },
+    {
+      "name": "org.apache.kylin:kylin-common-server",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62390",
+      "ghsaId": "GHSA-92vx-x7gx-68cf",
+      "cve": "CVE-2026-62390",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "Apache Kylin: SQL Injection vulnerability",
+      "epss": 0.0043
+    },
+    {
+      "name": "org.apache.kylin:kylin-common-server",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62392",
+      "ghsaId": "GHSA-vv75-pcv7-p758",
+      "cve": "CVE-2026-62392",
+      "cwe": "CWE-78",
+      "sev": "critical",
+      "note": "Apache Kylin: OS Command Injection vulnerability",
+      "epss": 0.021
+    },
+    {
+      "name": "org.apache.kylin:kylin-common-service",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62390",
+      "ghsaId": "GHSA-92vx-x7gx-68cf",
+      "cve": "CVE-2026-62390",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "Apache Kylin: SQL Injection vulnerability",
+      "epss": 0.0043
+    },
+    {
+      "name": "org.apache.kylin:kylin-core-common",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62390",
+      "ghsaId": "GHSA-92vx-x7gx-68cf",
+      "cve": "CVE-2026-62390",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "Apache Kylin: SQL Injection vulnerability",
+      "epss": 0.0043
+    },
+    {
+      "name": "org.apache.kylin:kylin-core-common",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62392",
+      "ghsaId": "GHSA-vv75-pcv7-p758",
+      "cve": "CVE-2026-62392",
+      "cwe": "CWE-78",
+      "sev": "critical",
+      "note": "Apache Kylin: OS Command Injection vulnerability",
+      "epss": 0.021
+    },
+    {
+      "name": "org.apache.kylin:kylin-core-metadata",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62390",
+      "ghsaId": "GHSA-92vx-x7gx-68cf",
+      "cve": "CVE-2026-62390",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "Apache Kylin: SQL Injection vulnerability",
+      "epss": 0.0043
+    },
+    {
+      "name": "org.apache.kylin:kylin-core-metadata",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62392",
+      "ghsaId": "GHSA-vv75-pcv7-p758",
+      "cve": "CVE-2026-62392",
+      "cwe": "CWE-78",
+      "sev": "critical",
+      "note": "Apache Kylin: OS Command Injection vulnerability",
+      "epss": 0.021
+    },
+    {
+      "name": "org.apache.kylin:kylin-ops-server",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62390",
+      "ghsaId": "GHSA-92vx-x7gx-68cf",
+      "cve": "CVE-2026-62390",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "Apache Kylin: SQL Injection vulnerability",
+      "epss": 0.0043
+    },
+    {
+      "name": "org.apache.kylin:kylin-ops-server",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62392",
+      "ghsaId": "GHSA-vv75-pcv7-p758",
+      "cve": "CVE-2026-62392",
+      "cwe": "CWE-78",
+      "sev": "critical",
+      "note": "Apache Kylin: OS Command Injection vulnerability",
+      "epss": 0.021
+    },
+    {
+      "name": "org.apache.kylin:kylin-server",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62390",
+      "ghsaId": "GHSA-92vx-x7gx-68cf",
+      "cve": "CVE-2026-62390",
+      "cwe": "CWE-89",
+      "sev": "critical",
+      "note": "Apache Kylin: SQL Injection vulnerability",
+      "epss": 0.0043
+    },
+    {
+      "name": "org.apache.kylin:kylin-server",
+      "ge": "4.0.0",
+      "lt": "5.0.4",
+      "id": "CVE-2026-62392",
+      "ghsaId": "GHSA-vv75-pcv7-p758",
+      "cve": "CVE-2026-62392",
+      "cwe": "CWE-78",
+      "sev": "critical",
+      "note": "Apache Kylin: OS Command Injection vulnerability",
+      "epss": 0.021
+    },
+    {
       "name": "org.apache.opennlp:opennlp-ml-libsvm",
       "ge": "3.0.0-M1",
       "lt": "3.0.0-M4",
@@ -12108,88 +12292,6 @@
       "name": "org.apache.tomcat:tomcat",
       "ge": "10.1.0-M1",
       "lt": "10.1.56",
-      "id": "CVE-2026-50229",
-      "ghsaId": "GHSA-pg42-rg8c-j886",
-      "cve": "CVE-2026-50229",
-      "cwe": "CWE-80",
-      "sev": "medium",
-      "note": "Apache Tomcat has a Cross-site Scripting vulnerability",
-      "epss": 0.0409
-    },
-    {
-      "name": "org.apache.tomcat:tomcat",
-      "ge": "11.0.0-M1",
-      "lt": "11.0.23",
-      "id": "CVE-2026-50229",
-      "ghsaId": "GHSA-pg42-rg8c-j886",
-      "cve": "CVE-2026-50229",
-      "cwe": "CWE-80",
-      "sev": "medium",
-      "note": "Apache Tomcat has a Cross-site Scripting vulnerability",
-      "epss": 0.0409
-    },
-    {
-      "name": "org.apache.tomcat:tomcat",
-      "lt": "7.0.109",
-      "id": "CVE-2026-50229",
-      "ghsaId": "GHSA-pg42-rg8c-j886",
-      "cve": "CVE-2026-50229",
-      "cwe": "CWE-80",
-      "sev": "medium",
-      "note": "Apache Tomcat has a Cross-site Scripting vulnerability",
-      "epss": 0.0409
-    },
-    {
-      "name": "org.apache.tomcat:tomcat",
-      "le": "7.0.109",
-      "id": "CVE-2026-50229",
-      "ghsaId": "GHSA-pg42-rg8c-j886",
-      "cve": "CVE-2026-50229",
-      "cwe": "CWE-80",
-      "sev": "medium",
-      "note": "Apache Tomcat has a Cross-site Scripting vulnerability",
-      "epss": 0.0409
-    },
-    {
-      "name": "org.apache.tomcat:tomcat",
-      "ge": "8.5.0",
-      "lt": "8.5.100",
-      "id": "CVE-2026-50229",
-      "ghsaId": "GHSA-pg42-rg8c-j886",
-      "cve": "CVE-2026-50229",
-      "cwe": "CWE-80",
-      "sev": "medium",
-      "note": "Apache Tomcat has a Cross-site Scripting vulnerability",
-      "epss": 0.0409
-    },
-    {
-      "name": "org.apache.tomcat:tomcat",
-      "ge": "8.5.0",
-      "le": "8.5.100",
-      "id": "CVE-2026-50229",
-      "ghsaId": "GHSA-pg42-rg8c-j886",
-      "cve": "CVE-2026-50229",
-      "cwe": "CWE-80",
-      "sev": "medium",
-      "note": "Apache Tomcat has a Cross-site Scripting vulnerability",
-      "epss": 0.0409
-    },
-    {
-      "name": "org.apache.tomcat:tomcat",
-      "ge": "9.0.0.M1",
-      "lt": "9.0.119",
-      "id": "CVE-2026-50229",
-      "ghsaId": "GHSA-pg42-rg8c-j886",
-      "cve": "CVE-2026-50229",
-      "cwe": "CWE-80",
-      "sev": "medium",
-      "note": "Apache Tomcat has a Cross-site Scripting vulnerability",
-      "epss": 0.0409
-    },
-    {
-      "name": "org.apache.tomcat:tomcat",
-      "ge": "10.1.0-M1",
-      "lt": "10.1.56",
       "id": "CVE-2026-53404",
       "ghsaId": "GHSA-h792-v28v-ppgr",
       "cve": "CVE-2026-53404",
@@ -12387,6 +12489,66 @@
       "sev": "high",
       "note": "Apache Tomcat has a Missing Critical Step in Authentication vulnerability",
       "epss": 0.0285
+    },
+    {
+      "name": "org.apache.tomcat:tomcat",
+      "ge": "10.1.0-M1",
+      "lt": "10.1.57",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
+    },
+    {
+      "name": "org.apache.tomcat:tomcat",
+      "ge": "11.0.0-M1",
+      "lt": "11.0.24",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
+    },
+    {
+      "name": "org.apache.tomcat:tomcat",
+      "ge": "7.0.100",
+      "le": "7.0.109",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
+    },
+    {
+      "name": "org.apache.tomcat:tomcat",
+      "ge": "8.5.38",
+      "le": "8.5.100",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
+    },
+    {
+      "name": "org.apache.tomcat:tomcat",
+      "ge": "9.0.13",
+      "lt": "9.0.120",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
     },
     {
       "name": "org.apache.tomcat:tomcat-catalina",
@@ -12716,6 +12878,66 @@
       "note": "Apache Tomcat Missing Encryption of Sensitive Data vulnerability",
       "kev": true,
       "epss": 0.985
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-tribes",
+      "ge": "10.1.0-M1",
+      "lt": "10.1.57",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-tribes",
+      "ge": "11.0.0-M1",
+      "lt": "11.0.24",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-tribes",
+      "ge": "7.0.100",
+      "le": "7.0.109",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-tribes",
+      "ge": "8.5.38",
+      "le": "8.5.100",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
+    },
+    {
+      "name": "org.apache.tomcat:tomcat-tribes",
+      "ge": "9.0.13",
+      "lt": "9.0.120",
+      "id": "CVE-2026-59084",
+      "ghsaId": "GHSA-cwxf-7cw2-7r32",
+      "cve": "CVE-2026-59084",
+      "cwe": "CWE-1059",
+      "sev": "critical",
+      "note": "Apache Tomcat Has an Insufficient Technical Documentation Vulnerability",
+      "epss": 0.0051
     },
     {
       "name": "org.apache.tomcat:tomcat-util-scan",
@@ -13475,41 +13697,6 @@
       "sev": "critical",
       "note": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload",
       "epss": 0.0168
-    },
-    {
-      "name": "org.geoserver:gs-wfs",
-      "lt": "2.27.7",
-      "id": "CVE-2026-129244",
-      "ghsaId": "GHSA-4v26-c537-jvxc",
-      "cve": "CVE-2026-129244",
-      "cwe": "CWE-209",
-      "sev": "medium",
-      "note": "GeoServer: WFS stored query exception discloses data directory path",
-      "epss": 0.0562
-    },
-    {
-      "name": "org.geoserver:gs-wfs",
-      "ge": "2.28.0",
-      "lt": "2.28.6",
-      "id": "CVE-2026-129244",
-      "ghsaId": "GHSA-4v26-c537-jvxc",
-      "cve": "CVE-2026-129244",
-      "cwe": "CWE-209",
-      "sev": "medium",
-      "note": "GeoServer: WFS stored query exception discloses data directory path",
-      "epss": 0.0562
-    },
-    {
-      "name": "org.geoserver:gs-wfs-core",
-      "ge": "3.0.0",
-      "lt": "3.0.2",
-      "id": "CVE-2026-129244",
-      "ghsaId": "GHSA-4v26-c537-jvxc",
-      "cve": "CVE-2026-129244",
-      "cwe": "CWE-209",
-      "sev": "medium",
-      "note": "GeoServer: WFS stored query exception discloses data directory path",
-      "epss": 0.0562
     },
     {
       "name": "org.geoserver:gs-wms",
@@ -14881,6 +15068,18 @@
       "epss": 0.9905
     },
     {
+      "name": "github.com/0xJacky/Nginx-UI",
+      "ge": "1.9.10-0.20260730024017-2b3007ca4e73",
+      "lt": "1.9.10-0.20261105023258-e9c97f2e470c",
+      "id": "CVE-2026-161188",
+      "ghsaId": "GHSA-r7jh-phfh-fm3q",
+      "cve": "CVE-2026-161188",
+      "cwe": "CWE-200",
+      "sev": "high",
+      "note": "Nginx UI: Debug request-trace endpoints leak plaintext credentials to read-only (api:read) personal access tokens",
+      "epss": 0.0066
+    },
+    {
       "name": "github.com/akuity/kargo",
       "ge": "1.10.0",
       "lt": "1.10.9",
@@ -15086,15 +15285,6 @@
       "epss": 0.0056
     },
     {
-      "name": "github.com/blakesmith/ar",
-      "le": "0.0.0-20190502131153-809d4375e1fb3-809d4375e1fb",
-      "id": "GHSA-8r27-mm5g-38ww",
-      "ghsaId": "GHSA-8r27-mm5g-38ww",
-      "cwe": "CWE-129",
-      "sev": "high",
-      "note": "blakesmith/ar: Denial of service through negative archive-member size"
-    },
-    {
       "name": "github.com/clidey/whodb/core",
       "ge": "0.0.0-20250216100606-65ab5cd3ca8f",
       "lt": "0.0.0-20260929145727-cf6828f1a57f",
@@ -15255,15 +15445,6 @@
       "epss": 0.0039
     },
     {
-      "name": "github.com/getplumber/plumber",
-      "lt": "0.3.87",
-      "id": "GHSA-w2xj-4v44-6rqr",
-      "ghsaId": "GHSA-w2xj-4v44-6rqr",
-      "cwe": "CWE-22",
-      "sev": "high",
-      "note": "plumber: Remote Code Execution and Arbitrary File Read from Untrusted Repositories"
-    },
-    {
       "name": "github.com/git-lfs/git-lfs",
       "ge": "0.5.2",
       "le": "2.13.3",
@@ -15382,15 +15563,6 @@
       "sev": "high",
       "note": "Git LFS may leak HTTP headers after redirections",
       "epss": 0.0045
-    },
-    {
-      "name": "github.com/go-chi/chi",
-      "le": "1.5.5",
-      "id": "GHSA-rjr7-jggh-pgcp",
-      "ghsaId": "GHSA-rjr7-jggh-pgcp",
-      "cwe": "CWE-290",
-      "sev": "high",
-      "note": "chi's RealIP Middleware allows IP spoofing via unvalidated X-Forwarded-For header"
     },
     {
       "name": "github.com/go-chi/chi/v2",
@@ -15523,6 +15695,17 @@
       "note": "Grafana Cross-Site-Scripting (XSS) via custom loaded frontend plugin",
       "kev": true,
       "epss": 0.9881
+    },
+    {
+      "name": "github.com/grafana/mcp-grafana",
+      "lt": "0.17.2",
+      "id": "CVE-2026-15583",
+      "ghsaId": "GHSA-7cfp-pmw3-4j7r",
+      "cve": "CVE-2026-15583",
+      "cwe": "CWE-610",
+      "sev": "high",
+      "note": "Grafana MCP Server has a confused-deputy flaw",
+      "epss": 0.0053
     },
     {
       "name": "github.com/grpc-ecosystem/grpc-gateway",
@@ -15734,6 +15917,17 @@
       "note": "MinIO: Privilege Escalation on Linux/MacOS",
       "kev": true,
       "epss": 0.3848
+    },
+    {
+      "name": "github.com/moby/buildkit",
+      "lt": "0.28.1",
+      "id": "CVE-2026-33747",
+      "ghsaId": "GHSA-4c29-8rgm-jvjj",
+      "cve": "CVE-2026-33747",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "BuildKit's Malicious frontend can cause file escape outside of storage root",
+      "epss": 0.0059
     },
     {
       "name": "github.com/moby/moby/v2",
@@ -17007,6 +17201,18 @@
       "sev": "high",
       "note": "Servo Sandbox bypass: declarative refresh can auto-navigate a sandboxed iframe",
       "epss": 0.0067
+    },
+    {
+      "name": "smallvec",
+      "ge": "2.0.0-beta.5",
+      "lt": "2.0.0-rc.1",
+      "id": "CVE-2026-161201",
+      "ghsaId": "GHSA-q7pr-3hx6-cgc4",
+      "cve": "CVE-2026-161201",
+      "cwe": "CWE-415",
+      "sev": "high",
+      "note": "SmallVec: Safe Cow::Owned conversion leaves SmallVec owning freed memory",
+      "epss": 0.0045
     },
     {
       "name": "wasmtime",
@@ -19909,30 +20115,6 @@
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-arm64",
-      "ge": "5.0.0",
-      "lt": "5.0.15",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.win-arm64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.win-arm64",
       "ge": "10.0.0",
       "lt": "10.0.16",
       "id": "CVE-2026-128145",
@@ -20119,42 +20301,6 @@
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x64",
-      "ge": "3.0.0",
-      "lt": "3.1.23",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.win-x64",
-      "ge": "5.0.0",
-      "lt": "5.0.15",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.win-x64",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.win-x64",
       "ge": "10.0.0",
       "lt": "10.0.16",
       "id": "CVE-2026-128145",
@@ -20308,42 +20454,6 @@
       "cwe": "CWE-416",
       "sev": "critical",
       "note": "Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.win-x86",
-      "ge": "3.0.0",
-      "lt": "3.1.23",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.win-x86",
-      "ge": "5.0.0",
-      "lt": "5.0.15",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.win-x86",
-      "ge": "6.0.0",
-      "lt": "6.0.3",
-      "id": "CVE-2020-8927",
-      "ghsaId": "GHSA-5v8v-66v8-mwm7",
-      "cve": "CVE-2020-8927",
-      "cwe": "CWE-120",
-      "sev": "medium",
-      "note": "Integer overflow in the bundled Brotli C library",
-      "epss": 0.033
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x86",
@@ -21658,7 +21768,8 @@
       "cve": "CVE-2026-161167",
       "cwe": "CWE-862",
       "sev": "high",
-      "note": "MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying"
+      "note": "MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying",
+      "epss": 0.0106
     },
     {
       "name": "mantisbt/mantisbt",
