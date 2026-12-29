@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T01:28:14.571Z",
+  "generatedAt": "2026-12-29T14:30:33.670Z",
   "count": 1000,
   "advisories": [
     {
@@ -6010,6 +6010,43 @@
       ],
       "kev": false,
       "epss": 0.0409
+    },
+    {
+      "id": "CVE-2026-64854",
+      "ghsaId": "GHSA-h9jm-vfr6-ppcp",
+      "cve": "CVE-2026-64854",
+      "cwe": "CWE-90",
+      "sev": "critical",
+      "summary": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
+      "description": "### Summary\n\nA pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and subsequently authenticate to the gateway as that user with full privileges.\n\n### Details\n\nWhen versitygw is configured with the LDAP IAM backend (`--iam-ldap-*` flags), `LdapIAMService.buildSearchFilter()` interpolates the request's access-key-id directly into an LDAP search filter with no escaping:\n\n```go\n// auth/iam_ldap.go (buildSearchFilter)\nsearchFilter.WriteString(fmt.Sprintf(\"(%v=%v)\", ld.accessAtr, access))\n...\nreturn fmt.Sprintf(\"(&%v)\", searchFilter.String())\n```\nhttps://github.com/versity/versitygw/blob/aa52aa08d712/auth/iam_ldap.go#L159-L168\n\n`ldap.EscapeFilter()` is never called anywhere in the codebase.\n\nThe `access` value is taken from the incoming request **before** any signature is verified, on three independent code paths:\n\n| Path | Source of `access` | Lookup before signature check |\n|---|---|---|\n| Presigned URL | `ctx.Query(\"X-Amz-Credential\")` → [`ParsePresignedURIParts` → `ParseCredentials`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/utils/presign-auth-reader.go#L118) | [`presign-auth.go` `acct.getAccount()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/middlewares/presign-auth.go#L59), 19 lines before `CheckPresignedSignature` |\n| Browser POST | form field `x-amz-credential` → `ParseCredentials` | [`object-post-auth.go` `acct.getAccount()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/middlewares/object-post-auth.go#L167), before `SignPostPolicy` comparison |\n| `Authorization` header | `Credential=` → `ParseCredentials` | [`authentication.go` `acct.getAccount()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/middlewares/authentication.go#L92) |\n\n[`ParseCredentials()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/utils/auth-reader.go#L215-L235) only `strings.Split`s on `/` and validates the date/service/terminal components — **the access-key-id component (`creds[0]`) is accepted with no character-set restriction**. On the presigned-URL and POST-form paths the access string may therefore contain `(`, `)`, `=`, `*`, `&`, `|`, `!`. (The `Authorization`-header path strips `=` during header parsing, which blocks full sub-filter injection there but still permits `*` for wildcard user enumeration.)\n\n`getAccount()` falls through",
+      "publishedAt": "2026-12-07T22:48:48Z",
+      "updatedAt": "2026-12-29T10:52:57Z",
+      "url": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp",
+      "references": [
+        "https://github.com/versity/versitygw/security/advisories/GHSA-h9jm-vfr6-ppcp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-64854",
+        "https://github.com/versity/versitygw/commit/9ac52cd5c7fe210db5d2323f7cff65d3c76c9f6e",
+        "https://github.com/versity/versitygw/releases/tag/v1.7.0",
+        "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp"
+      ],
+      "patchUrls": [
+        "https://github.com/versity/versitygw/commit/9ac52cd5c7fe210db5d2323f7cff65d3c76c9f6e"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/versity/versitygw",
+          "lt": "1.7.0",
+          "id": "CVE-2026-64854",
+          "ghsaId": "GHSA-h9jm-vfr6-ppcp",
+          "cve": "CVE-2026-64854",
+          "cwe": "CWE-90",
+          "sev": "critical",
+          "note": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0405
     },
     {
       "id": "CVE-2023-45853",
@@ -14656,43 +14693,6 @@
       ],
       "kev": false,
       "epss": 0.0109
-    },
-    {
-      "id": "CVE-2026-64854",
-      "ghsaId": "GHSA-h9jm-vfr6-ppcp",
-      "cve": "CVE-2026-64854",
-      "cwe": "CWE-90",
-      "sev": "critical",
-      "summary": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
-      "description": "### Summary\n\nA pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and subsequently authenticate to the gateway as that user with full privileges.\n\n### Details\n\nWhen versitygw is configured with the LDAP IAM backend (`--iam-ldap-*` flags), `LdapIAMService.buildSearchFilter()` interpolates the request's access-key-id directly into an LDAP search filter with no escaping:\n\n```go\n// auth/iam_ldap.go (buildSearchFilter)\nsearchFilter.WriteString(fmt.Sprintf(\"(%v=%v)\", ld.accessAtr, access))\n...\nreturn fmt.Sprintf(\"(&%v)\", searchFilter.String())\n```\nhttps://github.com/versity/versitygw/blob/aa52aa08d712/auth/iam_ldap.go#L159-L168\n\n`ldap.EscapeFilter()` is never called anywhere in the codebase.\n\nThe `access` value is taken from the incoming request **before** any signature is verified, on three independent code paths:\n\n| Path | Source of `access` | Lookup before signature check |\n|---|---|---|\n| Presigned URL | `ctx.Query(\"X-Amz-Credential\")` → [`ParsePresignedURIParts` → `ParseCredentials`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/utils/presign-auth-reader.go#L118) | [`presign-auth.go` `acct.getAccount()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/middlewares/presign-auth.go#L59), 19 lines before `CheckPresignedSignature` |\n| Browser POST | form field `x-amz-credential` → `ParseCredentials` | [`object-post-auth.go` `acct.getAccount()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/middlewares/object-post-auth.go#L167), before `SignPostPolicy` comparison |\n| `Authorization` header | `Credential=` → `ParseCredentials` | [`authentication.go` `acct.getAccount()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/middlewares/authentication.go#L92) |\n\n[`ParseCredentials()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/utils/auth-reader.go#L215-L235) only `strings.Split`s on `/` and validates the date/service/terminal components — **the access-key-id component (`creds[0]`) is accepted with no character-set restriction**. On the presigned-URL and POST-form paths the access string may therefore contain `(`, `)`, `=`, `*`, `&`, `|`, `!`. (The `Authorization`-header path strips `=` during header parsing, which blocks full sub-filter injection there but still permits `*` for wildcard user enumeration.)\n\n`getAccount()` falls through",
-      "publishedAt": "2026-12-07T22:48:48Z",
-      "updatedAt": "2026-12-07T22:48:52Z",
-      "url": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp",
-      "references": [
-        "https://github.com/versity/versitygw/security/advisories/GHSA-h9jm-vfr6-ppcp",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-64854",
-        "https://github.com/versity/versitygw/commit/9ac52cd5c7fe210db5d2323f7cff65d3c76c9f6e",
-        "https://github.com/versity/versitygw/releases/tag/v1.7.0",
-        "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp"
-      ],
-      "patchUrls": [
-        "https://github.com/versity/versitygw/commit/9ac52cd5c7fe210db5d2323f7cff65d3c76c9f6e"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/versity/versitygw",
-          "lt": "1.7.0",
-          "id": "CVE-2026-64854",
-          "ghsaId": "GHSA-h9jm-vfr6-ppcp",
-          "cve": "CVE-2026-64854",
-          "cwe": "CWE-90",
-          "sev": "critical",
-          "note": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0108
     },
     {
       "id": "CVE-2026-104088",
