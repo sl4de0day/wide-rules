@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T04:52:02.891Z",
+  "generatedAt": "2026-12-30T13:38:18.598Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -19541,86 +19541,6 @@
       "epss": 0.0189
     },
     {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64",
-      "ge": "11.0.0-preview.1.26104.118",
-      "lt": "11.0.0-rc.3.26522.148",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64",
-      "ge": "9.0.0",
-      "lt": "9.0.22",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.maccatalyst-arm64",
-      "ge": "10.0.0",
-      "lt": "10.0.14",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.maccatalyst-arm64",
-      "ge": "11.0.0-preview.1.26104.118",
-      "lt": "11.0.0-rc.3.26522.148",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.maccatalyst-arm64",
-      "ge": "8.0.0",
-      "lt": "8.0.33",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.maccatalyst-arm64",
-      "ge": "9.0.0",
-      "lt": "9.0.22",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.maccatalyst-x64",
-      "ge": "10.0.0",
-      "lt": "10.0.14",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.maccatalyst-x64",
-      "ge": "11.0.0-preview.1.26104.118",
-      "lt": "11.0.0-rc.3.26522.148",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
       "name": "Microsoft.NETCore.App.Runtime.NativeAOT.maccatalyst-x64",
       "ge": "8.0.0",
       "lt": "8.0.33",
@@ -20529,6 +20449,46 @@
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x64",
       "ge": "10.0.0",
+      "lt": "10.0.14",
+      "id": "GHSA-p3jp-9v83-76w9",
+      "ghsaId": "GHSA-p3jp-9v83-76w9",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
+    },
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x64",
+      "ge": "11.0.0-preview.1",
+      "lt": "11.0.0-rc.3.26522.148",
+      "id": "GHSA-p3jp-9v83-76w9",
+      "ghsaId": "GHSA-p3jp-9v83-76w9",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
+    },
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x64",
+      "ge": "8.0.0",
+      "lt": "8.0.33",
+      "id": "GHSA-p3jp-9v83-76w9",
+      "ghsaId": "GHSA-p3jp-9v83-76w9",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
+    },
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x64",
+      "ge": "9.0.0",
+      "lt": "9.0.22",
+      "id": "GHSA-p3jp-9v83-76w9",
+      "ghsaId": "GHSA-p3jp-9v83-76w9",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
+    },
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x64",
+      "ge": "10.0.0",
       "lt": "10.0.16",
       "id": "GHSA-xgmw-vgg5-rr4v",
       "ghsaId": "GHSA-xgmw-vgg5-rr4v",
@@ -20641,6 +20601,46 @@
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability",
       "epss": 0.0189
+    },
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x86",
+      "ge": "10.0.0",
+      "lt": "10.0.14",
+      "id": "GHSA-p3jp-9v83-76w9",
+      "ghsaId": "GHSA-p3jp-9v83-76w9",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
+    },
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x86",
+      "ge": "11.0.0-preview.1",
+      "lt": "11.0.0-rc.3.26522.148",
+      "id": "GHSA-p3jp-9v83-76w9",
+      "ghsaId": "GHSA-p3jp-9v83-76w9",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
+    },
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x86",
+      "ge": "8.0.0",
+      "lt": "8.0.33",
+      "id": "GHSA-p3jp-9v83-76w9",
+      "ghsaId": "GHSA-p3jp-9v83-76w9",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
+    },
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x86",
+      "ge": "9.0.0",
+      "lt": "9.0.22",
+      "id": "GHSA-p3jp-9v83-76w9",
+      "ghsaId": "GHSA-p3jp-9v83-76w9",
+      "cwe": "CWE-787",
+      "sev": "high",
+      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.win-x86",
