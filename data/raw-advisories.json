@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T23:15:20.779Z",
+  "generatedAt": "2026-12-31T04:56:29.120Z",
   "count": 1000,
   "advisories": [
     {
@@ -10401,6 +10401,51 @@
       "epss": 0.0155
     },
     {
+      "id": "CVE-2026-127227",
+      "ghsaId": "GHSA-rhfc-r2wr-85hh",
+      "cve": "CVE-2026-127227",
+      "cwe": "CWE-841",
+      "sev": "critical",
+      "summary": "Keycloak: Authentication bypass via Identity Provider brokering and password reset",
+      "description": "A flaw was found in Keycloak. When completing an identity provider broker login flow, Keycloak records that the flow was finished in the authentication session without tracking which user completed it. A remote attacker with a valid brokered account can manipulate the active user in the session to bypass authentication, allowing them to log in as any local user—including realm administrators—without requiring the victim's password or multi-factor authentication (MFA).",
+      "publishedAt": "2026-12-15T18:33:56Z",
+      "updatedAt": "2026-12-31T00:17:09Z",
+      "url": "https://github.com/advisories/GHSA-rhfc-r2wr-85hh",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-127227",
+        "https://access.redhat.com/security/cve/CVE-2026-127227",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2572646",
+        "https://access.redhat.com/errata/RHSA-2026:115616",
+        "https://access.redhat.com/errata/RHSA-2026:115617",
+        "https://access.redhat.com/errata/RHSA-2026:115635",
+        "https://access.redhat.com/errata/RHSA-2026:115636",
+        "https://access.redhat.com/errata/RHSA-2026:115637",
+        "https://access.redhat.com/errata/RHSA-2026:115640",
+        "https://access.redhat.com/errata/RHSA-2026:115641",
+        "https://access.redhat.com/errata/RHSA-2026:115627",
+        "https://github.com/keycloak/keycloak/pull/56300"
+      ],
+      "patchUrls": [
+        "https://github.com/keycloak/keycloak/pull/56300",
+        "https://github.com/keycloak/keycloak/commit/af9472e700d3d63fef7aa6cbebf183c7a19e2890"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.keycloak:keycloak-services",
+          "lt": "26.8.3",
+          "id": "CVE-2026-127227",
+          "ghsaId": "GHSA-rhfc-r2wr-85hh",
+          "cve": "CVE-2026-127227",
+          "cwe": "CWE-841",
+          "sev": "critical",
+          "note": "Keycloak: Authentication bypass via Identity Provider brokering and password reset"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0154
+    },
+    {
       "id": "CVE-2026-144420",
       "ghsaId": "GHSA-7p2q-4xvg-vxc6",
       "cve": "CVE-2026-144420",
@@ -16856,6 +16901,58 @@
       ],
       "kev": false,
       "epss": 0.0102
+    },
+    {
+      "id": "CVE-2026-162208",
+      "ghsaId": "GHSA-69rp-mmxg-f33g",
+      "cve": "CVE-2026-162208",
+      "cwe": "CWE-770",
+      "sev": "medium",
+      "summary": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+      "description": "### Summary\n\nminimatch's matching engine retains attacker-controlled Unicode characters in its DFA transition cache across calls, bypassing the intended eviction budget.\n\nThe issue is reachable with fixed, trusted patterns and untrusted strings to match. The attacker does not need to control patterns or options.\n\nIn local testing, four fixed patterns processing 6,400 synthetic filenames retained approximately 90 MB above baseline after garbage collection. A disposable Node process limited to a 64 MiB heap terminated with a fatal allocation error. A local correction to the eviction check prevented that termination.\n\n### Details\n\nThe root cause is in @isaacs/nonrecursive-glob-match, whose matching engine is also bundled into minimatch.\n\nData flow:\nUntrusted string → Minimatch.match() → Matcher.testUnchecked() → Dfa.next() → Dfa.#intern() → persistent transition map.\n\nDFA_BUDGET is set to 1 << 18. However, Dfa.#intern() checks this budget only after looking up an existing destination state:\n\nconst key = stateKey(state)\nconst found = this.#states.get(key)\nif (found) return found\nif (this.#size > DFA_BUDGET) this.#clear()\n\nWhen a destination state already exists, the early return skips eviction. Dfa.next() nevertheless stores previously unseen non-ASCII characters with d.next.set(c, n) and increments #size.\n\nMany different Unicode characters lead to the same existing states for the fixed patterns in the PoC. Consequently, their transition keys remain retained across calls after the intended budget is exceeded.\n\nSource:\nhttps://github.com/isaacs/nonrecursive-glob-match/blob/3746b98ee5eba0262863b8634bd1e0a7b2c22215/src/index.ts#L575\n\nTransition insertion:\nhttps://github.com/isaacs/nonrecursive-glob-match/blob/3746b98ee5eba0262863b8634bd1e0a7b2c22215/src/index.ts#L606\n\nRuntime reproduction:\n- minimatch 11.0.22: published bundled entry point and minimatch/raw.\n- minimatch 11.0.0: retained-cache growth also reproduced.\n- @isaacs/nonrecursive-glob-match 1.1.10: reproduced directly.\n- Linux, Node.js v24.22.3.\n\nThe complete affected version range remains unconfirmed. No published fixed version was identified during this investigation.\n\nMoving the budget check before the existing-state return prevented the observed termination. The proposed patch and comparison evidence are attached.\n\nCrredits: Ryan Antunes (@RyanAntunes).\nContact: ryan.antunes.msi@gmail.com.\n\n### Proof of concept\n\n### Environment\n\nValidated locally on Linux with Node.js v24.22.3.\nThe following commands",
+      "publishedAt": "2026-12-31T00:27:09Z",
+      "updatedAt": "2026-12-31T00:27:12Z",
+      "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+      "references": [
+        "https://github.com/isaacs/minimatch/security/advisories/GHSA-69rp-mmxg-f33g",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162208",
+        "https://github.com/isaacs/minimatch/commit/3b36428a38e98b2076b397be0bb28fe6942589d1",
+        "https://github.com/isaacs/nonrecursive-glob-match/commit/f05f1a6dbea63d718a5cb369bf5da790934423ad",
+        "https://github.com/isaacs/nonrecursive-glob-match/releases/tag/v1.1.11",
+        "https://github.com/advisories/GHSA-69rp-mmxg-f33g"
+      ],
+      "patchUrls": [
+        "https://github.com/isaacs/minimatch/commit/3b36428a38e98b2076b397be0bb28fe6942589d1",
+        "https://github.com/isaacs/nonrecursive-glob-match/commit/f05f1a6dbea63d718a5cb369bf5da790934423ad"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "minimatch",
+          "ge": "11.0.0",
+          "lt": "11.0.23",
+          "id": "CVE-2026-162208",
+          "ghsaId": "GHSA-69rp-mmxg-f33g",
+          "cve": "CVE-2026-162208",
+          "cwe": "CWE-770",
+          "sev": "medium",
+          "note": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@isaacs/nonrecursive-glob-match",
+          "ge": "1.0.1",
+          "lt": "1.1.11",
+          "id": "CVE-2026-162208",
+          "ghsaId": "GHSA-69rp-mmxg-f33g",
+          "cve": "CVE-2026-162208",
+          "cwe": "CWE-770",
+          "sev": "medium",
+          "note": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0101
     },
     {
       "id": "CVE-2026-137952",
@@ -28008,6 +28105,44 @@
       "epss": 0.007
     },
     {
+      "id": "CVE-2026-162209",
+      "ghsaId": "GHSA-x3pc-7mcg-p4r2",
+      "cve": "CVE-2026-162209",
+      "cwe": "CWE-400",
+      "sev": "medium",
+      "summary": "minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap",
+      "description": "## Summary\n\nThe top-level `minimatch()` function stores every compiled `Minimatch` object in a module-global cache. Release 11.0.8 added `cacheWeight()` to stop the cache retaining large brace expansions (GHSA-hqmv-qgp3-jx75 / CVE-2026-140007). `cacheWeight()` sums the pattern length and the lengths of the rows in `mm.globSet`; it ignores the rows produced later by the `optimizationLevel: 2` preprocessor. `firstPhasePreProcess()` expands each `**/..` pair by duplicating the pattern row, doubling the row count per occurrence. A 144-byte pattern with 14 such pairs has one `globSet` row and a computed weight of 289, below the 4,096-entry limit, so the object is cached; after preprocessing it holds 2^14 = 16,384 rows in `globParts` and `set`.\n\nWhen the same candidate path is matched repeatedly, the module-level `lastChecked` shortcut skips the pre-check for later cached objects and each of their 16,384 rows fills the per-object `#globstarParts` cache. The retained heap measured about 50 MB per cached entry. In a loopback HTTP service started with `--max-old-space-size=256`, five requests carrying distinct 144-byte patterns (169-byte JSON bodies, 288-byte requests) returned HTTP 200 `false`, and the sixth request terminated the process: V8 printed `FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory`, the server exited with code 134, and the client received no response (0 bytes, ECONNRESET after 1,818 ms). With `--max-old-space-size=128`, the third distinct pattern already exhausted the heap (heapUsed 48.9 MB, 92.6 MB, 144.5 MB after calls 0, 1 and 2). A process with a larger heap simply dies later; the weight check never bounds these entries.\n\n## Affected versions and environment\n\n- Affected: npm package `minimatch` 11.0.8 through the latest release 11.0.13. This is the residual after the GHSA-hqmv-qgp3-jx75 cache-weight fix: versions 11.0.3-11.0.7 lack the weight check and are covered by that advisory. `v11.0.8` added `cacheWeight()` (`d70a7bb`, \"Add item weight to cache\"), which still reads only `mm.globSet`.\n- Latest release: tag `v11.0.13` (annotated tag object `d8947e207d41d1a138b41953a8ceae6e6c8658ee`, peeled commit `7bfca998227b6ccbc696d89b551777978741b72b`). The default branch HEAD is `38df19ab95a77f01c80c3200187bda132db29982` (2026-12-13); `git diff v11.0.13..HEAD -- src package.json` is empty. Blobs at that commit: `src/index.ts` `4c24a9faa840026f0b6515e1ae055bf6ae7cc735`, `package.json` `3bf890940bab6f9a2d83bf632593726f",
+      "publishedAt": "2026-12-31T00:18:32Z",
+      "updatedAt": "2026-12-31T00:18:35Z",
+      "url": "https://github.com/advisories/GHSA-x3pc-7mcg-p4r2",
+      "references": [
+        "https://github.com/isaacs/minimatch/security/advisories/GHSA-x3pc-7mcg-p4r2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162209",
+        "https://github.com/isaacs/minimatch/commit/e2feafacd1925615df7deb48698ef90199a3862d",
+        "https://github.com/isaacs/minimatch/releases/tag/v11.0.14",
+        "https://github.com/advisories/GHSA-x3pc-7mcg-p4r2"
+      ],
+      "patchUrls": [
+        "https://github.com/isaacs/minimatch/commit/e2feafacd1925615df7deb48698ef90199a3862d"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "minimatch",
+          "ge": "11.0.8",
+          "lt": "11.0.14",
+          "id": "CVE-2026-162209",
+          "ghsaId": "GHSA-x3pc-7mcg-p4r2",
+          "cve": "CVE-2026-162209",
+          "cwe": "CWE-400",
+          "sev": "medium",
+          "note": "minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0069
+    },
+    {
       "id": "CVE-2025-66455",
       "ghsaId": "GHSA-2vh9-42vm-xmv2",
       "cve": "CVE-2025-66455",
@@ -35374,6 +35509,46 @@
       "epss": 0.0059
     },
     {
+      "id": "CVE-2026-44615",
+      "ghsaId": "GHSA-5j5v-r5qf-p5c4",
+      "cve": "CVE-2026-44615",
+      "cwe": "CWE-22",
+      "sev": "medium",
+      "summary": "Apache Zeppelin has a path traversal vulnerability",
+      "description": "Path traversal vulnerability in Apache Zeppelin. When FileSystemNotebookRepo is configured, an authenticated attacker with permission to rename a note, or access to folder operations, could supply traversal segments in note or folder paths. Zeppelin composed these values into filesystem paths using the server's filesystem or Hadoop identity without ensuring that the result remained under the configured notebook directory. This could allow notebook files or directories to be moved, written, or deleted outside the notebook root. This issue affects Apache Zeppelin versions 0.9.0 through 0.12.0. Users are recommended to upgrade to version 0.12.1, which fixes this issue.",
+      "publishedAt": "2026-07-31T12:30:30Z",
+      "updatedAt": "2026-12-31T00:07:39Z",
+      "url": "https://github.com/advisories/GHSA-5j5v-r5qf-p5c4",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44615",
+        "https://github.com/apache/zeppelin/pull/5227",
+        "https://github.com/apache/zeppelin/pull/5248",
+        "https://lists.apache.org/thread/ps1f0symnyxzq8c2dc3244v051jcwp40",
+        "http://www.openwall.com/lists/oss-security/2026/07/30/2",
+        "https://github.com/advisories/GHSA-5j5v-r5qf-p5c4"
+      ],
+      "patchUrls": [
+        "https://github.com/apache/zeppelin/pull/5227",
+        "https://github.com/apache/zeppelin/pull/5248"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "org.apache.zeppelin:zeppelin-server",
+          "ge": "0.9.0",
+          "lt": "0.12.1",
+          "id": "CVE-2026-44615",
+          "ghsaId": "GHSA-5j5v-r5qf-p5c4",
+          "cve": "CVE-2026-44615",
+          "cwe": "CWE-22",
+          "sev": "medium",
+          "note": "Apache Zeppelin has a path traversal vulnerability"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0058
+    },
+    {
       "id": "CVE-2026-102284",
       "ghsaId": "GHSA-69r6-7hv4-h9f2",
       "cve": "CVE-2026-102284",
@@ -37677,6 +37852,172 @@
       ],
       "kev": false,
       "epss": 0.0056
+    },
+    {
+      "id": "CVE-2026-162250",
+      "ghsaId": "GHSA-8862-65x6-997w",
+      "cve": "CVE-2026-162250",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "summary": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "description": "### Impact\n\nWhen `permessage-deflate` is enabled, a peer can send compact frames (under 5% in wire bytes sent of the maximum allowed message size) whose zlib inflation continues after the limit is exceeded, triggering gigabytes of work per frame, holding shared concurrency slots, and starving other connections and the process.\n\n### Proof of concept\n\n```js\n// server.mjs\nimport assert from 'node:assert';\nimport http from 'node:http';\nimport process from 'node:process';\nimport { WebSocketServer } from 'ws';\n\nconst maxPayload = 1024 * 1024; // 1 MiB limit.\n\nconst wss = new WebSocketServer({\n  maxPayload,\n  noServer: true,\n  perMessageDeflate: true\n});\n\nconst server = http.createServer();\n\nserver.on('upgrade', function (request, socket, head) {\n  wss.handleUpgrade(request, socket, head, function (ws) {\n    const expectedFrameBytes = Number(\n      new URL(`ws://localhost${request.url}`).searchParams.get('length')\n    );\n\n    let receivedBytes = 0;\n    let startCpu = null;\n    let startNs = null;\n\n    socket.prependListener('data', function (chunk) {\n      receivedBytes += chunk.length;\n\n      if (startCpu !== null || receivedBytes < expectedFrameBytes) {\n        return;\n      }\n\n      startCpu = process.cpuUsage();\n      startNs = process.hrtime.bigint();\n    });\n\n    ws.on('error', function (err) {\n      assert.strictEqual(err.code, 'WS_ERR_UNSUPPORTED_MESSAGE_LENGTH');\n\n      const elapsedMs = Number(process.hrtime.bigint() - startNs) / 1e6;\n      const cpuDelta = process.cpuUsage(startCpu);\n\n      console.log({\n        elapsedMs: Number(elapsedMs.toFixed(3)),\n        userCpuMs: Number((cpuDelta.user / 1e3).toFixed(2)),\n        sysCpuMs: Number((cpuDelta.system / 1e3).toFixed(2))\n      });\n      // Prints: { elapsedMs: 560.746, userCpuMs: 437, sysCpuMs: 234 }\n      // The same example with `createPayload(true)` on the client prints:\n      // { elapsedMs: 2.53, userCpuMs: 16, sysCpuMs: 0 }\n    });\n  });\n});\n\nserver.listen(3000, function () {\n  console.log('Server listening on port 3000');\n});\n```\n\n```js\n// client.mjs\nimport http from 'node:http';\nimport zlib from 'node:zlib';\nimport { Sender } from 'ws';\n\nfunction createStoredBlock(payload) {\n  const len = payload.length;\n  const header = Buffer.allocUnsafe(5);\n\n  header[0] = 0x00; // BFINAL = 0, BTYPE = 00 (stored block).\n  header.writeUInt16LE(len, 1);\n  header.writeUInt16LE(len ^ 0xffff, 3);\n\n  return Buffer.concat([header, payload]);\n}\n\nfunction createPayload(onlyTail) {\n  const tail = zlib.deflateRawSync(B",
+      "publishedAt": "2026-12-31T00:23:09Z",
+      "updatedAt": "2026-12-31T00:23:14Z",
+      "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+      "references": [
+        "https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162250",
+        "https://github.com/websockets/ws/commit/0ac83e0a40cf54d06168fcdc9ca702782c302d0a",
+        "https://github.com/websockets/ws/commit/0eecddb9dd3e238528940e8458948cf365ca875e",
+        "https://github.com/websockets/ws/commit/42a81ead0d33390afb34e368dcd64c3e1fa59965",
+        "https://github.com/websockets/ws/commit/98b464de5f4c21efdd853959f8af7dc0318cd97d",
+        "https://github.com/websockets/ws/releases/tag/5.2.10",
+        "https://github.com/websockets/ws/releases/tag/6.2.9",
+        "https://github.com/websockets/ws/releases/tag/7.5.16",
+        "https://github.com/websockets/ws/releases/tag/8.23.4",
+        "https://github.com/advisories/GHSA-8862-65x6-997w"
+      ],
+      "patchUrls": [
+        "https://github.com/websockets/ws/commit/0ac83e0a40cf54d06168fcdc9ca702782c302d0a",
+        "https://github.com/websockets/ws/commit/0eecddb9dd3e238528940e8458948cf365ca875e",
+        "https://github.com/websockets/ws/commit/42a81ead0d33390afb34e368dcd64c3e1fa59965",
+        "https://github.com/websockets/ws/commit/98b464de5f4c21efdd853959f8af7dc0318cd97d"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "ge": "2.0.0",
+          "lt": "5.2.10",
+          "id": "CVE-2026-162250",
+          "ghsaId": "GHSA-8862-65x6-997w",
+          "cve": "CVE-2026-162250",
+          "cwe": "CWE-409",
+          "sev": "high",
+          "note": "ws: DoS via unaborted decompression after payload limit exceeded"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "ge": "6.0.0",
+          "lt": "6.2.9",
+          "id": "CVE-2026-162250",
+          "ghsaId": "GHSA-8862-65x6-997w",
+          "cve": "CVE-2026-162250",
+          "cwe": "CWE-409",
+          "sev": "high",
+          "note": "ws: DoS via unaborted decompression after payload limit exceeded"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "ge": "7.0.0",
+          "lt": "7.5.16",
+          "id": "CVE-2026-162250",
+          "ghsaId": "GHSA-8862-65x6-997w",
+          "cve": "CVE-2026-162250",
+          "cwe": "CWE-409",
+          "sev": "high",
+          "note": "ws: DoS via unaborted decompression after payload limit exceeded"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "ge": "8.0.0",
+          "lt": "8.23.4",
+          "id": "CVE-2026-162250",
+          "ghsaId": "GHSA-8862-65x6-997w",
+          "cve": "CVE-2026-162250",
+          "cwe": "CWE-409",
+          "sev": "high",
+          "note": "ws: DoS via unaborted decompression after payload limit exceeded"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0055
+    },
+    {
+      "id": "CVE-2026-162251",
+      "ghsaId": "GHSA-25qv-j4h4-x525",
+      "cve": "CVE-2026-162251",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "description": "### Impact\n\nThe event loop of a receiving peer can be blocked for multiple seconds by another peer by exploiting quadratic time complexity when processing a large number of tiny buffered chunks. The attack is easier to carry out over TLS because TLS records are decrypted and surfaced individually as chunks to the application layer regardless of TCP coalescing, allowing a large volume of tiny chunks (such as single-byte chunks) to be delivered reliably, though it can also be triggered over plain TCP, where it is impractical. Stalling the event loop is a denial of service.\n\n### Proof of concept\n\nThe following example runs on `localhost`, but moving the server to a public cloud provider to reproduce real-world network conditions produces the same results.\n\n```js\n// server.mjs\nimport assert from 'node:assert';\nimport fs from 'node:fs';\nimport https from 'node:https';\nimport { WebSocketServer } from 'ws';\n\nconst wss = new WebSocketServer({ noServer: true });\n\nconst server = https.createServer({\n  cert: fs.readFileSync('./cert.pem'),\n  key: fs.readFileSync('./key.pem')\n});\n\nserver.on('upgrade', function (request, socket, head) {\n  let chunkCount = 0;\n  let start;\n\n  socket.on('data', function (chunk) {\n    if (++chunkCount === 1) {\n      assert.strictEqual(chunk.length, 14);\n    } else {\n      // Each 1-byte TLS record reaches the server as its own chunk and `'data'`\n      // event regardless of how the TCP packets are merged.\n      assert.strictEqual(chunk.length, 1);\n    }\n\n    if (chunkCount === 204801) {\n      // The whole payload has been received. ws now removes the chunks from its\n      // queue calling `Array.prototype.shift()` for each one of them.\n      start = Date.now();\n    }\n  });\n\n  wss.handleUpgrade(request, socket, head, function (ws) {\n    ws.on('error', console.error);\n    ws.on('message', function () {\n      console.log('Event loop blocked for %d ms', Date.now() - start);\n      // Prints: Event loop blocked for 44284 ms\n    });\n  });\n});\n\nserver.listen(3000, function () {\n  console.log('Server listening on port 3000');\n});\n```\n\n```js\n// client.mjs\nimport https from 'node:https';\n\nconst request = https.request({\n  host: '127.0.0.1',\n  headers: {\n    Connection: 'Upgrade',\n    Upgrade: 'websocket',\n    'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==',\n    'Sec-WebSocket-Version': 13\n  },\n  port: 3000,\n  rejectUnauthorized: false\n});\n\nrequest.on('upgrade', function (response, socket) {\n  socket.resume();\n\n  const n = 204800;\n  const header = Buff",
+      "publishedAt": "2026-12-31T00:19:33Z",
+      "updatedAt": "2026-12-31T00:19:37Z",
+      "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+      "references": [
+        "https://github.com/websockets/ws/security/advisories/GHSA-25qv-j4h4-x525",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162251",
+        "https://github.com/websockets/ws/commit/29a681e5368fee1dae6341e57fff306944e0bb78",
+        "https://github.com/websockets/ws/commit/435090727c00c7895d06b27666b8f9d76fccf00b",
+        "https://github.com/websockets/ws/commit/568e954cc83a8b01c397a57b87d6c4a2944424b7",
+        "https://github.com/websockets/ws/commit/aab1a68ff0db10e3519cc18245b1d753dbb6d5ec",
+        "https://github.com/websockets/ws/releases/tag/5.2.10",
+        "https://github.com/websockets/ws/releases/tag/6.2.9",
+        "https://github.com/websockets/ws/releases/tag/7.5.16",
+        "https://github.com/websockets/ws/releases/tag/8.23.4",
+        "https://github.com/advisories/GHSA-25qv-j4h4-x525"
+      ],
+      "patchUrls": [
+        "https://github.com/websockets/ws/commit/29a681e5368fee1dae6341e57fff306944e0bb78",
+        "https://github.com/websockets/ws/commit/435090727c00c7895d06b27666b8f9d76fccf00b",
+        "https://github.com/websockets/ws/commit/568e954cc83a8b01c397a57b87d6c4a2944424b7",
+        "https://github.com/websockets/ws/commit/aab1a68ff0db10e3519cc18245b1d753dbb6d5ec"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "ge": "2.0.0",
+          "lt": "5.2.10",
+          "id": "CVE-2026-162251",
+          "ghsaId": "GHSA-25qv-j4h4-x525",
+          "cve": "CVE-2026-162251",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "ws: DoS via event loop blocking when parsing WebSocket frames"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "ge": "6.0.0",
+          "lt": "6.2.9",
+          "id": "CVE-2026-162251",
+          "ghsaId": "GHSA-25qv-j4h4-x525",
+          "cve": "CVE-2026-162251",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "ws: DoS via event loop blocking when parsing WebSocket frames"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "ge": "7.0.0",
+          "lt": "7.5.16",
+          "id": "CVE-2026-162251",
+          "ghsaId": "GHSA-25qv-j4h4-x525",
+          "cve": "CVE-2026-162251",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "ws: DoS via event loop blocking when parsing WebSocket frames"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "ge": "8.0.0",
+          "lt": "8.23.4",
+          "id": "CVE-2026-162251",
+          "ghsaId": "GHSA-25qv-j4h4-x525",
+          "cve": "CVE-2026-162251",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "ws: DoS via event loop blocking when parsing WebSocket frames"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0055
     },
     {
       "id": "CVE-2026-161175",
@@ -55002,6 +55343,44 @@
       "epss": 0.0038
     },
     {
+      "id": "CVE-2026-162268",
+      "ghsaId": "GHSA-w4g8-mp59-hhc3",
+      "cve": "CVE-2026-162268",
+      "cwe": "CWE-863",
+      "sev": "low",
+      "summary": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
+      "description": "### Summary\n\n`GlobWalker.#step()` only calls `#childrenIgnored(target)` on the step's input directory and never checks `childrenIgnored()` on intermediate literal path segments, `root`-anchored starts, `**/..` parents, or `processor.subwalks.targets` returned by `Processor.processPatterns()`. When an application configures a custom `IgnoreLike` enforcing subtree exclusions via `childrenIgnored()` (explicitly documented in `README.md:442-445` and `src/glob.ts:111-116`), any pattern containing a literal prefix (`secret/*`, `secret/**/canary.txt`, `a/secret/sub/*`, `secret/canary.txt`, `a/../secret/*`), a `root`-anchored prefix (`/secret/*`), or `**/..` (`**/../secret/*`, `**/../public.txt`) bypasses the exclusion completely and returns files inside the ignored directory; even built-in string `ignore: 'secret/**'` still executes `readdirSync()` on ignored directories (`secret` and `secret/deep`).\n\n### Details\n\n- **Tested version & commit**: `v15.0.12` (`main` commit `bbe5fd38059728de7b7b581864e0fb7536b38c0e`)\n- **Installation method**: Verified against unmodified published `glob@15.0.12` from npm (whose `src/*.ts` matches `v15.0.12` byte-for-byte; `minimatch@11.0.23`, `path-scurry@4.1.5`) across all three package entrypoints (CJS bundled `glob`, CJS raw `glob/raw`, and ESM bundled `import('glob')`) on Node.js `v20.16.0`\n- **Deployment context**: Verified locally on Linux (`x86_64`) against real filesystem (zero mocks for custom `IgnoreLike` bypasses); affects `glob()`, `globSync()`, `globIterate()`, and `globIterateSync()` whenever untrusted or caller-supplied patterns are evaluated with an `ignore` configuration\n- **Authentication mode & relevant config (secrets redacted)**: N/A (library); tested with `ignore: { childrenIgnored: (p) => p.isNamed('secret') }` (per `README.md:442-445`, `src/glob.ts:111-116`, and `test/custom-ignore.ts:35-53`), `ignore: { childrenIgnored: (p) => p.fullpath() === cwd }`, and built-in string `ignore: 'secret/**'`\n- **Default settings vs. opt-in features**: Requires the opt-in `ignore` option (full match disclosure occurs with custom `IgnoreLike` objects relying on `childrenIgnored()`, which is a documented API contract; built-in string `ignore` still incurs unnecessary `readdir()` calls on ignored directories)\n- **Affected files & symbols**:\n  - `src/walker.ts` — `GlobWalker.#step()` (lines `570–589`)\n  - `src/processor.ts` — `Processor.processPatterns()` (lines `221–314`)\n\nVulnerable snippet (`src/walker.ts:570-589`):\n```ts\n  #s",
+      "publishedAt": "2026-12-31T00:30:44Z",
+      "updatedAt": "2026-12-31T00:30:47Z",
+      "url": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+      "references": [
+        "https://github.com/isaacs/node-glob/security/advisories/GHSA-w4g8-mp59-hhc3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162268",
+        "https://github.com/isaacs/node-glob/commit/cfe7176472407aee0ea8f46c72a7f9617bbd62a8",
+        "https://github.com/isaacs/node-glob/releases/tag/v15.0.14",
+        "https://github.com/advisories/GHSA-w4g8-mp59-hhc3"
+      ],
+      "patchUrls": [
+        "https://github.com/isaacs/node-glob/commit/cfe7176472407aee0ea8f46c72a7f9617bbd62a8"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "glob",
+          "ge": "9.2.0",
+          "lt": "15.0.14",
+          "id": "CVE-2026-162268",
+          "ghsaId": "GHSA-w4g8-mp59-hhc3",
+          "cve": "CVE-2026-162268",
+          "cwe": "CWE-863",
+          "sev": "low",
+          "note": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0037
+    },
+    {
       "id": "CVE-2026-159118",
       "ghsaId": "GHSA-cr65-7wx4-q5vw",
       "cve": "CVE-2026-159118",
@@ -56839,381 +57218,6 @@
       ],
       "kev": false,
       "epss": 0.0036
-    },
-    {
-      "id": "CVE-2025-71332",
-      "ghsaId": "GHSA-9c4c-g95m-c8cp",
-      "cve": "CVE-2025-71332",
-      "cwe": "CWE-89",
-      "sev": "high",
-      "summary": "FlowiseDB vulnerable to SQL Injection by authenticated users",
-      "description": "### Summary\nimport functions are vulnerable.\n* [importChatflows](https://github.com/FlowiseAI/Flowise/blob/main/packages/server/src/services/chatflows/index.ts#L219)\n* [importTools](https://github.com/FlowiseAI/Flowise/blob/main/packages/server/src/services/tools/index.ts#L85)\n* [importVariables](https://github.com/FlowiseAI/Flowise/blob/main/packages/server/src/services/variables/index.ts)\n\n### Details\n**Authenticated user** can call importChatflows API, import json file such as `AllChatflows.json`.\nbut Due to insufficient validation to chatflow.id in importChatflows API, 2 issues arise.\n\n**Issue 1 (Bug Type)**\n1. Malicious user creates `AllChatflows.json` file by adding `../` and arbitrary path to the chatflow.id of the json file.\n    ```json\n    {\n      \"Chatflows\": [\n        {\n          \"id\": \"../../../../../../apikey\",\n          \"name\": \"clickme\",\n          \"flowData\": \"{}\"\n        }\n      ]\n    }\n    ```\n2. Victim download this file, and import this to flowise.\n3. When victim click created chatflow, victim access to flowise:3000/canvas/{chatflow.id}.\n\n**Issue 2 (Vulnerability Type)**\nimportChatflows API use unsafe SQL Query.\n\n```javascript\n// packages/server/src/services/chatflows/index.ts\nconst importChatflows = async (newChatflows: Partial<ChatFlow>[]): Promise<any> => {\n        try {\n        const appServer = getRunningExpressApp()\n\n        // step 1 - check whether file chatflows array is zero\n        if (newChatflows.length == 0) return\n\n        // step 2 - check whether ids are duplicate in database\n        let ids = '('\n        let count: number = 0\n        const lastCount = newChatflows.length - 1\n        newChatflows.forEach((newChatflow) => {\n            ids += `'${newChatflow.id}'`           // <===== user input\n            if (lastCount != count) ids += ','\n            if (lastCount == count) ids += ')'\n            count += 1\n        })\n\n        const selectResponse = await appServer.AppDataSource.getRepository(ChatFlow)\n            .createQueryBuilder('cf')\n            .select('cf.id')\n            .where(`cf.id IN ${ids}`)                   // <===== here\n            .getMany()\n        const foundIds = selectResponse.map((response) => {\n            return response.id\n        })\n```\nIt changes like `SELECT cf.id FROM cf WHERE cf.id IN ('{USER-INPUT...}')` by the code above.\nWhen  `') {Malicious SQL Query} --` is passed to newChatflow.id, SQL Injection occurs.\n\n### PoC\n```python\nimport argparse\nimport requests\n\n\ndef import_chatflows(\n    u",
-      "publishedAt": "2025-04-07T18:55:13Z",
-      "updatedAt": "2026-11-03T19:53:34Z",
-      "url": "https://github.com/advisories/GHSA-9c4c-g95m-c8cp",
-      "references": [
-        "https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-9c4c-g95m-c8cp",
-        "https://github.com/FlowiseAI/Flowise/pull/4226",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-71332",
-        "https://www.vulncheck.com/advisories/flowise-sql-injection-in-importchatflows-api-via-chatflow-id-parameter",
-        "https://github.com/advisories/GHSA-9c4c-g95m-c8cp"
-      ],
-      "patchUrls": [
-        "https://github.com/FlowiseAI/Flowise/pull/4226"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "flowise",
-          "lt": "2.2.7",
-          "id": "CVE-2025-71332",
-          "ghsaId": "GHSA-9c4c-g95m-c8cp",
-          "cve": "CVE-2025-71332",
-          "cwe": "CWE-89",
-          "sev": "high",
-          "note": "FlowiseDB vulnerable to SQL Injection by authenticated users"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0036
-    },
-    {
-      "id": "CVE-2026-9563",
-      "ghsaId": "GHSA-q86x-4w7f-8hrm",
-      "cve": "CVE-2026-9563",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "Eclipse Parsson vulnerable to Uncontrolled Resource Consumption when parsing untrusted JSON",
-      "description": "In Eclipse Parsson published Maven Central artifacts before version 1.1.8, the JSON parser did not enforce a default maximum on the number of characters consumed while parsing a single JSON document. Applications that parse attacker- controlled JSON can be forced to consume excessive CPU and memory by processing very large documents, including large arrays, objects, strings, numbers, whitespace, or nested structures, resulting in a denial of service. Eclipse Parsson 1.1.8 introduces a configurable maximum parsing limit with a default limit of 15 million parser-consumed characters.",
-      "publishedAt": "2026-07-02T09:32:03Z",
-      "updatedAt": "2026-12-28T21:17:33Z",
-      "url": "https://github.com/advisories/GHSA-q86x-4w7f-8hrm",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-9563",
-        "https://github.com/eclipse-ee4j/parsson/pull/169",
-        "https://github.com/eclipse-ee4j/parsson/commit/134e8d101aa74c8b9302d0cb62f6ccb4912a9d0c",
-        "https://github.com/eclipse-ee4j/parsson/tree/1.1.8",
-        "https://gitlab.eclipse.org/security/vulnerability-reports/-/work_items/444",
-        "https://repo.maven.apache.org/maven2/org/eclipse/parsson/parsson/1.1.8",
-        "https://github.com/advisories/GHSA-q86x-4w7f-8hrm"
-      ],
-      "patchUrls": [
-        "https://github.com/eclipse-ee4j/parsson/pull/169",
-        "https://github.com/eclipse-ee4j/parsson/commit/134e8d101aa74c8b9302d0cb62f6ccb4912a9d0c"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.eclipse.parsson:parsson",
-          "lt": "1.1.8",
-          "id": "CVE-2026-9563",
-          "ghsaId": "GHSA-q86x-4w7f-8hrm",
-          "cve": "CVE-2026-9563",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "Eclipse Parsson vulnerable to Uncontrolled Resource Consumption when parsing untrusted JSON"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0035
-    },
-    {
-      "id": "CVE-2026-84172",
-      "ghsaId": "GHSA-3hjq-2xr3-p7px",
-      "cve": "CVE-2026-84172",
-      "cwe": "CWE-552",
-      "sev": "medium",
-      "summary": "Apache Wicket: Component markup is served as a package resource when wicket-core has its own class loader",
-      "description": "org.apache.wicket.markup.html.PackageResourceGuard decides whether a file on the classpath may be streamed to a client as a package resource. HTML is on the default allow list, so the only thing that separates a static HTML file, which may be served, from a component's markup template, which may not, is a check for a class file of the same name beside it. That check calls getResource() on the class loader that loaded wicket-core. The resource itself is reached through different class loaders: the scope class is resolved through the application's IClassResolver, which uses the thread context class loader, and org.apache.wicket.core.util.resource.ClassPathResourceFinder#find() then tries the scope class' own loader, the context class loader, and the wicket-core loader last.\n\nWhere wicket-core is loaded by a class loader that cannot see the application's classes, the check finds no class file, concludes the file is not a component markup template, and serves it. A request for the package resource URL of a component class then returns that component's markup template with status 200. What is disclosed is developer-authored template content: component structure, developer comments, markup that is rendered only under some conditions, inline script, and the endpoints a template names. Access is read-only, and no user data, credential or session material is reachable this way.\n\nSuch a deployment is rare. The ordinary packaging, a web archive with wicket-core in WEB-INF/lib, puts the framework and the application in one class loader, so the check finds the class file and the template is refused; those deployments are not affected. The exposure is confined to deployments that give wicket-core a class loader which cannot see the application's component classes: wicket-core placed in a servlet container's shared library directory, in an enterprise archive library directory with the application in the web archive, as an application server global module, or as an OSGi bundle, where wicket-core's bundle cannot resolve a class held by an application bundle. Markup shipped by Wicket's own modules, and by any other code sharing a class loader with wicket-core, remains protected. An attacker has to name a component class, and Wicket writes fully qualified class names into the URL of every package resource it renders.\n\nThis issue affects Apache Wicket: from 8.0.0 through 8.19.0, from 9.0.0 through 9.24.0, from 10.0.0 through 10.11.0. Users of Apache Wicket 7.x or older, which",
-      "publishedAt": "2026-11-02T00:30:27Z",
-      "updatedAt": "2026-12-23T19:22:34Z",
-      "url": "https://github.com/advisories/GHSA-3hjq-2xr3-p7px",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-84172",
-        "https://lists.apache.org/thread.html/90mlx42q7nkdccdby1ql1ksl4sxy13x6",
-        "https://github.com/apache/wicket/commit/63f109cb7148990aff965a351b344fd9ab75c483",
-        "https://github.com/apache/wicket/commit/d5262969b2efbb9f8127bf428cdb0b52555872f7",
-        "https://github.com/apache/wicket/commit/fa6b3f4d6732a4fd8357479820bc7c271337504b",
-        "https://github.com/apache/wicket/releases/tag/rel/wicket-10.12.0",
-        "https://github.com/apache/wicket/releases/tag/rel/wicket-8.20.0",
-        "https://github.com/apache/wicket/releases/tag/rel/wicket-9.25.0",
-        "https://github.com/advisories/GHSA-3hjq-2xr3-p7px"
-      ],
-      "patchUrls": [
-        "https://github.com/apache/wicket/commit/63f109cb7148990aff965a351b344fd9ab75c483",
-        "https://github.com/apache/wicket/commit/d5262969b2efbb9f8127bf428cdb0b52555872f7",
-        "https://github.com/apache/wicket/commit/fa6b3f4d6732a4fd8357479820bc7c271337504b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.apache.wicket:wicket-core",
-          "lt": "8.20.0",
-          "id": "CVE-2026-84172",
-          "ghsaId": "GHSA-3hjq-2xr3-p7px",
-          "cve": "CVE-2026-84172",
-          "cwe": "CWE-552",
-          "sev": "medium",
-          "note": "Apache Wicket: Component markup is served as a package resource when wicket-core has its own class loader"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.apache.wicket:wicket-core",
-          "ge": "9.0.0",
-          "lt": "9.25.0",
-          "id": "CVE-2026-84172",
-          "ghsaId": "GHSA-3hjq-2xr3-p7px",
-          "cve": "CVE-2026-84172",
-          "cwe": "CWE-552",
-          "sev": "medium",
-          "note": "Apache Wicket: Component markup is served as a package resource when wicket-core has its own class loader"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.apache.wicket:wicket-core",
-          "ge": "10.0.0",
-          "lt": "10.12.0",
-          "id": "CVE-2026-84172",
-          "ghsaId": "GHSA-3hjq-2xr3-p7px",
-          "cve": "CVE-2026-84172",
-          "cwe": "CWE-552",
-          "sev": "medium",
-          "note": "Apache Wicket: Component markup is served as a package resource when wicket-core has its own class loader"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0035
-    },
-    {
-      "id": "CVE-2026-76986",
-      "ghsaId": "GHSA-693x-mfgg-48mq",
-      "cve": "CVE-2026-76986",
-      "cwe": "CWE-79",
-      "sev": "medium",
-      "summary": "Apache Wicket AbstractSingleSelectChoice allows XSS through unescaped default-option values",
-      "description": "org.apache.wicket.markup.html.form.AbstractSingleSelectChoice, the base class of DropDownChoice, writes the body of the default option — the entry shown when no choice is selected — into the markup as it is, while every other option body in the same select is escaped according to the escape-model-strings setting. The body comes from getNullValidDisplayValue() or getNullKeyDisplayValue(), both of which are protected, so what they return is not necessarily the plain text the default implementation reads from a resource bundle.\n\nAn application is affected where it overrides one of those methods and returns a value holding data an attacker can influence, or where its own nullValid or null bundle entry holds such a value. The bundles shipped with Wicket contain plain text. RadioChoice overrides getDefaultChoice to emit no default option and is not affected.\n\nAs a workaround, escape the value in the override.\n\nThis issue affects Apache Wicket: from 8.0.0 through 8.18.0, from 9.0.0 through 9.23.0, from 10.0.0 through 10.10.0. Older, unsupported releases from 1.5.0 onwards are also affected. Users are recommended to upgrade to version 8.19.0, 9.24.0 or 10.11.0, which fix the issue.",
-      "publishedAt": "2026-08-31T15:34:45Z",
-      "updatedAt": "2026-12-23T19:20:58Z",
-      "url": "https://github.com/advisories/GHSA-693x-mfgg-48mq",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-76986",
-        "https://lists.apache.org/thread/4qltg6wckqz8wbs1f4jzqlc0yccpgvll",
-        "http://www.openwall.com/lists/oss-security/2026/08/31/6",
-        "https://github.com/apache/wicket/commit/28b50bbd21cd210603093638aadcb5b939264522",
-        "https://github.com/apache/wicket/commit/71c6a94b4c0ae8eb51ecbb6c457b030dc63c2ca1",
-        "https://github.com/apache/wicket/commit/ddb0325f20e0c243161727296f241765ac0bbfdf",
-        "https://github.com/apache/wicket/releases/tag/rel/wicket-10.11.0",
-        "https://github.com/apache/wicket/releases/tag/rel/wicket-8.19.0",
-        "https://github.com/apache/wicket/releases/tag/rel/wicket-9.24.0",
-        "https://github.com/advisories/GHSA-693x-mfgg-48mq"
-      ],
-      "patchUrls": [
-        "https://github.com/apache/wicket/commit/28b50bbd21cd210603093638aadcb5b939264522",
-        "https://github.com/apache/wicket/commit/71c6a94b4c0ae8eb51ecbb6c457b030dc63c2ca1",
-        "https://github.com/apache/wicket/commit/ddb0325f20e0c243161727296f241765ac0bbfdf"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.apache.wicket:wicket-core",
-          "lt": "8.19.0",
-          "id": "CVE-2026-76986",
-          "ghsaId": "GHSA-693x-mfgg-48mq",
-          "cve": "CVE-2026-76986",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Apache Wicket AbstractSingleSelectChoice allows XSS through unescaped default-option values"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.apache.wicket:wicket-core",
-          "ge": "9.0.0",
-          "lt": "9.24.0",
-          "id": "CVE-2026-76986",
-          "ghsaId": "GHSA-693x-mfgg-48mq",
-          "cve": "CVE-2026-76986",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Apache Wicket AbstractSingleSelectChoice allows XSS through unescaped default-option values"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.apache.wicket:wicket-core",
-          "ge": "10.0.0",
-          "lt": "10.11.0",
-          "id": "CVE-2026-76986",
-          "ghsaId": "GHSA-693x-mfgg-48mq",
-          "cve": "CVE-2026-76986",
-          "cwe": "CWE-79",
-          "sev": "medium",
-          "note": "Apache Wicket AbstractSingleSelectChoice allows XSS through unescaped default-option values"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0035
-    },
-    {
-      "id": "CVE-2026-105219",
-      "ghsaId": "GHSA-fp33-4hh4-xjj5",
-      "cve": "CVE-2026-105219",
-      "cwe": "CWE-1333",
-      "sev": "high",
-      "summary": "Mammoth.js: style-map tokenizer regular expression denial of service",
-      "description": "Mammoth.js 1.3.0 before 1.12.3 contains a regular expression denial of service vulnerability in the style map tokeniser in lib/styles/parser/tokeniser.js due to overlapping regex alternatives. Attackers can supply a crafted .docx with an unterminated quoted string of repeated backslash escapes in mammoth/style-map to block the Node.js event loop.",
-      "publishedAt": "2026-10-04T18:30:21Z",
-      "updatedAt": "2026-12-21T18:26:30Z",
-      "url": "https://github.com/advisories/GHSA-fp33-4hh4-xjj5",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-105219",
-        "https://github.com/mwilliamson/mammoth.js/issues/487",
-        "https://github.com/mwilliamson/mammoth.js/commit/dc49225425c2c07de0a6dc3529f2386c82a032b4",
-        "https://github.com/mwilliamson/mammoth.js/blob/1.12.2/lib/styles/parser/tokeniser.js#L6-L30",
-        "https://www.vulncheck.com/advisories/mammoth-js-1.3.0-before-1.12.3-redos-via-style-map-tokeniser",
-        "https://github.com/advisories/GHSA-fp33-4hh4-xjj5"
-      ],
-      "patchUrls": [
-        "https://github.com/mwilliamson/mammoth.js/commit/dc49225425c2c07de0a6dc3529f2386c82a032b4"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "mammoth",
-          "ge": "1.3.0",
-          "lt": "1.12.3",
-          "id": "CVE-2026-105219",
-          "ghsaId": "GHSA-fp33-4hh4-xjj5",
-          "cve": "CVE-2026-105219",
-          "cwe": "CWE-1333",
-          "sev": "high",
-          "note": "Mammoth.js: style-map tokenizer regular expression denial of service"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0035
-    },
-    {
-      "id": "CVE-2026-93750",
-      "ghsaId": "GHSA-f27v-pv5m-c5g6",
-      "cve": "CVE-2026-93750",
-      "cwe": "CWE-436",
-      "sev": "high",
-      "summary": "http-cache-semantics: improperly matches Vary wildcard values",
-      "description": "http-cache-semantics through 4.2.0 contains a cache validation vulnerability in the _varyMatches() function that fails to properly validate Vary header wildcards due to byte-for-byte string comparison. Attackers can request URLs previously fetched by other clients to receive cached responses intended for different users, disclosing sensitive information across clients.",
-      "publishedAt": "2026-09-18T18:31:44Z",
-      "updatedAt": "2026-12-21T18:23:51Z",
-      "url": "https://github.com/advisories/GHSA-f27v-pv5m-c5g6",
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-93750",
-        "https://github.com/kornelski/http-cache-semantics/issues/57",
-        "https://github.com/kornelski/http-cache-semantics",
-        "https://github.com/kornelski/http-cache-semantics/blob/f01112e954b83cfa8765b633ba880e5e980aa54c/index.js#L483-L501",
-        "https://www.vulncheck.com/advisories/http-cache-semantics-through-4.2.0-cross-client-cache-disclosure-via-vary-wildcard",
-        "https://github.com/kornelski/http-cache-semantics/commit/9fb520be70eff3ff502fe965d9c3265ca2c64e26",
-        "https://github.com/advisories/GHSA-f27v-pv5m-c5g6"
-      ],
-      "patchUrls": [
-        "https://github.com/kornelski/http-cache-semantics/commit/9fb520be70eff3ff502fe965d9c3265ca2c64e26"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "http-cache-semantics",
-          "lt": "4.3.0",
-          "id": "CVE-2026-93750",
-          "ghsaId": "GHSA-f27v-pv5m-c5g6",
-          "cve": "CVE-2026-93750",
-          "cwe": "CWE-436",
-          "sev": "high",
-          "note": "http-cache-semantics: improperly matches Vary wildcard values"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0035
-    },
-    {
-      "id": "CVE-2026-69209",
-      "ghsaId": "GHSA-jrxx-w2m8-5hf5",
-      "cve": "CVE-2026-69209",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "summary": "http4s: Unbounded WebSocket message buffering enables denial of service",
-      "description": "Two related WebSocket buffering defects allow a client that completes the handshake to exhaust server memory:\n\n- Defragmentation accumulates fragments into an unbounded accumulator.\n- The frame transcoder accepts any declared length up to `Int.MaxValue`\n\n## Impact\n\nUnauthenticated (post-handshake) remote denial of service via memory exhaustion on\nany server exposing a WebSocket endpoint.\n\nThe issues are in the core shared websocket model shared by\nhttp4s-blaze-server and http4s-ember-server.\n\n## Preconditions\n\n- Server exposes a WebSocket endpoint.\n- A remote client completes the WebSocket handshake.\n\n## Workarounds\n\nNone\n\n## Patches\n\nA default of 64 MiB is applied to the transcoder (for a single frame) and defragmenter (for a stream).\n\nBoth limits are configurable in ember-server via the new `withMaxWebSocketMessageSize` on `EmberServerBuilder`.\n\n## Related\n\n- [RFC6455 §5.4](https://www.rfc-editor.org/info/rfc6455/#section-5.4): Fragmentation",
-      "publishedAt": "2026-12-16T18:24:14Z",
-      "updatedAt": "2026-12-16T18:24:17Z",
-      "url": "https://github.com/advisories/GHSA-jrxx-w2m8-5hf5",
-      "references": [
-        "https://github.com/http4s/http4s/security/advisories/GHSA-jrxx-w2m8-5hf5",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-69209",
-        "https://github.com/http4s/http4s/commit/d578c3c9da6193627d40fa785e612cda7fcd77b3",
-        "https://github.com/http4s/http4s/releases/tag/v0.23.35",
-        "https://github.com/http4s/http4s/releases/tag/v1.0.0-M47",
-        "https://www.rfc-editor.org/info/rfc6455/#section-5.4",
-        "https://github.com/advisories/GHSA-jrxx-w2m8-5hf5"
-      ],
-      "patchUrls": [
-        "https://github.com/http4s/http4s/commit/d578c3c9da6193627d40fa785e612cda7fcd77b3"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "org.http4s:http4s-ember-core_2.12",
-          "lt": "0.23.35",
-          "id": "CVE-2026-69209",
-          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
-          "cve": "CVE-2026-69209",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.http4s:http4s-ember-core_2.13",
-          "lt": "0.23.35",
-          "id": "CVE-2026-69209",
-          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
-          "cve": "CVE-2026-69209",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.http4s:http4s-ember-core_3",
-          "lt": "0.23.35",
-          "id": "CVE-2026-69209",
-          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
-          "cve": "CVE-2026-69209",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.http4s:http4s-ember-core_2.13",
-          "ge": "1.0.0-M1",
-          "lt": "1.0.0-M47",
-          "id": "CVE-2026-69209",
-          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
-          "cve": "CVE-2026-69209",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "org.http4s:http4s-ember-core_3",
-          "ge": "1.0.0-M1",
-          "lt": "1.0.0-M47",
-          "id": "CVE-2026-69209",
-          "ghsaId": "GHSA-jrxx-w2m8-5hf5",
-          "cve": "CVE-2026-69209",
-          "cwe": "CWE-400",
-          "sev": "high",
-          "note": "http4s: Unbounded WebSocket message buffering enables denial of service"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0035
     }
   ]
 }
