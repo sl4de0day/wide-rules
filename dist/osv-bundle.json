@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T23:15:20.779Z",
+  "generatedAt": "2026-12-31T04:56:29.120Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -16,9 +16,9 @@
       "maven": 500,
       "go": 164,
       "cargo": 45,
-      "nuget": 265,
+      "nuget": 263,
       "composer": 176,
-      "rubygems": 43
+      "rubygems": 45
     }
   },
   "npm": [
@@ -2393,6 +2393,30 @@
       "epss": 0.0054
     },
     {
+      "name": "angular",
+      "ge": "1.0.5",
+      "le": "1.0.8",
+      "id": "CVE-2026-155758",
+      "ghsaId": "GHSA-pcmw-cx88-24f9",
+      "cve": "CVE-2026-155758",
+      "cwe": "CWE-184",
+      "sev": "high",
+      "note": "AngularJS: XSS via '<area>' link URL sanitization bypass",
+      "epss": 0.004
+    },
+    {
+      "name": "angular",
+      "ge": "1.1.3",
+      "le": "1.1.8",
+      "id": "CVE-2026-155758",
+      "ghsaId": "GHSA-pcmw-cx88-24f9",
+      "cve": "CVE-2026-155758",
+      "cwe": "CWE-184",
+      "sev": "high",
+      "note": "AngularJS: XSS via '<area>' link URL sanitization bypass",
+      "epss": 0.004
+    },
+    {
       "name": "apostrophe",
       "lt": "4.30.0",
       "id": "CVE-2026-45013",
@@ -3840,30 +3864,6 @@
       "epss": 0.003
     },
     {
-      "name": "n8n",
-      "ge": "2.0.0-rc.0",
-      "lt": "2.29.8",
-      "id": "CVE-2026-65598",
-      "ghsaId": "GHSA-g3r5-9h93-4j2c",
-      "cve": "CVE-2026-65598",
-      "cwe": "CWE-367",
-      "sev": "high",
-      "note": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
-      "epss": 0.003
-    },
-    {
-      "name": "n8n",
-      "ge": "2.30.0",
-      "lt": "2.30.1",
-      "id": "CVE-2026-65598",
-      "ghsaId": "GHSA-g3r5-9h93-4j2c",
-      "cve": "CVE-2026-65598",
-      "cwe": "CWE-367",
-      "sev": "high",
-      "note": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
-      "epss": 0.003
-    },
-    {
       "name": "n8n-nodes-base",
       "lt": "1.121.15",
       "id": "CVE-2026-27497",
@@ -4047,73 +4047,6 @@
     },
     {
       "name": "node-forge",
-      "lt": "1.4.1",
-      "id": "CVE-2026-119192",
-      "ghsaId": "GHSA-6qrw-m8cv-hcxf",
-      "cve": "CVE-2026-119192",
-      "cwe": "CWE-347",
-      "sev": "high",
-      "note": "Forge: RSA PKCS#1 v1.5 signature forgery via non-canonical DigestInfo encoding",
-      "epss": 0.0018
-    },
-    {
-      "name": "node-forge",
-      "lt": "1.5.0",
-      "id": "CVE-2026-159083",
-      "ghsaId": "GHSA-6jp5-wpxx-g65c",
-      "cve": "CVE-2026-159083",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "note": "Forge: Denial of service via many signature checks in certificate chain verification",
-      "epss": 0.0029
-    },
-    {
-      "name": "node-forge",
-      "ge": "1.4.3",
-      "lt": "1.5.0",
-      "id": "CVE-2026-159117",
-      "ghsaId": "GHSA-9qhm-wq3j-j774",
-      "cve": "CVE-2026-159117",
-      "cwe": "CWE-297",
-      "sev": "high",
-      "note": "Forge: Host name check of forge.http ignores the names in subjectAltName",
-      "epss": 0.0026
-    },
-    {
-      "name": "node-forge",
-      "lt": "1.4.6",
-      "id": "CVE-2026-161164",
-      "ghsaId": "GHSA-q5xr-2c22-5qfr",
-      "cve": "CVE-2026-161164",
-      "cwe": "CWE-20",
-      "sev": "high",
-      "note": "Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
-      "epss": 0.0048
-    },
-    {
-      "name": "node-forge",
-      "lt": "1.4.6",
-      "id": "CVE-2026-161284",
-      "ghsaId": "GHSA-wh4r-fjr5-fj52",
-      "cve": "CVE-2026-161284",
-      "cwe": "CWE-295",
-      "sev": "high",
-      "note": "Forge: TLS server certificate verification bypass via sessions of other hosts",
-      "epss": 0.003
-    },
-    {
-      "name": "node-forge",
-      "lt": "1.4.6",
-      "id": "CVE-2026-161286",
-      "ghsaId": "GHSA-7v6x-962f-pq9p",
-      "cve": "CVE-2026-161286",
-      "cwe": "CWE-295",
-      "sev": "high",
-      "note": "Forge: TLS certificate verification bypass when replies are processed synchronously",
-      "epss": 0.0032
-    },
-    {
-      "name": "node-forge",
       "ge": "1.4.5",
       "lt": "1.4.6",
       "id": "CVE-2026-161287",
@@ -4123,30 +4056,6 @@
       "sev": "high",
       "note": "Forge: Denial of service via long host names in X.509 name constraint checks",
       "epss": 0.005
-    },
-    {
-      "name": "node-forge",
-      "ge": "1.4.3",
-      "lt": "1.4.5",
-      "id": "CVE-2026-161288",
-      "ghsaId": "GHSA-v534-89xw-5wvm",
-      "cve": "CVE-2026-161288",
-      "cwe": "CWE-295",
-      "sev": "high",
-      "note": "Forge: Name constraints bypass via wildcard dNSNames in verifyCertificateChain()",
-      "epss": 0.0048
-    },
-    {
-      "name": "node-forge",
-      "ge": "1.4.3",
-      "lt": "1.4.5",
-      "id": "CVE-2026-161290",
-      "ghsaId": "GHSA-g43v-85q5-vxpx",
-      "cve": "CVE-2026-161290",
-      "cwe": "CWE-295",
-      "sev": "high",
-      "note": "Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()",
-      "epss": 0.0038
     },
     {
       "name": "node-forge",
@@ -5796,6 +5705,102 @@
       "sev": "high",
       "note": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
       "epss": 0.0099
+    },
+    {
+      "name": "ws",
+      "ge": "2.0.0",
+      "lt": "5.2.10",
+      "id": "CVE-2026-162250",
+      "ghsaId": "GHSA-8862-65x6-997w",
+      "cve": "CVE-2026-162250",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "note": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "epss": 0.0055
+    },
+    {
+      "name": "ws",
+      "ge": "6.0.0",
+      "lt": "6.2.9",
+      "id": "CVE-2026-162250",
+      "ghsaId": "GHSA-8862-65x6-997w",
+      "cve": "CVE-2026-162250",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "note": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "epss": 0.0055
+    },
+    {
+      "name": "ws",
+      "ge": "7.0.0",
+      "lt": "7.5.16",
+      "id": "CVE-2026-162250",
+      "ghsaId": "GHSA-8862-65x6-997w",
+      "cve": "CVE-2026-162250",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "note": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "epss": 0.0055
+    },
+    {
+      "name": "ws",
+      "ge": "8.0.0",
+      "lt": "8.23.4",
+      "id": "CVE-2026-162250",
+      "ghsaId": "GHSA-8862-65x6-997w",
+      "cve": "CVE-2026-162250",
+      "cwe": "CWE-409",
+      "sev": "high",
+      "note": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "epss": 0.0055
+    },
+    {
+      "name": "ws",
+      "ge": "2.0.0",
+      "lt": "5.2.10",
+      "id": "CVE-2026-162251",
+      "ghsaId": "GHSA-25qv-j4h4-x525",
+      "cve": "CVE-2026-162251",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "epss": 0.0055
+    },
+    {
+      "name": "ws",
+      "ge": "6.0.0",
+      "lt": "6.2.9",
+      "id": "CVE-2026-162251",
+      "ghsaId": "GHSA-25qv-j4h4-x525",
+      "cve": "CVE-2026-162251",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "epss": 0.0055
+    },
+    {
+      "name": "ws",
+      "ge": "7.0.0",
+      "lt": "7.5.16",
+      "id": "CVE-2026-162251",
+      "ghsaId": "GHSA-25qv-j4h4-x525",
+      "cve": "CVE-2026-162251",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "epss": 0.0055
+    },
+    {
+      "name": "ws",
+      "ge": "8.0.0",
+      "lt": "8.23.4",
+      "id": "CVE-2026-162251",
+      "ghsaId": "GHSA-25qv-j4h4-x525",
+      "cve": "CVE-2026-162251",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "note": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "epss": 0.0055
     },
     {
       "name": "ws",
@@ -11762,6 +11767,28 @@
       "epss": 0.0029
     },
     {
+      "name": "org.apache.jena:jena-fuseki-core",
+      "lt": "6.2.0",
+      "id": "CVE-2026-61372",
+      "ghsaId": "GHSA-g2qm-wc55-9539",
+      "cve": "CVE-2026-61372",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "Apache Jena Fuseki has a Path Traversal vulnerability",
+      "epss": 0.0059
+    },
+    {
+      "name": "org.apache.jena:jena-fuseki-main",
+      "lt": "6.2.0",
+      "id": "CVE-2026-61372",
+      "ghsaId": "GHSA-g2qm-wc55-9539",
+      "cve": "CVE-2026-61372",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "Apache Jena Fuseki has a Path Traversal vulnerability",
+      "epss": 0.0059
+    },
+    {
       "name": "org.apache.jspwiki:jspwiki-main",
       "lt": "2.12.4",
       "id": "CVE-2026-28811",
@@ -12130,6 +12157,18 @@
       "epss": 0.0083
     },
     {
+      "name": "org.apache.kyuubi:kyuubi-server_2.12",
+      "ge": "1.6.0",
+      "lt": "1.12.0",
+      "id": "CVE-2026-62391",
+      "ghsaId": "GHSA-pp6r-c7gq-g5pr",
+      "cve": "CVE-2026-62391",
+      "cwe": "CWE-22",
+      "sev": "high",
+      "note": "Apache Kyuubi: Security fix for CVE-2025-66518 is incomplete",
+      "epss": 0.0052
+    },
+    {
       "name": "org.apache.neethi:neethi",
       "lt": "3.2.3",
       "id": "CVE-2026-66142",
@@ -12162,6 +12201,18 @@
       "sev": "high",
       "note": "Apache Neethi vulnerable to denial of service attack if a huge policy is retrieved",
       "epss": 0.0046
+    },
+    {
+      "name": "org.apache.nifi:nifi-framework-core",
+      "ge": "1.10.0",
+      "lt": "2.11.0",
+      "id": "CVE-2026-62354",
+      "ghsaId": "GHSA-m6hg-5m93-2wrv",
+      "cve": "CVE-2026-62354",
+      "cwe": "CWE-863",
+      "sev": "high",
+      "note": "Apache NiFi's authorization handling for Parameter Context validation requests allows clients with read access to submit proposed Parameter values",
+      "epss": 0.0031
     },
     {
       "name": "org.apache.opennlp:opennlp-ml-libsvm",
@@ -14228,29 +14279,6 @@
     {
       "name": "org.bahmni.module:bahmnicore-omod",
       "lt": "0.93.1",
-      "id": "CVE-2026-63192",
-      "ghsaId": "GHSA-cg9w-r5g6-cxq5",
-      "cve": "CVE-2026-63192",
-      "cwe": "CWE-89",
-      "sev": "high",
-      "note": "Bahmni-Core: High Risk Patient Search is Vulnerable to SQL Injection",
-      "epss": 0.0041
-    },
-    {
-      "name": "org.bahmni.module:bahmnicore-omod",
-      "ge": "1.0.0",
-      "lt": "2.0.1",
-      "id": "CVE-2026-63192",
-      "ghsaId": "GHSA-cg9w-r5g6-cxq5",
-      "cve": "CVE-2026-63192",
-      "cwe": "CWE-89",
-      "sev": "high",
-      "note": "Bahmni-Core: High Risk Patient Search is Vulnerable to SQL Injection",
-      "epss": 0.0041
-    },
-    {
-      "name": "org.bahmni.module:bahmnicore-omod",
-      "lt": "0.93.1",
       "id": "CVE-2026-63194",
       "ghsaId": "GHSA-pmw7-2mfv-4592",
       "cve": "CVE-2026-63194",
@@ -14272,48 +14300,112 @@
       "epss": 0.0056
     },
     {
-      "name": "org.bouncycastle:bcprov-jdk14",
+      "name": "org.bouncycastle:bctls-debug-jdk18on",
+      "ge": "1.73",
       "lt": "1.85",
-      "id": "CVE-2026-12860",
-      "ghsaId": "GHSA-cggx-vw4r-j93f",
-      "cve": "CVE-2026-12860",
-      "cwe": "CWE-347",
-      "sev": "high",
-      "note": "Bouncy Castle Java RSA PKCS#1 verification skips final hash bytes for NULL-omitted DigestInfo",
-      "epss": 0.0017
+      "id": "CVE-2026-59638",
+      "ghsaId": "GHSA-8rxj-3p7p-rq39",
+      "cve": "CVE-2026-59638",
+      "cwe": "CWE-297",
+      "sev": "critical",
+      "note": "Bouncy Castle for Java JSSE hostname verifier enables CN fallback by default",
+      "epss": 0.0026
     },
     {
-      "name": "org.bouncycastle:bcprov-jdk15to18",
-      "lt": "1.85",
-      "id": "CVE-2026-12860",
-      "ghsaId": "GHSA-cggx-vw4r-j93f",
-      "cve": "CVE-2026-12860",
-      "cwe": "CWE-347",
-      "sev": "high",
-      "note": "Bouncy Castle Java RSA PKCS#1 verification skips final hash bytes for NULL-omitted DigestInfo",
-      "epss": 0.0017
+      "name": "org.bouncycastle:bctls-fips",
+      "ge": "1.0.7",
+      "lt": "1.0.24",
+      "id": "CVE-2026-59638",
+      "ghsaId": "GHSA-8rxj-3p7p-rq39",
+      "cve": "CVE-2026-59638",
+      "cwe": "CWE-297",
+      "sev": "critical",
+      "note": "Bouncy Castle for Java JSSE hostname verifier enables CN fallback by default",
+      "epss": 0.0026
     },
     {
-      "name": "org.bouncycastle:bcprov-jdk18on",
-      "lt": "1.85",
-      "id": "CVE-2026-12860",
-      "ghsaId": "GHSA-cggx-vw4r-j93f",
-      "cve": "CVE-2026-12860",
-      "cwe": "CWE-347",
-      "sev": "high",
-      "note": "Bouncy Castle Java RSA PKCS#1 verification skips final hash bytes for NULL-omitted DigestInfo",
-      "epss": 0.0017
+      "name": "org.bouncycastle:bctls-fips",
+      "ge": "2.0.0",
+      "lt": "2.0.24",
+      "id": "CVE-2026-59638",
+      "ghsaId": "GHSA-8rxj-3p7p-rq39",
+      "cve": "CVE-2026-59638",
+      "cwe": "CWE-297",
+      "sev": "critical",
+      "note": "Bouncy Castle for Java JSSE hostname verifier enables CN fallback by default",
+      "epss": 0.0026
     },
     {
-      "name": "org.eclipse.parsson:parsson",
-      "lt": "1.1.8",
-      "id": "CVE-2026-9563",
-      "ghsaId": "GHSA-q86x-4w7f-8hrm",
-      "cve": "CVE-2026-9563",
-      "cwe": "CWE-400",
-      "sev": "high",
-      "note": "Eclipse Parsson vulnerable to Uncontrolled Resource Consumption when parsing untrusted JSON",
-      "epss": 0.0035
+      "name": "org.bouncycastle:bctls-fips",
+      "ge": "2.1.0",
+      "lt": "2.1.24",
+      "id": "CVE-2026-59638",
+      "ghsaId": "GHSA-8rxj-3p7p-rq39",
+      "cve": "CVE-2026-59638",
+      "cwe": "CWE-297",
+      "sev": "critical",
+      "note": "Bouncy Castle for Java JSSE hostname verifier enables CN fallback by default",
+      "epss": 0.0026
+    },
+    {
+      "name": "org.bouncycastle:bctls-jdk14",
+      "ge": "1.61",
+      "lt": "1.85",
+      "id": "CVE-2026-59638",
+      "ghsaId": "GHSA-8rxj-3p7p-rq39",
+      "cve": "CVE-2026-59638",
+      "cwe": "CWE-297",
+      "sev": "critical",
+      "note": "Bouncy Castle for Java JSSE hostname verifier enables CN fallback by default",
+      "epss": 0.0026
+    },
+    {
+      "name": "org.bouncycastle:bctls-jdk15on",
+      "ge": "1.61",
+      "lt": "1.70",
+      "id": "CVE-2026-59638",
+      "ghsaId": "GHSA-8rxj-3p7p-rq39",
+      "cve": "CVE-2026-59638",
+      "cwe": "CWE-297",
+      "sev": "critical",
+      "note": "Bouncy Castle for Java JSSE hostname verifier enables CN fallback by default",
+      "epss": 0.0026
+    },
+    {
+      "name": "org.bouncycastle:bctls-jdk15to18",
+      "ge": "1.63",
+      "lt": "1.85",
+      "id": "CVE-2026-59638",
+      "ghsaId": "GHSA-8rxj-3p7p-rq39",
+      "cve": "CVE-2026-59638",
+      "cwe": "CWE-297",
+      "sev": "critical",
+      "note": "Bouncy Castle for Java JSSE hostname verifier enables CN fallback by default",
+      "epss": 0.0026
+    },
+    {
+      "name": "org.bouncycastle:bctls-jdk18on",
+      "ge": "1.71",
+      "lt": "1.85",
+      "id": "CVE-2026-59638",
+      "ghsaId": "GHSA-8rxj-3p7p-rq39",
+      "cve": "CVE-2026-59638",
+      "cwe": "CWE-297",
+      "sev": "critical",
+      "note": "Bouncy Castle for Java JSSE hostname verifier enables CN fallback by default",
+      "epss": 0.0026
+    },
+    {
+      "name": "org.bouncycastle:bctls-lts8on",
+      "ge": "2.73.0",
+      "lt": "2.73.12",
+      "id": "CVE-2026-59638",
+      "ghsaId": "GHSA-8rxj-3p7p-rq39",
+      "cve": "CVE-2026-59638",
+      "cwe": "CWE-297",
+      "sev": "critical",
+      "note": "Bouncy Castle for Java JSSE hostname verifier enables CN fallback by default",
+      "epss": 0.0026
     },
     {
       "name": "org.geoserver:gs-main",
@@ -14399,41 +14491,6 @@
       "epss": 0.6117
     },
     {
-      "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
-      "lt": "2.3.3",
-      "id": "CVE-2026-120708",
-      "ghsaId": "GHSA-9j5h-q8xc-hppq",
-      "cve": "CVE-2026-120708",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
-      "epss": 0.0034
-    },
-    {
-      "name": "org.geoserver.acl.plugin:gs-acl-plugin-accessmanager",
-      "ge": "2.4.0",
-      "lt": "2.4.1",
-      "id": "CVE-2026-120708",
-      "ghsaId": "GHSA-9j5h-q8xc-hppq",
-      "cve": "CVE-2026-120708",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
-      "epss": 0.0034
-    },
-    {
-      "name": "org.geoserver.community:gs-acl-plugin-accessmanager",
-      "ge": "3.0.0",
-      "lt": "3.0.2",
-      "id": "CVE-2026-120708",
-      "ghsaId": "GHSA-9j5h-q8xc-hppq",
-      "cve": "CVE-2026-120708",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
-      "epss": 0.0034
-    },
-    {
       "name": "org.geoserver.community:gs-ogcapi-styles",
       "lt": "2.27.7",
       "id": "CVE-2026-129294",
@@ -14537,41 +14594,6 @@
       "sev": "high",
       "note": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled",
       "epss": 0.0061
-    },
-    {
-      "name": "org.geoserver.extension:gs-geofence",
-      "lt": "2.27.7",
-      "id": "CVE-2026-120707",
-      "ghsaId": "GHSA-37mm-jp7f-64jp",
-      "cve": "CVE-2026-120707",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
-      "epss": 0.0034
-    },
-    {
-      "name": "org.geoserver.extension:gs-geofence",
-      "ge": "2.28.0",
-      "lt": "2.28.6",
-      "id": "CVE-2026-120707",
-      "ghsaId": "GHSA-37mm-jp7f-64jp",
-      "cve": "CVE-2026-120707",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
-      "epss": 0.0034
-    },
-    {
-      "name": "org.geoserver.extension:gs-geofence",
-      "ge": "3.0.0",
-      "lt": "3.0.2",
-      "id": "CVE-2026-120707",
-      "ghsaId": "GHSA-37mm-jp7f-64jp",
-      "cve": "CVE-2026-120707",
-      "cwe": "CWE-200",
-      "sev": "high",
-      "note": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
-      "epss": 0.0034
     },
     {
       "name": "org.geoserver.extension:gs-wps-core",
@@ -14774,29 +14796,6 @@
       "epss": 0.0068
     },
     {
-      "name": "org.gradle:gradle-core",
-      "lt": "8.14.4",
-      "id": "CVE-2026-22816",
-      "ghsaId": "GHSA-w78c-w6vf-rw82",
-      "cve": "CVE-2026-22816",
-      "cwe": "CWE-494",
-      "sev": "high",
-      "note": "Gradle resolves dependencies from the next repository when a repository host is unknown",
-      "epss": 0.0023
-    },
-    {
-      "name": "org.gradle:gradle-core",
-      "ge": "9.0.0",
-      "lt": "9.3.0",
-      "id": "CVE-2026-22816",
-      "ghsaId": "GHSA-w78c-w6vf-rw82",
-      "cve": "CVE-2026-22816",
-      "cwe": "CWE-494",
-      "sev": "high",
-      "note": "Gradle resolves dependencies from the next repository when a repository host is unknown",
-      "epss": 0.0023
-    },
-    {
       "name": "org.http4s:http4s-ember-core_2.12",
       "lt": "0.23.35",
       "id": "CVE-2026-69217",
@@ -14877,6 +14876,17 @@
       "note": "Deserialization of Untrusted Data in Jenkins",
       "kev": true,
       "epss": 0.9968
+    },
+    {
+      "name": "org.keycloak:keycloak-services",
+      "lt": "26.8.3",
+      "id": "CVE-2026-127227",
+      "ghsaId": "GHSA-rhfc-r2wr-85hh",
+      "cve": "CVE-2026-127227",
+      "cwe": "CWE-841",
+      "sev": "critical",
+      "note": "Keycloak: Authentication bypass via Identity Provider brokering and password reset",
+      "epss": 0.0154
     },
     {
       "name": "org.openidentityplatform.openam:openam-core",
@@ -19764,26 +19774,6 @@
       "epss": 0.0189
     },
     {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.win-x64",
-      "ge": "9.0.0",
-      "lt": "9.0.22",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.win-x86",
-      "ge": "10.0.0",
-      "lt": "10.0.14",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
-    },
-    {
       "name": "Microsoft.NETCore.App.Runtime.NativeAOT.win-x86",
       "ge": "11.0.0-preview.1.26104.118",
       "lt": "11.0.0-rc.3.26522.148",
@@ -23233,6 +23223,28 @@
       "sev": "high",
       "note": "permessage-deflate-ruby: Memory exhaustion triggered by message decompression",
       "epss": 0.0064
+    },
+    {
+      "name": "puma",
+      "ge": "4.3.0",
+      "lt": "7.2.2",
+      "id": "CVE-2026-162796",
+      "ghsaId": "GHSA-86xc-wrr9-xmmq",
+      "cve": "CVE-2026-162796",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "note": "Puma: pumactl does not verify the TLS identity of SSL control servers"
+    },
+    {
+      "name": "puma",
+      "ge": "8.0.0",
+      "lt": "8.0.3",
+      "id": "CVE-2026-162796",
+      "ghsaId": "GHSA-86xc-wrr9-xmmq",
+      "cve": "CVE-2026-162796",
+      "cwe": "CWE-295",
+      "sev": "high",
+      "note": "Puma: pumactl does not verify the TLS identity of SSL control servers"
     },
     {
       "name": "rack",
