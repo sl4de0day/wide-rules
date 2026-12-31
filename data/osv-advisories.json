@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T13:52:11.501Z",
+  "generatedAt": "2026-12-31T23:07:53.870Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -4055,7 +4055,7 @@
       "cwe": "CWE-407",
       "sev": "high",
       "note": "Forge: Denial of service via long host names in X.509 name constraint checks",
-      "epss": 0.005
+      "epss": 0.0053
     },
     {
       "name": "node-forge",
@@ -8605,7 +8605,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "QTINeon has unauthenticated relay-to-host amplification via unbounded RECONNECT_REQUEST forwarding",
-      "epss": 0.0026
+      "epss": 0.0034
     },
     {
       "name": "rasa",
@@ -8942,7 +8942,7 @@
       "cwe": "CWE-200",
       "sev": "critical",
       "note": "SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)",
-      "epss": 0.0053
+      "epss": 0.0066
     },
     {
       "name": "sglang",
@@ -9656,7 +9656,7 @@
       "cwe": "CWE-400",
       "sev": "high",
       "note": "QTINeon has unauthenticated relay-to-host amplification via unbounded RECONNECT_REQUEST forwarding",
-      "epss": 0.0026
+      "epss": 0.0034
     },
     {
       "name": "com.softwaremill.sttp.tapir:tapir-openapi-codegen-core",
@@ -15569,7 +15569,8 @@
       "cve": "CVE-2026-162295",
       "cwe": "CWE-400",
       "sev": "high",
-      "note": "kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections"
+      "note": "kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections",
+      "epss": 0.0048
     },
     {
       "name": "github.com/bep/imagemeta",
@@ -15684,7 +15685,7 @@
       "cwe": "CWE-943",
       "sev": "critical",
       "note": "Dgraph: Pre-Auth Full Database Exfiltration via DQL Injection in Upsert Condition Field",
-      "epss": 0.0195
+      "epss": 0.0197
     },
     {
       "name": "github.com/dgraph-io/dgraph/v25",
@@ -15695,7 +15696,7 @@
       "cwe": "CWE-943",
       "sev": "critical",
       "note": "Dgraph: Pre-Auth Full Database Exfiltration via DQL Injection in Upsert Condition Field",
-      "epss": 0.0195
+      "epss": 0.0197
     },
     {
       "name": "github.com/docker/docker",
@@ -16035,7 +16036,7 @@
       "cwe": "CWE-200",
       "sev": "high",
       "note": "FileBrowser Quantum: Password-Protected Share Bypass via /public/api/share/info",
-      "epss": 0.0065
+      "epss": 0.0059
     },
     {
       "name": "github.com/hypermodeinc/dgraph/v24",
@@ -16046,7 +16047,7 @@
       "cwe": "CWE-943",
       "sev": "critical",
       "note": "Dgraph: Pre-Auth Full Database Exfiltration via DQL Injection in Upsert Condition Field",
-      "epss": 0.0195
+      "epss": 0.0197
     },
     {
       "name": "github.com/imgproxy/imgproxy",
@@ -16214,7 +16215,7 @@
       "sev": "high",
       "note": "MinIO: Privilege Escalation on Linux/MacOS",
       "kev": true,
-      "epss": 0.3848
+      "epss": 0.3881
     },
     {
       "name": "github.com/moby/buildkit",
@@ -16803,7 +16804,7 @@
       "sev": "critical",
       "note": "Wazuh server vulnerable to remote code execution",
       "kev": true,
-      "epss": 0.9632
+      "epss": 0.9655
     },
     {
       "name": "github.com/xuri/excelize/v2",
@@ -23189,7 +23190,8 @@
       "cve": "CVE-2026-162295",
       "cwe": "CWE-400",
       "sev": "high",
-      "note": "kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections"
+      "note": "kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections",
+      "epss": 0.0048
     },
     {
       "name": "msgpack",

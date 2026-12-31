@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:52:11.501Z",
+  "generatedAt": "2026-12-31T23:07:53.870Z",
   "count": 1000,
   "advisories": [
     {
@@ -1138,7 +1138,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.9632
+      "epss": 0.9655
     },
     {
       "id": "CVE-2025-54068",
@@ -2473,7 +2473,7 @@
         }
       ],
       "kev": true,
-      "epss": 0.3848
+      "epss": 0.3881
     },
     {
       "id": "CVE-2025-23209",
@@ -22754,6 +22754,75 @@
       "epss": 0.0083
     },
     {
+      "id": "CVE-2026-162783",
+      "ghsaId": "GHSA-4v6q-hvv7-49h9",
+      "cve": "CVE-2026-162783",
+      "cwe": "CWE-770",
+      "sev": "medium",
+      "summary": "Puma: Memory exhaustion with SSL connections",
+      "description": "### Impact\n\nAn unauthenticated client can cause excessive memory use in a Puma process with an SSL binding, with no limit, until `first_data_timeout` closes the connection.\n\nWhen OpenSSL hits a fatal error while reading a TLS record, Puma's `MiniSSL` C extension checks `SSL_want_read()` before `SSL_get_error()`, so it treats the fatal error as \"need more data\". Puma then keeps passing everything the client sends to OpenSSL's input buffer, which is never read again. \n\nThis is not present on unencrypted (UNIX, TCP) Puma binds. A plaintext listener closes a connection that sends more than 112 KB without a complete request. \n\n#### What configurations are affected\n\nDeployments on MRI where Puma uses `ssl://` or `ssl_bind`:\n\n```ruby\nssl_bind \"0.0.0.0\", \"9292\", cert: \"/path/to/cert.pem\", key: \"/path/to/key.pem\"\n```\n\nThe default configuration, which binds plain TCP, is not affected. JRuby uses a separate TLS implementation.\n\n### Patches\n\nUsers should upgrade to versions 7.2.3, 8.0.4 or 8.1.2.\n\n### Workarounds\n\nTerminate TLS in a reverse proxy or load balancer, and bind Puma to plain TCP or a Unix socket.\n\nA lower `first_data_timeout` reduces how much one connection can send, but does not remove the problem:\n\n```ruby\nfirst_data_timeout 5\n```\n\n### Related\n\n- [`SSL_get_error`](https://docs.openssl.org/master/man3/SSL_get_error/)\n- `ext/puma_http11/mini_ssl.c` (`engine_read`)",
+      "publishedAt": "2026-12-31T00:15:16Z",
+      "updatedAt": "2026-12-31T00:15:19Z",
+      "url": "https://github.com/advisories/GHSA-4v6q-hvv7-49h9",
+      "references": [
+        "https://github.com/puma/puma/security/advisories/GHSA-4v6q-hvv7-49h9",
+        "https://github.com/puma/puma/commit/2dda45560c5259e0782e0549b89c9e4e24e110c2",
+        "https://github.com/puma/puma/commit/402d8a55489c6d069d73aff9a9af4ef9606f38e7",
+        "https://github.com/puma/puma/commit/a030ac7e67eacd921530a7671627d48c44f18422",
+        "https://github.com/puma/puma/commit/c3a59d0252b1921b38c15957d9a4948b3428e8cd",
+        "https://github.com/puma/puma/releases/tag/v7.2.3",
+        "https://github.com/puma/puma/releases/tag/v8.0.4",
+        "https://github.com/puma/puma/releases/tag/v8.1.2",
+        "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/puma/GHSA-4v6q-hvv7-49h9.yml",
+        "https://github.com/advisories/GHSA-4v6q-hvv7-49h9"
+      ],
+      "patchUrls": [
+        "https://github.com/puma/puma/commit/2dda45560c5259e0782e0549b89c9e4e24e110c2",
+        "https://github.com/puma/puma/commit/402d8a55489c6d069d73aff9a9af4ef9606f38e7",
+        "https://github.com/puma/puma/commit/a030ac7e67eacd921530a7671627d48c44f18422",
+        "https://github.com/puma/puma/commit/c3a59d0252b1921b38c15957d9a4948b3428e8cd"
+      ],
+      "packages": [
+        {
+          "ecosystem": "rubygems",
+          "name": "puma",
+          "lt": "7.2.3",
+          "id": "CVE-2026-162783",
+          "ghsaId": "GHSA-4v6q-hvv7-49h9",
+          "cve": "CVE-2026-162783",
+          "cwe": "CWE-770",
+          "sev": "medium",
+          "note": "Puma: Memory exhaustion with SSL connections"
+        },
+        {
+          "ecosystem": "rubygems",
+          "name": "puma",
+          "ge": "8.0.0",
+          "lt": "8.0.4",
+          "id": "CVE-2026-162783",
+          "ghsaId": "GHSA-4v6q-hvv7-49h9",
+          "cve": "CVE-2026-162783",
+          "cwe": "CWE-770",
+          "sev": "medium",
+          "note": "Puma: Memory exhaustion with SSL connections"
+        },
+        {
+          "ecosystem": "rubygems",
+          "name": "puma",
+          "ge": "8.1.0",
+          "lt": "8.1.2",
+          "id": "CVE-2026-162783",
+          "ghsaId": "GHSA-4v6q-hvv7-49h9",
+          "cve": "CVE-2026-162783",
+          "cwe": "CWE-770",
+          "sev": "medium",
+          "note": "Puma: Memory exhaustion with SSL connections"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0082
+    },
+    {
       "id": "CVE-2026-105244",
       "ghsaId": "GHSA-g956-ph29-3vq5",
       "cve": "CVE-2026-105244",
@@ -39794,6 +39863,44 @@
       "epss": 0.0054
     },
     {
+      "id": "CVE-2026-161287",
+      "ghsaId": "GHSA-54mv-5qqw-jjmg",
+      "cve": "CVE-2026-161287",
+      "cwe": "CWE-407",
+      "sev": "high",
+      "summary": "Forge: Denial of service via long host names in X.509 name constraint checks",
+      "description": "### Summary\nIn node-forge 1.4.5, `pki.verifyCertificateChain()` can block for seconds on a certificate chain with a very long host name, if the chain has a CA certificate with name constraints. The chain doesn't need to be trusted, so an unauthenticated TLS peer can send one. Fixed in node-forge 1.4.6. Earlier versions are not affected.\n\n### Details\nThe wildcard checks added in 1.4.5 (GHSA-v534-89xw-5wvm) scanned a host name more often than needed:\n\n- To decide whether a commonName looks like a host name, the position of the first \".\" was searched again for each `*`. This is quadratic in the length of a commonName that consists of `*` characters.\n- For each excluded dNSName subtree, the first label of the host name was found and searched for a wildcard again, and for wildcards a new host name was built. This multiplies the length of the name by the number of subtrees.\n\nThe limit on the number of name constraint checks counts pairs of names and subtrees, not their length, so it doesn't prevent this. The checks run before the chain is found to be untrusted.\n\nWith the fix, the needed parts of each name and subtree are determined once. The results of the checks don't change.\n\n### Patches\nFixed in node-forge 1.4.6.\n\n### Workarounds\nLimit the size of certificates before passing them to `pki.verifyCertificateChain()`. TLS connections (`forge.tls`) have no option for this.\n\n### Proof of concept\nTime for one call to `pki.verifyCertificateChain()` with an untrusted chain (Node.js 24):\n\n| host name | excluded subtrees | 1.4.5 | 1.4.6 |\n|---|---|---|---|\n| 400,000 `*` and `.example.com` | 1 | 3.7 s | 0.03 s |\n| 1,000,000 `a` and `.example.com` | 128,000 | 5.1 s | 0.2 s |\n| `*.`, 200,000 `a` and `.example.com` | 16,000 | 1.5 s | 0.05 s |\n\nThe submitted PoC is in tests/pocs/ghsa-54mv-5qqw-jjmg.js. Regression tests are in tests/unit/x509.js (\"should only scan long host names once\").\n\n### Impact\nApplications that use node-forge 1.4.5 to verify certificate chains from untrusted sources are affected, including `forge.tls` clients, and `forge.tls` servers that request client certificates. An attacker can block the JavaScript thread for seconds with each chain. The chain has a size of several hundred kilobytes to a few megabytes.",
+      "publishedAt": "2026-12-30T00:45:06Z",
+      "updatedAt": "2026-12-30T00:45:09Z",
+      "url": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg",
+      "references": [
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-54mv-5qqw-jjmg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161287",
+        "https://github.com/digitalbazaar/forge/commit/7eac9a33f64075c0f5699fea60a2c491f5a957cf",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.6",
+        "https://github.com/advisories/GHSA-54mv-5qqw-jjmg"
+      ],
+      "patchUrls": [
+        "https://github.com/digitalbazaar/forge/commit/7eac9a33f64075c0f5699fea60a2c491f5a957cf"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "ge": "1.4.5",
+          "lt": "1.4.6",
+          "id": "CVE-2026-161287",
+          "ghsaId": "GHSA-54mv-5qqw-jjmg",
+          "cve": "CVE-2026-161287",
+          "cwe": "CWE-407",
+          "sev": "high",
+          "note": "Forge: Denial of service via long host names in X.509 name constraint checks"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0053
+    },
+    {
       "id": "CVE-2026-162112",
       "ghsaId": "GHSA-64vc-xmc6-68xc",
       "cve": "CVE-2026-162112",
@@ -42155,6 +42262,46 @@
       "epss": 0.0052
     },
     {
+      "id": "CVE-2026-162296",
+      "ghsaId": "GHSA-g5gj-723m-2f9x",
+      "cve": "CVE-2026-162296",
+      "cwe": "CWE-706",
+      "sev": "medium",
+      "summary": "Kamal Proxy: Path‑based routing bypass",
+      "description": "### Summary\nkamal-proxy selects a backend service by matching the configured `--path-prefix` against the request path exactly as the client sent it. It performs no URI normalization first, and it forwards that same unnormalized path upstream. A request whose path contains empty segments (`//`) or dot segments (`.`, `..`, including percent-encoded forms such as `%2e%2e` in any case) can therefore be routed to a different service than the one its normalized path belongs to, and most upstream servers then normalize the path themselves.\n\nSeparately, when `--strip-path-prefix` is in effect (the default when a path prefix is set), the prefix was removed from the decoded path and the result forwarded without its original encoding. Percent-encoded slashes in the rest of the path were turned into real ones, so `/<prefix>/..%2f..%2fx` reached the upstream as `/../../x`.\n\n### Affected configurations\nOnly hosts that route by path prefix, that is, where at least one service is deployed with `--path-prefix` (Kamal: `proxy.path_prefix`). Services routed by host alone are not affected. The routing bypass additionally needs a second, broader service on the same host (for example one at `/`) that also serves the carved-out paths.\n\n### PoC\n\n1. Start a container with kamal-proxy and nginx\n```bash\ngit clone https://github.com/basecamp/kamal-proxy && cd kamal-proxy\ndocker build -t kamal-proxy .\ndocker run --rm -it -p 8080:8080 --entrypoint bash kamal-proxy -c \\\n  'apt-get update -qq && apt-get install -y -qq nginx curl && bash'\n```\n2. Create the two backends.\n```bash\nmkdir -p /srv/main/admin /srv/adminsvc\necho 'MAIN APP -- must NOT be reachable through the /admin route' > /srv/main/admin/index.html\necho 'HARDENED ADMIN SERVICE'                                     > /srv/adminsvc/index.html\n\ncat > /etc/nginx/sites-enabled/default <<'CFG'\nserver { listen 3001; root /srv/main;     index index.html; location = /up { return 200 'ok'; } }\nserver { listen 3000; root /srv/adminsvc; index index.html; location = /up { return 200 'ok'; } }\nCFG\nservice nginx reload\n```\n3. Run the proxy and carve out `/admin`\n```bash\nHTTP_PORT=8080 kamal-proxy run & sleep 2\nkamal-proxy deploy main  --target 127.0.0.1:3001\nkamal-proxy deploy admin --target 127.0.0.1:3000 --path-prefix=/admin\n```\n4. Confirm the routing rule works\n```bash\ncurl -s http://localhost:8080/admin/index.html\nHARDENED ADMIN SERVICE\n```\n5. Bypass it\n```bash\n# duplicate slash\ncurl -s http://localhost:8080//admin/index.html\nMAIN APP -- m",
+      "publishedAt": "2026-12-30T20:43:24Z",
+      "updatedAt": "2026-12-30T20:43:27Z",
+      "url": "https://github.com/advisories/GHSA-g5gj-723m-2f9x",
+      "references": [
+        "https://github.com/basecamp/kamal-proxy/security/advisories/GHSA-g5gj-723m-2f9x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162296",
+        "https://github.com/basecamp/kamal-proxy/commit/079da6fcd5d3737a2fa98aaf05fb25c83d7e6cde",
+        "https://github.com/basecamp/kamal-proxy/commit/ef44f4f5557d1f5b9fd0e67c7dc5ee6dc147a1d2",
+        "https://github.com/basecamp/kamal-proxy/releases/tag/v0.10.1",
+        "https://github.com/advisories/GHSA-g5gj-723m-2f9x"
+      ],
+      "patchUrls": [
+        "https://github.com/basecamp/kamal-proxy/commit/079da6fcd5d3737a2fa98aaf05fb25c83d7e6cde",
+        "https://github.com/basecamp/kamal-proxy/commit/ef44f4f5557d1f5b9fd0e67c7dc5ee6dc147a1d2"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/basecamp/kamal-proxy",
+          "ge": "0.9.0",
+          "lt": "0.10.1",
+          "id": "CVE-2026-162296",
+          "ghsaId": "GHSA-g5gj-723m-2f9x",
+          "cve": "CVE-2026-162296",
+          "cwe": "CWE-706",
+          "sev": "medium",
+          "note": "Kamal Proxy: Path‑based routing bypass"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0051
+    },
+    {
       "id": "CVE-2026-162106",
       "ghsaId": "GHSA-xwg2-h89f-j6f4",
       "cve": "CVE-2026-162106",
@@ -42777,44 +42924,6 @@
       ],
       "kev": false,
       "epss": 0.0051
-    },
-    {
-      "id": "CVE-2026-161287",
-      "ghsaId": "GHSA-54mv-5qqw-jjmg",
-      "cve": "CVE-2026-161287",
-      "cwe": "CWE-407",
-      "sev": "high",
-      "summary": "Forge: Denial of service via long host names in X.509 name constraint checks",
-      "description": "### Summary\nIn node-forge 1.4.5, `pki.verifyCertificateChain()` can block for seconds on a certificate chain with a very long host name, if the chain has a CA certificate with name constraints. The chain doesn't need to be trusted, so an unauthenticated TLS peer can send one. Fixed in node-forge 1.4.6. Earlier versions are not affected.\n\n### Details\nThe wildcard checks added in 1.4.5 (GHSA-v534-89xw-5wvm) scanned a host name more often than needed:\n\n- To decide whether a commonName looks like a host name, the position of the first \".\" was searched again for each `*`. This is quadratic in the length of a commonName that consists of `*` characters.\n- For each excluded dNSName subtree, the first label of the host name was found and searched for a wildcard again, and for wildcards a new host name was built. This multiplies the length of the name by the number of subtrees.\n\nThe limit on the number of name constraint checks counts pairs of names and subtrees, not their length, so it doesn't prevent this. The checks run before the chain is found to be untrusted.\n\nWith the fix, the needed parts of each name and subtree are determined once. The results of the checks don't change.\n\n### Patches\nFixed in node-forge 1.4.6.\n\n### Workarounds\nLimit the size of certificates before passing them to `pki.verifyCertificateChain()`. TLS connections (`forge.tls`) have no option for this.\n\n### Proof of concept\nTime for one call to `pki.verifyCertificateChain()` with an untrusted chain (Node.js 24):\n\n| host name | excluded subtrees | 1.4.5 | 1.4.6 |\n|---|---|---|---|\n| 400,000 `*` and `.example.com` | 1 | 3.7 s | 0.03 s |\n| 1,000,000 `a` and `.example.com` | 128,000 | 5.1 s | 0.2 s |\n| `*.`, 200,000 `a` and `.example.com` | 16,000 | 1.5 s | 0.05 s |\n\nThe submitted PoC is in tests/pocs/ghsa-54mv-5qqw-jjmg.js. Regression tests are in tests/unit/x509.js (\"should only scan long host names once\").\n\n### Impact\nApplications that use node-forge 1.4.5 to verify certificate chains from untrusted sources are affected, including `forge.tls` clients, and `forge.tls` servers that request client certificates. An attacker can block the JavaScript thread for seconds with each chain. The chain has a size of several hundred kilobytes to a few megabytes.",
-      "publishedAt": "2026-12-30T00:45:06Z",
-      "updatedAt": "2026-12-30T00:45:09Z",
-      "url": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg",
-      "references": [
-        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-54mv-5qqw-jjmg",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-161287",
-        "https://github.com/digitalbazaar/forge/commit/7eac9a33f64075c0f5699fea60a2c491f5a957cf",
-        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.6",
-        "https://github.com/advisories/GHSA-54mv-5qqw-jjmg"
-      ],
-      "patchUrls": [
-        "https://github.com/digitalbazaar/forge/commit/7eac9a33f64075c0f5699fea60a2c491f5a957cf"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "ge": "1.4.5",
-          "lt": "1.4.6",
-          "id": "CVE-2026-161287",
-          "ghsaId": "GHSA-54mv-5qqw-jjmg",
-          "cve": "CVE-2026-161287",
-          "cwe": "CWE-407",
-          "sev": "high",
-          "note": "Forge: Denial of service via long host names in X.509 name constraint checks"
-        }
-      ],
-      "kev": false,
-      "epss": 0.005
     },
     {
       "id": "CVE-2026-162107",
@@ -43891,6 +44000,57 @@
           "cwe": "CWE-20",
           "sev": "medium",
           "note": "Glob: Incomplete fix for CVE-2026-144291 still drops absolute ignore in bundled build when root has braces and windowsPathsNoEscape is set"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0048
+    },
+    {
+      "id": "CVE-2026-162295",
+      "ghsaId": "GHSA-g8jf-9mcc-x4f2",
+      "cve": "CVE-2026-162295",
+      "cwe": "CWE-400",
+      "sev": "high",
+      "summary": "kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections",
+      "description": "### Impact\n\nkamal-proxy is the internet-facing edge proxy for Kamal 2 deployments. Through version 0.10.1, its HTTP and HTTPS listeners (and the optional metrics listener) set no timeouts on client connections. An unauthenticated remote client that stalls while sending request headers, completing a TLS handshake, or sending a request body keeps its connection open indefinitely. Idle keep-alive connections are also never reclaimed. Enough stalled connections exhaust the proxy's memory and file descriptors, and every application behind the proxy becomes unavailable. On a typical small Kamal host, a single client machine can do this.\n\nThis weakness was first raised publicly in [discussion #196](https://github.com/basecamp/kamal-proxy/discussions/196) in February 2026.\n\nAffected:\n\n- kamal-proxy `<= 0.10.1`\n- Kamal `>= 2.0.0.beta1, <= 2.12.0`. Every Kamal 2 release boots a vulnerable kamal-proxy by default.\n\n### Patches\n\nkamal-proxy **0.10.2** ([basecamp/kamal-proxy #254](https://github.com/basecamp/kamal-proxy/pull/254)) adds client timeouts to all its listeners, on by default:\n\n- `--read-header-timeout` (default 10s) bounds request headers and the TLS handshake.\n- `--idle-timeout` (default 60s) closes idle keep-alive connections.\n- `--request-body-timeout` (default 60s) closes a connection whose request body stops arriving. The timer restarts whenever more data arrives, so slow uploads that keep making progress aren't affected. It also covers requests for unknown hosts and HTTP/2 requests.\n\nEach can be changed with a `kamal-proxy run` flag or the matching environment variable.\n\n### Upgrading\n\nNo Kamal release defaults to kamal-proxy 0.10.2 yet. Until one does, set the proxy version in the consuming application and reboot the proxy:\n\n- **Kamal 2.10 or later:** set `version: v0.10.2` under `proxy: run:` in `config/deploy.yml`, then run `kamal proxy reboot`.\n- **Kamal 2.6 to 2.9:** run `kamal proxy boot_config set --image_version v0.10.2`, passing any other boot options the application already use, since `set` replaces the stored configuration. Then run `kamal proxy reboot`.\n- **Kamal 2.0 to 2.5:** these releases always run the proxy version built into Kamal. Upgrade Kamal to 2.10 or later, then follow the steps above.\n\n`kamal proxy reboot` restarts the proxy, so requests are briefly interrupted. Check the running version with `kamal proxy details`.\n\nIf an application runs kamal-proxy without Kamal, upgrade to the `basecamp/kamal-proxy:v0.10.2` image or the `v0.",
+      "publishedAt": "2026-12-30T20:57:22Z",
+      "updatedAt": "2026-12-30T20:58:21Z",
+      "url": "https://github.com/advisories/GHSA-g8jf-9mcc-x4f2",
+      "references": [
+        "https://github.com/basecamp/kamal-proxy/security/advisories/GHSA-g8jf-9mcc-x4f2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162295",
+        "https://github.com/basecamp/kamal-proxy/pull/254",
+        "https://github.com/basecamp/kamal-proxy/commit/7a74d702fbadbe5e6d1388010891ddbed28a32ec",
+        "https://github.com/basecamp/kamal-proxy/discussions/196",
+        "https://github.com/advisories/GHSA-g8jf-9mcc-x4f2"
+      ],
+      "patchUrls": [
+        "https://github.com/basecamp/kamal-proxy/pull/254",
+        "https://github.com/basecamp/kamal-proxy/commit/7a74d702fbadbe5e6d1388010891ddbed28a32ec"
+      ],
+      "packages": [
+        {
+          "ecosystem": "go",
+          "name": "github.com/basecamp/kamal-proxy",
+          "lt": "0.10.2",
+          "id": "CVE-2026-162295",
+          "ghsaId": "GHSA-g8jf-9mcc-x4f2",
+          "cve": "CVE-2026-162295",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections"
+        },
+        {
+          "ecosystem": "rubygems",
+          "name": "kamal",
+          "ge": "2.0.0.beta1",
+          "le": "2.12.0",
+          "id": "CVE-2026-162295",
+          "ghsaId": "GHSA-g8jf-9mcc-x4f2",
+          "cve": "CVE-2026-162295",
+          "cwe": "CWE-400",
+          "sev": "high",
+          "note": "kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections"
         }
       ],
       "kev": false,
@@ -46178,6 +46338,44 @@
       "epss": 0.0047
     },
     {
+      "id": "CVE-2026-162270",
+      "ghsaId": "GHSA-ph72-6qx5-m2gq",
+      "cve": "CVE-2026-162270",
+      "cwe": "CWE-707",
+      "sev": "medium",
+      "summary": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings",
+      "description": "## Summary\nIn glob 15.0.3, `src/walker.ts` `#matchEmit` builds the internal ignore pattern for `includeChildMatches:false` by interpolating the literal directory name without escaping glob magic:\n\n```ts\nconst ign = `${e.relativePosix()}/**`\nthis.#ignore.add(ign)\n```\n\nA directory whose name contains glob magic therefore changes the meaning of the ignore pattern.\n\n## Impact (Low)\n- Directories named `a[b]/` and `x{y,z}/`: their children (`child.txt`, `sub/deep.txt`) are still returned even though `includeChildMatches:false` promises no children of matches.\n- Sibling directories `ab/` and `xy/` are suppressed entirely, because `a[b]/**` / `x{y,z}/**` match them.\n- A directory named `!(y)/` produces ignore pattern `!(y)/**`, which suppresses almost all siblings (result is only `[\"!(y)\", \"y\"]`; `keep1`/`keep2` disappear).\n\nThis affects file-enumeration integrity in applications that use `includeChildMatches:false` on trees whose directory names can be attacker-influenced (e.g. extracted archives or uploads): files can be hidden from a scan, or children that should be pruned can be enumerated. Not RCE or path traversal.\n\n## PoC\n```js\n// npm i glob@15.0.3 && node poc.cjs\nconst fs=require('fs'),os=require('os'),path=require('path');\nconst {globSync}=require('glob');\nconst root=fs.mkdtempSync(path.join(os.tmpdir(),'glob-poc-'));\nfor(const d of ['a[b]','ab','plain','x{y,z}','xy']){\n  fs.mkdirSync(path.join(root,d,'sub'),{recursive:true});\n  fs.writeFileSync(path.join(root,d,'child.txt'),'c');\n  fs.writeFileSync(path.join(root,d,'sub','deep.txt'),'d');\n}\n// Expected: only a[b], ab, plain, x{y,z}, xy\nconsole.log(globSync('**/*',{cwd:root,includeChildMatches:false}).sort());\n// Actual: children of a[b] and x{y,z} leak; ab and xy suppressed entirely.\nconst root2=fs.mkdtempSync(path.join(os.tmpdir(),'glob-poc2-'));\nfor(const d of ['!(y)','y','keep1','keep2']){\n  fs.mkdirSync(path.join(root2,d),{recursive:true});\n  fs.writeFileSync(path.join(root2,d,'child.txt'),'c');\n}\nconsole.log(globSync('**/*',{cwd:root2,includeChildMatches:false}).sort());\n// Actual: only [\"!(y)\",\"y\"]\n```\nVerified locally against the official npm glob@15.0.3 tarball.\n\n## Suggested fix\nEscape the literal path before appending `/**`, e.g. `escape(e.relativePosix(), {magicalBraces:true})` from minimatch (mind `windowsPathsNoEscape`), the same way `slashRoot` in ignore.ts is already escaped.\n\n## Environment\n- glob 15.0.3 (npm), Node.js, Linux\n- CWE-707: Improper Neutralization of Special Elements",
+      "publishedAt": "2026-12-30T21:25:41Z",
+      "updatedAt": "2026-12-30T21:25:44Z",
+      "url": "https://github.com/advisories/GHSA-ph72-6qx5-m2gq",
+      "references": [
+        "https://github.com/isaacs/node-glob/security/advisories/GHSA-ph72-6qx5-m2gq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162270",
+        "https://github.com/isaacs/node-glob/commit/dd6000d3dcf3abdaf8eee039974d06520398b709",
+        "https://github.com/isaacs/node-glob/releases/tag/v15.0.5",
+        "https://github.com/advisories/GHSA-ph72-6qx5-m2gq"
+      ],
+      "patchUrls": [
+        "https://github.com/isaacs/node-glob/commit/dd6000d3dcf3abdaf8eee039974d06520398b709"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "glob",
+          "ge": "10.4.0",
+          "lt": "15.0.5",
+          "id": "CVE-2026-162270",
+          "ghsaId": "GHSA-ph72-6qx5-m2gq",
+          "cve": "CVE-2026-162270",
+          "cwe": "CWE-707",
+          "sev": "medium",
+          "note": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0046
+    },
+    {
       "id": "CVE-2026-15704",
       "ghsaId": "GHSA-86p5-cmgc-c94w",
       "cve": "CVE-2026-15704",
@@ -47612,44 +47810,6 @@
       ],
       "kev": false,
       "epss": 0.0045
-    },
-    {
-      "id": "CVE-2026-162270",
-      "ghsaId": "GHSA-ph72-6qx5-m2gq",
-      "cve": "CVE-2026-162270",
-      "cwe": "CWE-707",
-      "sev": "medium",
-      "summary": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings",
-      "description": "## Summary\nIn glob 15.0.3, `src/walker.ts` `#matchEmit` builds the internal ignore pattern for `includeChildMatches:false` by interpolating the literal directory name without escaping glob magic:\n\n```ts\nconst ign = `${e.relativePosix()}/**`\nthis.#ignore.add(ign)\n```\n\nA directory whose name contains glob magic therefore changes the meaning of the ignore pattern.\n\n## Impact (Low)\n- Directories named `a[b]/` and `x{y,z}/`: their children (`child.txt`, `sub/deep.txt`) are still returned even though `includeChildMatches:false` promises no children of matches.\n- Sibling directories `ab/` and `xy/` are suppressed entirely, because `a[b]/**` / `x{y,z}/**` match them.\n- A directory named `!(y)/` produces ignore pattern `!(y)/**`, which suppresses almost all siblings (result is only `[\"!(y)\", \"y\"]`; `keep1`/`keep2` disappear).\n\nThis affects file-enumeration integrity in applications that use `includeChildMatches:false` on trees whose directory names can be attacker-influenced (e.g. extracted archives or uploads): files can be hidden from a scan, or children that should be pruned can be enumerated. Not RCE or path traversal.\n\n## PoC\n```js\n// npm i glob@15.0.3 && node poc.cjs\nconst fs=require('fs'),os=require('os'),path=require('path');\nconst {globSync}=require('glob');\nconst root=fs.mkdtempSync(path.join(os.tmpdir(),'glob-poc-'));\nfor(const d of ['a[b]','ab','plain','x{y,z}','xy']){\n  fs.mkdirSync(path.join(root,d,'sub'),{recursive:true});\n  fs.writeFileSync(path.join(root,d,'child.txt'),'c');\n  fs.writeFileSync(path.join(root,d,'sub','deep.txt'),'d');\n}\n// Expected: only a[b], ab, plain, x{y,z}, xy\nconsole.log(globSync('**/*',{cwd:root,includeChildMatches:false}).sort());\n// Actual: children of a[b] and x{y,z} leak; ab and xy suppressed entirely.\nconst root2=fs.mkdtempSync(path.join(os.tmpdir(),'glob-poc2-'));\nfor(const d of ['!(y)','y','keep1','keep2']){\n  fs.mkdirSync(path.join(root2,d),{recursive:true});\n  fs.writeFileSync(path.join(root2,d,'child.txt'),'c');\n}\nconsole.log(globSync('**/*',{cwd:root2,includeChildMatches:false}).sort());\n// Actual: only [\"!(y)\",\"y\"]\n```\nVerified locally against the official npm glob@15.0.3 tarball.\n\n## Suggested fix\nEscape the literal path before appending `/**`, e.g. `escape(e.relativePosix(), {magicalBraces:true})` from minimatch (mind `windowsPathsNoEscape`), the same way `slashRoot` in ignore.ts is already escaped.\n\n## Environment\n- glob 15.0.3 (npm), Node.js, Linux\n- CWE-707: Improper Neutralization of Special Elements",
-      "publishedAt": "2026-12-30T21:25:41Z",
-      "updatedAt": "2026-12-30T21:25:44Z",
-      "url": "https://github.com/advisories/GHSA-ph72-6qx5-m2gq",
-      "references": [
-        "https://github.com/isaacs/node-glob/security/advisories/GHSA-ph72-6qx5-m2gq",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-162270",
-        "https://github.com/isaacs/node-glob/commit/dd6000d3dcf3abdaf8eee039974d06520398b709",
-        "https://github.com/isaacs/node-glob/releases/tag/v15.0.5",
-        "https://github.com/advisories/GHSA-ph72-6qx5-m2gq"
-      ],
-      "patchUrls": [
-        "https://github.com/isaacs/node-glob/commit/dd6000d3dcf3abdaf8eee039974d06520398b709"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "glob",
-          "ge": "10.4.0",
-          "lt": "15.0.5",
-          "id": "CVE-2026-162270",
-          "ghsaId": "GHSA-ph72-6qx5-m2gq",
-          "cve": "CVE-2026-162270",
-          "cwe": "CWE-707",
-          "sev": "medium",
-          "note": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0044
     },
     {
       "id": "CVE-2026-59243",
@@ -50982,6 +51142,44 @@
       ],
       "kev": false,
       "epss": 0.0042
+    },
+    {
+      "id": "CVE-2026-44583",
+      "ghsaId": "GHSA-7wwh-xcc3-9fcg",
+      "cve": "CVE-2026-44583",
+      "cwe": "CWE-918",
+      "sev": "medium",
+      "summary": "Paymenter has Blind Unauthenticated SSRF on the Paypal gateway module",
+      "description": "### Summary\nThe PayPal webhook endpoint `/extensions/paypal/webhook` processes the `PAYPAL-CERT-URL` HTTP header without validation, allowing attackers to control server-side HTTP request destinations.\n\n### Technical details:\n\nThe `/extensions/paypal/webhook` endpoint processes incoming webhook requests and trusts the value of the `PAYPAL-CERT-URL` HTTP header without validation.\n\nThis value is passed directly into a server-side HTTP request via `file_get_contents`, allowing attackers to control the destination of the request. No allowlist, validation, or signature verification is applied to the header before usage.\n\nAs a result, the application can be coerced into performing HTTP requests to attacker-controlled or internal network destinations.\n\n### Impact\nThis vulnerability allows remote unauthenticated attackers to induce server-side HTTP GET requests to arbitrary external or internal endpoints.\n\nDepending on network configuration, this may lead to:\n\n- Blind SSRF to external attacker-controlled systems\n- Potential access to internal network services\n\nNo direct response data is returned to the attacker (blind SSRF), but the issue may still enable sensitive network probing or data exfiltration via side channels.",
+      "publishedAt": "2026-06-22T20:28:29Z",
+      "updatedAt": "2026-12-30T16:49:56Z",
+      "url": "https://github.com/advisories/GHSA-7wwh-xcc3-9fcg",
+      "references": [
+        "https://github.com/Paymenter/Paymenter/security/advisories/GHSA-7wwh-xcc3-9fcg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44583",
+        "https://github.com/Paymenter/Paymenter/commit/14d438397d2068c0d4aba4b831cac328a860dcda",
+        "https://github.com/Paymenter/Paymenter/blob/14d438397d2068c0d4aba4b831cac328a860dcda/extensions/Gateways/PayPal/PayPal.php#L287",
+        "https://github.com/Paymenter/Paymenter/tree/v1.5.0",
+        "https://github.com/advisories/GHSA-7wwh-xcc3-9fcg"
+      ],
+      "patchUrls": [
+        "https://github.com/Paymenter/Paymenter/commit/14d438397d2068c0d4aba4b831cac328a860dcda"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "paymenter/paymenter",
+          "lt": "1.5.0",
+          "id": "CVE-2026-44583",
+          "ghsaId": "GHSA-7wwh-xcc3-9fcg",
+          "cve": "CVE-2026-44583",
+          "cwe": "CWE-918",
+          "sev": "medium",
+          "note": "Paymenter has Blind Unauthenticated SSRF on the Paypal gateway module"
+        }
+      ],
+      "kev": false,
+      "epss": 0.0041
     },
     {
       "id": "CVE-2026-159116",
@@ -57015,205 +57213,6 @@
           "cwe": "CWE-248",
           "sev": "medium",
           "note": "mail-parser: Uncaught exceptions and silent header loss in mail-parser on attacker-controlled input"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0036
-    },
-    {
-      "id": "CVE-2026-119790",
-      "ghsaId": "GHSA-mfr8-8qww-v76h",
-      "cve": "CVE-2026-119790",
-      "cwe": "CWE-362",
-      "sev": "medium",
-      "summary": "Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cache()",
-      "description": "Next.js applications with `'use cache'` can disclose cached data across root params when the same `'use cache'` function is called both directly during rendering and through `unstable_cache()`, and that function reads a root param. Root params are route parameters of the root layout, and applications commonly use them to scope data, for example per locale.\n\nDuring a cold process start, a cross-request deduplication race allowed an `unstable_cache()` call to join the in-flight fill of a concurrent direct call and receive its result, bypassing the root param check that would normally reject it. `unstable_cache()` then stored that result under a cache key without root params, so subsequent requests for other root param values received the same entry until it is revalidated or evicted. Cached data produced for one root param value is returned to requests for other values.\n\nExploitation requires the `unstable_cache()` request to arrive while the function's first fill after a process start is still in flight. Outside this race, the nesting already throws an error: `'use cache' inside unstable_cache() is unsupported`, and avoiding it is a complete workaround.",
-      "publishedAt": "2026-11-16T18:51:22Z",
-      "updatedAt": "2026-11-16T18:51:23Z",
-      "url": "https://github.com/advisories/GHSA-mfr8-8qww-v76h",
-      "references": [
-        "https://github.com/vercel/next.js/security/advisories/GHSA-mfr8-8qww-v76h",
-        "https://github.com/vercel/next.js/commit/d605874e5a4b8b6b7dca1b6e07bcabb44d0e2e5b",
-        "https://github.com/vercel/next.js/releases/tag/v16.4.5",
-        "https://nextjs.org/blog/november-2026-security-release",
-        "https://github.com/advisories/GHSA-mfr8-8qww-v76h"
-      ],
-      "patchUrls": [
-        "https://github.com/vercel/next.js/commit/d605874e5a4b8b6b7dca1b6e07bcabb44d0e2e5b"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "next",
-          "ge": "16.3.0",
-          "lt": "16.4.5",
-          "id": "CVE-2026-119790",
-          "ghsaId": "GHSA-mfr8-8qww-v76h",
-          "cve": "CVE-2026-119790",
-          "cwe": "CWE-362",
-          "sev": "medium",
-          "note": "Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cache()"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0036
-    },
-    {
-      "id": "CVE-2026-128071",
-      "ghsaId": "GHSA-f3x9-2chm-73c8",
-      "cve": "CVE-2026-128071",
-      "cwe": "CWE-436",
-      "sev": "medium",
-      "summary": "Nuxt: Incomplete fix for GHSA-6gq8-jgmh-3ffp: an encoded slash (`%2F`) in the request path bypasses route rules on catch-all page routes",
-      "description": "### Summary\n\nNuxt matches route rules against the request path with encoded slashes (`%2F`) left encoded, while the page router decodes them into route params. A request that spells a slash as `%2F` can therefore render a page through a catch-all route without the route rules configured for the path it resolves to. The fix for [GHSA-6gq8-jgmh-3ffp](https://github.com/nuxt/nuxt/security/advisories/GHSA-6gq8-jgmh-3ffp) deliberately left reserved escapes such as `%2F` encoded, so it did not cover this form.\n\n### Impact\n\nAn unauthenticated attacker can bypass route rules that protect paths served by a catch-all page route, or by a custom route whose param can span several segments.\n\n```ts\nexport default defineNuxtConfig({\n  routeRules: {\n    '/docs/internal/**': { appMiddleware: 'auth', headers: { 'X-Frame-Options': 'DENY' } },\n    '/admin/**': { redirect: '/login' },\n  },\n})\n```\n\nWith `app/pages/docs/[...slug].vue`, `/docs/internal/guide` runs `auth`, but `/docs/internal%2Fguide` renders the same page without running `auth` and without the header. With a root `app/pages/[...slug].vue`, `/admin%2Fsecret` is rendered instead of redirected.\n\nThe rules skipped include server-side `redirect`, `headers`, `proxy`, `ssr` and `noScripts`, and `appMiddleware`, `appLayout` and `redirect` as matched in the app during server rendering and client navigation. `getRouteRules` returns the same incomplete result.\n\nWhether the page then shows protected content depends on how it reads the route:\n\n- With a route such as `definePageMeta({ path: '/docs/:path(.*)' })`, `route.params.path` is `internal/guide` for both requests.\n- With a repeatable catch-all (`[...slug].vue`), `route.params.slug` is `['internal/guide']` instead of `['internal', 'guide']`, so a page that joins the segments (`slug.join('/')`) to load content loads the protected resource.\n- `route.path` keeps the encoding (`/docs/internal%2Fguide`), so a page that loads content by `route.path` does not resolve it.\n\nNot affected:\n\n- Static page routes and params that match a single segment. `/docs%2Finternal` does not match `app/pages/docs/internal.vue`.\n- API handlers in `server/api` and `server/routes`. As far as we can tell, Nitro matches these against the same path as its route rules, so a handler and the rules for it agree.\n\nBrowsers send `%2F` in a path as written, so a plain link is enough to reach the page.\n\n### Patches\n\nFixed in `nuxt@4.6.4`, together with `@nuxt/nitro-server@4.6.4` and `@nuxt/vite-server@4.6.4`,",
-      "publishedAt": "2026-11-16T14:59:45Z",
-      "updatedAt": "2026-11-16T14:59:47Z",
-      "url": "https://github.com/advisories/GHSA-f3x9-2chm-73c8",
-      "references": [
-        "https://github.com/nuxt/nuxt/security/advisories/GHSA-f3x9-2chm-73c8",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-128071",
-        "https://github.com/nuxt/nuxt/commit/084396b101e3b4d3545e86ff80dc313496bc87c0",
-        "https://github.com/nuxt/nuxt/releases/tag/v4.6.4",
-        "https://github.com/advisories/GHSA-f3x9-2chm-73c8"
-      ],
-      "patchUrls": [
-        "https://github.com/nuxt/nuxt/commit/084396b101e3b4d3545e86ff80dc313496bc87c0"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "nuxt",
-          "ge": "4.0.0",
-          "lt": "4.6.4",
-          "id": "CVE-2026-128071",
-          "ghsaId": "GHSA-f3x9-2chm-73c8",
-          "cve": "CVE-2026-128071",
-          "cwe": "CWE-436",
-          "sev": "medium",
-          "note": "Nuxt: Incomplete fix for GHSA-6gq8-jgmh-3ffp: an encoded slash (`%2F`) in the request path bypasses route rules on catch-all page routes"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "nuxt",
-          "ge": "3.0.0",
-          "lt": "4.0.0",
-          "id": "CVE-2026-128071",
-          "ghsaId": "GHSA-f3x9-2chm-73c8",
-          "cve": "CVE-2026-128071",
-          "cwe": "CWE-436",
-          "sev": "medium",
-          "note": "Nuxt: Incomplete fix for GHSA-6gq8-jgmh-3ffp: an encoded slash (`%2F`) in the request path bypasses route rules on catch-all page routes"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@nuxt/nitro-server",
-          "ge": "4.2.0",
-          "lt": "4.6.4",
-          "id": "CVE-2026-128071",
-          "ghsaId": "GHSA-f3x9-2chm-73c8",
-          "cve": "CVE-2026-128071",
-          "cwe": "CWE-436",
-          "sev": "medium",
-          "note": "Nuxt: Incomplete fix for GHSA-6gq8-jgmh-3ffp: an encoded slash (`%2F`) in the request path bypasses route rules on catch-all page routes"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@nuxt/nitro-server",
-          "ge": "3.20.0",
-          "lt": "4.0.0",
-          "id": "CVE-2026-128071",
-          "ghsaId": "GHSA-f3x9-2chm-73c8",
-          "cve": "CVE-2026-128071",
-          "cwe": "CWE-436",
-          "sev": "medium",
-          "note": "Nuxt: Incomplete fix for GHSA-6gq8-jgmh-3ffp: an encoded slash (`%2F`) in the request path bypasses route rules on catch-all page routes"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@nuxt/vite-server",
-          "ge": "4.6.0",
-          "lt": "4.6.4",
-          "id": "CVE-2026-128071",
-          "ghsaId": "GHSA-f3x9-2chm-73c8",
-          "cve": "CVE-2026-128071",
-          "cwe": "CWE-436",
-          "sev": "medium",
-          "note": "Nuxt: Incomplete fix for GHSA-6gq8-jgmh-3ffp: an encoded slash (`%2F`) in the request path bypasses route rules on catch-all page routes"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0036
-    },
-    {
-      "id": "CVE-2026-128080",
-      "ghsaId": "GHSA-3v2p-hm54-8qcq",
-      "cve": "CVE-2026-128080",
-      "cwe": "CWE-200",
-      "sev": "medium",
-      "summary": "OpenTelemetry JavaScript: Insertion of Sensitive Information into Log File and Exposure of Sensitive Information to an Unauthorized Actor in @opentelemetry/instrumentation-http",
-      "description": "### Summary\n\n`@opentelemetry/instrumentation-http` redacts sensitive URL query parameters on **outgoing (client) spans** but not on **incoming (server) spans**. The server-span path writes the raw query string verbatim into the `url.query` attribute, so credentials embedded in inbound request URLs — AWS presigned-URL signatures, Azure SAS tokens (`sig`), GCS signed-URL signatures — are exported in plaintext to the configured tracing backend.\n\nConfiguring the `redactedQueryParams` option **does not change this**, as this applies only to outgoing (client) spans.\n\n### Impact\n\n**Information disclosure / credential leakage** (CWE-200; CWE-532, insertion of sensitive information into telemetry data).\n\n**Who is impacted:** any Node.js service instrumented with `@opentelemetry/instrumentation-http` — directly or transitively via `@opentelemetry/auto-instrumentations-node` — that receives inbound requests carrying credentials in the query string. Common cases: services fronting presigned S3/GCS downloads, Azure SAS-token URLs, and signature-authenticated webhooks.\n\n**Consequence:** clients' still-valid credentials are written into server spans and stored by the tracing backend, readable by anyone with span-read access — observability vendor infrastructure, dashboard users, and internal audiences far broader than the credential's intended scope. Presigned-URL signatures typically remain valid for minutes to days after capture, so this is not merely historical exposure.\n\n**Severity:** Moderate. Exploitation requires read access to the telemetry backend, and inbound URLs must actually carry signed credentials. However, the gap is a documented mitigation that silently fails to apply, which defeats the mitigation operators would reach for.\n\n### Patches\n\nThis vulnerability has been patched in `@opentelemetry/instrumentation-http` version `0.222.0`.\nKnown sensitive query string values (as defined by Semantic Conventions) are redacted by default from span data for incoming spans.\nThe `redactedQueryParamsServer` configuration option was added for customization.",
-      "publishedAt": "2026-11-13T19:29:20Z",
-      "updatedAt": "2026-11-13T19:29:21Z",
-      "url": "https://github.com/advisories/GHSA-3v2p-hm54-8qcq",
-      "references": [
-        "https://github.com/open-telemetry/opentelemetry-js/security/advisories/GHSA-3v2p-hm54-8qcq",
-        "https://github.com/open-telemetry/opentelemetry-js/commit/e086dec7f9304107ef6d50b5877be88895c06aa7",
-        "https://github.com/open-telemetry/opentelemetry-js/releases/tag/experimental/v0.222.0",
-        "https://github.com/advisories/GHSA-3v2p-hm54-8qcq"
-      ],
-      "patchUrls": [
-        "https://github.com/open-telemetry/opentelemetry-js/commit/e086dec7f9304107ef6d50b5877be88895c06aa7"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@opentelemetry/instrumentation-http",
-          "ge": "0.204.0",
-          "lt": "0.222.0",
-          "id": "CVE-2026-128080",
-          "ghsaId": "GHSA-3v2p-hm54-8qcq",
-          "cve": "CVE-2026-128080",
-          "cwe": "CWE-200",
-          "sev": "medium",
-          "note": "OpenTelemetry JavaScript: Insertion of Sensitive Information into Log File and Exposure of Sensitive Information to an Unauthorized Actor in @opentelemetry/instrumentation-http"
-        }
-      ],
-      "kev": false,
-      "epss": 0.0036
-    },
-    {
-      "id": "CVE-2026-123810",
-      "ghsaId": "GHSA-pqh8-p93p-2rx7",
-      "cve": "CVE-2026-123810",
-      "cwe": "CWE-89",
-      "sev": "medium",
-      "summary": "@dynatrace-oss/dynatrace-mcp-server has a DQL injection via parameters not documented as DQL",
-      "description": "### Summary\nA DQL injection vulnerability in several read tools lets a caller bypass the tools' documented field-scope, time-window, and display caps by injecting DQL pipeline stages through parameters typed as identifiers.\n\n### Details\nSeveral tools interpolate caller-supplied parameters directly into DQL query strings without quoting or escaping. The affected parameters are documented in their Zod schemas as identifiers or constrained shorthand (such as `\"24h\"` timeframe values or Kubernetes UIDs) - not as DQL expressions. The interpolation lets a caller break out of string literals, append arbitrary DQL pipeline stages, and use `//` line comments (documented in the [Dynatrace DQL language reference](https://docs.dynatrace.com/docs/discover-dynatrace/platform/grail/dynatrace-query-language/dql-reference)) to discard the rest of the intended query.\n\nThe marginal-privilege ceiling is low because the operator's token also exposes `execute_dql` with full DQL access. What the injection grants is the ability to bypass the affected tools' contract: the `readOnlyHint: true` annotation that MCP clients may treat as a signal to auto-approve, the per-tool field selection (e.g., `| fields id, name, type`), the display caps (`maxProblemsToDisplay`, `maxVulnerabilitiesToDisplay`, `maxEntitiesToDisplay`), and the time-window bounds.\n\nThe vulnerable interpolations are:\n\n| File | Line | Parameter | Interpolation |\n|------|------|-----------|---------------|\n| `src/capabilities/find-monitored-entity-by-name.ts` | 23 | `entityNames[]` | `` `fetch ${entityType} \\| search \"*${entityNames.join('*\" OR \"*')}*\" \\| fieldsAdd entity.type \\| expand tags` `` |\n| `src/capabilities/find-monitored-entity-by-name.ts` | 41 | `entityNames[]` | `` `smartscapeNodes \"*\" \\| search \"*${entityNames.join('*\" OR \"*')}*\" \\| fields id, name, type` `` |\n| `src/capabilities/list-problems.ts` | 27 | `timeframe` | `` `fetch dt.davis.problems, from: now()-${timeframe}, to: now()` `` |\n| `src/capabilities/list-vulnerabilities.ts` | 19 | `timeframe` | `` `fetch security.events, from: now()-${timeframe}, to: now()` `` |\n| `src/capabilities/list-exceptions.ts` | 11 | `timeframe` | `` `fetch user.events, from: now()-${timeframe}, to: now()` `` |\n| `src/capabilities/get-events-for-cluster.ts` | 20 | `timeframe` | `` `fetch events, from: now()-${timeframe}, to: now()` `` |\n| `src/capabilities/get-events-for-cluster.ts` | 27 | `clusterId`, `kubernetesEntityId` | `` `\\| filter k8s.cluster.uid == \"${clusterId}\" o",
-      "publishedAt": "2026-07-31T15:56:12Z",
-      "updatedAt": "2026-11-09T21:00:00Z",
-      "url": "https://github.com/advisories/GHSA-pqh8-p93p-2rx7",
-      "references": [
-        "https://github.com/dynatrace-oss/dynatrace-mcp/security/advisories/GHSA-pqh8-p93p-2rx7",
-        "https://github.com/dynatrace-oss/dynatrace-mcp/pull/562",
-        "https://github.com/dynatrace-oss/dynatrace-mcp/commit/15d3546c0618ffbaeaeca477337e08e92f2151bc",
-        "https://github.com/dynatrace-oss/dynatrace-mcp/releases/tag/v2.1.1",
-        "https://github.com/advisories/GHSA-pqh8-p93p-2rx7"
-      ],
-      "patchUrls": [
-        "https://github.com/dynatrace-oss/dynatrace-mcp/pull/562",
-        "https://github.com/dynatrace-oss/dynatrace-mcp/commit/15d3546c0618ffbaeaeca477337e08e92f2151bc"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@dynatrace-oss/dynatrace-mcp-server",
-          "lt": "2.1.1",
-          "id": "CVE-2026-123810",
-          "ghsaId": "GHSA-pqh8-p93p-2rx7",
-          "cve": "CVE-2026-123810",
-          "cwe": "CWE-89",
-          "sev": "medium",
-          "note": "@dynatrace-oss/dynatrace-mcp-server has a DQL injection via parameters not documented as DQL"
         }
       ],
       "kev": false,
