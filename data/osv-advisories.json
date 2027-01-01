@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T14:28:42.803Z",
+  "generatedAt": "2027-01-01T23:14:13.771Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -3099,7 +3099,7 @@
       "sev": "critical",
       "note": "Rejetto HFS: Predictable session signing enables remote code execution",
       "kev": true,
-      "epss": 0.6428
+      "epss": 0.6629
     },
     {
       "name": "html-minifier",
@@ -4055,7 +4055,7 @@
       "cwe": "CWE-407",
       "sev": "high",
       "note": "Forge: Denial of service via long host names in X.509 name constraint checks",
-      "epss": 0.0053
+      "epss": 0.0062
     },
     {
       "name": "node-forge",
