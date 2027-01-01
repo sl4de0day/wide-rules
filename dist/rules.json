@@ -1,11 +1,11 @@
 {
   "version": "0.7241126",
-  "generatedAt": "2026-12-17T09:10:35.804Z",
-  "totalRules": 761,
+  "generatedAt": "2027-01-01T10:36:04.405Z",
+  "totalRules": 762,
   "categories": {
     "AI_SECURITY": 13,
     "AUTH": 116,
-    "INJECTION": 191,
+    "INJECTION": 192,
     "GENERAL": 77,
     "CRYPTO": 26,
     "DESERIALIZATION": 52,
@@ -19,7 +19,7 @@
   "severities": {
     "HIGH": 469,
     "MEDIUM": 154,
-    "CRITICAL": 103,
+    "CRITICAL": 104,
     "LOW": 35
   },
   "rules": [
@@ -16217,6 +16217,48 @@
         ],
         "negative": [
           "@router.websocket(\"/ws\")\nasync def websocket_endpoint(websocket: WebSocket) -> None:\n    app_state = AppState(websocket)\n\n    if app_state.enable_auth and not validate_auth(websocket):\n        await websocket.close(\n            WebSocketCodes.UNAUTHORIZED, \"MARIMO_UNAUTHORIZED\"\n        )\n        return\n\n    if app_state.mode != SessionMode.EDIT:\n        await websocket.close(\n            code=1008, reason=\"Terminal only available in edit mode\"\n        )\n        return\n    if not supports_terminal():\n        await websocket.close(\n            code=1008, reason=\"Terminal not supported on this platform\"\n        )\n        return\n    await websocket.accept()\n    # ...\n    child_pid, fd = pty.fork()"
+        ]
+      }
+    },
+    {
+      "id": "wide/vuln-cve-2026-42208",
+      "name": "vuln-cve-2026-42208",
+      "category": "INJECTION",
+      "severity": "CRITICAL",
+      "languages": [
+        "py"
+      ],
+      "cwe": "CWE-89",
+      "cve": "CVE-2026-42208",
+      "pattern": "WHERE\\s+v\\.token\\s*=\\s*['\"].*\\{token\\}.*['\"]",
+      "not-match": "WHERE\\s+v\\.token\\s*=\\s*\\$[0-9]+",
+      "confidence": "high",
+      "message": "Potential SQL Injection via unparameterized token interpolation in proxy database queries",
+      "why": "The application dynamically formats SQL queries by injecting user-supplied token values directly into the query string instead of using parameterized queries, leading to SQL injection vulnerabilities.",
+      "remediation": "Use parameterized queries or placeholder variables (e.g., $1) instead of direct string formatting for user-supplied inputs.",
+      "references": [
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-r75f-5x8p-qvmc",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-42208",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-42208",
+        "https://access.redhat.com/security/cve/CVE-2026-42208",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2463965"
+      ],
+      "metadata": {
+        "source": "wide-rules-auto-learn",
+        "status": "experimental",
+        "quarantineUntil": "2027-01-08T10:35:56.298Z",
+        "kev": true,
+        "epss": 0.9127,
+        "learnedAt": "2027-01-01T10:35:56.298Z",
+        "advisoryUrl": "https://github.com/advisories/GHSA-r75f-5x8p-qvmc"
+      },
+      "tests": {
+        "positive": [
+          "sql_query = f\"SELECT * FROM tokens WHERE v.token = '{token}'\""
+        ],
+        "negative": [
+          "sql_query = \"SELECT * FROM tokens WHERE v.token = $1\""
         ]
       }
     },

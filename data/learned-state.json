@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T09:10:35.175Z",
+  "updatedAt": "2027-01-01T10:36:03.866Z",
   "processed": {
     "CVE-2025-3248": {
       "status": "learned",
@@ -389,6 +389,32 @@
       "status": "skipped",
       "reason": "internal vendor implementation detail handled by OSV SCA",
       "at": "2026-12-17T09:10:35.175Z"
+    },
+    "CVE-2026-111497": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2027-01-01T10:35:49.389Z"
+    },
+    "CVE-2025-24016": {
+      "status": "skipped",
+      "reason": "internal vendor implementation detail handled by OSV SCA",
+      "at": "2027-01-01T10:35:52.646Z"
+    },
+    "CVE-2026-42208": {
+      "status": "learned",
+      "ruleId": "wide/vuln-cve-2026-42208",
+      "file": "rules/learned/vuln-cve-2026-42208.yml",
+      "at": "2027-01-01T10:35:56.897Z"
+    },
+    "CVE-2026-61500": {
+      "status": "rejected",
+      "reason": "Positive sample #1 did not match pattern; Positive sample #2 did not match pattern",
+      "at": "2027-01-01T10:36:00.528Z"
+    },
+    "CVE-2025-4123": {
+      "status": "skipped",
+      "reason": "application-specific routing logic and open redirect vulnerability handled by internal framework code path rather than a generalizable API sink pattern",
+      "at": "2027-01-01T10:36:03.866Z"
     }
   }
 }
