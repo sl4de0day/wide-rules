@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T10:35:48.054Z",
+  "generatedAt": "2027-01-01T14:28:42.803Z",
   "sources": [
     "github-advisories",
     "cisa-kev",
@@ -12,11 +12,11 @@
     "highEpssCount": 158,
     "byEcosystem": {
       "npm": 500,
-      "pip": 307,
+      "pip": 308,
       "maven": 500,
       "go": 164,
       "cargo": 45,
-      "nuget": 263,
+      "nuget": 262,
       "composer": 176,
       "rubygems": 45
     }
@@ -6807,6 +6807,18 @@
       "note": "Unauthenticated Remote Code Execution in Langflow via Public Flow Build Endpoint",
       "kev": true,
       "epss": 0.9681
+    },
+    {
+      "name": "langflow",
+      "ge": "1.0.0",
+      "lt": "1.9.0",
+      "id": "CVE-2026-33484",
+      "ghsaId": "GHSA-7grx-3xcx-2xv5",
+      "cve": "CVE-2026-33484",
+      "cwe": "CWE-284",
+      "sev": "high",
+      "note": "langflow has Unauthenticated IDOR on Image Downloads",
+      "epss": 0.0639
     },
     {
       "name": "langflow",
@@ -19773,16 +19785,6 @@
       "sev": "high",
       "note": "Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability",
       "epss": 0.0189
-    },
-    {
-      "name": "Microsoft.NETCore.App.Runtime.NativeAOT.win-x86",
-      "ge": "11.0.0-preview.1.26104.118",
-      "lt": "11.0.0-rc.3.26522.148",
-      "id": "GHSA-p3jp-9v83-76w9",
-      "ghsaId": "GHSA-p3jp-9v83-76w9",
-      "cwe": "CWE-787",
-      "sev": "high",
-      "note": "Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability"
     },
     {
       "name": "Microsoft.NETCore.App.Runtime.NativeAOT.win-x86",
